@@ -53,7 +53,7 @@ Que estas operaciones conserven el rango no es un capricho de la notación: se p
 
 **Multiplicar una fila por $k\neq 0$.** Cualquier combinación lineal que antes se hacía con $F_i$ ahora se puede hacer con $kF_i$ dividiendo el coeficiente entre $k$: donde antes escribíamos $\alpha F_i$, ahora escribimos $\tfrac{\alpha}{k}(kF_i)$. La información del conjunto de filas es la misma, así que también lo es el número de filas independientes. **La condición $k\neq 0$ es imprescindible**: multiplicar por $0$ destruye la fila y puede bajar el rango.
 
-**Sumar a una fila un múltiplo de otra.** Aquí está el argumento fino, y conviene entenderlo bien. La operación $F_i \to F_i + kF_j$ sustituye $F_i$ por una combinación lineal de $F_i$ y $F_j$ en la que $F_i$ aparece con coeficiente $1$. Lo importante es que la operación es **reversible**: aplicando después $F_i \to F_i - kF_j$ recuperamos la matriz de partida. Como la nueva fila se obtiene combinando filas antiguas, ninguna información nueva aparece, y como la operación se puede deshacer, ninguna información se pierde. Si dos filas eran dependientes, siguen siéndolo; si eran independientes, siguen siéndolo. El número de filas independientes se conserva.
+**Sumar a una fila un múltiplo de otra.** Aquí está el argumento fino, y conviene entenderlo bien. La operación $F_i \to F_i + kF_j$ sustituye $F_i$ por una combinación lineal de $F_i$ y $F_j$ en la que $F_i$ aparece con coeficiente $1$. Lo importante es que la operación es **reversible**: aplicando después $F_i \to F_i - kF_j$ recuperamos la matriz de partida. Como la nueva fila se obtiene combinando filas antiguas, ninguna información nueva aparece, y como la operación se puede deshacer, ninguna información se pierde. Todo lo que se podía formar combinando las filas antiguas se puede formar combinando las nuevas, y al revés; por eso el número de filas independientes se conserva. (Ojo: lo que se conserva es ese número; una pareja concreta de filas sí puede pasar de independiente a dependiente.)
 
 De ahí sale la palabra clave de todo el apartado: dos matrices que se obtienen una de otra mediante transformaciones elementales se llaman **equivalentes**, y **las matrices equivalentes tienen el mismo rango**.
 :::
@@ -64,7 +64,7 @@ De ahí sale la palabra clave de todo el apartado: dos matrices que se obtienen 
 - **Multiplicar una fila por $0$**: $F_2 \to 0\cdot F_2$ convierte la fila en nula y puede reducir el rango. Está prohibido.
 - **Sustituir una fila por un múltiplo de otra**, del tipo $F_2 \to 3F_1$: eso no es una transformación elemental, es borrar $F_2$ y duplicar $F_1$. Se pierde información.
 - **Combinar filas con columnas** en la misma operación, como $2F_1 + C_2$: no tiene sentido, porque los elementos que se sumarían no ocupan posiciones correspondientes.
-- **Operar dos filas y guardar el resultado en las dos** a la vez, del estilo «$F_1$ pasa a ser $F_1+F_2$ y $F_2$ pasa a ser $F_1-F_2$». Cada operación afecta a **una sola** fila.
+- **Calcular dos filas nuevas «a la vez» usando las antiguas** sin comprobar que el paso se pueda deshacer. Por ejemplo, $F_1 \to F_1 - F_2$ y $F_2 \to F_2 - F_1$ con las filas antiguas dejan la nueva $F_2$ igual a la nueva $F_1$ cambiada de signo, y se pierde información. La forma segura es aplicar las transformaciones **una detrás de otra**, cambiando una sola fila cada vez.
 
 Y un aviso de gestión: la operación $F_i \to aF_i + bF_j$ con $a\neq 0$ también es válida (es la composición de multiplicar por $a$ y sumar $bF_j$), y a veces evita fracciones. Pero si $a=0$ se destruye la fila $i$, así que hay que vigilarlo.
 :::
@@ -122,7 +122,7 @@ que anula el elemento $a_{i1}$. Si prefieres evitar fracciones, usa la versión 
 
 Tres observaciones prácticas que ahorran mucho tiempo. **El orden importa**: hay que anular la primera columna hacia abajo, después la segunda, después la tercera…; si empiezas por la tercera, los ceros que ganes se perderán al operar con la primera. **Anota siempre la operación** al lado de la flecha, con la notación $F_i \to F_i - kF_j$: es lo que permite repasar el ejercicio y encontrar el error sin repetirlo todo, y en las pruebas una respuesta sin operaciones indicadas se considera sin justificar. Y **no hace falta llegar a la escalonada reducida**: para el rango basta con la escalonada, sin exigir que los pivotes valgan $1$ ni hacer ceros por encima de ellos.
 
-Además, para el rango —y solo para el rango— se pueden **mezclar operaciones por filas y por columnas**, porque el rango por filas coincide con el rango por columnas. En el cálculo de la inversa este permiso desaparece.
+Además, para el rango se pueden **mezclar operaciones por filas y por columnas**, porque el rango por filas coincide con el rango por columnas. Este permiso no vale para calcular la inversa por Gauss-Jordan ni para resolver sistemas de ecuaciones.
 
 ## Ejemplo resuelto 1 · Una matriz $3\times 3$ con una dependencia escondida
 
@@ -214,7 +214,7 @@ Como $\operatorname{rg}(A) = \operatorname{rg}(A^t)$, si una matriz tiene **much
 $$
 D = \begin{pmatrix} 2 & 1 \\ 0 & 3 \\ 1 & -3 \\ 4 & 5 \end{pmatrix}
 $$
-escalonar $D$ exige anular tres elementos en la primera columna; escalonar
+escalonar $D$ exige cuatro operaciones (dos para la primera columna, donde una entrada ya es cero, y dos para la segunda); escalonar
 $$
 D^t = \begin{pmatrix} 2 & 0 & 1 & 4 \\ 1 & 3 & -3 & 5 \end{pmatrix}
 $$
@@ -293,7 +293,7 @@ $$
 \longrightarrow
 \begin{pmatrix} 1 & 1 & k \\ 0 & k-1 & 1-k \\ 0 & 1-k & 1-k^2 \end{pmatrix}.
 $$
-Aquí sí hemos multiplicado por $k$, pero **multiplicar** por el parámetro es lícito; lo prohibido es dividir. El coeficiente de $F_1$ puede ser cualquier número, incluido el cero.
+Aquí sí hemos multiplicado por $k$, y es lícito porque **multiplica** a la fila que hace de herramienta ($F_1$), no a la fila que cambiamos: el coeficiente de $F_1$ puede ser cualquier número, incluido el cero. Lo que no se puede hacer es dividir entre una expresión que pueda valer cero, ni multiplicar por ella la fila que se modifica.
 
 **Paso 2. Detectar el primer valor crítico.** El siguiente pivote sería $k-1$, que se anula si $k=1$. Antes de dividir, paremos y analicemos ese caso.
 
@@ -305,13 +305,15 @@ las tres filas son idénticas: con $F_2\to F_2-F_1$ y $F_3\to F_3-F_1$ quedan do
 
 **Caso $k \neq 1$.** Ahora sí podemos dividir. Simplificamos $F_2$ entre $k-1$ y $F_3$ entre $1-k$, recordando que $1-k^2 = (1-k)(1+k)$:
 $$
-\begin{pmatrix} 1 & 1 & k \\ 0 & k-1 & 1-k \\ 0 & 1-k & 1-k^2 \end{pmatrix}
-\begin{array}{l} \\ F_2 \to \frac{1}{k-1}F_2 \\ F_3 \to \frac{1}{1-k}F_3 \end{array}
-\longrightarrow
+\begin{aligned}
+&\begin{pmatrix} 1 & 1 & k \\ 0 & k-1 & 1-k \\ 0 & 1-k & 1-k^2 \end{pmatrix}
+\begin{array}{l} \\ F_2 \to \frac{1}{k-1}F_2 \\ F_3 \to \frac{1}{1-k}F_3 \end{array}\\[6pt]
+&\longrightarrow
 \begin{pmatrix} 1 & 1 & k \\ 0 & 1 & -1 \\ 0 & 1 & 1+k \end{pmatrix}
 \begin{array}{l} \\ \\ F_3 \to F_3 - F_2 \end{array}
 \longrightarrow
 \begin{pmatrix} 1 & 1 & k \\ 0 & 1 & -1 \\ 0 & 0 & k+2 \end{pmatrix}.
+\end{aligned}
 $$
 El último pivote es $k+2$, que se anula si $k=-2$. Segundo valor crítico.
 
@@ -348,9 +350,9 @@ Introduce una matriz cuyos elementos pueden contener la letra `k` y el panel esc
 ::: {.callout-tip}
 ## Un algoritmo con más de dos mil años
 
-La eliminación por filas se atribuye a Gauss, que la utilizó a comienzos del siglo XIX para ajustar las observaciones astronómicas del asteroide Ceres, pero el procedimiento es muchísimo más antiguo: aparece descrito en el clásico chino *Los nueve capítulos sobre el arte matemático*, escrito hacia el siglo I, donde se resuelven sistemas colocando los coeficientes en un tablero y restando columnas hasta triangularizarlo. Es, en esencia, lo que acabas de hacer.
+La eliminación por filas se atribuye a Gauss, que la describió en 1810 al calcular la órbita del asteroide Palas, pero el procedimiento es muchísimo más antiguo: aparece en el clásico chino *Los nueve capítulos sobre el arte matemático*, escrito hacia el siglo I, donde se resuelven sistemas colocando los coeficientes en un tablero y restando columnas hasta triangularizarlo. Es, en esencia, lo que acabas de hacer.
 
-Hoy el escalonamiento sigue siendo el caballo de batalla del cálculo numérico. Su coste crece aproximadamente como $n^3$: escalonar una matriz de orden $1000$ exige del orden de mil millones de operaciones, algo trivial para un ordenador y imposible a mano. Por eso los programas de cálculo no usan la definición de rango ni desarrollan determinantes: escalonan.
+Hoy el escalonamiento sigue siendo el caballo de batalla del cálculo numérico. Su coste crece aproximadamente como $n^3$: escalonar una matriz de orden $1000$ exige del orden de mil millones de operaciones, algo trivial para un ordenador e imposible a mano. Por eso los programas de cálculo resuelven los sistemas por eliminación (una versión del método de Gauss) y no desarrollando determinantes; para el rango usan métodos más elaborados que controlan los errores de redondeo.
 :::
 
 ## Resumen del apartado
@@ -456,7 +458,7 @@ El rango nunca es $0$, porque la matriz no es nula para ningún valor de $k$ (si
 
 Como $F_3$ es combinación lineal de $F_1$ y $F_2$, al escalonar se anulará y el rango no puede ser $3$: $\operatorname{rg}(A) \le 2$.
 
-Si $F_1$ y $F_2$ son linealmente independientes, $\operatorname{rg}(A) = 2$. Si son proporcionales pero no nulas, $\operatorname{rg}(A) = 1$. Y si $F_1 = F_2 = (0,0,0)$, entonces también $F_3 = (0,0,0)$ y $\operatorname{rg}(A) = 0$.
+Si $F_1$ y $F_2$ son linealmente independientes, $\operatorname{rg}(A) = 2$. Si son proporcionales y al menos una no es nula, $\operatorname{rg}(A) = 1$. Y si $F_1 = F_2 = (0,0,0)$, entonces también $F_3 = (0,0,0)$ y $\operatorname{rg}(A) = 0$.
 
 Por tanto $\operatorname{rg}(A) \in \{0, 1, 2\}$, y en particular $A$ es siempre singular.
 :::

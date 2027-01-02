@@ -92,13 +92,13 @@ $$
 
 ## Discutir con Gauss
 
-**Discutir** un sistema es clasificarlo según su número de soluciones. Con Gauss se hace mirando la **última fila no nula** de la matriz ampliada, y solo hay tres casos:
+**Discutir** un sistema es clasificarlo según su número de soluciones. Con Gauss se escalona la matriz ampliada y se mira el resultado **en este orden**:
 
-| Forma de la última fila no nula | Situación | Tipo |
+| Qué aparece al escalonar | Qué ocurre | Tipo |
 |---|---|---|
-| Hay tantas ecuaciones válidas como incógnitas | se despeja todo | SCD |
-| Hay más incógnitas que ecuaciones válidas | quedan parámetros | SCI |
-| Coeficientes nulos y término independiente no nulo | $0 = b$ imposible | SI |
+| 1.º Una fila con coeficientes nulos y término independiente no nulo | $0 = b$ con $b\neq 0$: imposible | SI |
+| 2.º Si no, tantas ecuaciones no nulas como incógnitas | se despejan todas | SCD |
+| 3.º Si no, menos ecuaciones no nulas que incógnitas | quedan parámetros libres | SCI |
 
 ::: {.callout-note}
 ## Dos ejemplos que se diferencian en un solo número
@@ -111,7 +111,7 @@ $$
 \left\{\begin{aligned} x+y-z &= 2 \\ 2x-y+2z &= -2 \\ 3x+z &= \mathbf{1} \end{aligned}\right.
 $$
 
-Al escalonar, el primero se queda con **dos** ecuaciones y tres incógnitas: compatible indeterminado. El segundo produce la ecuación $0 = -1$: incompatible.
+Al escalonar, el primero se queda con **dos** ecuaciones y tres incógnitas: compatible indeterminado (SCI). En el segundo aparece la ecuación $0 = 1$: incompatible (SI).
 
 Solo cambia el último número, y el sistema pasa de tener infinitas soluciones a no tener ninguna. Ahí se ve que la compatibilidad **no depende solo de los coeficientes**: los términos independientes también deciden.
 :::
@@ -154,7 +154,7 @@ Se escalona hasta obtener un sistema equivalente, y se analiza la última fila. 
 
 Si al escalonar haces $E_2 \to E_2 - \dfrac{3}{\lambda-6}E_1$, estás suponiendo en silencio que $\lambda \neq 6$. Y ese caso, que has excluido sin darte cuenta, es justo el que el ejercicio quería que estudiaras.
 
-La forma segura de trabajar es multiplicar en lugar de dividir, o separar el caso crítico **antes** de operar.
+La forma segura de trabajar es **separar el caso crítico antes de operar**: estudia primero $\lambda = 6$ sustituyendo ese valor en el sistema y, suponiendo después $\lambda \neq 6$, opera con libertad. Ojo: multiplicar una ecuación por $(\lambda-6)$ tampoco es una transformación válida cuando $\lambda = 6$, porque estarías multiplicando por cero.
 :::
 
 ### Applet · Gauss con un parámetro {.unnumbered}
@@ -176,7 +176,7 @@ $$
 $$
 \text{a) } \left\{\begin{aligned} 2x-3y+5z &= 3 \\ 3x+y-2z &= -1 \\ 4x-5y+2z &= 5 \end{aligned}\right.
 \qquad
-\text{b) } \left\{\begin{aligned} 2x+3y-z &= 4 \\ x-2y+3z &= 1 \\ 6x+2y+2z &= 2 \end{aligned}\right.
+\text{b) } \left\{\begin{aligned} 2x+3y-z &= 4 \\ x-2y+3z &= 1 \\ 6x+2y+4z &= 2 \end{aligned}\right.
 $$
 
 **3.** Discute por Gauss estos sistemas:
@@ -184,7 +184,7 @@ $$
 $$
 \text{a) } \left\{\begin{aligned} x+2y-2z &= 1 \\ -x-y+z &= 0 \\ y-z &= 1 \end{aligned}\right.
 \qquad
-\text{b) } \left\{\begin{aligned} -2x+y-z &= 1 \\ 2x-2y+z &= 3 \\ -y-2z &= 7 \end{aligned}\right.
+\text{b) } \left\{\begin{aligned} -2x+y-z &= 1 \\ 2x-2y-z &= 3 \\ -y-2z &= 7 \end{aligned}\right.
 $$
 
 **4.** Discute por Gauss en función de $m$:
@@ -204,19 +204,19 @@ $$
 ::: {.callout-note collapse="true"}
 ## Soluciones
 
-**1.** En a, escalonando se llega a un sistema compatible determinado. En b, la tercera ecuación dice $x=y$, y sustituyendo se obtiene la solución. Usa el applet para ver todos los pasos con su notación.
+**1.** a) Compatible determinado: $x=-1$, $y=-4$, $z=-5$. b) La tercera ecuación dice $x=y$; sustituyendo en las otras dos queda $x=y=\dfrac32$ y $z=3$.
 
-**2.** El apartado a es compatible determinado. En el b hay que fijarse en la tercera ecuación: es combinación de las dos primeras salvo en el término independiente, así que sale incompatible. Compruébalo.
+**2.** a) Compatible determinado: $x=0$, $y=-1$, $z=0$. b) Los coeficientes de la tercera ecuación son $2E_1+2E_2$, pero su término independiente no ($2\cdot 4+2\cdot 1=10\neq 2$). Al escalonar aparece $0=-8$: **incompatible**.
 
-**3.** En a, al escalonar queda una fila de ceros completa: **compatible indeterminado**, con un parámetro. En b aparece una ecuación imposible: **incompatible**.
+**3.** a) Al escalonar queda una fila entera de ceros: **compatible indeterminado**, con solución $(x,y,z)=(-1,\,1+\mu,\,\mu)$. b) Aparece una ecuación imposible, $0=3$: **incompatible**.
 
-**4.** El valor crítico se obtiene al anular el pivote de la última fila. Para el resto de valores de $m$ el sistema es compatible determinado. Localízalo con el applet moviendo el deslizador y después justifícalo escalonando a mano.
+**4.** El determinante de los coeficientes es $1-5m$. Si $m=\dfrac15$, el sistema es **incompatible**. Si $m\neq\dfrac15$, es compatible determinado: $x=\dfrac{2(m-2)}{5m-1}$, $y=\dfrac{3(2m-1)}{5m-1}$, $z=\dfrac{9}{5m-1}$. Para comprobarlo, escribe las filas `2 1 1 2`, `3 -1 1 0` y `1 -1 m 1` en el applet «Gauss con un parámetro»: calcula el valor crítico de forma exacta y el botón «Estudiar m = 1/5» muestra el escalonado justo en ese caso (el deslizador avanza de $0{,}5$ en $0{,}5$ y no pasa por él).
 
-**5.** Tres ecuaciones y cuatro incógnitas: si es compatible, será necesariamente **indeterminado**, con al menos un parámetro. Escalona y expresa la solución en función de $t$.
+**5.** Tres ecuaciones y cuatro incógnitas: es compatible indeterminado, con un parámetro. Tomando $t=\lambda$: $x=\dfrac{11\lambda-12}{7}$, $y=\dfrac{13\lambda-11}{7}$, $z=\dfrac{15\lambda-17}{7}$.
 
-**6.** La ecuación añadida debe ser **combinación lineal** de las dos primeras, término independiente incluido. Busca los coeficientes $\alpha$ y $\beta$ tales que $\alpha(3,-1,1) + \beta(2,3,1) = (4,1,a)$, y entonces $b$ debe valer $5\alpha + 8\beta$.
+**6.** La ecuación añadida debe ser **combinación lineal** de las dos primeras, término independiente incluido. Busca $\alpha$ y $\beta$ tales que $\alpha(3,-1,1) + \beta(2,3,1) = (4,1,a)$; entonces $b$ debe valer $5\alpha + 8\beta$.
 
-De la primera componente sale $3\alpha+2\beta=4$ y de la segunda $-\alpha+3\beta=1$. Resolviendo, $\alpha=10/11$ y $\beta=7/11$. Con eso ya salen $a$ y $b$.
+De la primera componente sale $3\alpha+2\beta=4$ y de la segunda $-\alpha+3\beta=1$. Resolviendo, $\alpha=\dfrac{10}{11}$ y $\beta=\dfrac{7}{11}$, así que $a=\alpha+\beta=\dfrac{17}{11}$ y $b=5\alpha+8\beta=\dfrac{106}{11}$.
 
 Este ejercicio es excelente porque usa el método al revés: en lugar de resolver un sistema, se construye uno con las propiedades que se piden.
 :::

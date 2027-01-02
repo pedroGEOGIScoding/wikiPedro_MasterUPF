@@ -6,7 +6,7 @@ author: "Pedro Martínez Durán"
 date-modified: last-modified
 date-format: full
 description: "L'exercici més freqüent de la prova d'accés. Es discuteix el sistema amb el teorema de Rouché-Frobenius localitzant els valors crítics del paràmetre, i després es resol amb la regla de Cramer en els casos en què és compatible."
-categories: [sistemes d'equacions, PARÀMETRES, discussió, Rouché-Frobenius, Cramer, valors crítics, 2 Batx, matemàtiques CCSS]
+categories: [sistemes d'equacions, paràmetres, discussió, Rouché-Frobenius, Cramer, valors crítics, 2 Batx, matemàtiques CCSS]
 toc: true
 number-sections: true
 lightbox:
@@ -22,7 +22,7 @@ format:
 
 ## L'exercici estrella
 
-Si haguessin d'apostar per un sol tipus d'exercici en la prova d'accés, aquest seria el triat. Apareix any rere any, en totes les comunitats, i sol valer una part important de la nota.
+Si haguessis d'apostar per un sol tipus d'exercici en la prova d'accés, aquest seria el triat. Apareix any rere any, en totes les comunitats, i sol valer una part important de la nota.
 
 La bona notícia és que té un **procediment fix**. No cal inventar res: cal aplicar bé això de les parts 4 i 5, en l'ordre correcte.
 
@@ -39,32 +39,32 @@ La bona notícia és que té un **procediment fix**. No cal inventar res: cal ap
 
 **Pas 4.** Resoldre, amb Cramer o amb Gauss, en els casos en què el sistema és compatible.
 
-El que **no** es pot fer és començar esglaonant alegrement: en el moment en què divideixes per una expressió amb el paràmetre, has exclòs un cas sense dart compte.
+El que **no** es pot fer és començar esglaonant alegrement: en el moment en què divideixes per una expressió amb el paràmetre, has exclòs un cas sense adonar-te'n.
 :::
 
-## Exemple desenvolupat del llibre
+## Exemple desenvolupat
 
 Discutim i resolguem, segons el paràmetre $\lambda$ :
 
 $$
-\left\{\begin{aligned} x+y-z &= \lambda \\ x+2y-z &= 3\lambda \\ 2x+\lambda y - z &= 6 \end{aligned}\right.
+\left\{\begin{aligned} x+z &= \lambda-1 \\ \lambda y+z &= \lambda \\ x+\lambda y+\lambda z &= 3 \end{aligned}\right.
 $$
 
 **Pas 1.** El determinant de la matriu de coeficients resulta
 
 $$
-|A| = 2\lambda - \lambda^2 = \lambda(2-\lambda)
+|A| = \lambda^2 - 2\lambda = \lambda(\lambda-2)
 $$
 
 que s'anul·la en $\lambda = 0$ i $\lambda = 2$. Aquests són els dos valors crítics, i per a qualsevol altre valor $\operatorname{rg}(A) = 3$.
 
 **Pas 2 i 3.** Estudiem cada cas:
 
-- Si $\lambda \neq 0$ i $\lambda \neq 2$: $\operatorname{rg}(A) = \operatorname{rg}(A^{*}) = 3 = n$, després **compatible determinat**.
-- Si $\lambda = 0$: l'interval de $A$ baixa a 2, però el de $A^{*}$ és 3. Com no coincideixen, **incompatible**.
-- Si $\lambda = 2$: els dos rangs valen 2, més petit que 3 incògnites, després **compatible indeterminat**.
+- Si $\lambda \neq 0$ i $\lambda \neq 2$: $\operatorname{rg}(A) = \operatorname{rg}(A^{*}) = 3 = n$, per tant **compatible determinat**.
+- Si $\lambda = 0$: $\operatorname{rg}(A)=2$ però $\operatorname{rg}(A^{*})=3$. Com que no coincideixen, **incompatible**.
+- Si $\lambda = 2$: els dos rangs valen 2, menys que 3 incògnites, per tant **compatible indeterminat**.
 
-**Pas 4.** En el cas general s'aplica Cramer i surt la solució en funció $\lambda$. I en $\lambda = 2$ se suprimirà una equació, es passa una incògnita al segon membre i es resol, obtenint $x = \lambda$, $y = 4$, $z = \lambda + 2$ amb $\lambda$ lliure.
+**Pas 4.** En el cas general s'aplica Cramer i surt $x=\lambda+1$, $y=\dfrac{\lambda+2}{\lambda}$, $z=-2$. I per a $\lambda = 2$ la tercera equació és la suma de les dues primeres: s'elimina, s'anomena $z=\mu$ i s'aïlla: $x = 1-\mu$, $y = 1-\dfrac{\mu}{2}$, $z = \mu$, amb $\mu$ lliure.
 
 ::: {.callout-note}
 ## Fixa't en l'estructura de la resposta
@@ -73,7 +73,7 @@ Tres casos, i cadascun amb la seva classificació. Aquesta és la forma que ha d
 
 **Si el paràmetre és diferent dels valors crítics**, tal cosa. **Si val el primer valor crític**, tal altra. **Si val el segon**, tal altra.
 
-I un avís sobre la redacció: no basta dir «hi ha dos valors crítics». Cal dir **què passa** en cadascun, perquè no tenen per què comportar-se igual, com es veu en l'exemple: un dóna incompatible i l'altre indeterminat.
+I un avís sobre la redacció: no basta dir «hi ha dos valors crítics». Cal dir **què passa** en cadascun, perquè no tenen per què comportar-se igual, com es veu en l'exemple: un dona incompatible i l'altre indeterminat.
 :::
 
 ### Applet · Discussió amb paràmetre {.unnumbered}
@@ -85,17 +85,17 @@ I un avís sobre la redacció: no basta dir «hi ha dos valors crítics». Cal d
 Si el sistema té diferent nombre d'equacions que d'incògnites, no hi ha determinant que anul·lar. Llavors es treballa amb **menors**, i l'estratègia del professor Gonzalo és la més eficaç:
 
 1. Cerca submatrius **sense el paràmetre** el determinant del qual no s'anul·la. Això garanteix un rang mínim, sigui quin sigui el valor del paràmetre.
-2. Quan s'esgotin, passar a les submatrius que sí que contenen el paràmetre. En anul·lar el seu determinant apareixen les condicions crítiques.
+2. Quan s'esgotin, passa a les submatrius que sí que contenen el paràmetre. En anul·lar el seu determinant apareixen les condicions crítiques.
 
 ::: {.callout-tip}
 ## Per què aquesta estratègia estalvia tant de treball
 
-Perquè un menor sense paràmetre et dóna informació **vàlida per a tots els casos**, i aquesta informació no cal tornar a revisar-la en cap cas particular.
+Perquè un menor sense paràmetre et dona informació **vàlida per a tots els casos**, i aquesta informació no cal tornar a revisar-la en cap cas particular.
 
-En l'exemple de Gonzalo, el menor $\begin{vmatrix} 3 & 1 \\ 2 & 1 \end{vmatrix} = 1 \neq 0$ garanteix rang 2 passi el que passi. Així ja saps per endavant que el rang mai baixa de 2, i només cal esbrinar si arriba a 3.
+Per exemple, si trobes un menor sense paràmetre com $\begin{vmatrix} 3 & 1 \\ 2 & 1 \end{vmatrix} = 1 \neq 0$, ja saps per endavant que el rang mai no baixa de 2, i només cal esbrinar si arriba a 3.
 :::
 
-I hi ha un cas especialment instructiu: quan el paràmetre apareix a **totes** les files i columnes, no és possible triar una submatriu sense ell. La solució és prendre **dos** submatrius diferents i comprovar que no es poden anul·lar simultàniament. Si una s'anul·la a $k = 14/5$ i l'altra a $k = 30/7$, com $k$ no pot valer les dues coses alhora, almenys una de les dues garanteix el rang.
+I hi ha un cas especialment instructiu: quan el paràmetre apareix a **totes** les files i columnes, no és possible triar una submatriu sense ell. La solució és prendre **dues** submatrius diferents i comprovar que no es poden anul·lar simultàniament. Si una s'anul·la a $k = 14/5$ i l'altra a $k = 30/7$, com $k$ no pot valer les dues coses alhora, almenys una de les dues garanteix el rang.
 
 ## La redacció de la resposta
 
@@ -108,7 +108,7 @@ Aquest és el punt on es perden més punts, no en el càlcul.
 
 **Oblidar el cas general.** Després d'estudiar els valors crítics cal dir explícitament què passa per a **tots els altres** valors.
 
-**Resoldre només el cas general.** Si un valor crític dóna compatible indeterminat, cal resoldre-ho també, amb el seu paràmetre. És la part que més s'oblida i sol ser la que més puntua.
+**Resoldre només el cas general.** Si un valor crític dona compatible indeterminat, cal resoldre-ho també, amb el seu paràmetre. És la part que més s'oblida i sol ser la que més puntua.
 :::
 
 ### Applet · Taula de casos {.unnumbered}
@@ -118,14 +118,14 @@ Aquest és el punt on es perden més punts, no en el càlcul.
 ::: {.callout-tip}
 ## Com utilitzar bé aquest applet
 
-Recorre el paràmetre i et mostra la forma de la discussió: els trams on la classificació és una i els punts aïllats on canvia. Això us permet **vegeu** l'estructura abans de calcular.
+Recorre el paràmetre i et mostra la forma de la discussió: els trams on la classificació és una i els punts aïllats on canvia. Això et permet **veure** l'estructura abans de calcular.
 
-Però va de quart en quart entre $-6$ i $6$, així que no trobaria un valor crític com $k = 1/3$ ni $k=\sqrt{2}$. Utilitzeu-ho per a orientar i comprovar el vostre resultat, mai per a substituir l'àlgebra.
+Però va de quart en quart entre $-6$ i $6$, així que no trobaria un valor crític com $k = 1/3$ ni $k=\sqrt{2}$. Fes-ho servir per a orientar i comprovar el teu resultat, mai per a substituir l'àlgebra.
 :::
 
 ## Activitats proposades
 
-**1.** Discute en funció de $m$:
+**1.** Discuteix en funció de $m$:
 
 $$
 \text{a) } \left\{\begin{aligned} 2mx-3y &= -3 \\ -6x+my &= m \end{aligned}\right.
@@ -133,13 +133,13 @@ $$
 \text{b) } \left\{\begin{aligned} x+2y+z &= m+1 \\ x+y-mz &= m \\ 2x+3y+z &= m \end{aligned}\right.
 $$
 
-**2.** Discute i resol, segons $\lambda$:
+**2.** Discuteix i resol, segons $\lambda$:
 
 $$
-\left\{\begin{aligned} x+y-z &= \lambda \\ x+2y-z &= 3\lambda \\ 2x+\lambda y-z &= 6 \end{aligned}\right.
+\left\{\begin{aligned} x+z &= \lambda-1 \\ \lambda y+z &= \lambda \\ x+\lambda y+\lambda z &= 3 \end{aligned}\right.
 $$
 
-**3.** Discute segons els valors de $a$:
+**3.** Discuteix segons els valors de $a$:
 
 $$
 \text{a) } \left\{\begin{aligned} x-2y &= 4 \\ 4x-3y &= a \\ 2x+y &= 5 \end{aligned}\right.
@@ -150,7 +150,7 @@ $$
 **4.** Troba per a quins valors de $m$ el sistema és **incompatible**:
 
 $$
-\left\{\begin{aligned} mx+y+z &= m \\ x+my+z &= m \\ x+y+z &= 1 \end{aligned}\right.
+\left\{\begin{aligned} mx+y+z &= m \\ x+my+z &= m \\ x+y+mz &= 1 \end{aligned}\right.
 $$
 
 **5.** Discuteix segons $k$ aquest sistema amb més equacions que incògnites:
@@ -168,25 +168,25 @@ $$
 ::: {.callout-note collapse="true"}
 ## Solucions
 
-**1.** En a, el determinant és $2m^2-18$, que s'anul·la en $m=3$ i $m=-3$. Estudia cadascun substituint, perquè no es comporten igual: un dóna incompatible i l'altre indeterminat.
+**1.** a) $|A| = 2m^2-18$, que s'anul·la per a $m=\pm 3$. Si $m \neq \pm 3$: compatible determinat, $x=0$, $y=1$. Per a $m=3$ i per a $m=-3$ les dues equacions són proporcionals: compatible indeterminat, amb $(\lambda,\,2\lambda+1)$ si $m=3$ i $(\lambda,\,1-2\lambda)$ si $m=-3$.
 
-En b, calcula el determinant en funció de $m$ i localitza els valors crítics. L'applet t'ajuda a veure on canvia la classificació.
+b) $|A| = -m$. Si $m \neq 0$: compatible determinat, $x=-\dfrac{m^2+4m+1}{m}$, $y=\dfrac{m^2+3m+1}{m}$, $z=-\dfrac{m+1}{m}$. Si $m=0$: incompatible, perquè les dues primeres equacions sumen $2x+3y+z=1$ i la tercera diu $2x+3y+z=0$.
 
-**2.** És l'exemple desenvolupat en el text: compatible determinat si $\lambda \neq 0$ i $\lambda \neq 2$; incompatible si $\lambda = 0$; compatible indeterminat si $\lambda = 2$, amb solució $x=\lambda$, $y=4$, $z=\lambda+2$.
+**2.** És l'exemple desenvolupat al text: si $\lambda \neq 0$ i $\lambda \neq 2$, compatible determinat amb $x=\lambda+1$, $y=\dfrac{\lambda+2}{\lambda}$, $z=-2$; si $\lambda = 0$, incompatible; si $\lambda = 2$, compatible indeterminat amb $x=1-\mu$, $y=1-\dfrac{\mu}{2}$, $z=\mu$.
 
-**3.** En els dos apartats hi ha **més equacions que incògnites**, així que cal treballar amb menors. Cerca primer un menor d'ordre 2 sense el paràmetre: en a les files primera i tercera.
+**3.** Hi ha més equacions que incògnites, de manera que s'estudien els menors. a) Les equacions primera i tercera donen $x=\dfrac{14}{5}$, $y=-\dfrac35$, i la segona només es compleix si $a=13$: compatible determinat si $a=13$, incompatible si $a \neq 13$. b) Amb $y=-2x$, les altres dues equacions exigeixen $a=1$: compatible determinat amb $x=-\dfrac15$, $y=\dfrac25$; per a $a \neq 1$, incompatible.
 
-**4.** Fixa't en l'estructura: si $m=1$ les tres equacions són gairebé iguals. Calcula el determinant, que factoritza de forma còmoda, i estudia els valors que l'anul·len. Un d'ells donarà incompatible.
+**4.** $|A| = (m-1)^2(m+2)$. Si $m=1$ les tres equacions són $x+y+z=1$: compatible indeterminat. Si $m=-2$, en sumar les tres queda $0=-3$: **incompatible**. Per a qualsevol altre valor, compatible determinat. Resposta: només és incompatible per a $m=-2$.
 
-**5.** És l'exemple de Gonzalo amb quatre equacions i tres incògnites. En tenir més equacions que incògnites, es comença per la matriu ampliada. El resultat és que el sistema és **sempre incompatible**, per a qualsevol valor de $k$.
+**5.** Hi ha quatre equacions i tres incògnites, de manera que es comença per la matriu ampliada. El sistema és **sempre incompatible**: sumant la segona i la tercera surt $8x=0$, per tant $x=0$ i $ky=0$; la quarta dona $z=\dfrac12$, i aleshores la primera exigiria $ky=\dfrac52$, en contradicció amb $ky=0$.
 
 Aquest resultat sorprèn, i és un bon recordatori que la discussió pot acabar sense cap cas compatible.
 
-**6.** És un sistema **homogeni**, de manera que mai no pot ser incompatible: la part 7 ho garanteix. La pregunta es redueix a si pot ser indeterminat, i per a això basta anul·lar el determinant.
+**6.** És un sistema **homogeni**, de manera que mai no pot ser incompatible: la part 7 ho garanteix. $|A| = 2-2m$: si $m \neq 1$, només la solució trivial; si $m=1$, compatible indeterminat amb $(\lambda,\lambda,-2\lambda)$.
 
 Aquest exercici és un bon parany: qui no s'adoni que és homogeni perdrà temps estudiant la matriu ampliada, que aquí no aporta res.
 :::
 
 ## Continua
 
-La part 9 tanca el tema amb el que dóna sentit a tot: **resoldre problemes reals**, on el difícil no és el càlcul sinó traduir l'enunciat a un sistema.
+La part 9 tanca el tema amb el que dona sentit a tot: **resoldre problemes reals**, on el difícil no és el càlcul sinó traduir l'enunciat a un sistema.

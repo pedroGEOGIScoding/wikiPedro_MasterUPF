@@ -1,11 +1,11 @@
 ---
 title: "Topic 2.11 Rank of a matrix"
-subtitle: "Mathematics Applied to CCSS · 2nd Baccalaureate   Determinants (Part 11 of 16)"
+subtitle: "Mathematics applied to the Social Sciences · Year 2 Baccalaureate — Determinants (Part 11 of 16)"
 filename: 11-rango-de-una-matriz
 author: "Pedro Martínez Durán"
 date-modified: last-modified
 date-format: full
-description: "The rank of a matrix defined as the order of the largest non-zero minor, its equivalence with the number of linearly independent rows and with the rank obtained by the Gaussian method, the dimension rg(A) less than or equal to the minimum of m and n, the equality rg(A) equal to rg of the transpose, and the determinant criterion for square matrices."
+description: "The rank of a matrix defined as the order of the largest non-zero minor, its equivalence with the number of linearly independent rows and with the rank obtained by the Gaussian method, the bound rg(A) ≤ min(m, n), the equality rg(A) equal to rg of the transpose, and the determinant criterion for square matrices."
 categories: [Determinants, Rank, Linear dependence, Gauss's method, 2 Batx, CCSS Mathematics]
 toc: true
 number-sections: true
@@ -66,17 +66,17 @@ Suppose that in a matrix $3\times 4$ you have found a minor of order $2$ not nul
 For example, in
 
 $$
-A = \begin{pmatrix} 1 & 2 & 3 & 0 \\ 2 & 4 & 6 & 1 \\ 0 & 0 & 0 & 5 \end{pmatrix}
+A = \begin{pmatrix} 1 & 2 & 3 & 0 \\ 2 & 4 & 6 & 1 \\ 0 & 0 & 1 & 5 \end{pmatrix}
 $$
 
-the lower one formed with the first three columns is zero, because $C_2 = 2C_1$ and $C_3 = 3C_1$. But the smaller with the columns $1$, $2$ and $4$ also does not serve for the same reason. But with the columns $1$, $3$ and $4$ one must really look:
+the minor formed by the first three columns is zero, because $C_2 = 2C_1$. The one with columns $1$, $2$ and $4$ is also zero for the same reason. But with columns $1$, $3$ and $4$ we really have to look:
 
 $$
-\begin{vmatrix} 1 & 3 & 0 \\ 2 & 6 & 1 \\ 0 & 0 & 5 \end{vmatrix}
-= 5\cdot\begin{vmatrix} 1 & 3 \\ 2 & 6 \end{vmatrix} = 5\cdot(6-6) = 0
+\begin{vmatrix} 1 & 3 & 0 \\ 2 & 6 & 1 \\ 0 & 1 & 5 \end{vmatrix}
+= 1\cdot(30-1) - 3\cdot(10-0) + 0 = -1 \neq 0
 $$
 
-Here again zero comes out, and with the columns $2$, $3$, $4$ the same thing happens. Only after exhausting them **four** it can be said that $\operatorname{rg}(A) = 2$. The conclusion was correct, but the reasoning with a single minor was not, and in an examination it is penalized.
+There is a non-zero minor of order $3$, so $\operatorname{rg}(A) = 3$: stopping at the first minor would have given a **wrong** answer. Only when all **four** minors of order $3$ are zero can we say that the rank is less than $3$.
 :::
 
 ### Resolved Example 1: Rank of a matrix $2\times 3$
@@ -150,7 +150,7 @@ $$
 
 A rank greater than that minimum is impossible and gives away a calculation error.
 
-**Rank of transpose.** Minors of $A^{t}$ are exactly the transposes of minors of $A$   swapping rows for columns when choosing is the same as transposing   and transposing does not change the value of a determinant. Therefore $A$ and $A^{t}$ have the same non-zero minors and
+**Rank of transpose.** Minors of $A^{t}$ are exactly the transposes of minors of $A$—swapping rows for columns when choosing is the same as transposing—and transposing does not change the value of a determinant. Therefore $A$ and $A^{t}$ have the same non-zero minors and
 
 $$
 \operatorname{rg}(A) = \operatorname{rg}\!\left(A^{t}\right)
@@ -172,7 +172,7 @@ Enter a matrix and navigate with the applet the minors of each order, from highe
 
 ## The Case of Square Matrices
 
-When the matrix is square, the definition by minors gives an immediate criterion that will be used constantly in what remains of theme.
+When the matrix is square, the definition by minors gives an immediate criterion that will be used constantly in what remains of the topic.
 
 ::: {.callout-note}
 ## Criterion of Determinant
@@ -183,7 +183,7 @@ $$
 |A| \neq 0 \;\Longleftrightarrow\; \operatorname{rg}(A) = n
 $$
 
-In that case it is said that $A$ has **maximum rank**, which is **regular** or **inversible**, and that its $n$ rows are linearly independent.
+In that case it is said that $A$ has **maximum rank**, which is **regular** or **invertible**, and that its $n$ rows are linearly independent.
 
 If $|A| = 0$, the matrix is called **singular**, its rank is strictly less than $n$ and one of its rows is a linear combination of the others.
 :::
@@ -224,7 +224,7 @@ $$
 \operatorname{rg}(C) = 2
 $$
 
-**Check by dependency.** The decision was made because $F_3 = F_1 + F_2$: indeed, $2+1 = 3$, $-1+4 = 3$ and $3+(-2) = 1$. It fits the rank $2$: there are two independent rows and the third is deduced from them.
+**Check by dependency.** The determinant vanished because $F_3 = F_1 + F_2$: indeed, $2+1 = 3$, $-1+4 = 3$ and $3+(-2) = 1$. It fits the rank $2$: there are two independent rows and the third is deduced from them.
 
 ::: {.callout-warning}
 ## Don’t confuse order with rank
@@ -302,19 +302,19 @@ Write a matrix and compare in parallel the two ways: on the left step-by-step ro
 - you already know some dependency between lines, because then many smaller ones cancel out without having to calculate them.
 - they ask you for both the rank and the inverse: the determinant you calculate for the rank is what you need for the inverse.
 
-**And a mixed-method warning.** Nothing prevents combining the two: you can simplify the matrix with elementary transformations  which do not alter the rank  and then apply the study by minors to the simplified matrix. It is often the fastest. The only thing you can’t do is simplify with transformations that do change the rank.
+**And a mixed-method warning.** Nothing prevents combining the two: you can simplify the matrix with elementary transformations—which do not alter the rank—and then apply the study by minors to the simplified matrix. It is often the fastest. The only thing you can’t do is simplify with transformations that do change the rank.
 :::
 
 ::: {.callout-important}
-## Why Gaussian transformations don't change relevant minors
+## Why Gaussian operations do not change the rank
 
 That the two methods coincide may seem surprising, but it follows from the properties of the determinants you already know:
 
 - $F_i \leftrightarrow F_j$ changes the sign of the affected minors, and a non-zero number remains non-zero when changing sign. The rank is not seen.
 - $F_i \to k F_i$ with $k\neq 0$ multiply those smaller ones by $k$, and a nonzero number multiplied by $k \neq 0$ remains nonzero.
-- $F_i \to F_i + k F_j$ **does not alter** the value of the minors containing the two rows $i$ and $j$, by the property that adding a multiple of another to one line leaves the determinant equal.
+- $F_i \to F_i + k F_j$ **does not change** the minors that contain both rows $i$ and $j$ (nor those that do not contain row $i$). Minors that contain row $i$ but not row $j$ can change.
 
-In all three cases, a child who was nil is still nil and one who was not is still not. That is why the order of the non-zero minor major is preserved throughout the row-reduce, and when it reaches the echelon form that order is read as the number of non-zero rows.
+So a particular minor that was zero can stop being zero: in $I_2$, with $F_1 \to F_1 + F_2$, the entry $a_{12}$ changes from $0$ to $1$. What does not change is the **order of the largest non-zero minor**, because the new rows are combinations of the old ones and vice versa, so the number of independent rows stays the same. That is why, once in echelon form, the rank is read by counting the non-zero rows.
 :::
 
 ## Rank and systems of equations
@@ -353,7 +353,7 @@ A complete solution contains, in this order:
 3. The **cancellation of the following order**: all immediately higher order minors, calculated or justified by a visible linear dependence.
 4. The **conclusion**: $\operatorname{rg}(A) = h$.
 
-If you rely on a relationship like $F_3 = F_1 + F_2$ to dismiss several minors at once, **write it down y check it out** item by item. It is a perfectly valid argument and saves a lot of work, but only if it is proven that the relationship is fulfilled.
+If you rely on a relationship like $F_3 = F_1 + F_2$ to dismiss several minors at once, **write it down and check it out** item by item. It is a perfectly valid argument and saves a lot of work, but only if it is proven that the relationship is fulfilled.
 :::
 
 ## Summary of paragraph
@@ -366,7 +366,7 @@ If you rely on a relationship like $F_3 = F_1 + F_2$ to dismiss several minors a
 - $\operatorname{rg}(A) = \operatorname{rg}(A^{t})$, because the minors of the transpose are the transposes of the minors and transpose does not change a determinant.
 - If $A$ is square of order $n$: $\;|A|\neq 0 \Longleftrightarrow \operatorname{rg}(A) = n$. Then $A$ is **regular**; if $|A| = 0$ is **single**.
 - Elemental transformations **do not change the rank**, because they do not convert minor nulls into non-nulls or vice versa.
-- **Gauss** is preferable with numerical matrices; **the smaller ones** are indispensable with parameters and with square matrices of which the inverse is also wanted.
+- **Gauss** is preferable with numerical matrices; **minors** are indispensable with parameters and with square matrices of which the inverse is also wanted.
 - Rank is the tool with which the number of solutions of a linear system is discussed.
 
 ## Proposed exercises
@@ -397,7 +397,7 @@ $$
 
 is regular or singular, and gives its rank.
 
-**4.** It is known that $A$ is of dimension $4\times 6$ and that $\operatorname{rg}(A) = 3$. He answers: **(a)** How many rows of $A$ are a linear combination of the others? **(b)** How much is $\operatorname{rg}(A^{t})$ worth? **(c)** Can some lower order $4$ of $A$ be non-zero?
+**4.** $A$ is a $4\times 6$ matrix with $\operatorname{rg}(A) = 3$. Answer: **(a)** how many rows can be deleted without changing the rank? **(b)** what is $\operatorname{rg}(A^{t})$? **(c)** can any minor of order $4$ of $A$ be non-zero?
 
 **5.** Calculate the rank of
 
@@ -420,9 +420,9 @@ by minors and by Gauss, and compare the work required by each method.
 
 For $B$: the three lowest of order $2$ contain the row of zeros, so all are null; and $b_{11} = 3\neq 0$. Then $\operatorname{rg}(B) = 1$.
 
-For $C$: all elements are zero, there is no minor non-zero of any order y $\operatorname{rg}(C) = 0$. It is the only possible zero-rank case.
+For $C$: all elements are zero, there is no minor non-zero of any order and $\operatorname{rg}(C) = 0$. It is the only possible zero-rank case.
 
-**2.** In $D$ is met $F_2 = 2F_1$ and $F_3 = 3F_1$: the three rows are proportional to each other. Any submatrix $2\times 2$ is made up of two proportional rows, then its determinant is zero. So the nine lower order $2$ are null and the rank is less than $2$. As $d_{11} = 1\neq 0$,
+**2.** In $D$ we have $F_2 = 2F_1$ and $F_3 = 3F_1$: the three rows are proportional to each other. Any submatrix $2\times 2$ is made up of two proportional rows, then its determinant is zero. So all nine minors of order $2$ are zero and the rank is less than $2$. As $d_{11} = 1\neq 0$,
 
 $$
 \operatorname{rg}(D) = 1
@@ -436,7 +436,7 @@ $$
 
 results $\operatorname{rg}(E) = 2$. And indeed $F_3 = 3F_1 - F_2$: $3\cdot 1 - 2 = 1$, $3\cdot(-1) - 1 = -4$ and $3\cdot 2 - (-1) = 7$.
 
-**4.** **(a)** There are $4$ rows and only $3$ independent, then **one** of them is a linear combination of the others.**(b)**$\operatorname{rg}(A^{t}) = 3$, because the rank does not change when transposing; note that $A^{t}$ is $6\times 4$.**(c)** No. If any minor of order $4$ were non-zero, the rank would be at least $4$, and we know that it is $3$. All minor orders $4$ of $A$ are null.
+**4.** **(a)** There are $4$ rows and only $3$ independent ones: **one** row (one that is a linear combination of three other independent rows) can be deleted without changing the rank. **(b)** $\operatorname{rg}(A^{t}) = 3$, because transposing does not change the rank; note that $A^{t}$ is $6\times 4$. **(c)** No. If some minor of order $4$ were non-zero, the rank would be at least $4$, and we know it is $3$. All minors of order $4$ of $A$ are zero.
 
 **5.** *For minors.* Quota: $\operatorname{rg}(F)\le\min\{2,4\} = 2$. With columns $1$ and $2$,
 

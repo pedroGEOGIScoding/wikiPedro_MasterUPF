@@ -5,7 +5,7 @@ filename: 01-determinantes
 author: "Pedro Martínez Durán"
 date-modified: last-modified
 date-format: full
-description: "Què és el determinant d'una matriu quadrada i per què a cada taula quadrada de números se li pot associar un únic número que la resumeix, la definició general com a suma de tots els productes possibles d'un element de cada fila i de cada columna, la meitat amb el seu signe i l'altra meitat amb el contrari, les notacions |A| i det(A), el determinant d'ordre 1, la raó que només les matrius quadrades tinguin determinant i les dues grans aplicacions que justifiquen tot el tema que són mesurar superfícies i decidir si una matriu té inversa, amb miniaplicacions manipulables."
+description: "Què és el determinant d'una matriu quadrada i per què a cada taula quadrada de números se li pot associar un únic número que la resumeix, la definició general com a suma de tots els productes possibles d'un element de cada fila i de cada columna, la meitat amb el seu signe i l'altra meitat amb el contrari, les notacions |A| i det(A), el determinant d'ordre 1, la raó per la qual només les matrius quadrades tenen determinant i les dues grans aplicacions que justifiquen tot el tema que són mesurar superfícies i decidir si una matriu té inversa, amb applets manipulables."
 categories: [determinants, matriu quadrada, notació, ordre 1, 2 Batx, matemàtiques CCSS]
 toc: true
 number-sections: true
@@ -22,22 +22,22 @@ format:
 
 ## De què va aquest apartat
 
-En el teu institut hi ha un pati bastant gran. Ara dediques l'hora de l'esbarjo a parlar amb els amics i les amigues, però a vegades recordes el temps que passaves allí jugant al futbol, al bàsquet o a l'amagatall, i et sorprèn que cupís tots perfectament. Sempre has tingut la sensació que era un espai enorme, encara que ara ja no t'ho sembli tant. I aquí es desperta la curiositat: **quant mesura realment aquest pati?**
+En el teu institut hi ha un pati bastant gran. Ara dediques l'hora de l'esbarjo a parlar amb els amics i les amigues, però a vegades recordes el temps que passaves allí jugant al futbol, al bàsquet o a fet i amagar, i et sorprèn que hi cabéssiu tots perfectament. Sempre has tingut la sensació que era un espai enorme, encara que ara ja no t'ho sembli tant. I aquí es desperta la curiositat: **quant mesura realment aquest pati?**
 
-El problema és que el pati no té forma de polígon regular. No és un rectangle, ni un cercle, ni un trapezi de manual. És un recinte irregular, amb cantonades on el mur gira, amb un sortint al costat de les pistes i un racó darrere del gimnàs. Cap fórmula de les que has memoritzat serveix tal qual. I, no obstant això, el problema té solució, i la solució és sorprenentment senzilla: es pren una foto aèria o un mapa en línia, es marquen les **coordenades de cada cantonada**, es talla el recinte en triangles i se sumen les àrees d'aquests triangles. Tot el treball es redueix llavors a saber calcular amb precisió l'àrea d'un triangle del que coneixem els tres vèrtexs.
+El problema és que el pati no té forma de polígon regular. No és un rectangle, ni un cercle, ni un trapezi de manual. És un recinte irregular, amb cantonades on el mur gira, amb un sortint al costat de les pistes i un racó darrere del gimnàs. Cap fórmula de les que has memoritzat serveix tal qual. I, no obstant això, el problema té solució, i la solució és sorprenentment senzilla: es pren una foto aèria o un mapa en línia, es marquen les **coordenades de cada cantonada**, es talla el recinte en triangles i se sumen les àrees d'aquests triangles. Tot el treball es redueix llavors a saber calcular amb precisió l'àrea d'un triangle del qual coneixem els tres vèrtexs.
 
 Aquest càlcul, que sembla un assumpte de geometria, es resol amb una màquina algebraica que construirà en aquest tema: el **determinant**. La idea de fons és la següent. En el tema anterior aprenent que una matriu és una taula de nombres organitzada per files i columnes, i que amb aquestes taules es pot operar. Ara fem un pas més i fem alguna cosa que, a primera vista, sembla impossible: **comprimir una taula sencera de nombres en un únic nombre** que conserva la informació essencial sobre ella.
 
 No qualsevol informació, clar. Un sol nombre no pot desar tot el que hi ha en una taula de nou o setze caselles. Però sí que pot guardar una cosa molt concreta i molt valuós: si aquest nombre val zero, la matriu és «defectuosa» en un sentit precís —les seves files es repeteixen les unes a les altres, no aporta tanta informació com sembla, no té inversa, el sistema d'equacions associat no es comporta bé—; i si no val zero, la matriu és «sana». A més, en dimensió dos i tres aquest número mesura exactament una àrea o un volum. Amb una sola xifra responem a preguntes d'àlgebra i de geometria alhora. Per això el determinant és una de les eines més rendibles de tot el batxillerat.
 
-En aquest primer apartat no calcularem encara determinants complicats. Ferem alguna cosa prèvia i més important: entendre **què és** un determinant, **de quines matrius** es pot calcular, **com s'escriu** i **per què val la pena**. En l'apartat següent aprendràs a calcular-lo en els dos casos que usaràs contínuament, l'ordre 2 i l'ordre 3.
+En aquest primer apartat no calcularem encara determinants complicats. Farem alguna cosa prèvia i més important: entendre **què és** un determinant, **de quines matrius** es pot calcular, **com s'escriu** i **per què val la pena**. En l'apartat següent aprendràs a calcular-lo en els dos casos que usaràs contínuament, l'ordre 2 i l'ordre 3.
 
 ## Què és un determinant
 
 ::: {.callout-note}
 ## Definició de determinant
 
-Donada una matriu **quadrada** $A$ d'ordre $n$, es diu **determinant de $A$**, i s'escriu $|A|$ o $\det(A)$, al número que s'obté en sumar **tots els productes possibles de $n$ elements de $A$ prenent un de cada fila i un de cada columna**, la meitat d'aquests productes amb el seu signe i l'altra meitat amb el signe contrari.
+Donada una matriu **quadrada** $A$ d'ordre $n$, es diu **determinant de $A$**, i s'escriu $|A|$ o $\det(A)$, al número que s'obté en sumar **tots els productes possibles de $n$ elements de $A$ prenent un de cada fila i un de cada columna**, la meitat d'aquests productes amb el seu signe i l'altra meitat amb el signe contrari (quan $n\ge 2$; si $n=1$ hi ha un únic producte, amb el seu signe).
 
 Si $A=(a_{ij})_{n\times n}$, el determinant s'escriu substituint els parèntesis de la matriu per dues barres verticals:
 
@@ -53,15 +53,15 @@ $$
 
 Convé llegir la definició molt a poc a poc, perquè en una sola frase hi ha tres condicions encadenades i cadascuna d'elles diu una cosa diferent.
 
-**Primera: es prenen $n$ elements.** Tants com l'ordre de la matriu. En una matriu d'ordre 3 cada sumant és un producte de tres nombres; en una d'ordre 4, de quatre números. Mai menys, mai més.
+**Primera: es prenen $n$ elements.** Tants com l'ordre de la matriu. En una matriu d'ordre 3 cada sumand és un producte de tres nombres; en una d'ordre 4, de quatre números. Mai menys, mai més.
 
-**Segona: un de cada fila i un de cada columna.** Aquesta és la restricció decisiva i la que dóna al determinant tot el seu caràcter. No val agafar dos elements de la mateixa fila, ni dos de la mateixa columna. Cada sumant és, per tant, una manera d'emparellar files amb columnes sense repetir cap: a la fila 1 li assignem una columna, a la fila 2 una altra diferent, i així fins a esgotar les $n$ files i les $n$ columnes.
+**Segona: un de cada fila i un de cada columna.** Aquesta és la restricció decisiva i la que dona al determinant tot el seu caràcter. No val agafar dos elements de la mateixa fila, ni dos de la mateixa columna. Cada sumand és, per tant, una manera d'emparellar files amb columnes sense repetir cap: a la fila 1 li assignem una columna, a la fila 2 una altra diferent, i així fins a esgotar les $n$ files i les $n$ columnes.
 
-**Tercera: la meitat amb el seu signe i l'altra meitat amb el contrari.** Els productes no se sumen tots alegrement. La meitat exacta entra amb signe més i l'altra meitat amb signe menys, segons una regla precisa que depèn de com estiguin «desordenades» les columnes triades respecte de les files. Aquesta alternança de signes és el que fa que el determinant detecti repeticions: quan dues files són iguals, cada producte positiu té un bessó negatiu que el cancel·la i el resultat és zero.
+**Tercera: la meitat amb el seu signe i l'altra meitat amb el contrari.** Els productes no se sumen tots alegrement. La meitat exacta entra amb signe més i l'altra meitat amb signe menys (a partir de $n=2$), segons una regla precisa que depèn de com estiguin «desordenades» les columnes triades respecte de les files. Aquesta alternança de signes és el que fa que el determinant detecti repeticions: quan dues files són iguals, cada producte positiu té un bessó negatiu que el cancel·la i el resultat és zero.
 
-### Quants sumants té un determinant
+### Quants sumands té un determinant
 
-De la definició es dedueix immediatament quants sumants hi ha. Emparallar $n$ files amb $n$ columnes sense repetir és exactament el mateix que ordenar $n$ objectes, i això es pot fer de $n!$ maneres diferents. El determinant d'ordre $n$ té, per tant, $n!$ sumands:
+De la definició es dedueix immediatament quants sumands hi ha. Emparellar $n$ files amb $n$ columnes sense repetir és exactament el mateix que ordenar $n$ objectes, i això es pot fer de $n!$ maneres diferents. El determinant d'ordre $n$ té, per tant, $n!$ sumands:
 
 | Ordre $n$ | Nombre de sumands $n!$ | Positius | Negatius |
 |---|---|---|---|
@@ -71,12 +71,12 @@ De la definició es dedueix immediatament quants sumants hi ha. Emparallar $n$ f
 | $4$ | $24$ | $12$ | $12$ |
 | $5$ | $120$ | $60$ | $60$ |
 
-La taula explica pel seu compte l'estructura del tema. L'ordre 2 té dos sumants i es resol de memòria. L'ordre 3 té sis i es resol amb una regla visual, la regla de Sarrus, que aprendràs en la part 2. A partir de l'ordre 4 la definició directa deixa de ser practicable: vint-i-quatre productes de quatre factors cadascun són gairebé cent multiplicacions, i cap estudiant raonable les fa a mà sense equivocar-se. Per això, de la part 3 d'ara endavant construirem mètodes indirectes —els adjunts i el mètode de fer zeros— que redueixen un determinant gran a diversos petits.
+La taula explica pel seu compte l'estructura del tema. L'ordre 2 té dos sumands i es resol de memòria. L'ordre 3 en té sis i es resol amb una regla visual, la regla de Sarrus, que aprendràs a la part 2. A partir de l'ordre 4 la definició directa deixa de ser practicable: vint-i-quatre productes de quatre factors cadascun són $72$ multiplicacions, i és molt fàcil equivocar-se en fer-les a mà. Per això, de la part 3 en endavant construirem mètodes indirectes —els adjunts i el mètode de fer zeros— que redueixen un determinant gran a diversos de petits.
 
 ::: {.callout-important}
 ## Per què s'exigeix que la matriu sigui quadrada
 
-La condició que $A$ sigui quadrada no és un capritx de la definició: és una **necessitat lògica**. Cada sumant del determinant ha d'usar un element de cada fila i un element de cada columna, sense repetir. Si la matriu tingués $3$ files i $5$ columnes, en recórrer les tres files només consumiríem tres columnes i quedarien dues sense usar; i si tingués $5$ files i $3$ columnes, ens quedaríem sense columnes abans d'acabar les files. En cap dels dos casos existeix un aparellament complet, i sense aparellament complet no hi ha sumands que sumar.
+La condició que $A$ sigui quadrada no és un capritx de la definició: és una **necessitat lògica**. Cada sumand del determinant ha d'usar un element de cada fila i un element de cada columna, sense repetir. Si la matriu tingués $3$ files i $5$ columnes, en recórrer les tres files només consumiríem tres columnes i quedarien dues sense usar; i si tingués $5$ files i $3$ columnes, ens quedaríem sense columnes abans d'acabar les files. En cap dels dos casos existeix un aparellament complet, i sense aparellament complet no hi ha sumands que sumar.
 
 Dit breument: **si una matriu no és quadrada, no té determinant**. No és que el seu determinant valgui zero; és que l'expressió $|A|$ no significa res. Escriu
 
@@ -118,12 +118,12 @@ Aquesta és probablement la confusió més estesa del tema, i convé desactivar-
 
 Així, $|A| = -14$ és una resposta perfectament possible i freqüent, mentre que $|-14| = 14$ és una operació completament diferent que s'aplica a nombres, no a matrius.
 
-El context desfà l'ambigüitat: dins de les barres, si hi ha una taula o el nom d'una matriu, és un determinant; si hi ha un nombre, una lletra que representa un nombre o una expressió algebraica, és un valor absolut. Quan en la part 15 calculem àrees amb determinants haurem d'escriure les dues coses alhora, $\tfrac{1}{2}\,\bigl|\,|A|\,\bigr|$, i aquí sí caldrà llegir amb cura; en la pràctica s'escriu amb paraules per evitar el trabalenguas.
+El context desfà l'ambigüitat: dins de les barres, si hi ha una taula o el nom d'una matriu, és un determinant; si hi ha un nombre, una lletra que representa un nombre o una expressió algebraica, és un valor absolut. Quan a la part 2 calculem àrees amb determinants haurem d'escriure les dues coses alhora, $\tfrac{1}{2}\,\bigl|\,|A|\,\bigr|$, i aquí sí que caldrà llegir amb cura; en la pràctica s'escriu amb paraules per evitar l'embarbussament.
 :::
 
 ### Applet · Què és un determinant {.unnumbered}
 
-Abans de calcular res, convé veure la definició en moviment. En l'applet següent tria l'ordre de la matriu i observa com es generen **tots** els aparellaments possibles de files amb columnes: cadascun d'ells il·lumina exactament una casella per fila i una per columna, i cap es repeteix. Fixa't en tres coses mentre experimentes. Primera, explica els aparellaments i comprova que surten $2$ en ordre 2, $6$ en ordre 3 i $24$ en ordre 4, és a dir, $n!$. Segona, comprova que en cada aparellament hi ha tants factors com ordre té la matriu. I tercera, mira el signe assignat a cada producte i verifica que hi ha exactament els mateixos positius que negatius quan l'ordre és $2$ o major. Prova també a introduir una matriu que no sigui quadrada i observa el missatge d'error: és la traducció pràctica de l'exigència que acabem de justificar.
+Abans de calcular res, convé veure la definició en moviment. En l'applet següent escriu una matriu, o fes servir els botons d'ordre 1, 2 i 3, i recorre amb el control lliscant **Producte destacat** els aparellaments possibles de files amb columnes: cadascun d'ells il·lumina exactament una casella per fila i una per columna, i cap es repeteix. Fixa't en tres coses mentre experimentes. Primera, compta els aparellaments i comprova que en surten $2$ en ordre 2 i $6$ en ordre 3; amb el botó d'ordre 4 veuràs que ja són $24$, és a dir, $n!$, massa per llistar-los. Segona, comprova que en cada aparellament hi ha tants factors com ordre té la matriu. I tercera, mira el signe assignat a cada producte i verifica que hi ha exactament els mateixos positius que negatius quan l'ordre és $2$ o major. Prova també amb una matriu que no sigui quadrada i llegeix l'avís que apareix: és la traducció pràctica de l'exigència que acabem de justificar.
 
 ::: {#panel-queEs .applet-panel data-applet-det="queEs"}
 :::
@@ -142,26 +142,26 @@ $$
 $$
 :::
 
-La definició general ho confirma sense necessitat de convenis addicionals. Amb $n=1$ hi ha $1!=1$ sumands; aquest únic sumant és un producte d'un sol factor, i l'únic factor disponible és $a_{11}$; i com no hi ha cap parella de columnes que pugui estar desordenada, el signe és el positiu. Resultat: $|A|=a_{11}$.
+La definició general ho confirma sense necessitat de convenis addicionals. Amb $n=1$ hi ha $1!=1$ sumands; aquest únic sumand és un producte d'un sol factor, i l'únic factor disponible és $a_{11}$; i com no hi ha cap parella de columnes que pugui estar desordenada, el signe és el positiu. Resultat: $|A|=a_{11}$.
 
 ### Exemple 1. Determinants d'ordre 1
 
 $$
-\begin{vmatrix} 5 \end{vmatrix} = 5,
+\det(5) = 5,
 \qquad
-\begin{vmatrix} 0 \end{vmatrix} = 0,
+\det(0) = 0,
 \qquad
-\begin{vmatrix} -7 \end{vmatrix} = -7,
+\det(-7) = -7,
 \qquad
-\begin{vmatrix} \tfrac{2}{3} \end{vmatrix} = \tfrac{2}{3}
+\det\!\left(\tfrac{2}{3}\right) = \tfrac{2}{3}
 $$
 
-El tercer mereix un comentari. Si les barres fossin un valor absolut, $|-7|$ valdria $7$. Però aquí les barres tanquen una **matriu d'ordre 1** l'únic element és $-7$, i el determinant d'aquesta matriu és $-7$, amb el seu signe. És l'exemple més net que determinant i valor absolut són operacions diferents que comparteixen símbol.
+El tercer mereix un comentari. El valor absolut de $-7$ és $7$, però $\det(-7)$ val $-7$: és el determinant d'una **matriu d'ordre 1** que té per únic element $-7$, i conserva el signe. En l'ordre 1 convé escriure $\det$, perquè les barres $|-7|$ es confondrien amb el valor absolut.
 
 ::: {.callout-caution}
 ## Errors típics amb l'ordre 1
 
-**Canvia el signe.** Escriu $\begin{vmatrix} -7 \end{vmatrix} = 7$. Ja està comentat, però és tan freqüent que convé repetir-ho: el determinant conserva el signe de l'element.
+**Canviar el signe.** Escriure $\det(-7) = 7$. Ja està comentat, però és tan freqüent que convé repetir-ho: el determinant d'ordre 1 conserva el signe de l'element.
 
 **Creure que l'ordre 1 no serveix per a res.** Apareixerà contínuament a partir de la part 10, quan estudiem els **menors** d'una matriu: els menors d'ordre 1 d'una matriu són, senzillament, cadascun dels seus elements. I el primer pas de l'algorisme del rang consisteix a buscar un menor d'ordre 1 diferent de zero, és a dir, un element no nul. Sense la convenció d'ordre 1, aquest algorisme no tindria punt de partida.
 
@@ -170,7 +170,7 @@ El tercer mereix un comentari. Si les barres fossin un valor absolut, $|-7|$ val
 
 ### Applet · Determinant d'ordre 1 {.unnumbered}
 
-Usa l'applet següent per fixar la idea amb casos concrets. Introdueix valors positius, negatius, zero i alguna fracció com $1/2$ o $-3/4$, i comprova en cada cas que el determinant reprodueix l'element amb el seu signe. Presta especial atenció al contrast que l'applet mostra entre el determinant i el valor absolut del mateix nombre: són la mateixa notació i dos resultats diferents sempre que l'element sigui negatiu. Abans de prémer, prediu tu el resultat; l'objectiu és que no torneu a dubtar mai en aquest cas.
+Usa l'applet següent per fixar la idea amb casos concrets. Introdueix valors positius, negatius, zero i alguna fracció com $1/2$ o $-3/4$, i comprova en cada cas que el determinant reprodueix l'element amb el seu signe. Presta especial atenció al contrast que l'applet mostra entre el determinant i el valor absolut del mateix nombre: són la mateixa notació i dos resultats diferents sempre que l'element sigui negatiu. Abans de prémer, prediu tu el resultat; l'objectiu és que no tornis a dubtar mai en aquest cas.
 
 ::: {#panel-orden1 .applet-panel data-applet-det="orden1"}
 :::
@@ -181,7 +181,7 @@ Un concepte s'entén de veritat quan se sap quines preguntes contesta. El determ
 
 ### Mesurar superfícies: l'àrea del pati
 
-Tornem al pati de l'institut. Supó que sobre un mapa en línia has marcat les cantonades del recinte i has llegit les seves coordenades en metres. L'estratègia és la **triangulació**: es tria una cantonada qualsevol i es tracen diagonals des d'ella a totes les altres, de manera que el recinte queda partit en triangles que no se solapen. L'àrea total és la suma de les àrees d'aquests triangles.
+Tornem al pati de l'institut. Suposa que en un mapa en línia has marcat les cantonades del recinte i n'has llegit les coordenades en metres. L'estratègia és la **triangulació**: el recinte es parteix en triangles que no se superposin i que el cobreixin sencer (si el recinte és convex, n'hi ha prou de traçar des d'una cantonada les diagonals a totes les altres; si té entrants, cal triar les diagonals que quedin a dins). L'àrea total és la suma de les àrees d'aquests triangles.
 
 Tot depèn, doncs, de saber calcular l'àrea d'un triangle del qual coneixem els tres vèrtexs. I aquest és un càlcul que la fórmula «base per altura partit per dos» resol molt malament, perquè obliga a esbrinar primer l'altura, que no apareix en les dades. El determinant el resol d'un cop.
 
@@ -197,11 +197,11 @@ $$
 És a dir, es col·loquen en les files del determinant els dos vectors que van del primer vèrtex als altres dos, es calcula el determinant i es pren la meitat del seu valor absolut.
 :::
 
-Encara no saps calcular aquest determinant d'ordre 2 —ho faràs en la part següent—, però pots ja entendre el mecanisme. El determinant dels dos vectors mesura el **àrea del paral·lelogram** que ells generen; el triangle és exactament la meitat d'aquest paral·lelogram, d'aquí el factor $\tfrac{1}{2}$. I el valor absolut apareix perquè el determinant porta un signe que indica el sentit de gir dels vèrtexs: positiu si van en sentit antihorari, negatiu si van en horari. Com una àrea mai no és negativa, aquest signe es descarta al final. Fixa't en el detall: aquí sí que hi ha un valor absolut de veritat, aplicat al **nombre** $D$, no a una matriu.
+Encara no saps calcular aquest determinant d'ordre 2 —ho faràs en la part següent—, però pots ja entendre el mecanisme. El determinant dels dos vectors mesura l'**àrea del paral·lelogram** que ells generen; el triangle és exactament la meitat d'aquest paral·lelogram, d'aquí el factor $\tfrac{1}{2}$. I el valor absolut apareix perquè el determinant porta un signe que indica el sentit de gir dels vèrtexs: positiu si van en sentit antihorari, negatiu si van en horari. Com que una àrea mai no és negativa, aquest signe es descarta al final. Fixa't en el detall: aquí sí que hi ha un valor absolut de veritat, aplicat al **nombre** $D$, no a una matriu.
 
-### Decidiu si una matriu té inversa
+### Decidir si una matriu té inversa
 
-En el tema de matrius calculast inverses pel mètode de Gauss-Jordan i comprovant que, de vegades, el procediment s'embussa: apareix una fila de zeros en la part esquerra i ja no hi ha manera d'arribar a la identitat. Quan això passa, la matriu **no té inversa**. L'incòmode del mètode de Gauss-Jordan és que només descobreixes l'embús després d'haver treballat una bona estona.
+En el tema de matrius vas calcular inverses pel mètode de Gauss-Jordan i comprovant que, de vegades, el procediment s'embussa: apareix una fila de zeros en la part esquerra i ja no hi ha manera d'arribar a la identitat. Quan això passa, la matriu **no té inversa**. El problema del mètode de Gauss-Jordan és que només descobreixes l'embús després d'haver treballat una bona estona.
 
 El determinant converteix aquesta qüestió en un càlcul previ d'una sola línia:
 
@@ -211,13 +211,13 @@ $$
 
 Una matriu quadrada amb determinant diferent de zero s'anomena **regular** o **inversible**; si el seu determinant és zero es diu **singular** i no admet inversa. A la part 15 demostrarem aquesta equivalència i a més obtindrem una fórmula tancada per $A^{-1}$ que es construeix enterament amb determinants. De moment queda't amb la idea: **el determinant és el detector de matrius defectuoses**, i una sola xifra decideix la qüestió.
 
-### Mesura la informació real d'una taula: el rang
+### Mesurar la informació real d'una taula: el rang
 
-A la part 11 del tema anterior vesteix que una fila d'una matriu pot ser **combinació lineal** de les altres, i que en aquest cas no aporta informació nova. El nombre de files realment independents és el **rang**. El determinant detecta aquesta redundància amb una neteja notable: si una fila és combinació lineal de les altres, el determinant val zero. Sobre aquesta idea es construeix, en les parts 10 a 13, un mètode complet per calcular rangs per menors, que és el que s'usa quan la matriu depèn d'un paràmetre i cal discutir casos.
+A la part 11 del tema anterior vas veure que una fila d'una matriu pot ser **combinació lineal** de les altres, i que en aquest cas no aporta informació nova. El nombre de files realment independents és el **rang**. El determinant detecta aquesta redundància amb una neteja notable: si una fila és combinació lineal de les altres, el determinant val zero. Sobre aquesta idea es construeix, en les parts 10 a 13, un mètode complet per calcular rangs per menors, que és el que s'usa quan la matriu depèn d'un paràmetre i cal discutir casos.
 
-### Discuteix els sistemes d'equacions
+### Discutir els sistemes d'equacions
 
-En el tema 3 estudiaran sistemes d'equacions lineals i veuràs que la pregunta «té solució aquest sistema, i és única?» es respon amb determinants: la regla de Cramer dóna directament la solució quan el determinant dels coeficients no és zero, i el teorema de Rouché-Frobenius compara rangs —és a dir, determinants— per classificar els casos. En certa manera, tot el tema 2 és la caixa d'eines que el tema 3 necessita.
+En el tema 3 estudiaran sistemes d'equacions lineals i veuràs que la pregunta «té solució aquest sistema, i és única?» es respon amb determinants: la regla de Cramer dona directament la solució quan el determinant dels coeficients no és zero, i el teorema de Rouché-Frobenius compara rangs —és a dir, determinants— per classificar els casos. En certa manera, tot el tema 2 és la caixa d'eines que el tema 3 necessita.
 
 ::: {.callout-tip}
 ## D'on ve aquesta idea
@@ -226,31 +226,31 @@ Els determinants són bastant més antics que les matrius, la qual cosa sorprèn
 
 El 1750 es va publicar la regla que avui porta el nom de regla de Cramer, i que expressa la solució d'un sistema lineal com a quocient de determinants. La paraula «determinant», amb el sentit actual, es va consolidar a principis del segle XIX, quan es va sistematitzar la teoria i es van demostrar les propietats que estudiaran en la part 3. La regla de Sarrus per a l'ordre 3, que aprendràs en la part següent, és de 1833.
 
-Les matrius, en canvi, no van rebre nom fins a mitjan segle XIX. És a dir: durant més de segle i mig els matemàtics van calcular determinants **de taules que encara no tenien nom**. Aquesta inversió històrica explica una raresa del vocabulari que potser ja has notat: el determinant es defineix «d'una matriu», però en la pràctica es manipula com si fos un objecte autònom, amb les seves files i les seves columnes pròpies, i se li apliquen transformacions que a una matriu no li farias mai.
+Les matrius, en canvi, no van rebre nom fins a mitjan segle XIX. És a dir: durant més de segle i mig els matemàtics van calcular determinants **de taules que encara no tenien nom**. Aquesta inversió històrica explica una raresa del vocabulari que potser ja has notat: el determinant es defineix «d'una matriu», però en la pràctica es manipula com si fos un objecte autònom, amb les seves files i les seves columnes pròpies, i se li apliquen transformacions que a una matriu no li faries mai.
 :::
 
 ::: {.callout-caution}
 ## Errors típics en començar el tema
 
-**Calcula el determinant d'una matriu rectangular.** És la falta més greu, perquè no és un error de compte sinó de concepte. Abans d'escriure res, compte files i columnes.
+**Calcular el determinant d'una matriu rectangular.** És la falta més greu, perquè no és un error de compte sinó de concepte. Abans d'escriure res, compta les files i les columnes.
 
 **Confondre el determinant amb la matriu.** El determinant d'una matriu d'ordre 3 no és una altra matriu d'ordre 3: és un nombre solt. Si en acabar un càlcul et queda una taula, has fet una altra cosa.
 
-**Creeu que $|A|$ sempre és positiu.** Pot ser negatiu, i molt sovint ho és.
+**Creure que $|A|$ sempre és positiu.** Pot ser negatiu, i molt sovint ho és.
 
-**Pensa que $|A|=0$ significa que $A$ és la matriu nul·la.** Són coses diferents. La matriu nul·la té, en efecte, determinant zero, però també el tenen infinites matrius plenes de nombres no nuls, com qualsevol que tingui dues files iguals. Que el determinant s'anul·li indica **redundància** entre les línies, no absència de nombres.
+**Pensar que $|A|=0$ significa que $A$ és la matriu nul·la.** Són coses diferents. La matriu nul·la té, en efecte, determinant zero, però també el tenen infinites matrius plenes de nombres no nuls, com qualsevol que tingui dues files iguals. Que el determinant s'anul·li indica **redundància** entre les línies, no absència de nombres.
 
-**Sumar els elements en lloc de multiplicar-los.** Cada sumant del determinant és un **producte**. La suma només apareix al final, en ajuntar els $n!$ productes.
+**Sumar els elements en lloc de multiplicar-los.** Cada sumand del determinant és un **producte**. La suma només apareix al final, en ajuntar els $n!$ productes.
 :::
 
 ## Resum de l'apartat
 
 - El **determinant** associa a cada matriu **quadrada** un **nombre real**, escrit $|A|$ o $\det(A)$.
-- S'obté sumant tots els productes possibles de $n$ elements prenent **una de cada fila i un de cada columna**, la meitat amb el seu signe i l'altra meitat amb el contrari.
+- S'obté sumant tots els productes possibles de $n$ elements prenent **un de cada fila i un de cada columna**, la meitat amb el seu signe i l'altra meitat amb el contrari (si $n\ge 2$).
 - Un determinant d'ordre $n$ té $n!$ sumands: $2$ en ordre 2, $6$ en ordre 3, $24$ en ordre 4 i $120$ en ordre 5. A partir de l'ordre 4 la definició directa deixa de ser pràctica.
 - **Només les matrius quadrades tenen determinant.** Per a una matriu rectangular, l'expressió $|A|$ no té sentit.
 - Les barres $|A|$ **no són un valor absolut**: el determinant pot ser negatiu.
-- El determinant d'ordre 1 és el propi element: $\begin{vmatrix} a_{11}\end{vmatrix}=a_{11}$, amb el seu signe.
+- El determinant d'ordre 1 és el mateix element: $\begin{vmatrix} a_{11}\end{vmatrix}=a_{11}$, amb el seu signe.
 - Una matriu és **regular** (té inversa) si i només si $|A|\neq 0$; si $|A|=0$ és **singular**.
 - El determinant mesura àrees i volums, detecta files redundants i permet discutir sistemes d'equacions lineals.
 
@@ -268,13 +268,13 @@ $$
 **2.** Calcula els següents determinants d'ordre 1:
 
 $$
-\begin{vmatrix} 12 \end{vmatrix},\qquad
-\begin{vmatrix} -9 \end{vmatrix},\qquad
-\begin{vmatrix} 0 \end{vmatrix},\qquad
-\begin{vmatrix} -\tfrac{5}{2} \end{vmatrix}
+\det(12),\qquad
+\det(-9),\qquad
+\det(0),\qquad
+\det\!\left(-\tfrac{5}{2}\right)
 $$
 
-**3.** Quants sumants té el desenvolupament del determinant d'una matriu d'ordre $6$? Quants d'ells porten signe positiu?
+**3.** Quants sumands té el desenvolupament del determinant d'una matriu d'ordre $6$? Quants d'ells porten signe positiu?
 
 **4.** Escriu tots els productes possibles de la definició per a una matriu d'ordre $2$, indicant de quina fila i de quina columna procedeix cada factor. Quants són? Quin d'ells ha de portar signe negatiu perquè el resultat coincideixi amb la fórmula $a_{11}a_{22}-a_{12}a_{21}$?
 
@@ -284,7 +284,7 @@ a) Si $|A| = 0$, llavors tots els elements de $A$ són zero.
 
 b) Si $A$ és de dimensió $4\times 3$, llavors $|A|$ existeix i val zero.
 
-c) $\begin{vmatrix} -3 \end{vmatrix} = 3$.
+c) Si $A = (-3)$, aleshores $|A| = 3$.
 
 d) Tota matriu quadrada té un únic determinant.
 
@@ -294,20 +294,20 @@ d) Tota matriu quadrada té un únic determinant.
 
 **8.** Explica amb les teves paraules per què el determinant d'una matriu amb dues files iguals hauria de valer zero, secundant-te en la frase «la meitat dels productes porta un signe i l'altra meitat el contrari».
 
-**9.** Si $A$ és una matriu quadrada d'ordre $5$ i voldreu calcular el seu determinant aplicant literalment la definició, quantes multiplicacions hauríeu de fer aproximadament? Suposant que trigues cinc segons en cada producte de cinc factors, quant temps empraries?
+**9.** Si $A$ és una matriu quadrada d'ordre $5$ i volguessis calcular el seu determinant aplicant literalment la definició, quantes multiplicacions hauries de fer aproximadament? Suposant que trigues cinc segons en cada producte de cinc factors, quant temps empraries?
 
 ::: {.callout-note collapse="true"}
 ## Solucions
 
 **1.** Tenen determinant $A$, que és quadrada d'ordre $2$, i $C$, que és quadrada d'ordre $1$. No ho tenen $B$, de dimensió $2\times 3$, ni $D$, de dimensió $3\times 2$: en no ser quadrades, no existeix cap aparellament complet de files amb columnes i l'expressió $|B|$ o $|D|$ no significa res.
 
-**2.** $\begin{vmatrix} 12 \end{vmatrix} = 12$; $\begin{vmatrix} -9 \end{vmatrix} = -9$; $\begin{vmatrix} 0 \end{vmatrix} = 0$; $\begin{vmatrix} -\tfrac{5}{2} \end{vmatrix} = -\tfrac{5}{2}$, és a dir $-2{,}5$.
+**2.** $\det(12) = 12$; $\det(-9) = -9$; $\det(0) = 0$; $\det\!\left(-\tfrac{5}{2}\right) = -\tfrac{5}{2}$, és a dir, $-2{,}5$.
 
-**3.** Té $6! = 720$ sumants, dels quals la meitat, $360$, porten signe positiu i els altres $360$ signe negatiu.
+**3.** Té $6! = 720$ sumands, dels quals la meitat, $360$, porten signe positiu i els altres $360$ signe negatiu.
 
 **4.** Hi ha $2! = 2$ productes. El primer pren l'element de la fila 1 a la columna 1 i el de la fila 2 a la columna 2: $a_{11}a_{22}$. El segon pren el de la fila 1 en la columna 2 i el de la fila 2 en la columna 1: $a_{12}a_{21}$. El que ha de portar signe negatiu és el segon, aquell en el qual les columnes apareixen «creuades» respecte de les files, i així s'obté $|A| = a_{11}a_{22}-a_{12}a_{21}$.
 
-**5.** a) **Falsa.** Per exemple, una matriu amb dues files iguals plenes de nombres no nuls té determinant zero. Que el determinant s'anul·li indica redundància entre les línies, no que la matriu sigui nul·la. b) **Falsa.** Una matriu $4\times 3$ no és quadrada i no té determinant; no és que valgui zero, és que no existeix. c) **Falsa.** Val $-3$: les barres tanquen una matriu d'ordre 1, no un nombre, i el determinant conserva el signe. d) **Veritable.** El determinant és un nombre perfectament definit a partir dels elements de la matriu; no depèn de cap mètode de càlcul, així que dos procediments diferents han de donar el mateix resultat.
+**5.** a) **Falsa.** Per exemple, una matriu amb dues files iguals plenes de nombres no nuls té determinant zero. Que el determinant s'anul·li indica redundància entre les línies, no que la matriu sigui nul·la. b) **Falsa.** Una matriu $4\times 3$ no és quadrada i no té determinant; no és que valgui zero, és que no existeix. c) **Falsa.** $|A| = \det(-3) = -3$: aquí les barres indiquen el determinant d'una matriu d'ordre 1, no un valor absolut, i es conserva el signe. d) **Veritable.** El determinant és un nombre perfectament definit a partir dels elements de la matriu; no depèn de cap mètode de càlcul, així que dos procediments diferents han de donar el mateix resultat.
 
 **6.** Amb $|A|=-5\neq 0$ la matriu és regular i **sí** té inversa. Amb $|A|=0$ seria singular i **no** tindria invers. Si fos de dimensió $3\times 4$ no tindria determinant ni tindria inversa: la inversa només es defineix per a matrius quadrades.
 
@@ -321,10 +321,10 @@ La primera fila conté els components del vector $\overrightarrow{PQ}$ i la sego
 
 **8.** Cada producte de la definició pren un element de cada fila. Si les files $1$ i $2$ són idèntiques, per a cada producte existeix un altre que s'obté intercanviant entre aquestes dues files les columnes utilitzades: els factors són exactament els mateixos números, perquè les files coincideixen, de manera que el valor del producte és el mateix. Però aquest intercanvi de dues columnes canvia la paritat del desordre i, per tant, el signe. Els $n!$ productes queden així agrupats en parelles d'igual valor i signe oposat, i la suma total és zero.
 
-**9.** Hi ha $5! = 120$ sumants i cadascun és un producte de cinc factors, és a dir, quatre multiplicacions: en total unes $480$ multiplicacions, més les $119$ sumes o restes finals. A cinc segons per sumant serien $600$ segons, és a dir, **deu minuts** de càlcul continu sense equivocar-se ni una vegada, cosa altament improbable. Això justifica que en les parts 7 a 9 construïm mètodes que redueixen el treball a una fracció mínima.
+**9.** Hi ha $5! = 120$ sumands i cadascun és un producte de cinc factors, és a dir, quatre multiplicacions: en total unes $480$ multiplicacions, més les $119$ sumes o restes finals. A cinc segons per sumand serien $600$ segons, és a dir, **deu minuts** de càlcul continu sense equivocar-se ni una vegada, cosa altament improbable. Això justifica que en les parts 7 a 9 construïm mètodes que redueixen el treball a una fracció mínima.
 
 :::
 
 ## Continua
 
-En l'apartat següent passem del concepte al càlcul. Aprendreàs la fórmula del determinant d'ordre 2, amb la seva interpretació com a àrea, i la **regla de Sarrus** per a l'ordre 3, amb els seus sis productes i el seu esquema de diagonals. Veràs també com es resolen equacions en les quals la incògnita està dins d'un determinant, un tipus d'exercici molt freqüent, i tancaràs per fi el problema del pati calculant de veritat la superfície d'un recinte irregular.
+En l'apartat següent passem del concepte al càlcul. Aprendràs la fórmula del determinant d'ordre 2, amb la seva interpretació com a àrea, i la **regla de Sarrus** per a l'ordre 3, amb els seus sis productes i el seu esquema de diagonals. Veuràs també com es resolen equacions en les quals la incògnita està dins d'un determinant, un tipus d'exercici molt freqüent, i tancaràs per fi el problema del pati calculant de veritat la superfície d'un recinte irregular.

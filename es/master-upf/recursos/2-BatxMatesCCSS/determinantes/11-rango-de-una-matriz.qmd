@@ -66,17 +66,17 @@ Supón que en una matriz $3\times 4$ has encontrado un menor de orden $2$ no nul
 Por ejemplo, en
 
 $$
-A = \begin{pmatrix} 1 & 2 & 3 & 0 \\ 2 & 4 & 6 & 1 \\ 0 & 0 & 0 & 5 \end{pmatrix}
+A = \begin{pmatrix} 1 & 2 & 3 & 0 \\ 2 & 4 & 6 & 1 \\ 0 & 0 & 1 & 5 \end{pmatrix}
 $$
 
-el menor formado con las tres columnas primeras vale cero, porque $C_2 = 2C_1$ y $C_3 = 3C_1$. Pero el menor con las columnas $1$, $2$ y $4$ tampoco sirve por el mismo motivo. En cambio, con las columnas $1$, $3$ y $4$ hay que mirar de verdad:
+el menor formado con las tres primeras columnas vale cero, porque $C_2 = 2C_1$. El de las columnas $1$, $2$ y $4$ también vale cero por el mismo motivo. Pero con las columnas $1$, $3$ y $4$ hay que mirar de verdad:
 
 $$
-\begin{vmatrix} 1 & 3 & 0 \\ 2 & 6 & 1 \\ 0 & 0 & 5 \end{vmatrix}
-= 5\cdot\begin{vmatrix} 1 & 3 \\ 2 & 6 \end{vmatrix} = 5\cdot(6-6) = 0
+\begin{vmatrix} 1 & 3 & 0 \\ 2 & 6 & 1 \\ 0 & 1 & 5 \end{vmatrix}
+= 1\cdot(30-1) - 3\cdot(10-0) + 0 = -1 \neq 0
 $$
 
-Aquí sí sale cero de nuevo, y con las columnas $2$, $3$, $4$ pasa lo mismo. Solo después de agotar los **cuatro** se puede afirmar que $\operatorname{rg}(A) = 2$. La conclusión era correcta, pero el razonamiento con un único menor no lo era, y en un examen se penaliza.
+Hay un menor de orden $3$ no nulo, así que $\operatorname{rg}(A) = 3$: quien se hubiera quedado con el primer menor habría dado un resultado **erróneo**. Solo cuando los **cuatro** menores de orden $3$ son nulos se puede afirmar que el rango es menor que $3$.
 :::
 
 ### Ejemplo resuelto 1: rango de una matriz $2\times 3$
@@ -306,15 +306,15 @@ Escribe una matriz y compara en paralelo las dos vías: a la izquierda el escalo
 :::
 
 ::: {.callout-important}
-## Por qué las transformaciones de Gauss no cambian los menores relevantes
+## Por qué las transformaciones de Gauss no cambian el rango
 
 Que los dos métodos coincidan puede parecer sorprendente, pero se sigue de las propiedades de los determinantes que ya conoces:
 
 - $F_i \leftrightarrow F_j$ cambia el signo de los menores afectados, y un número no nulo sigue siendo no nulo al cambiar de signo. El rango no se ve.
 - $F_i \to k F_i$ con $k\neq 0$ multiplica esos menores por $k$, y un número no nulo multiplicado por $k \neq 0$ sigue siendo no nulo.
-- $F_i \to F_i + k F_j$ **no altera** el valor de los menores que contienen las dos filas $i$ y $j$, por la propiedad de que sumar a una línea un múltiplo de otra deja el determinante igual.
+- $F_i \to F_i + k F_j$ **no altera** el valor de los menores que contienen las dos filas $i$ y $j$ (tampoco el de los que no contienen la fila $i$). Los que contienen la fila $i$ pero no la $j$ sí pueden cambiar.
 
-En los tres casos, un menor que era nulo sigue siendo nulo y uno que no lo era sigue sin serlo. Por eso el orden del mayor menor no nulo se conserva a lo largo de todo el escalonamiento, y al llegar a la forma escalonada ese orden se lee como el número de filas no nulas.
+Así, un menor concreto que era nulo puede dejar de serlo: en $I_2$, con $F_1 \to F_1 + F_2$, el elemento $a_{12}$ pasa de $0$ a $1$. Lo que no cambia es el **orden del mayor menor no nulo**, porque las filas nuevas son combinaciones de las antiguas y viceversa, así que el número de filas independientes es el mismo. Por eso, al llegar a la forma escalonada, el rango se lee contando las filas no nulas.
 :::
 
 ## Rango y sistemas de ecuaciones
@@ -397,7 +397,7 @@ $$
 
 es regular o singular, y da su rango.
 
-**4.** Se sabe que $A$ es de dimensión $4\times 6$ y que $\operatorname{rg}(A) = 3$. Responde: **(a)** ¿cuántas filas de $A$ son combinación lineal de las demás? **(b)** ¿cuánto vale $\operatorname{rg}(A^{t})$? **(c)** ¿pueden ser no nulos algunos menores de orden $4$ de $A$?
+**4.** Se sabe que $A$ es de dimensión $4\times 6$ y que $\operatorname{rg}(A) = 3$. Responde: **(a)** ¿cuántas filas se pueden suprimir sin que cambie el rango? **(b)** ¿cuánto vale $\operatorname{rg}(A^{t})$? **(c)** ¿pueden ser no nulos algunos menores de orden $4$ de $A$?
 
 **5.** Calcula el rango de
 
@@ -436,7 +436,7 @@ $$
 
 resulta $\operatorname{rg}(E) = 2$. Y efectivamente $F_3 = 3F_1 - F_2$: $3\cdot 1 - 2 = 1$, $3\cdot(-1) - 1 = -4$ y $3\cdot 2 - (-1) = 7$.
 
-**4.** **(a)** Hay $4$ filas y solo $3$ independientes, luego **una** de ellas es combinación lineal de las demás. **(b)** $\operatorname{rg}(A^{t}) = 3$, porque el rango no cambia al trasponer; nótese que $A^{t}$ es $6\times 4$. **(c)** No. Si algún menor de orden $4$ fuera no nulo, el rango sería al menos $4$, y sabemos que es $3$. Todos los menores de orden $4$ de $A$ son nulos.
+**4.** **(a)** Hay $4$ filas y solo $3$ independientes: se puede suprimir **una** fila (una que sea combinación lineal de otras tres independientes) sin que el rango cambie. **(b)** $\operatorname{rg}(A^{t}) = 3$, porque el rango no cambia al trasponer; nótese que $A^{t}$ es $6\times 4$. **(c)** No. Si algún menor de orden $4$ fuera no nulo, el rango sería al menos $4$, y sabemos que es $3$. Todos los menores de orden $4$ de $A$ son nulos.
 
 **5.** *Por menores.* Cota: $\operatorname{rg}(F)\le\min\{2,4\} = 2$. Con las columnas $1$ y $2$,
 

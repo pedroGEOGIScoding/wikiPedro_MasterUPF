@@ -28,7 +28,7 @@ $$
 2\cdot\alpha_{11} - 0\cdot\alpha_{12} + 4\cdot\alpha_{13} = 2\cdot 5 - 0\cdot 7 + 4\cdot 1 = 14
 $$
 
-reproducía exactamente el determinante. Pero solo si se ponían esos signos alternos $+,\,-,\,+$. Si los hubiéramos sumado todos con signo más, habría salido $2\cdot 5 + 0\cdot 7 + 4\cdot 1 = 14$ por pura casualidad —el segundo sumando era nulo—, y con otra matriz el número habría sido cualquier otro.
+reproducía exactamente el determinante, siempre que se pusieran los signos alternos $+,\,-,\,+$. En este ejemplo casi no se nota, porque el único término que cambia de signo es el segundo y vale cero; pero con otra matriz, sumarlo todo con signo más daría un número equivocado.
 
 Esos signos alternos no son un capricho ni un truco de memoria: proceden de la propia definición de determinante, en la que la mitad de los productos entra con su signo y la otra mitad con el contrario. Para no tener que arrastrarlos aparte cada vez, se incorporan al propio número. El resultado es el **adjunto**, y es el objeto con el que se trabaja de verdad en el resto del tema.
 
@@ -87,7 +87,7 @@ Y el patrón continúa igual para cualquier orden. Fíjate en tres consecuencias
 
 - **Toda la diagonal principal lleva signo $+$**, porque en ella $i = j$ y por tanto $i+j = 2i$ es siempre par.
 - **Dos casillas vecinas** (que comparten un lado) tienen siempre signos opuestos: al pasar de una a otra cambia un índice en una unidad, así que cambia la paridad.
-- **Dos casillas en diagonal** tienen siempre el mismo signo: cambian los dos índices en una unidad, la suma cambia en dos y la paridad se conserva.
+- **Dos casillas en diagonal** tienen siempre el mismo signo: los dos índices cambian en una unidad cada uno, así que la suma $i+j$ cambia en $0$ o en $2$ y la paridad se conserva.
 
 ::: {.callout-tip}
 ## Tres formas de decidir el signo en un segundo
@@ -169,16 +169,16 @@ Ahora basta superponer el tablero de signos, casilla por casilla:
 $$
 \begin{pmatrix} + & - & + \\ - & + & - \\ + & - & + \end{pmatrix}
 \quad\longrightarrow\quad
-\begin{pmatrix} A_{11} & A_{12} & A_{13} \\ A_{21} & A_{22} & A_{23} \\ A_{31} & A_{32} & A_{33} \end{pmatrix}
+\begin{pmatrix} B_{11} & B_{12} & B_{13} \\ B_{21} & B_{22} & B_{23} \\ B_{31} & B_{32} & B_{33} \end{pmatrix}
 = \begin{pmatrix} 5 & -7 & 1 \\ 4 & 0 & -2 \\ -8 & 14 & 4 \end{pmatrix}
 $$
 
-Cinco de los nueve adjuntos coinciden con su menor complementario y cuatro son su opuesto. Observa que $A_{22} = 0$: el signo no cambia nada cuando el número es cero, y en ese caso da igual la paridad de los índices.
+Cinco de los nueve adjuntos coinciden con su menor complementario y cuatro son su opuesto. Observa que $B_{22} = 0$: el signo no cambia nada cuando el número es cero, y en ese caso da igual la paridad de los índices.
 
 Comprobemos ahora la combinación que apareció al final del apartado anterior, esta vez con adjuntos y **sin signos añadidos a mano**:
 
 $$
-b_{11}A_{11} + b_{12}A_{12} + b_{13}A_{13} = 2\cdot 5 + 0\cdot(-7) + 4\cdot 1 = 10 + 0 + 4 = 14 = |B|
+b_{11}B_{11} + b_{12}B_{12} + b_{13}B_{13} = 2\cdot 5 + 0\cdot(-7) + 4\cdot 1 = 10 + 0 + 4 = 14 = |B|
 $$
 
 Los signos alternos ya están dentro de los adjuntos. Esa es exactamente la ventaja de haberlos incorporado.
@@ -191,32 +191,32 @@ $$
 C = \begin{pmatrix} 2 & 1 & 0 & 7 \\ 1 & 2 & 3 & 6 \\ 2 & 4 & 0 & 3 \\ 1 & 0 & -1 & 2 \end{pmatrix}
 $$
 
-**Adjunto $A_{11}$.** Ya calculamos $\alpha_{11} = -42$. Como $1+1 = 2$ es par, $A_{11} = -42$.
+**Adjunto $C_{11}$.** Ya calculamos $\alpha_{11} = -42$. Como $1+1 = 2$ es par, $C_{11} = -42$.
 
-**Adjunto $A_{21}$.** El menor complementario se obtiene suprimiendo la fila $2$ y la columna $1$:
+**Adjunto $C_{21}$.** El menor complementario se obtiene suprimiendo la fila $2$ y la columna $1$:
 
 $$
 \alpha_{21} = \begin{vmatrix} 1 & 0 & 7 \\ 4 & 0 & 3 \\ 0 & -1 & 2 \end{vmatrix} = (0 + 0 - 28) - (0 - 3 + 0) = -28 + 3 = -25
 $$
 
-Como $2+1 = 3$ es impar, $A_{21} = -(-25) = 25$.
+Como $2+1 = 3$ es impar, $C_{21} = -(-25) = 25$.
 
-**Adjunto $A_{43}$.** Sabemos que $\alpha_{43} = -27$. Como $4+3 = 7$ es impar, $A_{43} = 27$.
+**Adjunto $C_{43}$.** Sabemos que $\alpha_{43} = -27$. Como $4+3 = 7$ es impar, $C_{43} = 27$.
 
-**Adjunto $A_{14}$.** Suprimiendo la fila $1$ y la columna $4$:
+**Adjunto $C_{14}$.** Suprimiendo la fila $1$ y la columna $4$:
 
 $$
 \alpha_{14} = \begin{vmatrix} 1 & 2 & 3 \\ 2 & 4 & 0 \\ 1 & 0 & -1 \end{vmatrix} = (-4 + 0 + 0) - (12 + 0 - 4) = -4 - 8 = -12
 $$
 
-Como $1+4 = 5$ es impar, $A_{14} = 12$.
+Como $1+4 = 5$ es impar, $C_{14} = 12$.
 
-**Adjunto $A_{34}$.** Ya vimos que $\alpha_{34} = 0$, luego $A_{34} = 0$ sea cual sea el signo.
+**Adjunto $C_{34}$.** Ya vimos que $\alpha_{34} = 0$, luego $C_{34} = 0$ sea cual sea el signo.
 
 Reunidos, estos cinco adjuntos son:
 
 $$
-A_{11} = -42, \qquad A_{21} = 25, \qquad A_{43} = 27, \qquad A_{14} = 12, \qquad A_{34} = 0
+C_{11} = -42, \qquad C_{21} = 25, \qquad C_{43} = 27, \qquad C_{14} = 12, \qquad C_{34} = 0
 $$
 
 ### Ejemplo resuelto 4: expresar un adjunto sin calcularlo
@@ -230,13 +230,13 @@ $$
 se tiene:
 
 $$
-A_{11} = +\begin{vmatrix} 5 & 6 \\ 8 & 9\end{vmatrix},
+D_{11} = +\begin{vmatrix} 5 & 6 \\ 8 & 9\end{vmatrix},
 \qquad
-A_{12} = -\begin{vmatrix} 4 & 6 \\ 7 & 9\end{vmatrix},
+D_{12} = -\begin{vmatrix} 4 & 6 \\ 7 & 9\end{vmatrix},
 \qquad
-A_{21} = -\begin{vmatrix} 2 & 3 \\ 8 & 9\end{vmatrix},
+D_{21} = -\begin{vmatrix} 2 & 3 \\ 8 & 9\end{vmatrix},
 \qquad
-A_{32} = -\begin{vmatrix} 1 & 3 \\ 4 & 6\end{vmatrix}
+D_{32} = -\begin{vmatrix} 1 & 3 \\ 4 & 6\end{vmatrix}
 $$
 
 Y para una matriz de orden $4$ como
@@ -248,9 +248,9 @@ $$
 los adjuntos de $e_{11}$ y de $e_{22}$ se escriben así:
 
 $$
-A_{11} = +\begin{vmatrix} 2 & 3 & 6 \\ 4 & 0 & 3 \\ 0 & -1 & 2 \end{vmatrix},
+E_{11} = +\begin{vmatrix} 2 & 3 & 6 \\ 4 & 0 & 3 \\ 0 & -1 & 2 \end{vmatrix},
 \qquad
-A_{22} = +\begin{vmatrix} 2 & 0 & 7 \\ 2 & 0 & 3 \\ 1 & -1 & 2 \end{vmatrix}
+E_{22} = +\begin{vmatrix} 2 & 0 & 7 \\ 2 & 0 & 3 \\ 1 & -1 & 2 \end{vmatrix}
 $$
 
 Este tipo de ejercicio es muy rentable: obliga a acertar el signo y la submatriz, que es donde de verdad se falla, sin gastar tiempo en aritmética.
@@ -264,8 +264,7 @@ Merece la pena poner los dos conceptos uno al lado del otro, porque su parecido 
 | Qué es | Determinante de la submatriz sin la fila $i$ ni la columna $j$ | Ese mismo determinante afectado de $(-1)^{i+j}$ |
 | Depende de la posición | Solo para saber qué se tapa | Para saber qué se tapa **y** qué signo poner |
 | Fórmula | — | $A_{ij} = (-1)^{i+j}\alpha_{ij}$ |
-| Cuándo coinciden | Cuando $i+j$ es par | |
-| Cuándo son opuestos | Cuando $i+j$ es impar | |
+| Signo que añade | Ninguno | $+$ si $i+j$ es par (coincide con $\alpha_{ij}$); $-$ si es impar (es su opuesto) |
 | Dónde se usa | Paso intermedio | Desarrollo por adjuntos, matriz adjunta, matriz inversa |
 
 ### Applet · Menor complementario frente a adjunto {.unnumbered}
@@ -288,17 +287,17 @@ $$
 
 y no $(-1)^{i+j}a_{ij}$ ni nada que se le parezca. El elemento $a_{ij}$ **no interviene** en su propio adjunto: solo dice qué fila y qué columna se tapan.
 
-Un ejemplo con la matriz $B$ de antes: el elemento $b_{12}$ vale $0$ y su adjunto es $A_{12} = -7$. Si alguien aplicase el signo al elemento obtendría $-0 = 0$, un número completamente distinto y sin ningún significado.
+Un ejemplo con la matriz $B$ de antes: el elemento $b_{12}$ vale $0$ y su adjunto es $B_{12} = -7$. Si alguien aplicase el signo al elemento obtendría $-0 = 0$, un número completamente distinto y sin ningún significado.
 
-Otro ejemplo: $b_{32} = 1$, un número positivo pequeño, mientras que $A_{32} = 14$. No hay ninguna relación entre el tamaño del elemento y el de su adjunto.
+Otro ejemplo: $b_{32} = 1$, un número positivo pequeño, mientras que $B_{32} = 14$. No hay ninguna relación entre el tamaño del elemento y el de su adjunto.
 :::
 
 ::: {.callout-caution}
 ## Otros tres fallos frecuentes
 
 - **Poner el signo dos veces.** Si al escribir el determinante ya has antepuesto un $-$, no vuelvas a cambiar el signo al final. Un doble cambio devuelve el signo original y anula el trabajo.
-- **Olvidar el signo cuando el menor ya es negativo.** Con $\alpha_{21} = -25$ e índices de suma impar, el adjunto es $A_{21} = -(-25) = +25$. Es muy fácil quedarse en $-25$ por inercia. Escribe siempre el paréntesis: $-(-25)$, nunca $--25$.
-- **Confundir $A_{ij}$ con la matriz $A$.** El adjunto se denota con la misma letra que la matriz, en mayúscula y con dos subíndices. Si el enunciado usa la letra $A$ para la matriz, conviene ser especialmente cuidadoso al leer: $A$ es una tabla, $A_{23}$ es un número.
+- **Olvidar el signo cuando el menor ya es negativo.** Con el $\alpha_{21} = -25$ de la matriz $C$, cuyos índices suman un número impar, el adjunto es $C_{21} = -(-25) = +25$. Es muy fácil quedarse en $-25$ por inercia. Escribe siempre el paréntesis: $-(-25)$, nunca $--25$.
+- **Confundir $A_{ij}$ con la matriz $A$.** El adjunto se denota con la misma letra que la matriz, en mayúscula y con dos subíndices (los de la matriz $B$ son $B_{ij}$). Si el enunciado usa la letra $A$ para la matriz, conviene ser especialmente cuidadoso al leer: $A$ es una tabla, $A_{23}$ es un número.
 :::
 
 ::: {.callout-important}
@@ -356,7 +355,7 @@ La misma idea, con otro nombre, se usa hoy en programas de cálculo simbólico: 
 - $(5,2)$: $5+2 = 7$, impar, signo $-$.
 :::
 
-**2 (básico).** Calcula $A_{11}$, $A_{12}$ y $A_{21}$ de $M = \begin{pmatrix} 3 & -1 \\ 4 & 5 \end{pmatrix}$.
+**2 (básico).** Calcula $M_{11}$, $M_{12}$ y $M_{21}$ de $M = \begin{pmatrix} 3 & -1 \\ 4 & 5 \end{pmatrix}$.
 
 ::: {.callout-note collapse="true"}
 ## Soluciones
@@ -364,7 +363,7 @@ La misma idea, con otro nombre, se usa hoy en programas de cálculo simbólico: 
 Los menores complementarios son los elementos de la esquina opuesta: $\alpha_{11} = 5$, $\alpha_{12} = 4$ y $\alpha_{21} = -1$. Aplicando los signos:
 
 $$
-A_{11} = +5 = 5, \qquad A_{12} = -4, \qquad A_{21} = -(-1) = 1
+M_{11} = +5 = 5, \qquad M_{12} = -4, \qquad M_{21} = -(-1) = 1
 $$
 :::
 
@@ -386,23 +385,23 @@ $$
 ## Soluciones
 
 $$
-A_{11} = +12 = 12, \qquad A_{12} = -7, \qquad A_{21} = -1, \qquad A_{22} = -2
+P_{11} = +12 = 12, \qquad P_{12} = -7, \qquad P_{21} = -1, \qquad P_{22} = -2
 $$
 
-Son negativos $A_{12} = -7$, $A_{21} = -1$ y $A_{22} = -2$. Observa que $A_{22}$ es negativo aunque su signo de posición sea $+$: el signo final depende también del valor del menor complementario, que aquí es $-2$.
+Son negativos $P_{12} = -7$, $P_{21} = -1$ y $P_{22} = -2$. Observa que $P_{22}$ es negativo aunque su signo de posición sea $+$: el signo final depende también del valor del menor complementario, que aquí es $-2$.
 :::
 
-**5 (medio).** Expresa, sin calcular los determinantes, los adjuntos $A_{13}$, $A_{31}$ y $A_{22}$ de $Q = \begin{pmatrix} 2 & 1 & 0 & 7 \\ 1 & 2 & 3 & 6 \\ 2 & 4 & 0 & 3 \\ 1 & 0 & -1 & 2 \end{pmatrix}$.
+**5 (medio).** Expresa, sin calcular los determinantes, los adjuntos $Q_{13}$, $Q_{31}$ y $Q_{22}$ de $Q = \begin{pmatrix} 2 & 1 & 0 & 7 \\ 1 & 2 & 3 & 6 \\ 2 & 4 & 0 & 3 \\ 1 & 0 & -1 & 2 \end{pmatrix}$.
 
 ::: {.callout-note collapse="true"}
 ## Soluciones
 
 $$
-A_{13} = +\begin{vmatrix} 1 & 2 & 6 \\ 2 & 4 & 3 \\ 1 & 0 & 2 \end{vmatrix},
+Q_{13} = +\begin{vmatrix} 1 & 2 & 6 \\ 2 & 4 & 3 \\ 1 & 0 & 2 \end{vmatrix},
 \qquad
-A_{31} = +\begin{vmatrix} 1 & 0 & 7 \\ 2 & 3 & 6 \\ 0 & -1 & 2 \end{vmatrix},
+Q_{31} = +\begin{vmatrix} 1 & 0 & 7 \\ 2 & 3 & 6 \\ 0 & -1 & 2 \end{vmatrix},
 \qquad
-A_{22} = +\begin{vmatrix} 2 & 0 & 7 \\ 2 & 0 & 3 \\ 1 & -1 & 2 \end{vmatrix}
+Q_{22} = +\begin{vmatrix} 2 & 0 & 7 \\ 2 & 0 & 3 \\ 1 & -1 & 2 \end{vmatrix}
 $$
 
 Los tres llevan signo $+$ porque $1+3$, $3+1$ y $2+2$ son pares.
@@ -452,7 +451,7 @@ $$
 Es un buen recordatorio de que los adjuntos de una línea **no dependen** de los elementos de esa misma línea.
 :::
 
-**9 (avanzado).** Demuestra que en una matriz de orden $n$ hay tantos adjuntos con signo $+$ como con signo $-$ cuando $n$ es par, y uno más con signo $+$ cuando $n$ es impar.
+**9 (avanzado).** Demuestra que en una matriz de orden $n$ hay tantas posiciones con signo $+$ como con signo $-$ cuando $n$ es par, y una más con signo $+$ cuando $n$ es impar.
 
 ::: {.callout-note collapse="true"}
 ## Soluciones

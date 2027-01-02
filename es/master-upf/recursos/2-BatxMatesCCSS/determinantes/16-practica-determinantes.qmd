@@ -5,7 +5,7 @@ filename: 16-practica-determinantes
 author: "Pedro Martínez Durán"
 date-modified: last-modified
 date-format: full
-description: Hoja de práctica global del tema de determinantes, con el mapa de los quince apartados, tablas resumen de los métodos de cálculo de determinantes, del rango y de la inversa, recopilación de los errores típicos del tema, veinte ejercicios de repaso graduados con soluciones completas, autoevaluación tipo test y applets de entrenamiento y diagnóstico.
+description: Hoja de práctica global del tema de determinantes, con el mapa de los quince apartados, tablas resumen de los métodos de cálculo de determinantes, del rango y de la inversa, recopilación de los errores típicos del tema, veinte ejercicios de repaso graduados con soluciones completas, autoevaluación tipo test y applets de entrenamiento.
 categories: [determinantes, práctica, autoevaluación, rango, matriz inversa, 2 Batx, matemáticas CCSS]
 toc: true
 number-sections: true
@@ -66,7 +66,7 @@ El determinante es un **detector de dependencia lineal**. Vale cero exactamente 
 
 | Método | Válido en | Coste | Cuándo usarlo |
 |---|---|---|---|
-| $\lvert a_{11}\rvert = a_{11}$ | orden $1$ | nulo | siempre |
+| $\det(a_{11}) = a_{11}$ | orden $1$ | nulo | siempre |
 | $ad-bc$ | orden $2$ | inmediato | siempre |
 | Regla de Sarrus | **solo orden $3$** | seis productos | orden $3$ sin ceros aprovechables |
 | Propiedades | cualquier orden | casi nulo | si hay línea de ceros, líneas iguales o proporcionales, o factores comunes |
@@ -122,7 +122,7 @@ Con las propiedades numéricas asociadas: $|A^t| = |A|$, $|kA| = k^n|A|$, $|A\cd
 6. Creer que $|A + B| = |A| + |B|$: **falso** en general, mientras que $|A\cdot B| = |A|\cdot|B|$ sí es cierto.
 7. Usar $|kA| = k\,|A|$: lo correcto es $|kA| = k^n|A|$, porque el factor sale de **cada** una de las $n$ líneas.
 8. Creer que $F_i \to k\,F_i$ no cambia nada: multiplica el determinante por $k$, y $F_i \leftrightarrow F_j$ le cambia el **signo**. La única operación inocua es $F_i \to F_i + k\,F_j$.
-9. Sacar factor común de **toda la matriz** cuando solo se puede sacar de una línea a la vez.
+9. Sacar un factor común de **toda la matriz** como si saliera una sola vez: si $k$ multiplica todos los elementos, sale una vez por cada línea, es decir, $k^n$.
 
 **Sobre menores y adjuntos**
 
@@ -190,7 +190,7 @@ Las soluciones son $x = 1$ (doble) y $x = -2$. Que $x=1$ lo anule era previsible
 
 Con $\overrightarrow{AB} = (3, 1)$ y $\overrightarrow{AC} = (1, 4)$, el área es la mitad del valor absoluto del determinante que forman:
 $$
-\frac{1}{2}\left|\begin{vmatrix} 3 & 1 \\ 1 & 4\end{vmatrix}\right| = \frac{1}{2}\,|12 - 1| = \frac{11}{2} = 5{,}5 \text{ u.c.}
+\frac{1}{2}\left|\begin{vmatrix} 3 & 1 \\ 1 & 4\end{vmatrix}\right| = \frac{1}{2}\,|12 - 1| = \frac{11}{2} = 5{,}5 \text{ u}^2.
 $$
 Si hubiese salido $0$, los tres puntos estarían alineados.
 :::
@@ -312,7 +312,7 @@ Hay un menor de orden $3$ no nulo y la matriz solo tiene tres filas, así que $\
 
 Por Sarrus,
 $$
-|P| = 1 + k + k - (k^3 + 1 + 1) = -k^3 + 3k - 2 = -(k^3 - 3k + 2) = -(k-1)^2(k+2).
+|P| = k + k + k - (k^3 + 1 + 1) = -k^3 + 3k - 2 = -(k^3 - 3k + 2) = -(k-1)^2(k+2).
 $$
 - Si $k \neq 1$ y $k \neq -2$, entonces $|P| \neq 0$ y $\operatorname{rg}(P) = 3$.
 - Si $k = 1$, las tres filas son $(1,1,1)$: $\operatorname{rg}(P) = 1$.
@@ -459,17 +459,19 @@ Repaso según los fallos: T1 y T2 → 2.1 y 2.2; T3, T4 y T5 → propiedades (2.
 
 ### Applet · Autoevaluación del tema {.unnumbered}
 
-Elige el bloque que quieras entrenar —cálculo directo, propiedades, adjuntos, hacer ceros, rango o inversa— y el número de preguntas; el panel genera enunciados nuevos cada vez. Escribe las matrices por filas separadas por `;`, usa fracciones del tipo `7/2` y responde `no existe` cuando una matriz sea singular. En cada fallo verás el paso en el que tu desarrollo se separa del correcto, y el resumen final indica qué apartado repasar.
+Es un test de **15 cuestiones**, una por cada apartado del tema y en el mismo orden. Unas son de opción múltiple (se contesta con la letra `a`, `b`, `c` o `d`) y otras piden un número exacto, como `-3`, `0,5` o `-1/3`. Pulsa **Guardar y siguiente** para avanzar (puedes volver con **Anterior** y cambiar una respuesta con **Guardar respuesta**) y, cuando tengas las quince, **Corregir todo**: verás tu puntuación y, para cada fallo, la explicación y el apartado que conviene repasar. La **semilla** fija el test: con la misma semilla salen las mismas preguntas.
 
 ::: {#panel-autoevaluacion .applet-panel data-applet-det="autoevaluacion"}
 :::
 
 ### Applet · Entrenador de determinantes {.unnumbered}
 
-Este panel funciona a contrarreloj: propone determinantes y rangos de dificultad creciente y pide **solo el resultado**. Puedes fijar el orden de las matrices, decidir si aparecen ceros aprovechables o parámetros y ver, tras cada respuesta, el camino más corto que existía —a menudo una propiedad que ahorraba todo el desarrollo—.
+Genera ejercicios al azar de todo el tema: determinantes de orden $2$, $3$ y $4$, rango, adjuntos e inversa. Elige el **tipo** y la **dificultad**, escribe **solo el resultado** y pulsa **Comprobar** (las fracciones, exactas: `-1/3` y no `-0,333`). Si te atascas, marca **Ver la solución** para seguir la resolución paso a paso. El panel lleva la cuenta de aciertos, fallos y racha, y con la misma **semilla** salen siempre los mismos ejercicios. Antes de calcular, mira la matriz: a menudo una propiedad ahorra todo el desarrollo.
 
 ::: {#panel-entrenador .applet-panel data-applet-det="entrenador"}
 :::
+
+::::: {.content-hidden when-format="html"}
 
 ### Applet · Diagnóstico del motor {.unnumbered}
 
@@ -477,6 +479,8 @@ Este panel no plantea ejercicios: comprueba que los applets funcionan en tu nave
 
 ::: {#panel-diagnostico .applet-panel data-applet-det="diagnostico"}
 :::
+
+:::::
 
 ## Qué debes saber hacer
 

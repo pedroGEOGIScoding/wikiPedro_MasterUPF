@@ -5,7 +5,7 @@ filename: 15-metodo-gauss-jordan
 author: "Pedro Martínez Durán"
 date-modified: last-modified
 date-format: full
-description: "Mètode de Gauss-Jordan per al càlcul de la matriu inversa, construcció de la matriu ampliada amb la identitat, algorisme de la transformació d'A en la identitat i justificació de per què la identitat es converteix en la inversa, exemples complets resolts d'ordre dos i d'ordre tres, detecció de les matrius singulars mitjançant l'aparició d'una nul·la, prohibició de barrejar operacions de files i de columnes i consells pràctics per treballar amb fraccions, amb applet manipulable."
+description: "Mètode de Gauss-Jordan per al càlcul de la matriu inversa, construcció de la matriu ampliada amb la identitat, algorisme de la transformació d'A en la identitat i justificació de per què la identitat es converteix en la inversa, exemples complets resolts d'ordre dos i d'ordre tres, detecció de les matrius singulars mitjançant l'aparició d'una fila nul·la, prohibició de barrejar operacions de files i de columnes i consells pràctics per treballar amb fraccions, amb applet manipulable."
 categories: [matrius, Àlgebra, 2 Batx, matemàtiques CCSS, matriu inversa, Gauss-Jordan, matriu ampliada, transformacions elementals]
 toc: true
 number-sections: true
@@ -22,11 +22,11 @@ format:
 
 ## Un mètode que aprofita el que ja saps
 
-Calcula una inversa per definició funciona, però només és còmode en l'ordre $2$. Per a una matriu d'ordre $3$ caldria plantejar nou incògnites i resoldre tres sistemes de tres equacions amb tres incògnites cadascun; per a l'ordre $4$, setze incògnites i quatre sistemes. El mètode és correcte i és lentíssim.
+Calcular una inversa per definició funciona, però només és còmode en l'ordre $2$. Per a una matriu d'ordre $3$ caldria plantejar nou incògnites i resoldre tres sistemes de tres equacions amb tres incògnites cadascun; per a l'ordre $4$, setze incògnites i quatre sistemes. El mètode és correcte i és lentíssim.
 
 La bona notícia és que no fa falta inventar res nou. Els tres sistemes que apareixen en l'ordre $3$ tenen **la mateixa matriu de coeficients**, $A$, i només es diferencien en el terme independent: la primera columna de la identitat, la segona i la tercera. I resoldre diversos sistemes amb la mateixa matriu de coeficients és precisament el que fa el mètode de Gauss quan s'aplica a una matriu ampliada. La idea, llavors, és escriure $A$ i la identitat **una al costat de l'altra** i esglaonar les dues alhora.
 
-Aquest procediment s'anomena **mètode de Gauss-Jordan**, i es resumeix en una fórmula que convé gravar:
+Aquest procediment s'anomena **mètode de Gauss-Jordan** (el Jordan del nom és Wilhelm Jordan, un geodesta alemany del segle XIX que va difondre aquesta variant, i no el matemàtic francès Camille Jordan), i es resumeix en una fórmula que convé gravar:
 $$
 (A \mid I) \ \xrightarrow{\ \text{transformacions elementals}\ } \ (I \mid A^{-1}) .
 $$
@@ -80,7 +80,7 @@ En el càlcul del rang estava permès barrejar operacions per files amb operacio
 
 En calcular una inversa, cada operació per files correspon a multiplicar per l'esquerra i cada operació per columnes correspon a multiplicar per la dreta. Si es barregen, el resultat final no és $A^{-1}$, sinó un producte desordenat de factors que no significa res. Es pot treballar tot l'exercici per files —l'habitual, i ho recomanable— o tot per columnes, però **no es poden alternar dins del mateix càlcul**.
 
-Si trieu columnes, la disposició canvia: cal escriure la identitat **a sota** de $A$, no a la dreta. El més senzill és acostumar-se a treballar sempre per files i no tornar a pensar en això.
+Si tries columnes, la disposició canvia: cal escriure la identitat **a sota** de $A$, no a la dreta. El més senzill és acostumar-se a treballar sempre per files i no tornar a pensar en això.
 :::
 
 ## Exemple resolt 1 · Ordre 2, pas a pas
@@ -95,7 +95,7 @@ $$
 \end{array}\right)
 $$
 
-**Pas 2. Ceros sota de la diagonal.** El pivot és el $1$ de la cantonada. Restem tres vegades la primera fila a la segona, **operant també en el bloc dret**:
+**Pas 2. Zeros sota de la diagonal.** El pivot és el $1$ de la cantonada. Restem tres vegades la primera fila a la segona, **operant també en el bloc dret**:
 $$
 \left(\begin{array}{rr|rr}
 1 & 2 & 1 & 0 \\
@@ -119,7 +119,7 @@ $$
 \end{array}\right)
 $$
 
-**Pas 4. Ceros damunt de la diagonal.** Ara usem la segona fila per a netejar el $2$ de la primera:
+**Pas 4. Zeros damunt de la diagonal.** Ara usem la segona fila per a netejar el $2$ de la primera:
 $$
 \begin{array}{l} F_1 \to F_1 - 2F_2 \\ \\ \end{array}
 \longrightarrow
@@ -142,7 +142,7 @@ $$
 = \begin{pmatrix} 1 & 0 \\ 0 & 1\end{pmatrix}. \quad\checkmark
 $$
 
-**Contrast amb la fórmula de l'ordre 2.** Aquí $ad-bc = 5 - 6 = -1$, i la fórmula dóna
+**Contrast amb la fórmula de l'ordre 2.** Aquí $ad-bc = 5 - 6 = -1$, i la fórmula dona
 $$
 A^{-1} = \frac{1}{-1}\begin{pmatrix} 5 & -2 \\ -3 & 1 \end{pmatrix} = \begin{pmatrix} -5 & 2 \\ 3 & -1\end{pmatrix},
 $$
@@ -155,7 +155,7 @@ $$
 A = \begin{pmatrix} 1 & 1 & 0 \\ 1 & 0 & 1 \\ 0 & 1 & 1 \end{pmatrix}.
 $$
 
-**Comprovació prèvia del rang.** Abans de començar convé assegurar-se que l'exercici té solució. Escalonant mentalment: $F_2 \to F_2 - F_1$ dóna $(0,-1,1)$ i després $F_3 \to F_3 + F_2$ dona $(0,0,2)$, no nul·la. Hi ha tres pivots, $\operatorname{rg}(A)=3$ i la inversa existeix.
+**Comprovació prèvia del rang.** Abans de començar convé assegurar-se que l'exercici té solució. Esglaonant mentalment: $F_2 \to F_2 - F_1$ dona $(0,-1,1)$ i després $F_3 \to F_3 + F_2$ dona $(0,0,2)$, no nul·la. Hi ha tres pivots, $\operatorname{rg}(A)=3$ i la inversa existeix.
 
 **Pas 1. Matriu ampliada.**
 $$
@@ -234,7 +234,7 @@ $$
 \end{array}\right)
 $$
 
-**Pas 8. Lectura del resultat.** El bloc esquerre és $I_3$, després
+**Pas 8. Lectura del resultat.** El bloc esquerre és $I_3$, per tant
 $$
 A^{-1} = \begin{pmatrix}
 \tfrac12 & \tfrac12 & -\tfrac12 \\[2pt]
@@ -324,17 +324,17 @@ Fixa't en la interpretació des del punt de vista dels sistemes: aquesta fila di
 Les fraccions són la principal font d'errors en aquest mètode, no la teoria. Aquests costums redueixen les fallades a la meitat.
 
 - **Retarda les divisions.** Fes primer tots els zeros amb operacions que no divideixin, i normalitza els pivots al final. Com més tard entrin les fraccions, menys operacions les arrossegaran.
-- **Usa la variant $F_i \to aF_i - bF_j$.** Per a anul·lar un $3$ sota d'un pivot $2$ és millor $F_2 \to 2F_2 - 3F_1$ que $F_2 \to F_2 - \tfrac32 F_1$: s'evita la fracció completament. Recordeu que el factor $a$ hauria de ser diferent de zero.
-- **Saca factor comú al final.** Si tota la inversa porta denominador $2$, escriu-lo com $\tfrac12$ multiplicant una matriu d'enters. Es llegeix millor i la comprovació és més ràpida.
+- **Usa la variant $F_i \to aF_i - bF_j$.** Per a anul·lar un $3$ sota d'un pivot $2$ és millor $F_2 \to 2F_2 - 3F_1$ que $F_2 \to F_2 - \tfrac32 F_1$: s'evita la fracció completament. Recorda que el factor $a$ hauria de ser diferent de zero.
+- **Treu factor comú al final.** Si tota la inversa porta denominador $2$, escriu-lo com $\tfrac12$ multiplicant una matriu d'enters. Es llegeix millor i la comprovació és més ràpida.
 - **Mai aproximats amb decimals.** Treballa amb fraccions exactes; $0{,}333$ no és $\tfrac13$ i els errors d'arrodoniment es multipliquen en cada pas.
-- **Una operació per línia.** Si fas dues operacions alhora, assegureu-vos que cap empra una fila que l'altra estigui modificant.
+- **Una operació per línia.** Si fas dues operacions alhora, assegura't que cap fa servir una fila que l'altra estigui modificant.
 - **Escriu les operacions al marge.** Quan la comprovació final falli —i alguna vegada fallarà—, poder repassar els passos evita repetir l'exercici sencer.
-- **Comprova sempre.** Multiplicar $A$ pel resultat costa menys que refà l'exercici, i el producte ha de donar la identitat exacta. Si sortiu «gairebé» la identitat, hi ha un error.
+- **Comprova sempre.** Multiplicar $A$ pel resultat costa menys que refà l'exercici, i el producte ha de donar la identitat exacta. Si surt «gairebé» la identitat, hi ha un error.
 :::
 
 ### Applet · Mètode de Gauss-Jordan {.unnumbered}
 
-Escriu una matriu quadrada d'ordre $2$, $3$ o $4$ i trieu el mode. A **mode automàtic** el plafó construeix $(A\mid I)$ i avança pas a pas fins a $(I\mid A^{-1})$, mostrant l'operació de cada etapa i l'estat dels dos blocs: observa com el bloc dret va acumulant exactament el que se li fa a l'esquerra. A **mode manual**, proposa tu cada operació i l'applet la valida, avisant si no acosta a l'objectiu. Prova també amb una matriu singular i fixeu en el moment en què apareix la fila nul·la i el panell deté el procés.
+Escriu una matriu quadrada d'ordre $2$, $3$ o $4$ i tria el mode. A **mode automàtic** el plafó construeix $(A\mid I)$ i avança pas a pas fins a $(I\mid A^{-1})$, mostrant l'operació de cada etapa i l'estat dels dos blocs: observa com el bloc dret va acumulant exactament el que se li fa a l'esquerra. A **mode manual**, proposa tu cada operació i l'applet la valida, avisant si no acosta a l'objectiu. Prova també amb una matriu singular i fixa't en el moment en què apareix la fila nul·la i el panell deté el procés.
 
 ::: {#panel-gaussJordan .applet-panel data-applet-mtx="gaussJordan"}
 :::
@@ -342,14 +342,14 @@ Escriu una matriu quadrada d'ordre $2$, $3$ o $4$ i trieu el mode. A **mode auto
 ::: {.callout-caution}
 ## Errors típics
 
-1. **Opera només en un bloc.** Cada transformació s'ha d'aplicar a la fila **completa**, als dos costats de la línia. És l'error més freqüent i arruïna el resultat sense donar cap senyal.
-2. **Fusiona les operacions per files i columnes.** Permès per al rang, prohibit per a la inversa.
+1. **Operar només en un bloc.** Cada transformació s'ha d'aplicar a la fila **completa**, als dos costats de la línia. És l'error més freqüent i arruïna el resultat sense donar cap senyal.
+2. **Barrejar les operacions per files i columnes.** Permès per al rang, prohibit per a la inversa.
 3. **Detenir-se en la forma triangular** i donar el bloc dret com a resposta. Cal arribar a la identitat exacta, amb zeros a dalt i a baix i uns en la diagonal.
-4. **Desordena els passos** i perd els zeros ja assolits. Primer la columna $1$ cap avall, després la $2$, després la $3$; i només després, cap amunt.
-5. **Continua operant després d'una fila nul·la.** Quan apareix, l'exercici ha acabat: la matriu és singular.
+4. **Desordenar els passos** i perdre els zeros ja assolits. Primer la columna $1$ cap avall, després la $2$, després la $3$; i només després, cap amunt.
+5. **Continuar operant després d'una fila nul·la.** Quan apareix, l'exercici ha acabat: la matriu és singular.
 6. **Confondre l'ordre de lectura.** La inversa és el bloc **dret** al final del procés, no l'esquerre ni una barreja dels dos.
 7. **Donar el resultat sense comprovar.** La comprovació és part de l'exercici.
-8. **Oblida normalitzar un pivot** i lliurar com a inversa un bloc dret que correspon a $\begin{pmatrix} 1 & 0 \\ 0 & 2\end{pmatrix}$ en lloc de la identitat.
+8. **Oblidar normalitzar un pivot** i lliurar com a inversa un bloc dret que correspon a $\begin{pmatrix} 1 & 0 \\ 0 & 2\end{pmatrix}$ en lloc de la identitat.
 :::
 
 ::: {.callout-tip}
@@ -370,7 +370,7 @@ S'escriu la matriu ampliada amb la identitat al costat, s'apliquen transformacio
 
 Funciona per dues raons equivalents: la matriu ampliada resol simultàniament els $n$ sistemes $A\cdot X_j = e_j$ que defineixen les columnes de la inversa, i cada operació per files equival a multiplicar per l'esquerra per una matriu elemental, de manera que el bloc dret acumula el producte $E_r\cdots E_1 = A^{-1}$.
 
-Dues restriccions importants: **no es poden barrejar** operacions per files amb operacions per columnes, a diferència del que ocorria amb l'interval; i si apareix una **fila nul·la** en el bloc esquerre, la matriu és **singular** i l'exercici acaba aquí. Convé calcular el rang abans de començar per a no treballar en va.
+Dues restriccions importants: **no es poden barrejar** operacions per files amb operacions per columnes, a diferència del que ocorria amb el rang; i si apareix una **fila nul·la** en el bloc esquerre, la matriu és **singular** i l'exercici acaba aquí. Convé calcular el rang abans de començar per a no treballar en va.
 
 En l'exercici, la major dificultat són les **fraccions**: Endarrerir les divisions, utilitzar operacions del tipus $F_i \to aF_i - bF_j$, treure factor comú al final i treballar sempre amb fraccions exactes evita gairebé tots els errors. I la **comprovació** $A\cdot A^{-1} = I$ mai s'ha d'ometre.
 
@@ -451,7 +451,7 @@ Comprovació: $A\cdot A^{-1} = \tfrac13\begin{pmatrix} 3 & 0 & 0 \\ 0 & 3 & 0 \\
 ::: {.callout-note collapse="true"}
 ## Solució
 
-Amb $F_2 \to F_2 - 4F_1$ i $F_3 \to F_3 - 5F_1$ el bloc esquerre passa a $\begin{pmatrix} 1 & 2 & 3 \\ 0 & -3 & -6 \\ 0 & -3 & -6\end{pmatrix}$, i amb $F_3 \to F_3 - F_2$ la tercera fila s'anul·la. Després $\operatorname{rg} = 2 < 3$ i la matriu és singular.
+Amb $F_2 \to F_2 - 4F_1$ i $F_3 \to F_3 - 5F_1$ el bloc esquerre passa a $\begin{pmatrix} 1 & 2 & 3 \\ 0 & -3 & -6 \\ 0 & -3 & -6\end{pmatrix}$, i amb $F_3 \to F_3 - F_2$ la tercera fila s'anul·la. Per tant, $\operatorname{rg} = 2 < 3$ i la matriu és singular.
 
 La raó salta a la vista en la matriu original: $F_3 = F_1 + F_2$, perquè $(1,2,3)+(4,5,6) = (5,7,9)$. La tercera fila no aporta informació nova.
 :::
@@ -461,7 +461,7 @@ La raó salta a la vista en la matriu original: $F_3 = F_1 + F_2$, perquè $(1,2
 ::: {.callout-note collapse="true"}
 ## Solució
 
-**Existència.** Escalonant: $F_3 \to F_3 - F_1$ dóna $(0,1,k-1)$, i $F_3 \to F_3 - F_2$ dona $(0,0,k-3)$. Hi ha tres pivots si $k\neq 3$, de manera que $A$ és regular per a $k\neq 3$ i singular per a $k=3$.
+**Existència.** Esglaonant: $F_3 \to F_3 - F_1$ dona $(0,1,k-1)$, i $F_3 \to F_3 - F_2$ dona $(0,0,k-3)$. Hi ha tres pivots si $k\neq 3$, de manera que $A$ és regular per a $k\neq 3$ i singular per a $k=3$.
 
 **Cas $k=4$.**
 $$
@@ -473,7 +473,7 @@ $$
 \xrightarrow{F_3 \to F_3 - F_2}
 \left(\begin{array}{rrr|rrr} 1 & 1 & 1 & 1 & 0 & 0 \\ 0 & 1 & 2 & 0 & 1 & 0 \\ 0 & 0 & 1 & -1 & -1 & 1\end{array}\right)
 $$
-S'està pujant: $F_2 \to F_2 - 2F_3$ deixa la segona fila dreta a $(2,3,-2)$; $F_1 \to F_1 - F_3$ deixa la primera a $(2,1,-1)$; i $F_1 \to F_1 - F_2$ la deixa a $(0,-2,1)$. Per tant
+Pujant: $F_2 \to F_2 - 2F_3$ deixa la segona fila dreta a $(2,3,-2)$; $F_1 \to F_1 - F_3$ deixa la primera a $(2,1,-1)$; i $F_1 \to F_1 - F_2$ la deixa a $(0,-2,1)$. Per tant
 $$
 A^{-1} = \begin{pmatrix} 0 & -2 & 1 \\ 2 & 3 & -2 \\ -1 & -1 & 1 \end{pmatrix}.
 $$

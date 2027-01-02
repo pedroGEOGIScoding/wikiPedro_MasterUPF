@@ -24,7 +24,7 @@
       vt = M.vt, trozosDom = M.trozosDom, rangoY = M.rangoY, rangoX = M.rangoX, muestras = M.muestras, recta = M.recta,
       dominioTex = M.dominioTex, criticos = M.criticos, extremos = M.extremos, nombreExt = M.nombreExt, punto = M.punto, simetria = M.simetria,
       simTexto = M.simTexto, cerosF = M.cerosF, analizaRamas = M.analizaRamas, ventana = M.ventana, presetsF = M.presetsF, CERO = M.CERO,
-      UNO = M.UNO, COL = M.COL, AYUDA = M.AYUDA;
+      UNO = M.UNO, COL = M.COL, SEP = M.SEP, AYUDA = M.AYUDA;
 
 
   /* ==================================================================
@@ -320,7 +320,7 @@
     },
     function () {
       var c = alNo0(-8, 8), der = Math.random() < 0.5;
-      return { q: K('f(x)=\\ln(' + (der ? lin(1, -c) : lin(-1, c)) + ')') + '. ' + (der ? t('El dominio es $(k,+\\infty)$. Calcula $k$.', 'El domini és $(k,+\\infty)$. Calcula $k$.', 'The domain is $(k,+\\infty)$. Find $k$.') : t('El dominio es $(-\\infty,k)$. Calcula $k$.', 'El domini és $(-\\infty,k)$. Calcula $k$.', 'The domain is $(-\\infty,k)$. Find $k$.')), r: c,
+      return { q: K('f(x)=\\ln(' + (der ? lin(1, -c) : lin(-1, c)) + ')') + '. ' + (der ? t('El dominio es $(k' + SEP + '+\\infty)$. Calcula $k$.', 'El domini és $(k' + SEP + '+\\infty)$. Calcula $k$.', 'The domain is $(k' + SEP + '+\\infty)$. Find $k$.') : t('El dominio es $(-\\infty' + SEP + 'k)$. Calcula $k$.', 'El domini és $(-\\infty' + SEP + 'k)$. Calcula $k$.', 'The domain is $(-\\infty' + SEP + 'k)$. Find $k$.')), r: c,
         pista: t('Lo de dentro del logaritmo debe ser positivo.', 'L’interior del logaritme ha de ser positiu.', 'The inside of the logarithm must be positive.') };
     },
     function () {
@@ -342,7 +342,7 @@
     function () {
       var p = al(-5, 5), q = al(-7, 7);
       var P = trim([F(-1), F(2 * p), F(q - p * p)]);
-      return { q: K('f(x)=' + pt(P)) + '. ' + t('El recorrido es $(-\\infty,k]$. Calcula $k$.', 'El recorregut és $(-\\infty,k]$. Calcula $k$.', 'The range is $(-\\infty,k]$. Find $k$.'), r: q, pista: t('Busca la altura del vértice.', 'Busca l’alçada del vèrtex.', 'Find the height of the vertex.') };
+      return { q: K('f(x)=' + pt(P)) + '. ' + t('El recorrido es $(-\\infty' + SEP + 'k]$. Calcula $k$.', 'El recorregut és $(-\\infty' + SEP + 'k]$. Calcula $k$.', 'The range is $(-\\infty' + SEP + 'k]$. Find $k$.'), r: q, pista: t('Busca la altura del vértice.', 'Busca l’alçada del vèrtex.', 'Find the height of the vertex.') };
     },
     function () {
       var c = al(1, 4), m = al(2, 5), n = al(-6, 6);
@@ -404,7 +404,7 @@
         if (tr[i].s && tr[i + 1].s && tr[i].s !== tr[i + 1].s) infl.push({ c: c, y: vt(fam, c) });
       });
       L.push(cr.length ? K('f\'\'(x)=0\\Rightarrow ' + cr.map(xIgual).join(',\\ ')) : t('$f\'\'(x)=0$ no tiene solución en el dominio.', '$f\'\'(x)=0$ no té solució al domini.', '$f\'\'(x)=0$ has no solution in the domain.'));
-      var h = pasos(L) + tablaSignos(tr, 'f\'\'', t('convexa ∪', 'convexa ∪', 'convex ∪'), t('cóncava ∩', 'còncava ∩', 'concave ∩'));
+      var h = pasos(L) + tablaSignos(tr, 'f\'\'', t('convexa ∪', 'convexa ∪', 'concave up ∪'), t('cóncava ∩', 'còncava ∩', 'concave down ∩'));
       h += infl.length ? infl.map(function (x) { return bien(t('Punto de inflexión: ', 'Punt d’inflexió: ', 'Point of inflection: ') + K(punto(x))); }).join('')
         : nota(t('No tiene puntos de inflexión.', 'No té punts d’inflexió.', 'There are no points of inflection.'));
       var E = nulo(fam.N) ? null : extremos(fam), w = ventana(fam, E, [], null);

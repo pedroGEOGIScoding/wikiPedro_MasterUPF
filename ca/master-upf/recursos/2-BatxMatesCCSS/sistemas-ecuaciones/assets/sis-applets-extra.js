@@ -1,994 +1,911 @@
 /* =====================================================================
-   sis-applets-extra.js — TEMA 3 SISTEMAS · 2.º Batx Mates CCSS
-   Ubicación: 2-BatxMatesCCSS/sistemas/assets/sis-applets-extra.js
+   sis-applets-extra.js · Tema 3 Sistemas de ecuaciones · 2.º Batx Mates CCSS
+   Ruta: 2-BatxMatesCCSS/sistemas-ecuaciones/assets/sis-applets-extra.js
 
-   Segundo módulo del motor. Reutiliza todo el núcleo de sis-applets.js
-   a través de window.SIS.
-
-   CLAVES DE ESTE ARCHIVO (partes 4 a 9)
+   Applets de los apartados 3.4 a 3.9 (usa el núcleo window.SIS):
      rouche · rouchegrado · anadir
-     cramer · cramercheck · cramergen
+     cramercheck · cramer · cramergen
      homogeneo · homobase
      paramrouche · paramtabla
-     problema · datos · entrenador · diagnostico
+     datos · problema · entrenador · diagnostico
 
-   El diagnóstico cuenta los applets montados de forma DIFERIDA y
-   verifica la lista completa de claves esperadas, no un número fijo.
+   El mismo archivo sirve para los tres idiomas (ver sis-applets.js).
    ===================================================================== */
-
 (function () {
   'use strict';
 
   var S = window.SIS;
   if (!S) {
-    var aviso = document.querySelectorAll('[data-applet-sis]');
-    for (var z = 0; z < aviso.length; z++) {
-      aviso[z].innerHTML = '<div class="mx-bad ap-err">No s\'ha carregat ' +
-        '<code>sis-applets.js</code>. Revisa l\'ordre dels scripts a <code>assets/_scripts.html</code>.</div>';
+    var avisos = document.querySelectorAll('[data-applet-sis]');
+    for (var z = 0; z < avisos.length; z++) {
+      avisos[z].innerHTML = '<div class="mx-bad ap-err"><code>sis-applets.js</code> ✗</div>';
     }
     return;
   }
 
-  var F = S.F, R = S.R, k = S.k, kd = S.kd;
-  var view = S.view, viewDet = S.viewDet, viewAmp = S.viewAmp;
-  var ok = S.ok, info = S.info, warn = S.warn, err = S.err;
-  var build = S.build, need = S.need, nombre = S.nombre;
-  var FORMATO = S.FORMATO;
+  var t = S.t, F = S.F, R = S.R, CERO = S.CERO, UNO = S.UNO, k = S.k, kd = S.kd, COMA = S.COMA;
+  var view = S.view, viewDet = S.viewDet, viewAmp = S.viewAmp, vec = S.vec;
+  var ok = S.ok, info = S.info, warn = S.warn, err = S.err, esc = S.esc;
+  var build = S.build, need = S.need, nombre = S.nombre, ps = S.ps;
+  var FORMATO = S.FORMATO, etiqueta = S.etiqueta, pasos = S.pasos;
+  var nEc = S.nEc, nInc = S.nInc, nPar = S.nPar, nGrados = S.nGrados;
+
+  var SIST = t('Sistema', 'Sistema', 'System');
+  function sis(p) { return '<div class="mx-flex">' + kd(S.texSistema(p.A, p.b)) + '</div>'; }
+  function tablaRangos(res) {
+    return '<table class="ap-tbl"><tbody><tr><td>' + k('\\operatorname{rg}(A)') + '</td><td><b>' + res.rA + '</b></td></tr>' +
+      '<tr><td>' + k('\\operatorname{rg}(A^{*})') + '</td><td><b>' + res.rAmp + '</b></td></tr>' +
+      '<tr><td>' + t('Incógnitas', 'Incògnites', 'Unknowns') + '</td><td><b>' + res.n + '</b></td></tr></tbody></table>';
+  }
 
   /* ==================================================================
-     PARTE 4 · TEOREMA DE ROUCHÉ-FROBENIUS
+     3.4 · Teorema de Rouché-Frobenius
      ================================================================== */
-
   S.reg('rouche', function (node) {
-    build(node, 'Applet \u00b7 Teorema de Rouch\u00e9-Frobenius',
-      'El teorema compara dos rangs: la matriu de coeficients ' + k('A') + ' i el de l\'ampliada ' +
-      k('A^{*}') + '. ' + FORMATO + '<br>Exemples del llibre: ' +
-      '<code>1 -3 1 2<br>-2 0 2 0<br>1 -4 -3 -2</code> (determinado) \u00b7 ' +
-      '<code>1 -3 1 2<br>-2 0 2 0<br>-1 -3 3 2</code> (indeterminado) \u00b7 ' +
-      '<code>1 -3 1 2<br>-2 0 2 0<br>-1 -3 3 8</code> (incompatible).',
-      [{ id: 'S', label: 'Sistema', rows: 5, value: '1 -3 1 2\n-2 0 2 0\n1 -4 -3 -2' }],
+    build(node, t('Teorema de Rouché-Frobenius', 'Teorema de Rouché-Frobenius', 'Rouché-Frobenius theorem'),
+      t('El teorema compara el rango de la matriz de coeficientes ', 'El teorema compara el rang de la matriu de coeficients ', 'The theorem compares the rank of the coefficient matrix ') +
+        k('A') + t(' con el de la ampliada ', ' amb el de l’ampliada ', ' with that of the augmented matrix ') + k('A^{*}') + '. ' + FORMATO,
+      [
+        { id: 'S', label: SIST, rows: 5, value: '1 -3 1 2\n-2 0 2 0\n1 -4 -3 -2' },
+        ps([
+          [t('Determinado', 'Determinat', 'Determinate'), '1 -3 1 2\n-2 0 2 0\n1 -4 -3 -2'],
+          [t('Indeterminado', 'Indeterminat', 'Indeterminate'), '1 -3 1 2\n-2 0 2 0\n-1 -3 3 2'],
+          [t('Incompatible', 'Incompatible', 'Inconsistent'), '1 -3 1 2\n-2 0 2 0\n-1 -3 3 8']
+        ])
+      ],
       function (v) {
         var p = need(v.S);
         if (p.err) return err(p.err);
-        var n = p.n, res = S.analiza(p.A, p.b);
-        var h = '<div class="mx-flex">' + kd(S.texSistema(p.A, p.b)) + '</div>';
-        h += '<div class="mx-grid">' + view(p.A, { name: 'A' }) + viewAmp(p.amp, n, { name: 'A^{*}' }) + '</div>';
-        h += '<table class="ap-tbl"><tbody>';
-        h += '<tr><td>' + k('\\operatorname{rg}(A)') + '</td><td><b>' + res.rA + '</b></td></tr>';
-        h += '<tr><td>' + k('\\operatorname{rg}(A^{*})') + '</td><td><b>' + res.rAmp + '</b></td></tr>';
-        h += '<tr><td>Nombre d\'incògnites</td><td><b>' + n + '</b></td></tr>';
-        h += '</tbody></table>';
+        var res = S.analiza(p.A, p.b);
+        var h = sis(p);
+        h += '<div class="mx-grid">' + view(p.A, { name: 'A' }) + viewAmp(p.amp, p.n, { name: 'A^{*}' }) + '</div>';
+        h += tablaRangos(res);
         if (res.rA !== res.rAmp) {
-          h += err('Els rangs <b>no</b> coincideixen: ' + k('\\operatorname{rg}(A) \\neq \\operatorname{rg}(A^{*})') +
-            '. Pel teorema, el sistema és <b>incompatible</b>.');
-          h += info('Interpretació: la columna de termes independents aporta informació nova que ' +
-            'no està en els coeficients, i aquesta informació contradiu a la resta.');
-        } else if (res.rA === n) {
-          h += ok('Els rangs coincideixen i valen ' + res.rA + ', igual que el nombre d\'incògnites: ' +
-            '<b>compatible determinat</b>, amb solució única.');
+          h += err(k('\\operatorname{rg}(A) \\neq \\operatorname{rg}(A^{*})') + t(': el sistema es ', ': el sistema és ', ': the system is ') + etiqueta('SI') + '.');
+          h += info(t('La columna de términos independientes aporta algo que contradice a los coeficientes.',
+            'La columna de termes independents aporta una informació que contradiu els coeficients.',
+            'The column of constant terms carries information that contradicts the coefficients.'));
+        } else if (res.rA === res.n) {
+          h += ok(t('Los rangos coinciden y son iguales al número de incógnitas: ', 'Els rangs coincideixen i són iguals al nombre d’incògnites: ', 'The ranks agree and equal the number of unknowns: ') + etiqueta('SCD') + '.');
           h += kd(S.texSolucion(res));
         } else {
-          h += ok('Els rangs coincideixen i valen ' + res.rA + ', <b>menor</b> que el nombre d\'incògnites: ' +
-            '<b>compatible indeterminat</b>, amb infinites solucions i ' + res.libertad +
-            ' grado' + (res.libertad === 1 ? '' : 's') + ' de llibertat.');
+          h += ok(t('Los rangos coinciden pero son menores que el número de incógnitas: ', 'Els rangs coincideixen però són menors que el nombre d’incògnites: ', 'The ranks agree but are smaller than the number of unknowns: ') +
+            etiqueta('SCI') + t(', con ', ', amb ', ', with ') + nGrados(res.libertad) + '.');
           h += kd(S.texSolucion(res));
         }
-        h += kd('\\operatorname{rg}(A) = \\operatorname{rg}(A^{*}) = r \\;\\begin{cases} r = n & \\text{SCD} \\\\ r < n & \\text{SCI}\\end{cases} \\qquad \\operatorname{rg}(A) \\neq \\operatorname{rg}(A^{*}) \\Rightarrow \\text{SI}');
-        h += info('Un detall que convé entendre: el rang de ' + k('A^{*}') + ' només pot ser igual al de ' +
-          k('A') + ' o <b>un més</b>, perquè l\'ampliada té exactament una columna addicional. ' +
-          'No hi ha més casos possibles.');
+        h += kd('\\operatorname{rg}(A) = \\operatorname{rg}(A^{*}) = r \\;\\begin{cases} r = n & \\text{SCD} \\\\ r < n & \\text{SCI}\\end{cases} \\qquad \\operatorname{rg}(A) < \\operatorname{rg}(A^{*}) \\;\\Rightarrow\\; \\text{SI}');
+        h += info(k('\\operatorname{rg}(A^{*})') + t(' solo puede ser igual a ', ' només pot ser igual a ', ' can only equal ') + k('\\operatorname{rg}(A)') +
+          t(' o una unidad mayor, porque la ampliada solo tiene una columna más.', ' o una unitat més gran, perquè l’ampliada només té una columna més.',
+            ' or be one larger, because the augmented matrix has just one extra column.'));
         return h;
       });
   });
 
   S.reg('rouchegrado', function (node) {
-    build(node, 'Applet · Graus de llibertat',
-      'Quan un sistema és compatible indeterminat, el nombre de paràmetres dels quals depèn la ' +
-      'solució és ' + k('n - r') + ': incògnites menys rang. ' + FORMATO +
-      '<br>Prova amb sistemes de rang baix: <code>1 1 3<br>2 2 2 6</code> (rang 1, dos paràmetres) · ' +
-      '<code>1 1 1 3<br>1 -1 0 1</code> (rang 2, un paràmetre).',
-      [{ id: 'S', label: 'Sistema', rows: 4, value: '1 1 1 3\n2 2 2 6' }],
+    build(node, t('Grados de libertad', 'Graus de llibertat', 'Degrees of freedom'),
+      t('En un sistema compatible indeterminado, la solución depende de ', 'En un sistema compatible indeterminat, la solució depèn de ', 'In a consistent indeterminate system the solution depends on ') +
+        k('n - r') + t(' parámetros: incógnitas menos rango. ', ' paràmetres: incògnites menys rang. ', ' parameters: unknowns minus rank. ') + FORMATO,
+      [
+        { id: 'S', label: SIST, rows: 4, value: '1 1 1 3\n2 2 2 6' },
+        ps([
+          [t('Dos parámetros', 'Dos paràmetres', 'Two parameters'), '1 1 1 3\n2 2 2 6'],
+          [t('Un parámetro', 'Un paràmetre', 'One parameter'), '1 1 1 3\n1 -1 0 1'],
+          [t('Ninguno', 'Cap', 'None'), '1 1 1 6\n1 -1 0 -1\n0 1 -1 -1'],
+          [t('Incompatible', 'Incompatible', 'Inconsistent'), '1 1 1 3\n2 2 2 7']
+        ])
+      ],
       function (v) {
         var p = need(v.S);
         if (p.err) return err(p.err);
-        var n = p.n, res = S.analiza(p.A, p.b);
-        var h = '<div class="mx-flex">' + kd(S.texSistema(p.A, p.b)) + '</div>';
-        h += '<p>' + S.etiqueta(res.tipo) + '</p>';
+        var res = S.analiza(p.A, p.b), n = p.n;
+        var h = sis(p) + '<p>' + etiqueta(res.tipo) + '</p>';
         if (res.tipo === 'SI') {
-          return h + err('El sistema és incompatible, així que no té sentit parlar de graus de llibertat: ' +
-            'no hi ha cap solució de la qual parlar.');
+          return h + err(t('Un sistema incompatible no tiene soluciones, así que no tiene grados de libertad.',
+            'Un sistema incompatible no té solucions, així que no té graus de llibertat.', 'An inconsistent system has no solutions, so it has no degrees of freedom.'));
         }
         h += kd('n - r = ' + n + ' - ' + res.rA + ' = ' + (n - res.rA));
         if (res.libertad === 0) {
-          h += ok('Cero graus de llibertat: la solució és <b>única</b>, sense cap paràmetre.');
+          h += ok(t('Cero grados de libertad: la solución es <b>única</b>.', 'Zero graus de llibertat: la solució és <b>única</b>.', 'Zero degrees of freedom: the solution is <b>unique</b>.'));
         } else {
-          h += ok('Hi ha <b>' + res.libertad + '</b> grado' + (res.libertad === 1 ? '' : 's') + ' de llibertat, ' +
-            'així que la solució depèn de ' + res.libertad + ' paràmetre' +
-            (res.libertad === 1 ? '' : 's') + ' independent' + (res.libertad === 1 ? '' : 's') + '.');
-          h += '<p>Incògnites que queden lliures: ' +
-            res.libres.map(function (c) { return k(nombre(c, n)); }).join(', ') + '.</p>';
+          h += ok(nGrados(res.libertad) + ' → ' + t('la solución depende de ', 'la solució depèn de ', 'the solution depends on ') + nPar(res.libertad) + '. ' +
+            t('Incógnitas libres: ', 'Incògnites lliures: ', 'Free unknowns: ') + res.libres.map(function (c) { return k(nombre(c, n)); }).join(', ') + '.');
         }
         h += kd(S.texSolucion(res));
-        h += info('I d\'aquí surt una conseqüència útil: el nombre de <b>equacions que de veritat ' +
-          'aporten informació</b> és el rang, no el nombre d\'equacions escrites. En el primer exemple ' +
-          'de les instruccions hi ha dues equacions però només una és útil, perquè la segona és el doble de la primera.');
-        h += warn('I una precisió sobre l\'elecció de paràmetres: es pot triar <b>qual</b> ' +
-          'incògnita fa de paràmetre, i per això dos alumnes poden donar respostes amb aspecte diferent ' +
-          'i totes dues correctes. El que no canvia és <b>quants</b> paràmetres fan falta.');
+        h += info(t('Las ecuaciones que <b>aportan información</b> son tantas como el rango, no como las escritas. En «dos parámetros», la segunda ecuación es el doble de la primera y no aporta nada.',
+          'Les equacions que <b>aporten informació</b> són tantes com el rang, no com les escrites. A «dos paràmetres», la segona equació és el doble de la primera i no aporta res.',
+          'The equations that <b>carry information</b> number as many as the rank, not as many as are written. In “two parameters”, the second equation is twice the first and adds nothing.'));
+        h += warn(t('Se puede elegir <b>qué</b> incógnitas hacen de parámetro, así que dos respuestas con distinto aspecto pueden ser correctas. Lo que no cambia es <b>cuántos</b> parámetros hay.',
+          'Es pot triar <b>quines</b> incògnites fan de paràmetre, així que dues respostes amb aspecte diferent poden ser correctes. El que no canvia és <b>quants</b> paràmetres hi ha.',
+          'You may choose <b>which</b> unknowns act as parameters, so two answers that look different can both be correct. What never changes is <b>how many</b> parameters there are.'));
         return h;
       });
   });
 
   S.reg('anadir', function (node) {
-    build(node, 'Applet · Afegeix una equació',
-      'Exercici clàssic: donat un sistema, afegir una equació perquè resulti d\'un tipus concret. ' +
-      'Escriu el sistema de partida i l\'equació que vols afegir, i l\'applet et diu què has aconseguit. ' +
-      'Sistema del llibre: <code>2 2 -1 1<br>-1 -1 1 3</code>. Proveu d\'afegir <code>1 0 0</code>, ' +
-      'després <code>1 1 0 4</code>, i després <code>4 4 -2 0</code>.',
+    build(node, t('Añadir una ecuación', 'Afegir una equació', 'Adding an equation'),
+      t('Escribe un sistema y la ecuación que quieres añadirle; el applet te dice qué tipo de sistema resulta.',
+        'Escriu un sistema i l’equació que hi vols afegir; l’applet et diu quin tipus de sistema en resulta.',
+        'Type a system and the equation you want to add; the applet tells you what kind of system results.') + ' ' + FORMATO,
       [
-        { id: 'S', label: 'Sistema de partida', rows: 3, value: '2 2 -1 1\n-1 -1 1 3' },
-        { id: 'E', label: 'Equació que s\'afegeix', rows: 2, value: '1 0 0 0' }
+        { id: 'S', label: t('Sistema de partida', 'Sistema de partida', 'Starting system'), rows: 3, value: '2 2 -1 1\n-1 -1 1 3' },
+        { id: 'E', label: t('Ecuación que se añade', 'Equació que s’afegeix', 'Equation to add'), rows: 2, value: '1 0 0 0' },
+        { type: 'presets', list: [
+          { l: t('Quiero SCD', 'Vull SCD', 'I want SCD'), v: { S: '2 2 -1 1\n-1 -1 1 3', E: '1 0 0 0' } },
+          { l: t('Quiero SCI', 'Vull SCI', 'I want SCI'), v: { S: '2 2 -1 1\n-1 -1 1 3', E: '1 1 0 4' } },
+          { l: t('Quiero SI', 'Vull SI', 'I want SI'), v: { S: '2 2 -1 1\n-1 -1 1 3', E: '4 4 -2 0' } }
+        ] }
       ],
       function (v) {
         var p = need(v.S);
         if (p.err) return err(p.err);
         var q = need(v.E);
         if (q.err) return err(q.err);
-        if (q.m !== 1) return err('Afegeix <b>una sola</b> equació. Has escrit ' + q.m + '.');
-        if (q.n !== p.n) return err('L\'equació nova té ' + q.n + ' incògnites i el sistema ' + p.n +
-          '. Han de coincidir: posa zeros on una incògnita no aparegui.');
-        var n = p.n;
-        var antes = S.analiza(p.A, p.b);
-        var A2 = p.A.concat(q.A), b2 = p.b.concat(q.b);
-        var despues = S.analiza(A2, b2);
-        var h = '<p><b>Abans:</b> ' + S.etiqueta(antes.tipo) + ', amb intervals ' + antes.rA + ' i ' + antes.rAmp + '.</p>';
-        h += '<div class="mx-flex">' + kd(S.texSistema(p.A, p.b)) + '</div>';
-        h += '<p><b>Equació afegida:</b></p>';
-        h += '<div class="mx-flex">' + kd(S.texSistema(q.A, q.b)) + '</div>';
-        h += '<p><b>Després:</b> ' + S.etiqueta(despues.tipo) + ', amb intervals ' + despues.rA + ' i ' + despues.rAmp + '.</p>';
+        if (q.m !== 1) return err(t('Añade <b>una sola</b> ecuación.', 'Afegeix <b>una sola</b> equació.', 'Add <b>just one</b> equation.'));
+        if (q.n !== p.n) return err(t('La ecuación nueva tiene ' + nInc(q.n) + ' y el sistema, ' + nInc(p.n) + '. Escribe un 0 donde falte una incógnita.',
+          'L’equació nova té ' + nInc(q.n) + ' i el sistema, ' + nInc(p.n) + '. Escriu un 0 on falti una incògnita.',
+          'The new equation has ' + nInc(q.n) + ' and the system has ' + nInc(p.n) + '. Type 0 where an unknown is missing.'));
+        var antes = S.analiza(p.A, p.b), A2 = p.A.concat(q.A), b2 = p.b.concat(q.b), despues = S.analiza(A2, b2);
+        var rgs = function (r) { return ' (' + k('\\operatorname{rg}(A) = ' + r.rA) + ', ' + k('\\operatorname{rg}(A^{*}) = ' + r.rAmp) + ')'; };
+        var h = '<p><b>' + t('Antes:', 'Abans:', 'Before:') + '</b> ' + etiqueta(antes.tipo) + rgs(antes) + '</p>';
+        h += '<p><b>' + t('Después de añadir la ecuación:', 'Després d’afegir l’equació:', 'After adding the equation:') + '</b> ' + etiqueta(despues.tipo) + rgs(despues) + '</p>';
         h += '<div class="mx-flex">' + kd(S.texSistema(A2, b2)) + '</div>';
-        if (despues.tipo === 'SCD') {
-          h += ok('Heu aconseguit un sistema <b>compatible determinat</b>. L\'equació nova ha aportat ' +
-            'informació independent, pujant el rang fins a igualar el nombre d\'incògnites.');
-          h += kd(S.texSolucion(despues));
-        } else if (despues.tipo === 'SCI') {
-          h += ok('Continua sent <b>compatible indeterminat</b>. L\'equació afegida és <b>combinació ' +
-            'lineal</b> de les anteriors: no aporta res nou, encara que sembli diferent.');
+        if (antes.tipo === 'SI') {
+          h += warn(t('El sistema de partida ya era incompatible: ninguna ecuación nueva lo puede arreglar.',
+            'El sistema de partida ja era incompatible: cap equació nova no ho pot arreglar.', 'The starting system was already inconsistent: no new equation can fix it.'));
+        } else if (despues.tipo === 'SI') {
+          h += err(t('La ecuación nueva <b>contradice</b> a las anteriores: sus coeficientes son combinación de los que había, pero su término independiente no cumple la misma combinación.',
+            'L’equació nova <b>contradiu</b> les anteriors: els seus coeficients són combinació dels que hi havia, però el terme independent no compleix la mateixa combinació.',
+            'The new equation <b>contradicts</b> the others: its coefficients are a combination of the existing ones, but its constant term does not follow the same combination.'));
+        } else if (despues.rA === antes.rA) {
+          h += ok(t('La ecuación añadida es una <b>combinación lineal</b> de las anteriores: no aporta nada nuevo.',
+            'L’equació afegida és una <b>combinació lineal</b> de les anteriors: no aporta res de nou.', 'The added equation is a <b>linear combination</b> of the others: it adds nothing new.'));
           h += kd(S.texSolucion(despues));
         } else {
-          h += err('Heu fet el sistema <b>incompatible</b>. L\'equació nova contradiu a les anteriors: ' +
-            'els seus coeficients són compatibles amb elles, però el seu terme independent no.');
+          h += ok(t('La ecuación nueva aporta información independiente: el rango sube de ' + antes.rA + ' a ' + despues.rA + (despues.tipo === 'SCD' ? ' e iguala al número de incógnitas.' : ', pero todavía es menor que el número de incógnitas.'),
+            'L’equació nova aporta informació independent: el rang puja de ' + antes.rA + ' a ' + despues.rA + (despues.tipo === 'SCD' ? ' i iguala el nombre d’incògnites.' : ', però encara és menor que el nombre d’incògnites.'),
+            'The new equation adds independent information: the rank rises from ' + antes.rA + ' to ' + despues.rA + (despues.tipo === 'SCD' ? ' and equals the number of unknowns.' : ', but it is still smaller than the number of unknowns.')));
+          h += kd(S.texSolucion(despues));
         }
-        h += info('La recepta per a cada objectiu. Per a <b>SCD</b>: una equació amb coeficients que no ' +
-          'siguin combinació dels anteriors. Per a <b>SCI</b>: una combinació lineal exacta de les opcions ' +
-          'que ja hi ha, terme independent inclòs. Per a <b>SI</b>: copia els coeficients d\'una ' +
-          'combinació lineal però <b>canviar</b> el terme independent.');
+        h += info(t('Para conseguir <b>SCD</b>, añade una ecuación que no sea combinación de las anteriores. Para <b>SCI</b>, una combinación exacta de las que hay, término independiente incluido. Para <b>SI</b>, copia los coeficientes de una combinación y <b>cambia</b> el término independiente.',
+          'Per aconseguir <b>SCD</b>, afegeix una equació que no sigui combinació de les anteriors. Per a <b>SCI</b>, una combinació exacta de les que hi ha, terme independent inclòs. Per a <b>SI</b>, copia els coeficients d’una combinació i <b>canvia</b> el terme independent.',
+          'To get <b>SCD</b>, add an equation that is not a combination of the others. For <b>SCI</b>, add an exact combination of them, constant term included. For <b>SI</b>, copy the coefficients of a combination and <b>change</b> the constant term.'));
         return h;
       });
   });
 
   /* ==================================================================
-     PARTE 5 · REGLA DE CRAMER
+     3.5 · Regla de Cramer
      ================================================================== */
-
   S.reg('cramercheck', function (node) {
-    build(node, 'Applet · Es pot aplicar Cramer?',
-      'Abans de calcular res cal comprovar dues condicions: <b>tantes equacions com incògnites</b> i ' +
-      '<b>determinant diferent de zero</b>. ' + FORMATO + '<br>Prova: ' +
-      '<code>2 1 2<br>-3 -2 -1</code> (sí) · <code>1 1 1 2<br>1 -1 0 0</code> (no, falten equacions) · ' +
-      '<code>1 1 2<br>2 2 4</code> (no, determinant zero).',
-      [{ id: 'S', label: 'Sistema', rows: 4, value: '2 1 2\n-3 -2 -1' }],
+    build(node, t('¿Se puede aplicar Cramer?', 'Es pot aplicar Cramer?', 'Can Cramer’s rule be used?'),
+      t('Antes de calcular hay que comprobar dos condiciones: <b>tantas ecuaciones como incógnitas</b> y <b>determinante distinto de cero</b>.',
+        'Abans de calcular cal comprovar dues condicions: <b>tantes equacions com incògnites</b> i <b>determinant diferent de zero</b>.',
+        'Before computing, check two conditions: <b>as many equations as unknowns</b> and a <b>non-zero determinant</b>.') + ' ' + FORMATO,
+      [
+        { id: 'S', label: SIST, rows: 4, value: '2 1 2\n-3 -2 -1' },
+        ps([
+          [t('Sí se puede', 'Sí que es pot', 'Yes'), '2 1 2\n-3 -2 -1'],
+          [t('Faltan ecuaciones', 'Falten equacions', 'Too few equations'), '1 1 1 2\n1 -1 0 0'],
+          [t('Determinante 0', 'Determinant 0', 'Determinant 0'), '1 1 2\n2 2 4']
+        ])
+      ],
       function (v) {
         var p = need(v.S);
         if (p.err) return err(p.err);
-        var n = p.n;
-        var h = '<div class="mx-flex">' + kd(S.texSistema(p.A, p.b)) + '</div>';
-        var c1 = (p.m === n);
-        h += '<table class="ap-tbl"><thead><tr><th>Condició</th><th>El vostre sistema</th><th>Es compleix?</th></tr></thead><tbody>';
-        h += '<tr><td>Tantes equacions com incògnites</td><td>' + p.m + ' i ' + n +
-          '</td><td>' + (c1 ? '\u2714 s\u00ed' : '\u2717 no') + '</td></tr>';
-        if (c1) {
-          var d = S.det(p.A);
-          var c2 = !F.isZero(d);
-          h += '<tr><td>' + k('|A| \\neq 0') + '</td><td>' + k('|A| = ' + F.tex(d)) +
-            '</td><td>' + (c2 ? '\u2714 s\u00ed' : '\u2717 no') + '</td></tr>';
-          h += '</tbody></table>';
-          h += c2
-            ? ok('Es pot aplicar Cramer. I a més sabem ja, sense més comptes, que el sistema és ' +
-              '<b>compatible determinat</b>: com a ' + k('|A| \\neq 0') + ', els dos rangs valen ' + n +
-              ' i per Rouché-Frobenius la solució és única.')
-            : err('No es pot aplicar Cramer en la seva forma directa, perquè ' + k('|A| = 0') +
-              '. El sistema pot ser incompatible o compatible indeterminat; avarigui\'l amb Rouché-Frobenius ' +
-              'i, si és compatible, usa la <b>generalització</b> de Cramer de la part 6.');
+        var n = p.n, c1 = p.m === n;
+        var si = '✔ ' + t('sí', 'sí', 'yes'), no = '✗ ' + t('no', 'no', 'no');
+        var h = sis(p);
+        h += '<table class="ap-tbl"><thead><tr><th>' + t('Condición', 'Condició', 'Condition') + '</th><th>' + t('Tu sistema', 'El teu sistema', 'Your system') +
+          '</th><th>' + t('¿Se cumple?', 'Es compleix?', 'Met?') + '</th></tr></thead><tbody>';
+        h += '<tr><td>' + t('Tantas ecuaciones como incógnitas', 'Tantes equacions com incògnites', 'As many equations as unknowns') + '</td><td>' + nEc(p.m) + ', ' + nInc(n) + '</td><td>' + (c1 ? si : no) + '</td></tr>';
+        var d = c1 ? S.det(p.A) : null;
+        if (c1) h += '<tr><td>' + k('|A| \\neq 0') + '</td><td>' + k('|A| = ' + F.tex(d)) + '</td><td>' + (!F.isZero(d) ? si : no) + '</td></tr>';
+        h += '</tbody></table>';
+        if (c1 && !F.isZero(d)) {
+          h += ok(t('Se puede aplicar Cramer. Además, ya sabemos que el sistema es compatible determinado: como ', 'Es pot aplicar Cramer. A més, ja sabem que el sistema és compatible determinat: com que ', 'Cramer’s rule applies. Moreover, the system is consistent and determinate: since ') +
+            k('|A| \\neq 0') + t(', los dos rangos valen ' + n + '.', ', tots dos rangs valen ' + n + '.', ', both ranks equal ' + n + '.'));
+        } else if (c1) {
+          h += err(t('No se puede aplicar Cramer directamente porque ', 'No es pot aplicar Cramer directament perquè ', 'Cramer’s rule cannot be applied directly because ') + k('|A| = 0') +
+            t('. Estudia el sistema con Rouché-Frobenius y, si es compatible, usa la <b>generalización</b> de Cramer (apartado 3.6).',
+              '. Estudia el sistema amb Rouché-Frobenius i, si és compatible, fes servir la <b>generalització</b> de Cramer (apartat 3.6).',
+              '. Study the system with Rouché-Frobenius and, if it is consistent, use the <b>generalisation</b> of Cramer’s rule (section 3.6).'));
         } else {
-          h += '</tbody></table>';
-          h += err('Cramer en la forma directa exigeix una matriu de coeficients <b>quadrada</b>. ' +
-            'Amb ' + p.m + ' equacions i ' + n + ' incògnites no ho és, així que no hi ha determinant ' +
-            'que calcular. Usa la generalització de la part 6.');
+          h += err(t('Cramer directo exige una matriz <b>cuadrada</b>. Con ' + nEc(p.m) + ' y ' + nInc(n) + ' no hay determinante de ', 'Cramer directe exigeix una matriu <b>quadrada</b>. Amb ' + nEc(p.m) + ' i ' + nInc(n) + ' no hi ha determinant d’', 'Direct Cramer requires a <b>square</b> matrix. With ' + nEc(p.m) + ' and ' + nInc(n) + ' there is no determinant of ') +
+            k('A') + t('. Usa la generalización del apartado 3.6.', '. Fes servir la generalització de l’apartat 3.6.', '. Use the generalisation in section 3.6.'));
         }
-        var res = S.analiza(p.A, p.b);
-        h += info('Per a la vostra informació, el sistema és ' + S.etiqueta(res.tipo) + '.');
+        h += info(t('Para tu información, el sistema es ', 'Per a la teva informació, el sistema és ', 'For your information, the system is ') + etiqueta(S.analiza(p.A, p.b).tipo) + '.');
         return h;
       });
   });
 
   S.reg('cramer', function (node) {
-    build(node, 'Applet \u00b7 Regla de Cramer',
-      'Cada incògnita s\'obté com un quocient de determinants: en el numerador es <b>substitueix</b> la vostra ' +
-      'columna per la de termes independents. ' + FORMATO + '<br>Exemple del llibre: ' +
-      '<code>2 -3 1 -2<br>-2 0 -2 0<br>3 -2 -3 4</code>, que dóna ' + k('x=1, y=1, z=-1') + '.',
-      [{ id: 'S', label: 'Sistema', rows: 5, value: '2 -3 1 -2\n-2 0 -2 0\n3 -2 -3 4' }],
+    build(node, t('Regla de Cramer', 'Regla de Cramer', 'Cramer’s rule'),
+      t('Cada incógnita es un cociente de determinantes: en el numerador se <b>sustituye su columna</b> por la de términos independientes.',
+        'Cada incògnita és un quocient de determinants: al numerador se <b>substitueix la seva columna</b> per la de termes independents.',
+        'Each unknown is a quotient of determinants: in the numerator, <b>its column is replaced</b> by the column of constant terms.') + ' ' + FORMATO,
+      [
+        { id: 'S', label: SIST, rows: 5, value: '2 -3 1 -2\n-2 0 -2 0\n3 -2 -3 4' },
+        ps([
+          [t('Ejemplo del libro', 'Exemple del llibre', 'Textbook example'), '2 -3 1 -2\n-2 0 -2 0\n3 -2 -3 4'],
+          ['2×2', '2 1 2\n-3 -2 -1'],
+          [t('Determinante 0', 'Determinant 0', 'Determinant 0'), '1 2 3\n2 4 6']
+        ])
+      ],
       function (v) {
         var p = need(v.S);
         if (p.err) return err(p.err);
-        var n = p.n;
-        var h = '<div class="mx-flex">' + kd(S.texSistema(p.A, p.b)) + '</div>';
-        var cr = S.cramer(p.A, p.b);
+        var n = p.n, h = sis(p), cr = S.cramer(p.A, p.b);
         if (cr.err) {
           h += err(cr.err);
-          var res0 = S.analiza(p.A, p.b);
-          h += info('El sistema és ' + S.etiqueta(res0.tipo) + '. Si és compatible, la part 6 explica com ' +
-            'usar Cramer de totes maneres.');
+          var tipo = S.analiza(p.A, p.b).tipo;
+          h += info(t('El sistema es ', 'El sistema és ', 'The system is ') + etiqueta(tipo) + (tipo === 'SI'
+            ? t(': no tiene solución, así que no hay nada que calcular.', ': no té solució, així que no hi ha res a calcular.', ': it has no solution, so there is nothing to compute.')
+            : t('. Como es compatible, el apartado 3.6 explica cómo usar Cramer igualmente.', '. Com que és compatible, l’apartat 3.6 explica com fer servir Cramer igualment.', '. Since it is consistent, section 3.6 shows how to use Cramer anyway.')));
           return h;
         }
         h += '<div class="mx-flex">' + viewDet(p.A, { name: '|A|' }) + k('= ' + F.tex(cr.det)) + '</div>';
-        h += ok('Com a ' + k('|A| \\neq 0') + ', el sistema és compatible determinat i Cramer és aplicable.');
+        h += ok(k('|A| \\neq 0') + t(': el sistema es compatible determinado y Cramer se puede aplicar.', ': el sistema és compatible determinat i es pot aplicar Cramer.', ': the system is consistent and determinate, and Cramer’s rule applies.'));
+        h += '<div class="mx-steps">';
         cr.dets.forEach(function (dj, j) {
-          h += '<div class="mx-step"><span class="mx-step-lab">Substituïm la columna de ' +
-            k(nombre(j, n)) + '</span>' + viewDet(dj.M, { hiCol: j }) + k('= ' + F.tex(dj.val)) + '</div>';
+          h += '<div class="mx-step"><span class="mx-step-lab">' + t('Columna de ', 'Columna de ', 'Column of ') + k(nombre(j, n)) + t(' sustituida', ' substituïda', ' replaced') + '</span>' +
+            viewDet(dj.M, { hiCol: j }) + k('= ' + F.tex(dj.val)) + '</div>';
         });
-        h += '<p><b>Solució:</b></p>';
-        var lineas = cr.sol.map(function (s, j) {
-          return nombre(j, n) + ' = \\frac{' + F.tex(cr.dets[j].val) + '}{' + F.tex(cr.det) + '} = ' + F.tex(s);
-        });
-        h += kd('\\begin{aligned}' + lineas.join(' \\\\ ') + '\\end{aligned}');
-        /* Comprobación */
-        var X = cr.sol.map(function (x) { return [x]; });
-        var comp = S.mulM(p.A, X);
-        var B = p.b.map(function (x) { return [x]; });
-        h += '<div class="mx-flex"><span>Comprovació:</span>' + view(comp) + '<span>ha de ser</span>' + view(B) + '</div>';
-        h += S.eqM(comp, B)
-          ? ok('Coincideix. Substituir la solució en el sistema original detecta a l\'instant qualsevol error ' +
-            'de signe en els determinants.')
-          : err('No coincideix: revisa les dades.');
-        h += warn('El descuit típic: substituir la columna equivocada. Per a ' + k('y') +
-          ' es canvia la <b>segona</b> columna, no la primera. I el denominador és sempre el mateix, ' +
-          k('|A|') + ', per a totes les incògnites.');
-        return h;
-      });
-  });
-
-  S.reg('cramergen', function (node) {
-    build(node, 'Applet · Cramer generalitzat',
-      'Cramer serveix també per a sistemes <b>compatibles indeterminats</b>, i per a sistemes amb diferent ' +
-      'nombre d\'equacions que d\'incògnites. La idea: quedar-se amb tantes equacions com el rang, ' +
-      'i passar al segon membre les incògnites que sobren, convertint-les en paràmetres. ' +
-      FORMATO + '<br>Exemple del llibre: <code>3 1 -1 2<br>-2 1 -1 1<br>1 2 -2 3</code>, ' +
-      'que és de rang 2 amb tres incògnites.',
-      [{ id: 'S', label: 'Sistema', rows: 5, value: '3 1 -1 2\n-2 1 -1 1\n1 2 -2 3' }],
-      function (v) {
-        var p = need(v.S);
-        if (p.err) return err(p.err);
-        var n = p.n, res = S.analiza(p.A, p.b);
-        var h = '<div class="mx-flex">' + kd(S.texSistema(p.A, p.b)) + '</div>';
-        h += '<p>Rangs: ' + k('\\operatorname{rg}(A) = ' + res.rA) + ' i ' +
-          k('\\operatorname{rg}(A^{*}) = ' + res.rAmp) + ', ' + n + ' incògnites.</p>';
-        h += '<p>' + S.etiqueta(res.tipo) + '</p>';
-        if (res.tipo === 'SI') {
-          return h + err('El sistema és incompatible: no hi ha res a resoldre, ni amb Cramer ni amb cap ' +
-            'un altre mètode.');
-        }
-        if (res.tipo === 'SCD' && p.m === n) {
-          h += info('Aquest sistema és quadrat i compatible determinat, de manera que es pot aplicar Cramer ' +
-            'directament, sense generalitzar. Usa l\'applet anterior.');
-        }
-        var r = res.rA;
-        h += '<p><b>Pas 1.</b> El rang és ' + r + ', després només ' + r + ' equació' + (r === 1 ? '' : 'es') +
-          ' aporta' + (r === 1 ? '' : 'n') + ' informació. Ens quedem amb ' + r + ' i descartem la resta.</p>';
-        h += '<p><b>Pas 2.</b> Triem ' + r + ' incògnita' + (r === 1 ? '' : 's') +
-          ' com a principals, les dels pivots: ' +
-          res.rref.piv.map(function (c) { return k(nombre(c, n)); }).join(', ') +
-          '. Les altres passen al segon membre com a paràmetres: ' +
-          (res.libres.length ? res.libres.map(function (c) { return k(nombre(c, n)); }).join(', ') : 'cap') + '.</p>';
-        h += '<p><b>Pas 3.</b> Apliquem Cramer al sistema reduït, de ' + r + '\u00d7' + r + '. Resultat:</p>';
-        h += kd(S.texSolucion(res));
-        h += info('Fixa\'t en el que s\'ha aconseguit: un sistema que <b>no</b> era quadrat s\'ha convertit ' +
-          'en un que sí que ho és, a canvi d\'arrossegar paràmetres. I Cramer torna a funcionar.');
-        h += warn('En triar quines incògnites passen al segon membre hi ha una condició: el menor ' +
-          'que formen les incògnites que es queden ha de ser <b>diferent de zero</b>. Si tries malament, el ' +
-          'sistema reduït no té solució única i el mètode s\'embussa.');
+        h += '</div>';
+        h += kd('\\begin{aligned}' + cr.sol.map(function (s, j) {
+          return nombre(j, n) + ' &= \\dfrac{' + F.tex(cr.dets[j].val) + '}{' + F.tex(cr.det) + '} = ' + F.tex(s);
+        }).join(' \\\\ ') + '\\end{aligned}');
+        var X = vec(cr.sol), comp = S.mulM(p.A, X), B = vec(p.b);
+        h += '<div class="mx-flex"><span>' + t('Comprobación:', 'Comprovació:', 'Check:') + '</span>' + view(comp, { name: 'A\\cdot X' }) + '<span>' + t('coincide con', 'coincideix amb', 'equals') + '</span>' + view(B, { name: 'B' }) + '</div>';
+        h += warn(t('El descuido típico es sustituir la columna equivocada: para ', 'L’error típic és substituir la columna equivocada: per a ', 'The typical slip is replacing the wrong column: for ') + k('y') +
+          t(' se cambia la <b>segunda</b> columna. El denominador, ', ' es canvia la <b>segona</b> columna. El denominador, ', ' you replace the <b>second</b> column. The denominator, ') + k('|A|') +
+          t(', es el mismo para todas las incógnitas.', ', és el mateix per a totes les incògnites.', ', is the same for every unknown.'));
         return h;
       });
   });
 
   /* ==================================================================
-     PARTE 7 · SISTEMAS HOMOGÉNEOS
+     3.6 · Cramer generalizado
      ================================================================== */
+  function combos(n, s) {
+    var out = [];
+    (function rec(ini, sel) {
+      if (sel.length === s) { out.push(sel); return; }
+      for (var i = ini; i <= n - (s - sel.length); i++) rec(i + 1, sel.concat(i));
+    })(0, []);
+    return out;
+  }
 
-  S.reg('homogeneo', function (node) {
-    build(node, 'Applet · Sistemes homogenis',
-      'Un sistema és <b>homogeni</b> quan tots els termes independents són zero. ' +
-      'Escriu només els coeficients, sense la columna de zeros: l\'applet l\'afegeix. ' +
-      'Exemples del llibre: <code>2 -3 1<br>-2 0 -2<br>0 -3 -1</code> · ' +
-      '<code>5 -1 2<br>-2 1 -1<br>-1 -1 -1</code> \u00b7 <code>1 1 1<br>2 2 2<br>3 3 3</code>.',
-      [{ id: 'A', label: 'Coeficients (sense termes independents)', rows: 4, value: '2 -3 1\n-2 0 -2\n0 -3 -1' }],
+  S.reg('cramergen', function (node) {
+    build(node, t('Cramer generalizado', 'Cramer generalitzat', 'Generalised Cramer'),
+      t('Cramer también sirve para sistemas compatibles indeterminados o con distinto número de ecuaciones que de incógnitas: se eligen tantas ecuaciones como el rango y las incógnitas sobrantes pasan al segundo miembro como parámetros.',
+        'Cramer també serveix per a sistemes compatibles indeterminats o amb diferent nombre d’equacions que d’incògnites: es trien tantes equacions com el rang i les incògnites sobrants passen al segon membre com a paràmetres.',
+        'Cramer’s rule also works for indeterminate systems, or when equations and unknowns differ in number: keep as many equations as the rank and move the extra unknowns to the right-hand side as parameters.') + ' ' + FORMATO,
+      [
+        { id: 'S', label: SIST, rows: 5, value: '3 1 -1 2\n-2 1 -1 1\n1 2 -2 3' },
+        ps([
+          [t('Ejemplo del libro', 'Exemple del llibre', 'Textbook example'), '3 1 -1 2\n-2 1 -1 1\n1 2 -2 3'],
+          [t('Dos parámetros', 'Dos paràmetres', 'Two parameters'), '1 1 1 1 3\n1 -1 2 0 1'],
+          [t('Sobran ecuaciones', 'Sobren equacions', 'Extra equations'), '1 1 3\n1 -1 1\n2 0 4']
+        ])
+      ],
       function (v) {
-        /* Añadimos la columna de ceros */
-        var lineas = String(v.A).trim().split(/[\n;]+/).map(function (r) { return r.trim(); }).filter(function (r) { return r.length; });
-        if (!lineas.length) return err('Escriu els coeficients del sistema.');
-        var p = need(lineas.map(function (l) { return l + ' 0'; }).join('\n'));
+        var p = need(v.S);
         if (p.err) return err(p.err);
         var n = p.n, res = S.analiza(p.A, p.b);
-        var h = '<div class="mx-flex">' + kd(S.texSistema(p.A, p.b)) + '</div>';
-        h += ok('Tot sistema homogeni és <b>compatible</b>, sense excepció. El motiu és immediat: ' +
-          'la columna de termes independents és de zeros, així que no pot aportar rang, i per tant ' +
-          k('\\operatorname{rg}(A) = \\operatorname{rg}(A^{*})') + ' sempre.');
-        h += '<p>Rang: <b>' + res.rA + '</b>. Incògnites: <b>' + n + '</b>.</p>';
-        if (res.rA === n) {
-          h += ok('Com l\'interval <b>iguala</b> el nombre d\'incògnites, el sistema és compatible ' +
-            'determinat i la seva única solució és la <b>trivial</b>: ' +
-            k(res.sol.map(function (t) { return nombre(t.col, n) + ' = 0'; }).join(',\\; ')) + '.');
-          if (p.m === n) {
-            var d = S.det(p.A);
-            h += info('Coherent amb el determinant: ' + k('|A| = ' + F.tex(d)) + ' és diferent de zero.');
-          }
+        var h = sis(p);
+        h += '<p>' + k('\\operatorname{rg}(A) = ' + res.rA) + ', ' + k('\\operatorname{rg}(A^{*}) = ' + res.rAmp) + ', ' + nInc(n) + ' → ' + etiqueta(res.tipo) + '</p>';
+        if (res.tipo === 'SI') return h + err(t('Es incompatible: no hay nada que resolver.', 'És incompatible: no hi ha res a resoldre.', 'It is inconsistent: there is nothing to solve.'));
+        var r = res.rA;
+        if (r === 0) return h + info(t('Todos los coeficientes son cero: las incógnitas son libres.', 'Tots els coeficients són zero: les incògnites són lliures.', 'All coefficients are zero: every unknown is free.'));
+        var piv = res.rref.piv, libres = res.libres;
+        var filas = combos(p.m, r).filter(function (fs) {
+          return !F.isZero(S.det(fs.map(function (i) { return piv.map(function (c) { return p.A[i][c]; }); })));
+        })[0];
+        var M = filas.map(function (i) { return piv.map(function (c) { return p.A[i][c]; }); });
+        var cte = filas.map(function (i) { return p.b[i]; });
+        var coefs = filas.map(function (i) { return libres.map(function (c) { return F.neg(p.A[i][c]); }); });
+        var rhs = filas.map(function (_, q) { return S.afinTex(cte[q], coefs[q]); });
+        var D = S.det(M);
+        var p1 = '<b>' + t('Ecuaciones. ', 'Equacions. ', 'Equations. ') + '</b>' + t('El rango es ' + r + ': nos quedamos con ' + (r === 1 ? 'la ecuación ' : 'las ecuaciones ') + filas.map(function (i) { return i + 1; }).join(', ') + (p.m > r ? ' (las demás no aportan información).' : '.'),
+          'El rang és ' + r + ': ens quedem amb ' + (r === 1 ? 'l’equació ' : 'les equacions ') + filas.map(function (i) { return i + 1; }).join(', ') + (p.m > r ? ' (les altres no aporten informació).' : '.'),
+          'The rank is ' + r + ': we keep equation' + (r === 1 ? ' ' : 's ') + filas.map(function (i) { return i + 1; }).join(', ') + (p.m > r ? ' (the others add no information).' : '.'));
+        var unaPiv = piv.length === 1, unaLibre = libres.length === 1;
+        var p2 = '<b>' + t('Incógnitas. ', 'Incògnites. ', 'Unknowns. ') + '</b>' + (unaPiv ? t('Incógnita principal: ', 'Incògnita principal: ', 'Main unknown: ') : t('Incógnitas principales: ', 'Incògnites principals: ', 'Main unknowns: ')) +
+          piv.map(function (c) { return k(nombre(c, n)); }).join(', ') +
+          (libres.length ? '. ' + (unaLibre ? t('Pasa al segundo miembro como parámetro: ', 'Passa al segon membre com a paràmetre: ', 'Moved to the right-hand side as a parameter: ')
+            : t('Pasan al segundo miembro como parámetros: ', 'Passen al segon membre com a paràmetres: ', 'Moved to the right-hand side as parameters: ')) +
+            libres.map(function (c, q) { return k(nombre(c, n) + ' = ' + S.LETRAS[q]); }).join(', ') : '') + '.';
+        var sistRed = M.map(function (row, q) {
+          var s = '';
+          row.forEach(function (a, j) {
+            if (F.isZero(a)) return;
+            var neg = F.sign(a) < 0, ab = F.abs(a);
+            s += (s === '' ? (neg ? '-' : '') : (neg ? ' - ' : ' + ')) + (F.eq(ab, UNO) ? '' : F.tex(ab)) + nombre(piv[j], n);
+          });
+          return (s || '0') + ' &= ' + rhs[q];
+        });
+        p2 += kd('\\left\\{\\begin{aligned}' + sistRed.join(' \\\\ ') + '\\end{aligned}\\right.');
+        var p3;
+        if (r === 1) {
+          p3 = '<b>' + t('Despejar. ', 'Aïllar. ', 'Solve. ') + '</b>' + t('Con una sola incógnita principal basta despejarla:', 'Amb una sola incògnita principal només cal aïllar-la:', 'With a single main unknown, just solve for it:');
         } else {
-          h += ok('Com l\'interval és <b>menor</b> que el nombre d\'incògnites, hi ha <b>infinites</b> ' +
-            'solucions a més de la trivial, amb ' + res.libertad + ' paràmetre' +
-            (res.libertad === 1 ? '' : 's') + ':');
-          h += kd(S.texSolucion(res));
-          if (p.m === n) {
-            var d2 = S.det(p.A);
-            h += info('Coherent amb el determinant: ' + k('|A| = ' + F.tex(d2)) + ' s\'anul·la, i per això el ' +
-              'rang no és màxim.');
-          }
+          p3 = '<b>Cramer. </b>' + t('El menor de las incógnitas principales no es cero, así que el sistema reducido se resuelve por Cramer:', 'El menor de les incògnites principals no és zero, així que el sistema reduït es resol per Cramer:', 'The minor of the main unknowns is not zero, so the reduced system is solved by Cramer’s rule:');
+          p3 += '<div class="mx-flex">' + viewDet(M, { name: '|M|' }) + k('= ' + F.tex(D)) + '</div>';
         }
-        h += info('Resum de l\'apartat: un homogeni <b>mai</b> és incompatible. L\'única pregunta ' +
-          'és si té només la solució trivial o infinites, i això ho decideix el rang enfront del número ' +
-          'd\'incògnites. Per a sistemes quadrats, basta mirar si ' + k('|A| = 0') + '.');
-        h += warn('La solució trivial sempre és aquí, però en general <b>no té interès</b>. ' +
-          'Quan un exercici demana resoldre un homogeni, gairebé sempre el que busca és la família ' +
-          'paramètrica de solucions no trivials.');
+        p3 += '<div class="mx-steps">';
+        piv.forEach(function (col, q) {
+          var Mj = M.map(function (row, i) { var c = row.slice(); c[q] = rhs[i]; return c; });
+          var sustituir = function (valores) { return M.map(function (row, i) { var c = row.slice(); c[q] = valores[i]; return c; }); };
+          var dc = S.det(sustituir(cte));
+          var df = libres.map(function (_, f) { return S.det(sustituir(coefs.map(function (x) { return x[f]; }))); });
+          var num = S.afinTex(dc, df);
+          var sol = S.afinTex(F.div(dc, D), df.map(function (x) { return F.div(x, D); }));
+          var frac = '\\dfrac{' + num + '}{' + F.tex(D) + '}';
+          var arriba = r === 1 ? null : viewInline(Mj, q);
+          var paso = nombre(col, n) + ' = ';
+          if (F.eq(D, UNO)) paso += (arriba ? arriba + ' = ' : '') + num;
+          else {
+            paso += (arriba ? '\\dfrac{' + arriba + '}{' + F.tex(D) + '} = ' : '') + frac;
+            if (sol.split('\\tfrac').join('\\dfrac') !== frac) paso += ' = ' + sol;
+          }
+          p3 += '<div class="mx-step"><span class="mx-step-lab">' + t('Incógnita ', 'Incògnita ', 'Unknown ') + k(nombre(col, n)) + '</span>' + kd(paso) + '</div>';
+        });
+        p3 += '</div>';
+        h += pasos([p1, p2, p3, '<b>' + t('Solución.', 'Solució.', 'Solution.') + '</b>' + kd(S.texSolucion(res))]);
+        h += warn(t('Al elegir qué incógnitas pasan al segundo miembro, el menor de las que se quedan debe ser <b>distinto de cero</b>. Si eliges mal, el método se atasca.',
+          'En triar quines incògnites passen al segon membre, el menor de les que es queden ha de ser <b>diferent de zero</b>. Si tries malament, el mètode s’encalla.',
+          'When choosing which unknowns to move, the minor of those that stay must be <b>non-zero</b>. A bad choice makes the method fail.'));
+        return h;
+      });
+  });
+  function viewInline(M, col) { return S.texM(M, { bars: true, hiCol: col }); }
+
+  /* ==================================================================
+     3.7 · Sistemas homogéneos
+     ================================================================== */
+  function homogeneo(txt) {
+    var ls = S.lineas(txt);
+    if (!ls.length) return { err: t('Escribe los coeficientes del sistema.', 'Escriu els coeficients del sistema.', 'Type the coefficients of the system.') };
+    return need(ls.map(function (l) { return S.celdas(l).join(' ') + ' 0'; }).join('\n'));
+  }
+  var COEF = t('Coeficientes (sin la columna de ceros)', 'Coeficients (sense la columna de zeros)', 'Coefficients (without the zero column)');
+  function psA(lista) { return { type: 'presets', list: lista.map(function (p) { return { l: p[0], v: { A: p[1] } }; }) }; }
+
+  S.reg('homogeneo', function (node) {
+    build(node, t('Sistemas homogéneos', 'Sistemes homogenis', 'Homogeneous systems'),
+      t('Un sistema es <b>homogéneo</b> cuando todos los términos independientes son cero. Escribe solo los coeficientes, una ecuación por línea: el applet añade la columna de ceros.',
+        'Un sistema és <b>homogeni</b> quan tots els termes independents són zero. Escriu només els coeficients, una equació per línia: l’applet hi afegeix la columna de zeros.',
+        'A system is <b>homogeneous</b> when every constant term is zero. Type only the coefficients, one equation per line: the applet adds the column of zeros.'),
+      [
+        { id: 'A', label: COEF, rows: 4, value: '2 -3 1\n-2 0 -2\n0 -3 -1' },
+        psA([
+          [t('Ejemplo 1', 'Exemple 1', 'Example 1'), '2 -3 1\n-2 0 -2\n0 -3 -1'],
+          [t('Ejemplo 2', 'Exemple 2', 'Example 2'), '5 -1 2\n-2 1 -1\n-1 -1 -1'],
+          [t('Ejemplo 3', 'Exemple 3', 'Example 3'), '1 1 1\n2 2 2\n3 3 3']
+        ])
+      ],
+      function (v) {
+        var p = homogeneo(v.A);
+        if (p.err) return err(p.err);
+        var n = p.n, res = S.analiza(p.A, p.b);
+        var h = sis(p);
+        h += ok(t('Todo sistema homogéneo es <b>compatible</b>: la columna de ceros no puede aumentar el rango, así que ', 'Tot sistema homogeni és <b>compatible</b>: la columna de zeros no pot augmentar el rang, així que ', 'Every homogeneous system is <b>consistent</b>: a column of zeros cannot raise the rank, so ') +
+          k('\\operatorname{rg}(A) = \\operatorname{rg}(A^{*})') + '.');
+        h += '<p>' + k('\\operatorname{rg}(A) = ' + res.rA) + ', ' + nInc(n) + ' → ' + etiqueta(res.tipo) + '</p>';
+        if (res.rA === n) {
+          h += ok(t('El rango coincide con el número de incógnitas: la única solución es la <b>trivial</b>, ', 'El rang coincideix amb el nombre d’incògnites: l’única solució és la <b>trivial</b>, ', 'The rank equals the number of unknowns: the only solution is the <b>trivial</b> one, ') +
+            k(res.sol.map(function (x) { return nombre(x.col, n) + ' = 0'; }).join(',\\; ')) + '.');
+        } else {
+          h += ok(t('El rango es menor que el número de incógnitas: hay <b>infinitas</b> soluciones, con ', 'El rang és menor que el nombre d’incògnites: hi ha <b>infinites</b> solucions, amb ', 'The rank is smaller than the number of unknowns: there are <b>infinitely many</b> solutions, with ') + nPar(res.libertad) + ':');
+          h += kd(S.texSolucion(res));
+        }
+        if (p.m === n) {
+          var d = S.det(p.A);
+          h += info(t('Como es cuadrado, basta mirar el determinante: ', 'Com que és quadrat, n’hi ha prou amb el determinant: ', 'Since it is square, the determinant is enough: ') +
+            k('|A| = ' + F.tex(d) + (F.isZero(d) ? ' = 0' : ' \\neq 0')).replace('0 = 0', '0') + ' → ' +
+            (F.isZero(d) ? t('infinitas soluciones.', 'infinites solucions.', 'infinitely many solutions.') : t('solo la trivial.', 'només la trivial.', 'only the trivial one.')));
+        }
+        h += warn(t('La solución trivial siempre está. Cuando un ejercicio pide resolver un homogéneo, casi siempre interesan las soluciones <b>no triviales</b>.',
+          'La solució trivial sempre hi és. Quan un exercici demana resoldre un homogeni, gairebé sempre interessen les solucions <b>no trivials</b>.',
+          'The trivial solution is always there. When an exercise asks you to solve a homogeneous system, it is usually the <b>non-trivial</b> solutions that matter.'));
         return h;
       });
   });
 
   S.reg('homobase', function (node) {
-    build(node, 'Applet · Solucions d\'un homogeni',
-      'Les solucions d\'un sistema homogeni formen una família amb estructura: es generen ' +
-      'unes poques solucions bàsiques. Escriu els coeficients i l\'applet mostra els generadors. ' +
-      'Prova: <code>1 1</code> (un pla, dos generadors) · <code>1 1<br>1 -1 0</code> · ' +
-      '<code>2 1 -1<br>4 2 -2</code>.',
-      [{ id: 'A', label: 'Coeficients', rows: 4, value: '1 1 1\n1 -1 0' }],
+    build(node, t('Soluciones de un homogéneo', 'Solucions d’un homogeni', 'Solutions of a homogeneous system'),
+      t('Las soluciones de un sistema homogéneo se generan a partir de unas pocas soluciones básicas. Escribe solo los coeficientes y el applet muestra esos <b>generadores</b>.',
+        'Les solucions d’un sistema homogeni es generen a partir d’unes poques solucions bàsiques. Escriu només els coeficients i l’applet mostra aquests <b>generadors</b>.',
+        'The solutions of a homogeneous system are generated by a few basic solutions. Type only the coefficients and the applet shows these <b>generators</b>.'),
+      [
+        { id: 'A', label: COEF, rows: 4, value: '1 1 1\n1 -1 0' },
+        psA([
+          [t('Un plano', 'Un pla', 'A plane'), '1 1 1'],
+          [t('Una recta', 'Una recta', 'A line'), '1 1 1\n1 -1 0'],
+          [t('Ecuaciones repetidas', 'Equacions repetides', 'Repeated equations'), '2 1 -1\n4 2 -2']
+        ])
+      ],
       function (v) {
-        var lineas = String(v.A).trim().split(/[\n;]+/).map(function (r) { return r.trim(); }).filter(function (r) { return r.length; });
-        if (!lineas.length) return err('Escriu els coeficients.');
-        var p = need(lineas.map(function (l) { return l + ' 0'; }).join('\n'));
+        var p = homogeneo(v.A);
         if (p.err) return err(p.err);
         var n = p.n, res = S.analiza(p.A, p.b);
-        var h = '<div class="mx-flex">' + kd(S.texSistema(p.A, p.b)) + '</div>';
-        h += '<p>Rang <b>' + res.rA + '</b> amb <b>' + n + '</b> incògnites, després hi ha <b>' +
-          res.libertad + '</b> paràmetre' + (res.libertad === 1 ? '' : 's') + ' libre' +
-          (res.libertad === 1 ? '' : 's') + '.</p>';
-        if (res.libertad === 0) {
-          return h + ok('Només existeix la solució trivial, així que no hi ha generadors que mostrar.');
-        }
+        var h = sis(p);
+        h += '<p>' + k('\\operatorname{rg}(A) = ' + res.rA) + ', ' + nInc(n) + ' → ' + nPar(res.libertad) + '.</p>';
+        if (res.libertad === 0) return h + ok(t('Solo existe la solución trivial: no hay generadores.', 'Només hi ha la solució trivial: no hi ha generadors.', 'Only the trivial solution exists: there are no generators.'));
         h += kd(S.texSolucion(res));
-        h += '<p><b>Solucions generadores</b>, prenent cada paràmetre igual a 1 i els altres igual a 0:</p>';
-        var gens = [];
-        res.libres.forEach(function (lc, idx) {
-          var vec = [];
-          for (var j = 0; j < n; j++) vec.push(R(0));
-          vec[lc] = R(1);
-          res.sol.forEach(function (t) {
-            var c = t.coef[idx];
-            vec[t.col] = c ? c.val : R(0);
-          });
-          gens.push(vec);
+        h += '<p><b>' + t('Generadores', 'Generadors', 'Generators') + '</b>' + t(' (cada parámetro igual a 1 y los demás a 0):', ' (cada paràmetre igual a 1 i els altres a 0):', ' (each parameter set to 1 and the others to 0):') + '</p>';
+        var gens = res.libres.map(function (lc, idx) {
+          var g = [];
+          for (var j = 0; j < n; j++) g.push(CERO);
+          g[lc] = UNO;
+          res.sol.forEach(function (x) { g[x.col] = x.coef[idx].val; });
+          return g;
         });
-        h += '<div class="mx-grid">' + gens.map(function (g, i) {
-          return view(g.map(function (x) { return [x]; }), { name: 'v_' + (i + 1) });
-        }).join('') + '</div>';
-        h += ok('Qualsevol solució del sistema s\'obté combinant aquests ' + gens.length +
-          ' vectors, i qualsevol combinació d\'ells és solució. Comproveu-ho: suma dos d\'ells, ' +
-          'o multiplica un per 5, i substitueix en el sistema.');
-        h += info('Aquesta propietat és exclusiva dels homogenis i no la tenen els altres sistemes. ' +
-          'Si sumes dues solucions d\'un sistema <b>no</b> homogeni, el que obtens ja no és solució, ' +
-          'perquè els termes independents es duplicarien.');
+        h += '<div class="mx-grid">' + gens.map(function (g, i) { return view(vec(g), { name: 'v_{' + (i + 1) + '}' }); }).join('') + '</div>';
+        var comb = gens.map(function (_, i) { return S.LETRAS[i] + ' v_{' + (i + 1) + '}'; }).join(' + ');
+        h += ok(t('Toda solución es de la forma ', 'Tota solució és de la forma ', 'Every solution has the form ') + k(comb) +
+          t(', y cualquier combinación de ese tipo es solución.', ', i qualsevol combinació d’aquest tipus és solució.', ', and every such combination is a solution.'));
+        h += info(t('Esta propiedad es propia de los homogéneos. La suma de dos soluciones de un sistema <b>no</b> homogéneo no es solución: los términos independientes se duplicarían.',
+          'Aquesta propietat és pròpia dels homogenis. La suma de dues solucions d’un sistema <b>no</b> homogeni no és solució: els termes independents es duplicarien.',
+          'This property is specific to homogeneous systems. The sum of two solutions of a <b>non-homogeneous</b> system is not a solution: the constant terms would double.'));
         return h;
       });
   });
 
   /* ==================================================================
-     PARTE 8 · SISTEMAS CON PARÁMETROS
+     3.8 · Sistemas con parámetros
      ================================================================== */
+  var EJ_PAR = [
+    [t('Ejemplo de la página', 'Exemple de la pàgina', 'Page example'), '1 0 1 k-1\n0 k 1 k\n1 k k 3'],
+    [t('Simétrico', 'Simètric', 'Symmetric'), 'k 1 1 k\n1 k 1 k\n1 1 k k'],
+    [t('Crítico en 1/3', 'Crític en 1/3', 'Critical at 1/3'), '3 1 1\n1 k 0']
+  ];
 
-  function evalK(s, kv) {
-    s = String(s).trim().replace(/\s+/g, '');
-    if (!/^[-+0-9km.\/]+$/.test(s)) return null;
-    s = s.replace(/m/g, 'k');
-    var a = s.match(/^([+-]?)(\d*(?:\.\d+)?)k([+-]\d+(?:\.\d+)?)?$/);
-    if (a) {
-      var co = a[2] === '' ? 1 : parseFloat(a[2]);
-      if (a[1] === '-') co = -co;
-      return co * kv + (a[3] ? parseFloat(a[3]) : 0);
-    }
-    var b = s.match(/^([+-]?\d+(?:\.\d+)?)([+-])k$/);
-    if (b) return parseFloat(b[1]) + (b[2] === '-' ? -kv : kv);
-    var num = parseFloat(s);
-    return isNaN(num) ? null : num;
+  function detTex(d) {
+    if (!d.detA) return '';
+    if (!d.detA.length) return k('|A| = 0') + t(' para cualquier valor de ', ' per a qualsevol valor de ', ' for every value of ') + k(d.letra) + '.';
+    var fc = S.factTex(d.detA, d.letra);
+    var pt = S.polTex(d.detA, d.letra);
+    return k('|A| = ' + pt + (fc && fc !== pt ? ' = ' + fc : ''));
   }
-
-  function gridK(txt, kv) {
-    var rows = String(txt).trim().split(/[\n;]+/).map(function (r) { return r.trim(); }).filter(function (r) { return r.length; });
-    var G = [], c = null;
-    for (var i = 0; i < rows.length; i++) {
-      var cells = rows[i].split(/[\s,]+/).filter(function (s) { return s.length; });
-      var row = [];
-      for (var j = 0; j < cells.length; j++) {
-        var x = evalK(cells[j], kv);
-        if (x === null) return { err: 'No entenc «' + cells[j] + '». Usa nombres o expressions amb k o m.' };
-        row.push(x);
-      }
-      if (c === null) c = row.length; else if (row.length !== c) return { err: 'Totes les equacions han de tenir el mateix nombre de nombres.' };
-      G.push(row);
-    }
-    if (!G.length) return { err: 'Escriu un sistema.' };
-    return { M: G, m: G.length, n: c - 1 };
+  function listaCriticos(d) {
+    return d.criticos.map(function (c) { return k(d.letra + (c.tex.indexOf('\\approx') < 0 ? ' = ' : ' ') + c.tex); }).join(', ');
   }
-
-  function rankNum(A0) {
-    var A = A0.map(function (r) { return r.slice(); });
-    var m = A.length, n = A[0].length, r = 0;
-    for (var c = 0; c < n && r < m; c++) {
-      var p = -1, best = 1e-9;
-      for (var i = r; i < m; i++) if (Math.abs(A[i][c]) > best) { best = Math.abs(A[i][c]); p = i; }
-      if (p < 0) continue;
-      var t = A[r]; A[r] = A[p]; A[p] = t;
-      for (var i2 = r + 1; i2 < m; i2++) {
-        var f = A[i2][c] / A[r][c];
-        for (var kk = c; kk < n; kk++) A[i2][kk] -= f * A[r][kk];
-      }
-      r++;
-    }
-    return r;
-  }
-
-  function tipoNum(G, n) {
-    var A = G.map(function (r) { return r.slice(0, n); });
-    var rA = rankNum(A), rAmp = rankNum(G);
-    if (rA !== rAmp) return 'SI';
-    return (rA === n) ? 'SCD' : 'SCI';
+  function fraseCriticos(d) {
+    var uno = d.criticos.length === 1;
+    return (uno ? t('El valor crítico es ', 'El valor crític és ', 'The critical value is ')
+      : t('Los valores críticos son ', 'Els valors crítics són ', 'The critical values are ')) + listaCriticos(d) + '.';
   }
 
   S.reg('paramrouche', function (node) {
-    build(node, 'Applet · Discussió amb paràmetre',
-      'L\'exercici estrella de la prova d\'accés. Usa <code>k</code> o <code>m</code> en els coeficients ' +
-      'o en els termes independents: <code>k</code>, <code>-k</code>, <code>2k</code>, <code>k+1</code>, ' +
-      '<code>k-1</code>, <code>3k-2</code>. Mou el control lliscant i observa els rangs. ' +
-      'Exemple del llibre: <code>1 1 -1 k<br>1 2 -1 3k<br>2 k -1 6</code>, crític en ' +
-      k('k=0') + ' i ' + k('k=2') + '.',
+    build(node, t('Discusión con un parámetro', 'Discussió amb un paràmetre', 'Discussion with a parameter'),
+      t('El ejercicio estrella de la prueba de acceso. Escribe el sistema con <code>k</code> o <code>m</code> y mueve el deslizador para ver las matrices y los rangos de cada valor. Los <b>valores críticos</b> se calculan de forma exacta.',
+        'L’exercici estrella de la prova d’accés. Escriu el sistema amb <code>k</code> o <code>m</code> i mou el control lliscant per veure les matrius i els rangs de cada valor. Els <b>valors crítics</b> es calculen de manera exacta.',
+        'The star question of the university entrance exam. Type the system with <code>k</code> or <code>m</code> and move the slider to see the matrices and ranks for each value. The <b>critical values</b> are computed exactly.'),
       [
-        { id: 'S', label: 'Sistema amb paràmetre', rows: 5, value: '1 1 -1 k\n1 2 -1 3k\n2 k -1 6' },
-        { id: 'k', label: 'Valor de k', type: 'range', min: -6, max: 6, step: 0.5, value: 1 }
+        { id: 'S', label: t('Sistema con parámetro', 'Sistema amb paràmetre', 'System with a parameter'), rows: 5, value: '1 0 1 k-1\n0 k 1 k\n1 k k 3' },
+        { id: 'k', label: t('Valor del parámetro', 'Valor del paràmetre', 'Parameter value'), type: 'range', min: -6, max: 6, step: 0.5, value: 1 },
+        ps(EJ_PAR)
       ],
-      function (v) {
-        var kv = parseFloat(v.k);
-        var g = gridK(v.S, kv);
-        if (g.err) return err(g.err);
-        var n = g.n, fmt = function (x) { return String(Math.round(x * 10000) / 10000); };
-        var Q = g.M.map(function (r) { return r.map(function (x) { return S.parseEntry(fmt(x)) || R(0); }); });
-        var A = Q.map(function (r) { return r.slice(0, n); });
-        var b = Q.map(function (r) { return r[n]; });
-        var res = S.analiza(A, b);
-        var h = '<div class="mx-flex"><span>Per a ' + k('k = ' + fmt(kv)) + '</span></div>';
-        h += '<div class="mx-flex">' + kd(S.texSistema(A, b)) + '</div>';
-        h += '<div class="mx-grid">' + view(A, { name: 'A' }) + viewAmp(Q, n, { name: 'A^{*}' }) + '</div>';
-        h += '<table class="ap-tbl"><tbody><tr><td>' + k('\\operatorname{rg}(A)') + '</td><td><b>' + res.rA +
-          '</b></td></tr><tr><td>' + k('\\operatorname{rg}(A^{*})') + '</td><td><b>' + res.rAmp +
-          '</b></td></tr><tr><td>Incògnites</td><td><b>' + n + '</b></td></tr></tbody></table>';
-        h += '<p>' + S.etiqueta(res.tipo) + '</p>';
+      function (v, extra) {
+        var gk = S.gridK(v.S);
+        if (gk.err) return err(gk.err);
+        var kv = extra.kx || S.parseEntry(v.k);
+        var ev = S.evalG(gk, kv), res = S.analiza(ev.A, ev.b);
+        var h = '<p><b>' + t('Para ', 'Per a ', 'For ') + k(gk.letra + ' = ' + F.tex(kv)) + '</b></p>';
+        h += '<div class="mx-flex">' + kd(S.texSistema(ev.A, ev.b)) + '</div>';
+        h += '<div class="mx-grid">' + view(ev.A, { name: 'A' }) + viewAmp(ev.amp, gk.n, { name: 'A^{*}' }) + '</div>';
+        h += tablaRangos(res) + '<p>' + etiqueta(res.tipo) + '</p>';
         if (res.tipo !== 'SI') h += kd(S.texSolucion(res));
-        /* Barrido para detectar cambios de tipo */
-        var previo = null, cambios = [];
-        for (var x = -6; x <= 6.0001; x += 0.5) {
-          var gx = gridK(v.S, x);
-          if (gx.err) break;
-          var t = tipoNum(gx.M, n);
-          if (previo !== null && t !== previo) cambios.push({ k: x, de: previo, a: t });
-          previo = t;
-        }
-        if (cambios.length) {
-          h += '<p><b>Canvis de classificació detectats:</b></p>';
-          h += '<table class="ap-tbl"><thead><tr><th>Prop de</th><th>De</th><th>A</th></tr></thead><tbody>';
-          cambios.forEach(function (c) {
-            h += '<tr><td>' + k('k \\approx ' + fmt(c.k)) + '</td><td>' + c.de + '</td><td>' + c.a + '</td></tr>';
-          });
-          h += '</tbody></table>';
-          h += ok('Aquests són els valors crítics que cal estudiar a part. Locàlitzals amb exactitud ' +
-            'resolviendo ' + k('|A| = 0') + ' si el sistema és quadrat, o anul·lant els menors si no ho és.');
-        } else {
-          h += info('En l\'interval explorat no canvia la classificació. Prova l\'exemple de les ' +
-            'instruccions, que té dos valors crítics.');
-        }
-        h += info('<b>Estratègia d\'examen.</b> Primer calcula ' + k('|A|') + ' en funció del paràmetre ' +
-          'i resol ' + k('|A| = 0') + ': aquests són els sospitosos. Per a la resta de valors, rang màxim i ' +
-          'sistema compatible determinat. I després, <b>cada valor crític per separat</b>, ' +
-          'substituint el número i comparant els dos rangs.');
+        if (!gk.hayPar) return h + info(t('Escribe <code>k</code> en algún coeficiente para estudiar el parámetro.', 'Escriu <code>k</code> en algun coeficient per estudiar el paràmetre.', 'Type <code>k</code> in some coefficient to study the parameter.'));
+        var d = S.discute(gk);
+        h += '<div class="ap-card"><div class="ap-card-tit">' + t('Valores críticos', 'Valors crítics', 'Critical values') + '</div>';
+        if (d.detA) h += '<p>' + detTex(d) + '</p>';
+        h += '<p>' + (d.criticos.length
+          ? t('Hay que estudiar aparte ', 'Cal estudiar a part ', 'Study separately ') + listaCriticos(d) + '.'
+          : t('No hay ninguno: la clasificación es la misma para todos los valores (', 'No n’hi ha cap: la classificació és la mateixa per a tots els valors (', 'There are none: the classification is the same for every value (') + d.tipo + ').') + '</p>';
+        h += S.botonesK(d, gk.letra) + '</div>';
+        h += info(t('<b>Estrategia de examen.</b> Calcula ', '<b>Estratègia d’examen.</b> Calcula ', '<b>Exam strategy.</b> Compute ') + k('|A|') +
+          t(' en función del parámetro y resuelve ', ' en funció del paràmetre i resol ', ' in terms of the parameter and solve ') + k('|A| = 0') +
+          t('. Para los demás valores el sistema es compatible determinado; cada valor crítico se estudia <b>por separado</b>, sustituyéndolo.',
+            '. Per a la resta de valors el sistema és compatible determinat; cada valor crític s’estudia <b>per separat</b>, substituint-lo.',
+            '. For all other values the system is consistent and determinate; study each critical value <b>separately</b> by substituting it.'));
         return h;
       });
   });
 
   S.reg('paramtabla', function (node) {
-    build(node, 'Applet · Taula de casos',
-      'Aquí es veu la discussió completa d\'un cop: l\'applet recorre valors del paràmetre i ' +
-      'agrupa els resultats, que és exactament la forma en què cal <b>redactar</b> la resposta. ' +
-      'Usa <code>k</code> o <code>m</code>. Exemples: <code>1 1 -1 k<br>1 2 -1 3k<br>2 k -1 6</code> · ' +
-      '<code>k 1 1 k<br>1 k 1 k<br>1 1 k k</code>.',
-      [{ id: 'S', label: 'Sistema amb paràmetre', rows: 5, value: '1 1 -1 k\n1 2 -1 3k\n2 k -1 6' }],
+    build(node, t('Tabla de casos', 'Taula de casos', 'Table of cases'),
+      t('La discusión completa de un vistazo, y cómo <b>redactarla</b>. Escribe el sistema con <code>k</code> o <code>m</code>.',
+        'La discussió completa d’un cop d’ull, i com <b>redactar-la</b>. Escriu el sistema amb <code>k</code> o <code>m</code>.',
+        'The complete discussion at a glance, and how to <b>write it up</b>. Type the system with <code>k</code> or <code>m</code>.'),
+      [
+        { id: 'S', label: t('Sistema con parámetro', 'Sistema amb paràmetre', 'System with a parameter'), rows: 5, value: '1 0 1 k-1\n0 k 1 k\n1 k k 3' },
+        ps(EJ_PAR)
+      ],
       function (v) {
-        var g0 = gridK(v.S, 0);
-        if (g0.err) return err(g0.err);
-        var n = g0.n;
-        var fmt = function (x) { return String(Math.round(x * 10000) / 10000); };
-        var tramos = [], actual = null;
-        for (var x = -6; x <= 6.0001; x += 0.25) {
-          var gx = gridK(v.S, x);
-          if (gx.err) break;
-          var t = tipoNum(gx.M, n);
-          if (!actual || actual.tipo !== t) {
-            actual = { tipo: t, desde: x, hasta: x, valores: [x] };
-            tramos.push(actual);
-          } else { actual.hasta = x; actual.valores.push(x); }
-        }
-        var h = '<p>Recorregut del paràmetre entre −6 i 6, de quart en quart:</p>';
-        h += '<table class="ap-tbl"><thead><tr><th>Valors del paràmetre</th><th>Classificació</th></tr></thead><tbody>';
-        tramos.forEach(function (tr) {
-          var etq = (tr.valores.length === 1)
-            ? k('k = ' + fmt(tr.desde))
-            : k(fmt(tr.desde) + ' \\leq k \\leq ' + fmt(tr.hasta));
-          h += '<tr' + (tr.valores.length === 1 ? ' class="mx-pivot"' : '') + '><td>' + etq +
-            '</td><td>' + tr.tipo + '</td></tr>';
-        });
-        h += '</tbody></table>';
-        var puntuales = tramos.filter(function (t) { return t.valores.length <= 2; });
-        if (puntuales.length) {
-          h += ok('Les files marcades són els <b>valors crítics</b>: trams d\'un sol punt on la ' +
-            'classificació és diferent de la del seu entorn. Són ' +
-            puntuales.map(function (t) { return k('k = ' + fmt(t.desde)); }).join(', ') + '.');
-          h += '<p><b>Així es redacta la resposta:</b></p><ul>';
-          tramos.forEach(function (tr) {
-            if (tr.valores.length <= 2) {
-              h += '<li>Si ' + k('k = ' + fmt(tr.desde)) + ', el sistema és <b>' + tr.tipo + '</b>.</li>';
-            }
-          });
-          var general = tramos.filter(function (t) { return t.valores.length > 2; });
-          if (general.length) {
-            h += '<li>Per a qualsevol altre valor de ' + k('k') + ', el sistema és <b>' + general[0].tipo + '</b>.</li>';
-          }
-          h += '</ul>';
+        var gk = S.gridK(v.S);
+        if (gk.err) return err(gk.err);
+        if (!gk.hayPar) return info(t('Escribe <code>k</code> o <code>m</code> en algún coeficiente o término independiente.', 'Escriu <code>k</code> o <code>m</code> en algun coeficient o terme independent.', 'Type <code>k</code> or <code>m</code> in some coefficient or constant term.'));
+        var d = S.discute(gk);
+        var h = '', L = [];
+        var sinCrit = t('No hay valores críticos.', 'No hi ha valors crítics.', 'There are no critical values.');
+        var titCrit = '<b>' + t('Valores críticos. ', 'Valors crítics. ', 'Critical values. ') + '</b>';
+        if (d.detA) {
+          L.push('<b>' + t('Determinante. ', 'Determinant. ', 'Determinant. ') + '</b>' + detTex(d));
+          L.push(titCrit + (d.criticos.length ? fraseCriticos(d) : sinCrit));
         } else {
-          h += info('No es detecten valors crítics en l\'interval explorat: la classificació és la ' +
-            'mateixa per a tots els valors provats.');
+          L.push(titCrit + k('A') + t(' no es cuadrada: se buscan los valores que anulan a la vez todos los menores de orden máximo. ', ' no és quadrada: es busquen els valors que anul·len alhora tots els menors d’ordre màxim. ', ' is not square: look for the values where all the highest-order minors vanish at once. ') +
+            (d.criticos.length ? fraseCriticos(d) : sinCrit));
         }
-        h += warn('L\'escombrat va de quart en quart, així que <b>no trobaria</b> un valor crític ' +
-          'como ' + k('k = 1/3') + ' ni ' + k('k = \\sqrt{2}') + '. Aquesta taula serveix per a <b>vegeu la forma</b> de la ' +
-          'discussió i per a comprovar el teu resultat, mai per a substituir el càlcul algebraic.');
+        L.push('<b>' + t('Rangos en cada caso.', 'Rangs en cada cas.', 'Ranks in each case.') + '</b>' + S.tablaDisc(d, null));
+        L.push('<b>' + t('Así se redacta.', 'Així es redacta.', 'How to write it up.') + '</b>' + S.redaccion(d));
+        h += pasos(L);
+        h += warn(t('Hazlo a mano antes y usa la tabla para comprobarlo: en el examen cuenta el razonamiento, no solo el resultado.',
+          'Fes-ho a mà abans i fes servir la taula per comprovar-ho: a l’examen compta el raonament, no només el resultat.',
+          'Work it out by hand first and use the table to check: in the exam the reasoning counts, not just the result.'));
         return h;
       });
   });
 
   /* ==================================================================
-     PARTE 9 · PROBLEMAS
+     3.9 · Resolución de problemas
      ================================================================== */
-
   S.reg('datos', function (node) {
-    build(node, 'Applet · El consum de dades del mòbil',
-      'El problema amb el qual obre la unitat el llibre de text. En 20 dies has gastat 1292 MB usant ' +
-      '5 hores YouTube, 20 hores Twitter i 6 hores Instagram. A més, YouTube consumeix 18 MB per hora més ' +
-      'que Instagram, i Twitter consumeix el 15% del que consumeix YouTube. ' +
-      'Canvia les dades i observa com varia la solució.',
+    build(node, t('El consumo de datos del móvil', 'El consum de dades del mòbil', 'Mobile data usage'),
+      t('El problema con el que se abre la unidad: en 20 días has gastado 1292 MB con 5 horas de YouTube, 20 de Twitter y 6 de Instagram. Además, YouTube consume 18 MB por hora más que Instagram y Twitter consume el 15 % de lo que consume YouTube. Cambia los datos y observa la solución.',
+        'El problema amb què s’obre la unitat: en 20 dies has gastat 1292 MB amb 5 hores de YouTube, 20 de Twitter i 6 d’Instagram. A més, YouTube consumeix 18 MB per hora més que Instagram i Twitter consumeix el 15 % del que consumeix YouTube. Canvia les dades i observa la solució.',
+        'The problem that opens the unit: in 20 days you have used 1292 MB with 5 hours of YouTube, 20 of Twitter and 6 of Instagram. YouTube also uses 18 MB per hour more than Instagram, and Twitter uses 15% of what YouTube uses. Change the data and watch the solution.'),
       [
-        { id: 'mb', label: 'MB gastats', type: 'text', value: '1292' },
-        { id: 'hy', label: 'Hores de YouTube', type: 'range', min: 1, max: 20, value: 5 },
-        { id: 'ht', label: 'Hores de Twitter', type: 'range', min: 1, max: 40, value: 20 },
-        { id: 'hi', label: 'Hores d\'Instagram', type: 'range', min: 1, max: 20, value: 6 }
+        { id: 'mb', label: t('MB gastados', 'MB gastats', 'MB used'), type: 'text', value: '1292' },
+        { id: 'hy', label: t('Horas de YouTube', 'Hores de YouTube', 'Hours of YouTube'), type: 'range', min: 1, max: 20, value: 5 },
+        { id: 'ht', label: t('Horas de Twitter', 'Hores de Twitter', 'Hours of Twitter'), type: 'range', min: 1, max: 40, value: 20 },
+        { id: 'hi', label: t('Horas de Instagram', 'Hores d’Instagram', 'Hours of Instagram'), type: 'range', min: 1, max: 20, value: 6 },
+        { type: 'presets', list: [{ l: t('Datos del libro', 'Dades del llibre', 'Textbook data'), v: { mb: '1292', hy: '5', ht: '20', hi: '6' } }] }
       ],
       function (v) {
         var mb = S.parseEntry(v.mb);
-        if (!mb) return err('Escriu un nombre de MB vàlid.');
+        if (!mb || F.sign(mb) <= 0) return err(t('Escribe una cantidad de MB positiva.', 'Escriu una quantitat de MB positiva.', 'Type a positive amount of MB.'));
         var hy = R(parseInt(v.hy, 10)), ht = R(parseInt(v.ht, 10)), hi = R(parseInt(v.hi, 10));
-        /* Incógnitas: Y, T, I (MB por hora) */
-        var A = [
-          [hy, ht, hi],
-          [R(1), R(0), R(-1)],
-          [R(-3, 20), R(1), R(0)]
-        ];
-        var b = [mb, R(18), R(0)];
-        var h = '<p><b>Plantejament.</b> Cridem ' + k('Y') + ', ' + k('T') + ' e ' + k('I') +
-          ' als MB que consumeix cada aplicació per hora. Les tres condicions de l\'enunciat donen:</p>';
-        h += kd('\\left\\{\\begin{aligned}' +
-          F.tex(hy) + 'Y + ' + F.tex(ht) + 'T + ' + F.tex(hi) + 'I &= ' + F.tex(mb) + ' \\\\ ' +
-          'Y - I &= 18 \\\\ ' +
-          'T &= 0{,}15\\,Y' +
-          '\\end{aligned}\\right.');
+        var A = [[hy, ht, hi], [UNO, CERO, R(-1)], [R(-3, 20), UNO, CERO]], b = [mb, R(18), CERO];
+        var h = '<p>' + t('Llamamos ', 'Anomenem ', 'Let ') + k('Y') + ', ' + k('T') + t(' e ', ' i ', ' and ') + k('I') +
+          t(' a los MB por hora de cada aplicación:', ' els MB per hora de cada aplicació:', ' be the MB per hour of each app:') + '</p>';
+        h += kd('\\left\\{\\begin{aligned}' + F.tex(hy) + 'Y + ' + F.tex(ht) + 'T + ' + F.tex(hi) + 'I &= ' + F.tex(mb) + ' \\\\ Y - I &= 18 \\\\ T &= ' + (COMA ? '0{,}15' : '0.15') + '\\,Y\\end{aligned}\\right.');
         var res = S.analiza(A, b);
-        h += '<p>' + S.etiqueta(res.tipo) + '</p>';
-        if (res.tipo !== 'SCD') {
-          return h + warn('Amb aquestes dades el sistema no té solució única. Torna als valors ' +
-            'originals del llibre: 1292 MB amb 5, 20 i 6 hores.');
-        }
+        h += '<p>' + etiqueta(res.tipo) + '</p>';
+        if (res.tipo !== 'SCD') return h + warn(t('Con estos datos no hay una solución única.', 'Amb aquestes dades no hi ha una solució única.', 'With these data there is no unique solution.'));
         var vals = [];
-        res.sol.forEach(function (t) { vals[t.col] = t.cte; });
-        h += ok('Solució: YouTube consumeix ' + k(F.tex(vals[0]) + '\\text{ MB/h}') +
-          ', Twitter ' + k(F.tex(vals[1]) + '\\text{ MB/h}') +
-          ' e Instagram ' + k(F.tex(vals[2]) + '\\text{ MB/h}') + '.');
-        h += info('Amb les dades del llibre surten exactament 100, 15 i 82 MB per hora. I ara la pregunta ' +
-          'que de debò importa: si la teva tarifa et dóna 2024 MB al mes i segueixes aquest ritme de consum, ' +
-          't\'arriben les dades?');
-        h += '<hr class="mx-sep">' + warn('L\'interessant del problema és que amb <b>una sola</b> equació, ' +
-          'la dels 1292 MB, hi ha infinites solucions: tres incògnites i rang 1. Fan falta ' +
-          '<b>dues equacions més independents</b> perquè la solució sigui única. ' +
-          'És Rouché-Frobenius aplicat a la factura del mòbil.');
+        res.sol.forEach(function (x) { vals[x.col] = x.cte; });
+        var negativa = vals.some(function (x) { return F.sign(x) < 0; });
+        var num = function (x) {
+          if (x.d === 1) return String(x.n);
+          var s = String(Math.round(F.num(x) * 100) / 100);
+          return (COMA ? s.replace('.', ',') : s);
+        };
+        h += (negativa ? warn : ok)('YouTube: <b>' + num(vals[0]) + ' MB/h</b>, Twitter: <b>' + num(vals[1]) + ' MB/h</b>, Instagram: <b>' + num(vals[2]) + ' MB/h</b>.' +
+          (negativa ? ' ' + t('El sistema tiene solución, pero un consumo negativo no tiene sentido: estos datos no son posibles.', 'El sistema té solució, però un consum negatiu no té sentit: aquestes dades no són possibles.', 'The system has a solution, but a negative usage makes no sense: these data are impossible.') : ''));
+        h += info(t('Con los datos del libro salen 100, 15 y 82 MB por hora. Y la pregunta importante: con una tarifa de 2024 MB al mes y este ritmo, ¿te llegan los datos?',
+          'Amb les dades del llibre surten 100, 15 i 82 MB per hora. I la pregunta important: amb una tarifa de 2024 MB al mes i aquest ritme, t’arriben les dades?',
+          'With the textbook data you get 100, 15 and 82 MB per hour. The real question: with a 2024 MB monthly plan and this pace, is your data enough?'));
+        h += warn(t('Con <b>una sola</b> ecuación, la de los MB, habría infinitas soluciones. Hacen falta dos ecuaciones independientes más para que la solución sea única.',
+          'Amb <b>una sola</b> equació, la dels MB, hi hauria infinites solucions. Calen dues equacions independents més perquè la solució sigui única.',
+          'With just <b>one</b> equation, the MB one, there would be infinitely many solutions. Two more independent equations are needed for a unique one.'));
         return h;
       });
   });
+
+  function problemas() {
+    var e = function (n) { return R(n); };
+    return {
+      cajero: {
+        titulo: t('Billetes del cajero', 'Bitllets del caixer', 'Cash machine notes'),
+        enun: t('Un cajero solo admite billetes de 50, 20 y 10 €. Un viernes se depositan 225 billetes por 7000 € en total. La suma de billetes de 50 y de 10 es el doble que la de billetes de 20. ¿Cuántos billetes hay de cada valor?',
+          'Un caixer només admet bitllets de 50, 20 i 10 €. Un divendres s’hi dipositen 225 bitllets per 7000 € en total. La suma de bitllets de 50 i de 10 és el doble que la de bitllets de 20. Quants bitllets hi ha de cada valor?',
+          'A cash machine only takes €50, €20 and €10 notes. One Friday 225 notes worth €7000 in total are deposited. The number of €50 and €10 notes together is twice the number of €20 notes. How many notes of each kind are there?'),
+        inc: t('x = billetes de 50, y = billetes de 20, z = billetes de 10', 'x = bitllets de 50, y = bitllets de 20, z = bitllets de 10', 'x = €50 notes, y = €20 notes, z = €10 notes'),
+        pista: t('Total de billetes, total de euros y la relación entre cantidades.', 'Total de bitllets, total d’euros i la relació entre quantitats.', 'Number of notes, total euros and the relation between the amounts.'),
+        sis: [[1, 1, 1, 225], [50, 20, 10, 7000], [1, -2, 1, 0]], sol: [[e(100), e(75), e(50)]],
+        res: t('100 billetes de 50, 75 de 20 y 50 de 10.', '100 bitllets de 50, 75 de 20 i 50 de 10.', '100 notes of €50, 75 of €20 and 50 of €10.')
+      },
+      examen: {
+        titulo: t('Examen de 60 preguntas', 'Examen de 60 preguntes', '60-question test'),
+        enun: t('Un test tiene 60 preguntas. Cada acierto suma 5 puntos, cada fallo resta 2 y cada pregunta sin contestar resta 1. Se han obtenido 150 puntos y, además, el número de fallos más el quíntuple de las preguntas sin contestar es igual al número de aciertos. ¿Cuántos hay de cada?',
+          'Un test té 60 preguntes. Cada encert suma 5 punts, cada error en resta 2 i cada pregunta sense contestar en resta 1. S’han obtingut 150 punts i, a més, el nombre d’errors més el quíntuple de les preguntes sense contestar és igual al nombre d’encerts. Quants n’hi ha de cada?',
+          'A test has 60 questions. Each correct answer scores 5 points, each wrong one subtracts 2 and each blank one subtracts 1. The score is 150 points and the number of wrong answers plus five times the number of blank ones equals the number of correct answers. How many of each are there?'),
+        inc: t('x = aciertos, y = fallos, z = sin contestar', 'x = encerts, y = errors, z = sense contestar', 'x = correct, y = wrong, z = blank'),
+        pista: t('Total de preguntas, total de puntos y la relación del enunciado.', 'Total de preguntes, total de punts i la relació de l’enunciat.', 'Number of questions, total score and the relation in the statement.'),
+        sis: [[1, 1, 1, 60], [5, -2, -1, 150], [-1, 1, 5, 0]], sol: [[e(38), e(18), e(4)]],
+        res: t('38 aciertos, 18 fallos y 4 sin contestar.', '38 encerts, 18 errors i 4 sense contestar.', '38 correct, 18 wrong and 4 blank.')
+      },
+      gatos: {
+        titulo: t('Comida para gatos', 'Menjar per a gats', 'Cat food'),
+        enun: t('Tres piensos, por kilo: Migato lleva 600 g de carne, 300 de pescado y 100 de verdura; Catomeal, 300, 400 y 300; Comecat, 200, 600 y 200. Queremos 470 g de carne, 370 de pescado y 160 de verdura por kilo de mezcla. ¿Qué porcentaje de cada uno?',
+          'Tres pinsos, per quilo: Migato porta 600 g de carn, 300 de peix i 100 de verdura; Catomeal, 300, 400 i 300; Comecat, 200, 600 i 200. Volem 470 g de carn, 370 de peix i 160 de verdura per quilo de mescla. Quin percentatge de cadascun?',
+          'Three cat foods, per kilo: Migato has 600 g of meat, 300 of fish and 100 of vegetables; Catomeal has 300, 400 and 300; Comecat has 200, 600 and 200. We want 470 g of meat, 370 of fish and 160 of vegetables per kilo of mix. What percentage of each?'),
+        inc: t('x, y, z = proporción (o porcentaje) de Migato, Catomeal y Comecat', 'x, y, z = proporció (o percentatge) de Migato, Catomeal i Comecat', 'x, y, z = proportion (or percentage) of Migato, Catomeal and Comecat'),
+        pista: t('Una ecuación por cada ingrediente: carne, pescado y verdura.', 'Una equació per cada ingredient: carn, peix i verdura.', 'One equation for each ingredient: meat, fish and vegetables.'),
+        sis: [[600, 300, 200, 470], [300, 400, 600, 370], [100, 300, 200, 160]], sol: [[R(31, 50), R(11, 50), R(4, 25)], [e(62), e(22), e(16)]],
+        res: t('62 % de Migato, 22 % de Catomeal y 16 % de Comecat.', '62 % de Migato, 22 % de Catomeal i 16 % de Comecat.', '62% Migato, 22% Catomeal and 16% Comecat.')
+      },
+      edades: {
+        titulo: t('Edades de la familia', 'Edats de la família', 'Family ages'),
+        enun: t('Padre, madre e hija suman 70 años. Hace cuatro años la edad del padre era siete veces la de la hija. Dentro de quince años la edad de la hija será la cuarta parte de la suma de las edades del padre y de la madre. ¿Qué edad tiene cada uno?',
+          'Pare, mare i filla sumen 70 anys. Fa quatre anys l’edat del pare era set vegades la de la filla. D’aquí a quinze anys l’edat de la filla serà la quarta part de la suma de les edats del pare i de la mare. Quina edat té cadascú?',
+          'Father, mother and daughter add up to 70 years. Four years ago the father was seven times as old as the daughter. In fifteen years the daughter will be a quarter of the sum of her parents’ ages. How old is each one?'),
+        inc: t('x = padre, y = madre, z = hija (edades actuales)', 'x = pare, y = mare, z = filla (edats actuals)', 'x = father, y = mother, z = daughter (current ages)'),
+        pista: t('Cuidado con el paso del tiempo: hace cuatro años todos tenían cuatro menos.', 'Compte amb el pas del temps: fa quatre anys tots en tenien quatre menys.', 'Watch the time shifts: four years ago everyone was four years younger.'),
+        sis: [[1, 1, 1, 70], [1, 0, -7, -24], [1, 1, -4, 30]], sol: [[e(32), e(30), e(8)]],
+        res: t('El padre 32, la madre 30 y la hija 8.', 'El pare 32, la mare 30 i la filla 8.', 'Father 32, mother 30 and daughter 8.')
+      },
+      cafe: {
+        titulo: t('Tres tipos de café', 'Tres tipus de cafè', 'Three kinds of coffee'),
+        enun: t('El café A cuesta 6 €/kg, el B 8 €/kg y el C 10 €/kg. Se quiere una mezcla de 80 kg que salga a 7 €/kg y en la que los kilos de A sean el doble de los de B más los de C. ¿Cuántos kilos de cada café se necesitan?',
+          'El cafè A costa 6 €/kg, el B 8 €/kg i el C 10 €/kg. Es vol una mescla de 80 kg que surti a 7 €/kg i en què els quilos d’A siguin el doble dels de B més els de C. Quants quilos de cada cafè calen?',
+          'Coffee A costs €6/kg, B €8/kg and C €10/kg. We want 80 kg of a blend worth €7/kg in which the kilos of A are twice the kilos of B plus the kilos of C. How many kilos of each are needed?'),
+        inc: t('x = kg de A, y = kg de B, z = kg de C', 'x = kg d’A, y = kg de B, z = kg de C', 'x = kg of A, y = kg of B, z = kg of C'),
+        pista: t('Kilos totales, precio total de la mezcla y la relación «el doble de B, más C».', 'Quilos totals, preu total de la mescla i la relació «el doble de B, més C».', 'Total kilos, total price of the blend and the relation “twice B, plus C”.'),
+        sis: [[1, 1, 1, 80], [6, 8, 10, 560], [1, -2, -1, 0]], sol: [[e(50), e(20), e(10)]],
+        res: t('50 kg de A, 20 kg de B y 10 kg de C.', '50 kg d’A, 20 kg de B i 10 kg de C.', '50 kg of A, 20 kg of B and 10 kg of C.')
+      }
+    };
+  }
 
   S.reg('problema', function (node) {
-    build(node, 'Applet · D\'enunciat a sistema',
-      'La part més difícil d\'un problema no és resoldre el sistema, és <b>plantejar-lo</b>. ' +
-      'Tria un dels problemes de les fonts, léelo, planteja tu el sistema en paper i després ' +
-      'escriu-ho aquí per a comprovar si el teu plantejament dóna la solució que diu l\'enunciat.',
+    var P = problemas();
+    var claves = Object.keys(P);
+    build(node, t('De enunciado a sistema', 'De l’enunciat al sistema', 'From words to a system'),
+      t('Lo difícil de un problema es <b>plantearlo</b>. Elige uno, plantea el sistema en papel y escríbelo aquí con las incógnitas en el orden indicado: el applet lo comprueba.',
+        'El més difícil d’un problema és <b>plantejar-lo</b>. Tria’n un, planteja el sistema en paper i escriu-lo aquí amb les incògnites en l’ordre indicat: l’applet el comprova.',
+        'The hard part of a word problem is <b>setting it up</b>. Pick one, set up the system on paper and type it here with the unknowns in the order shown: the applet checks it.'),
       [
-        { id: 'cual', label: 'Problema', type: 'select', value: 'Bitllets del caixer',
-          options: ['Bitllets del caixer', 'Examen de 60 preguntes', 'Menjar per a gats', 'Edats de la família', 'Tres tipus de cafè'] },
-        { id: 'S', label: 'El vostre sistema', rows: 5, value: '1 1 1 225\n50 20 10 7000\n1 -2 1 0' }
+        { id: 'cual', label: t('Problema', 'Problema', 'Problem'), type: 'select', value: 'cajero',
+          options: claves.map(function (c) { return { value: c, label: P[c].titulo }; }),
+          onInput: function (ctl, extra) { ctl.S.value = ''; extra.ver = false; } },
+        { id: 'S', label: t('Tu sistema (x, y, z, término independiente)', 'El teu sistema (x, y, z, terme independent)', 'Your system (x, y, z, constant term)'), rows: 4, value: '',
+          ph: t('1 1 1 …\n(una ecuación por línea)', '1 1 1 …\n(una equació per línia)', '1 1 1 …\n(one equation per line)') },
+        { type: 'boton', label: t('Ver un planteamiento', 'Mostra un plantejament', 'Show a correct set-up'), onClick: function (ctl, extra) { extra.ver = !extra.ver; } }
       ],
-      function (v) {
-        var textos = {
-          'Bitllets del caixer': {
-            enun: 'El caixer només admet bitllets de 50, 20 i 10 euros. Els divendres dipositen 225 bitllets ' +
-              'per un import total de 7000 €. La suma del nombre de bitllets de 50 i de 10 és el doble ' +
-              'que el nombre de bitllets de 20. Esbrina quants bitllets hi ha de cada valor.',
-            sol: 'x = 100 bitllets de 50, y = 75 de 20, z = 50 de 10',
-            pista: 'Les tres condicions són: total de bitllets, total d\'euros i la relació entre quantitats.'
-          },
-          'Examen de 60 preguntes': {
-            enun: 'Un test de 60 preguntes. Cada encert dóna 5 punts, cada fallada treu 2 i cada pregunta ' +
-              'no contestada quitació 1. Cal obtenir 150 punts, i a més el nombre de fallades més el ' +
-              'quíntuple de les no contestades ha d\'igualar al nombre d\'encerts.',
-            sol: '38 encerts, 18 fallades i 4 sense contestar',
-            pista: 'Tres condicions: total de preguntes, total de punts i la relació de l\'enunciat.'
-          },
-          'Menjar per a gats': {
-            enun: 'Tres aliments per quilo: Migat porta 600 g de carn, 300 de peix i 100 de verdura; ' +
-              'Catomeal porta 300, 400 i 300; Comecat porta 200, 600 i 200. Volem oferir 470 g de carn, ' +
-              '370 de peix i 160 de verdura per quilo de mescla. Quin percentatge de cadascun?',
-            sol: '62 % de Migat, 22 % de Catomeal i 16 % de Comecat',
-            pista: 'Una equació per cada ingredient: carn, peix i verdura.'
-          },
-          'Edats de la família': {
-            enun: 'Pare, mare i filla sumen 70 anys. Fa quatre anys l\'edat del pare era set vegades ' +
-              'la de la filla. Dins de quinze anys l\'edat de la filla serà la quarta part de la suma ' +
-              'les edats del pare i de la mare.',
-            sol: 'pare 32, mare 30, filla 8',
-            pista: 'Cura amb els desplaçaments temporals: fa quatre anys tots tenien quatre menys.'
-          },
-          'Tres tipus de cafè': {
-            enun: 'Cafè A a 6 €/kg, B a 8 €/kg i C a 10 €/kg. Es vol una barreja de 80 kg ' +
-              'per a vendre a 7 €/kg, i del primer tipus ha d\'entrar el doble del segon més el tercer.',
-            sol: '60 kg de A, 0 kg de B i 20 kg de C',
-            pista: 'Tres condicions: quilos totals, preu total de la mescla i la relació entre quantitats.'
+      function (v, extra) {
+        var q = P[v.cual];
+        var h = '<div class="ap-card"><div class="ap-card-tit">' + q.titulo + '</div><p>' + q.enun + '</p></div>';
+        h += '<p><b>' + t('Incógnitas:', 'Incògnites:', 'Unknowns:') + '</b> ' + q.inc + '.<br><b>' + t('Pista:', 'Pista:', 'Hint:') + '</b> ' + q.pista + '</p>';
+        if (String(v.S).trim()) {
+          var p = need(v.S);
+          if (p.err) h += err(p.err);
+          else if (p.n !== 3) h += err(t('Usa las tres incógnitas: cada línea necesita cuatro números.', 'Fes servir les tres incògnites: cada línia necessita quatre nombres.', 'Use the three unknowns: each line needs four numbers.'));
+          else {
+            var res = S.analiza(p.A, p.b);
+            h += '<p>' + t('Tu sistema:', 'El teu sistema:', 'Your system:') + '</p><div class="mx-flex">' + kd(S.texSistema(p.A, p.b)) + '</div>';
+            if (res.tipo === 'SI') {
+              h += err(t('Es incompatible, así que hay un error en el planteamiento: dos condiciones se contradicen. Revisa los signos.', 'És incompatible, així que hi ha un error en el plantejament: dues condicions es contradiuen. Revisa els signes.', 'It is inconsistent, so the set-up has a mistake: two conditions contradict each other. Check the signs.'));
+            } else if (res.tipo === 'SCI') {
+              h += warn(t('Tiene infinitas soluciones: suele faltar una condición del enunciado o hay una escrita dos veces.', 'Té infinites solucions: sol faltar una condició de l’enunciat o n’hi ha una d’escrita dues vegades.', 'It has infinitely many solutions: usually a condition is missing or one is written twice.'));
+            } else {
+              var vals = [];
+              res.sol.forEach(function (x) { vals[x.col] = x.cte; });
+              var igual = function (a, b) { return a.every(function (x, j) { return F.eq(x, b[j]); }); };
+              var orden = function (a) { return a.slice().sort(function (x, y) { return F.num(x) - F.num(y); }); };
+              if (q.sol.some(function (s) { return igual(vals, s); })) {
+                h += ok(t('Correcto. ', 'Correcte. ', 'Correct. ') + q.res);
+              } else if (q.sol.some(function (s) { return igual(orden(vals), orden(s)); })) {
+                h += warn(t('Los valores son los correctos, pero en otro orden. Usa el orden de incógnitas indicado.', 'Els valors són els correctes, però en un altre ordre. Fes servir l’ordre d’incògnites indicat.', 'The values are right but in a different order. Use the order of unknowns given above.'));
+              } else {
+                h += err(t('Tu sistema da ', 'El teu sistema dona ', 'Your system gives ') + vals.map(function (x, j) { return k(nombre(j, 3) + ' = ' + F.tex(x)); }).join(', ') +
+                  t(', que no cumple el enunciado. Comprueba cada ecuación con el texto.', ', que no compleix l’enunciat. Comprova cada equació amb el text.', ', which does not satisfy the statement. Check each equation against the text.'));
+              }
+            }
           }
-        };
-        var t = textos[v.cual];
-        var h = '<div class="mx-info"><b>Enunciat.</b> ' + t.enun + '</div>';
-        h += '<p><b>Pista per a plantejar:</b> ' + t.pista + '</p>';
-        var p = need(v.S);
-        if (p.err) return h + err(p.err);
-        h += '<p><b>El vostre sistema:</b></p><div class="mx-flex">' + kd(S.texSistema(p.A, p.b)) + '</div>';
-        var res = S.analiza(p.A, p.b);
-        h += '<p>' + S.etiqueta(res.tipo) + '</p>';
-        if (res.tipo === 'SI') {
-          h += err('El vostre sistema és incompatible, així que hi ha un error en el plantejament: dos de les teves ' +
-            'condicions es contradiuen. Revisa els signes.');
-        } else if (res.tipo === 'SCI') {
-          h += warn('El vostre sistema té infinites solucions, el qual sol significar que et falta una ' +
-            'condició de l\'enunciat, o que has escrit dues vegades la mateixa amb un altre aspecte.');
-          h += kd(S.texSolucion(res));
         } else {
-          h += ok('Sistema compatible determinat. La vostra solució és:');
-          h += kd(S.texSolucion(res));
-          h += '<p>I la resposta de l\'enunciat és: <b>' + t.sol + '</b>.</p>';
-          h += info('Si coincideix, el teu plantejament era correcte. Si no, l\'error està en alguna equació, ' +
-            'no en el càlcul: compara-les una a una amb les condicions del text.');
+          h += info(t('Escribe tu sistema arriba cuando lo tengas.', 'Escriu el teu sistema a dalt quan el tinguis.', 'Type your system above when you have it.'));
         }
-        h += warn('Consell de mètode que val per a tots els problemes: <b>comença escrivint què ' +
-          'significa cada incògnita</b>, amb les seves unitats. Sembla una pèrdua de temps i és just ' +
-          'contrari: la meitat dels errors de plantejament vénen de no tenir-ho clar.');
+        if (extra.ver) {
+          var A = q.sis.map(function (r) { return r.slice(0, 3).map(function (x) { return R(x); }); });
+          var b = q.sis.map(function (r) { return R(r[3]); });
+          h += '<div class="ap-card"><div class="ap-card-tit">' + t('Un planteamiento correcto', 'Un plantejament correcte', 'A correct set-up') + '</div><div class="mx-flex">' + kd(S.texSistema(A, b)) + '</div><p>' + q.res + '</p></div>';
+        }
+        h += warn(t('Empieza siempre por escribir <b>qué significa cada incógnita</b>, con sus unidades: evita la mitad de los errores de planteamiento.',
+          'Comença sempre escrivint <b>què significa cada incògnita</b>, amb les unitats: evita la meitat dels errors de plantejament.',
+          'Always start by writing <b>what each unknown means</b>, with its units: it prevents half of all set-up mistakes.'));
         return h;
       });
   });
 
-  /* ==================================================================
-     ENTRENADOR
-     ================================================================== */
-
+  /* ------------------------------------------------------------------
+     Entrenador
+     ------------------------------------------------------------------ */
   S.reg('entrenador', function (node) {
     node.classList.add('applet');
-    node.innerHTML = '<h4 class="mx-title">Applet · Entrenador de sistemes</h4>' +
-      '<div class="mx-instr">Aquí resols tu. L\'applet proposa un sistema, el treballeu <b>en paper</b> ' +
-      'i escrius la resposta. Per a classificar escriviu <code>SCD</code>, <code>SCI</code> o <code>SI</code>. ' +
-      'Per a resoldre, escriviu els valors separats per espais, admetent fraccions com <code>3/4</code>. ' +
-      'Feu clic a <i>Comprova</i> i després <i>Altre exercici</i>.</div>' +
-      '<div class="mx-inputs"></div><div class="mx-out ap-out"></div>';
-    var box = node.querySelector('.mx-inputs'), out = node.querySelector('.mx-out');
+    node.innerHTML = '<h4 class="mx-title">Applet · ' + t('Entrenador de sistemas', 'Entrenador de sistemes', 'System trainer') + '</h4>' +
+      '<div class="mx-instr">' + t('Aquí resuelves tú. Trabaja el sistema <b>en papel</b> y escribe la respuesta: para clasificar, pulsa SCD, SCI o SI; para resolver, escribe los valores de las incógnitas en orden, separados por espacios (valen fracciones como 3/4).',
+        'Aquí resols tu. Treballa el sistema <b>en paper</b> i escriu la resposta: per classificar, prem SCD, SCI o SI; per resoldre, escriu els valors de les incògnites en ordre, separats per espais (valen fraccions com 3/4).',
+        'Here you do the solving. Work the system out <b>on paper</b> and answer: to classify, press SCD, SCI or SI; to solve, type the values of the unknowns in order, separated by spaces (fractions such as 3/4 are fine).') + '</div>' +
+      '<div class="mx-inputs"></div><div class="ap-chips"></div><div class="mx-out ap-out" aria-live="polite"></div>';
+    var box = node.querySelector('.mx-inputs'), chips = node.querySelector('.ap-chips'), out = node.querySelector('.mx-out');
 
+    function campo(texto, el) {
+      var l = document.createElement('label');
+      l.className = 'mx-field';
+      var s = document.createElement('span');
+      s.textContent = texto;
+      l.appendChild(s); l.appendChild(el); box.appendChild(l);
+      return l;
+    }
+    function chip(texto, cls, fn) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = cls; b.textContent = texto;
+      b.addEventListener('click', fn); chips.appendChild(b);
+      return b;
+    }
     var sel = document.createElement('select');
     sel.className = 'mx-in';
-    ['Clasificar', 'Resol 2×2', 'Resol 3×3', 'Cramer 2\u00d72', 'Homog\u00e9neo'].forEach(function (o) {
-      var op = document.createElement('option'); op.value = o; op.textContent = o; sel.appendChild(op);
+    [['clas', t('Clasificar', 'Classificar', 'Classify')], ['r2', t('Resolver 2×2', 'Resoldre 2×2', 'Solve 2×2')],
+     ['r3', t('Resolver 3×3', 'Resoldre 3×3', 'Solve 3×3')], ['cr2', t('Cramer 2×2', 'Cramer 2×2', 'Cramer 2×2')],
+     ['hom', t('Homogéneo', 'Homogeni', 'Homogeneous')]].forEach(function (o) {
+      var op = document.createElement('option'); op.value = o[0]; op.textContent = o[1]; sel.appendChild(op);
     });
-    var l1 = document.createElement('label');
-    l1.className = 'mx-field'; l1.innerHTML = '<span>Mena d\'exercici</span>'; l1.appendChild(sel);
-
+    campo(t('Tipo de ejercicio', 'Tipus d’exercici', 'Exercise type'), sel);
     var resp = document.createElement('input');
-    resp.type = 'text'; resp.className = 'mx-in';
-    var l2 = document.createElement('label');
-    l2.className = 'mx-field'; l2.innerHTML = '<span>La vostra resposta</span>'; l2.appendChild(resp);
+    resp.type = 'text'; resp.className = 'mx-in'; resp.setAttribute('autocomplete', 'off');
+    var campoResp = campo(t('Tu respuesta', 'La teva resposta', 'Your answer'), resp);
+    var bC = chip(t('Comprobar', 'Comprova', 'Check'), 'ap-chip ap-chip-accion', function () { comprobar(resp.value); });
+    chip(t('Ver solución', 'Mostra la solució', 'Show solution'), 'ap-chip', solucion);
+    chip(t('Otro ejercicio', 'Un altre exercici', 'New exercise'), 'ap-chip', nuevo);
 
-    var bC = document.createElement('button');
-    bC.className = 'mx-btn'; bC.type = 'button'; bC.textContent = 'Comprova';
-    var bS = document.createElement('button');
-    bS.className = 'mx-btn mx-sec'; bS.type = 'button'; bS.textContent = 'Visualitza la solució';
-    var bN = document.createElement('button');
-    bN.className = 'mx-btn mx-sec'; bN.type = 'button'; bN.textContent = 'Un altre exercici';
-    var w = document.createElement('div');
-    w.className = 'mx-field'; w.innerHTML = '<span>&nbsp;</span>';
-    var row = document.createElement('div');
-    row.className = 'mx-flex';
-    row.appendChild(bC); row.appendChild(bS); row.appendChild(bN);
-    w.appendChild(row);
-
-    box.appendChild(l1); box.appendChild(l2); box.appendChild(w);
-
-    var est = { enun: '', tipo: '', esperado: null, res: null, n: 0 };
-    var aciertos = 0, intentos = 0;
-
+    var est = {}, aciertos = 0, intentos = 0;
     function rnd(a, b) { return Math.floor(Math.random() * (b - a + 1)) + a; }
+    function fila() { return [R(rnd(-3, 4)), R(rnd(-3, 4)), R(rnd(-3, 4))]; }
+    /* evita ecuaciones triviales del tipo -3y = 0 */
+    function trivial(f) { return f.filter(function (x) { return !F.isZero(x); }).length < 2; }
 
+    function generaClas(hom) {
+      var tipo = hom ? (rnd(1, 2) === 1 ? 'SCD' : 'SCI') : ['SCD', 'SCI', 'SI'][rnd(0, 2)];
+      for (var it = 0; it < 500; it++) {
+        var A = [fila(), fila(), fila()];
+        var b = hom ? [CERO, CERO, CERO] : [R(rnd(-5, 6)), R(rnd(-5, 6)), R(rnd(-5, 6))];
+        if (tipo !== 'SCD') {
+          var s = rnd(0, 1) ? 1 : -1;
+          A[2] = A[0].map(function (x, j) { return F.add(x, F.mul(R(s), A[1][j])); });
+          b[2] = hom ? CERO : F.add(b[0], F.mul(R(s), b[1]));
+          if (tipo === 'SI') b[2] = F.add(b[2], R(rnd(1, 3)));
+        }
+        if (A.some(trivial)) continue;
+        var res = S.analiza(A, b);
+        if (res.tipo === tipo && (tipo === 'SCD' || res.rA === 2)) return { A: A, b: b, res: res };
+      }
+      return { A: [[UNO, CERO, CERO], [CERO, UNO, CERO], [CERO, CERO, UNO]], b: [CERO, CERO, CERO], res: S.analiza([[UNO, CERO, CERO], [CERO, UNO, CERO], [CERO, CERO, UNO]], [CERO, CERO, CERO]) };
+    }
+    function generaRes(n) {
+      for (var it = 0; it < 500; it++) {
+        var A = [], x = [];
+        for (var i = 0; i < n; i++) { var f = []; for (var j = 0; j < n; j++) f.push(R(rnd(-3, 4))); A.push(f); x.push(R(rnd(-3, 4))); }
+        if (F.isZero(S.det(A)) || A.some(trivial)) continue;
+        var b = A.map(function (f) { return f.reduce(function (s, a, j) { return F.add(s, F.mul(a, x[j])); }, CERO); });
+        return { A: A, b: b, res: S.analiza(A, b), x: x };
+      }
+      return generaRes(n);
+    }
+
+    function enunciado() {
+      return est.enun + '<div class="mx-flex">' + kd(S.texSistema(est.A, est.b)) + '</div>';
+    }
+    function marcador() {
+      return '<p class="mx-mono">' + t('Aciertos a la primera: ', 'Encerts a la primera: ', 'Right first time: ') + aciertos + ' / ' + intentos + '</p>';
+    }
+    function opciones() {
+      if (!est.clas) return '';
+      var ops = est.tipo === 'hom' ? ['SCD', 'SCI'] : ['SCD', 'SCI', 'SI'];
+      return '<div class="ap-chips">' + ops.map(function (o) { return '<button type="button" class="ap-chip" data-resp="' + o + '">' + o + '</button>'; }).join('') + '</div>';
+    }
+    function pinta(extraHtml) {
+      out.innerHTML = enunciado() + opciones() + (extraHtml || '') + marcador();
+      S.renderTex(out);
+    }
     function nuevo() {
-      est.tipo = sel.value;
-      var n, A, b, h;
-      if (est.tipo === 'Clasificar') {
-        n = 3;
-        A = []; b = [];
-        for (var i = 0; i < 3; i++) {
-          A.push([R(rnd(-3, 4)), R(rnd(-3, 4)), R(rnd(-3, 4))]);
-          b.push(R(rnd(-5, 6)));
-        }
-        var dado = rnd(1, 3);
-        if (dado === 2) {
-          A[2] = A[0].map(function (x, j) { return F.add(x, A[1][j]); });
-          b[2] = F.add(b[0], b[1]);
-        } else if (dado === 3) {
-          A[2] = A[0].map(function (x, j) { return F.add(x, A[1][j]); });
-          b[2] = F.add(F.add(b[0], b[1]), R(1));
-        }
-        est.res = S.analiza(A, b);
-        est.esperado = est.res.tipo;
-        h = '<p><b>Classifica</b> aquest sistema, escrivint SCD, SCI o SI:</p>';
-      } else if (est.tipo === 'Homog\u00e9neo') {
-        n = 3;
-        A = [];
-        for (var i2 = 0; i2 < 3; i2++) A.push([R(rnd(-3, 4)), R(rnd(-3, 4)), R(rnd(-3, 4))]);
-        if (rnd(1, 2) === 1) A[2] = A[0].map(function (x, j) { return F.add(x, A[1][j]); });
-        b = [R(0), R(0), R(0)];
-        est.res = S.analiza(A, b);
-        est.esperado = est.res.tipo;
-        h = '<p><b>Classifica</b> aquest sistema homogeni. Només té la trivial (SCD) o infinites (SCI)?</p>';
+      est = { tipo: sel.value, intentado: false };
+      var g;
+      if (est.tipo === 'clas' || est.tipo === 'hom') {
+        g = generaClas(est.tipo === 'hom');
+        est.clas = true;
+        est.enun = '<p>' + (est.tipo === 'hom'
+          ? t('<b>Clasifica</b> este sistema homogéneo: ¿solo tiene la solución trivial (SCD) o infinitas (SCI)?', '<b>Classifica</b> aquest sistema homogeni: només té la solució trivial (SCD) o en té infinites (SCI)?', '<b>Classify</b> this homogeneous system: only the trivial solution (SCD) or infinitely many (SCI)?')
+          : t('<b>Clasifica</b> este sistema:', '<b>Classifica</b> aquest sistema:', '<b>Classify</b> this system:')) + '</p>';
       } else {
-        n = (est.tipo === 'Resol 3×3') ? 3 : 2;
-        var intentos2 = 0;
-        do {
-          A = []; b = [];
-          for (var i3 = 0; i3 < n; i3++) {
-            var fila = [];
-            for (var j3 = 0; j3 < n; j3++) fila.push(R(rnd(-3, 4)));
-            A.push(fila);
-          }
-          var sols = [];
-          for (var q = 0; q < n; q++) sols.push(R(rnd(-3, 4)));
-          b = A.map(function (fila) {
-            var s = R(0);
-            for (var j4 = 0; j4 < n; j4++) s = F.add(s, F.mul(fila[j4], sols[j4]));
-            return s;
-          });
-          intentos2++;
-        } while (F.isZero(S.det(A)) && intentos2 < 60);
-        est.res = S.analiza(A, b);
-        est.esperado = est.res.sol.map(function (t) { return t.cte; });
-        h = '<p><b>Resol</b> el sistema' + (est.tipo.indexOf('Cramer') === 0 ? ' aplicant la regla de Cramer' : '') +
-          ' i escriu els valors separats per espais:</p>';
+        var n = est.tipo === 'r3' ? 3 : 2;
+        g = generaRes(n);
+        est.enun = '<p>' + (est.tipo === 'cr2'
+          ? t('<b>Resuelve</b> con la regla de Cramer:', '<b>Resol</b> amb la regla de Cramer:', '<b>Solve</b> with Cramer’s rule:')
+          : t('<b>Resuelve</b> el sistema:', '<b>Resol</b> el sistema:', '<b>Solve</b> the system:')) + '</p>';
+        est.x = g.x;
       }
-      est.n = n;
-      h += '<div class="mx-flex">' + kd(S.texSistema(A, b)) + '</div>';
-      est.enun = h;
+      est.A = g.A; est.b = g.b; est.res = g.res;
       resp.value = '';
-      out.innerHTML = h + info('Treballa en paper, escriviu la resposta i premeu <i>Comprova</i>. ' +
-        'Marcador: ' + aciertos + ' de ' + intentos + '.');
-      S.renderTex(out);
+      campoResp.style.display = est.clas ? 'none' : '';
+      bC.style.display = est.clas ? 'none' : '';
+      if (!est.clas) resp.placeholder = est.x.length === 2 ? t('p. ej. 2 -1', 'p. ex. 2 -1', 'e.g. 2 -1') : t('p. ej. 2 -1 3', 'p. ex. 2 -1 3', 'e.g. 2 -1 3');
+      pinta();
     }
-
-    function comprobar() {
-      intentos++;
-      var h = est.enun;
-      var txt = String(resp.value).trim();
-      if (typeof est.esperado === 'string') {
-        var mio = txt.toUpperCase().replace(/[^A-Z]/g, '');
-        if (mio === est.esperado) { aciertos++; h += ok('Correcte És ' + S.etiqueta(est.esperado) + '.'); }
-        else {
-          h += err('No. La resposta correcta és <b>' + est.esperado + '</b>, i tu has escrit <b>' +
-            (mio || '(nada)') + '</b>.');
-          h += info('Compara els dos rangs: ' + k('\\operatorname{rg}(A) = ' + est.res.rA) + ' i ' +
-            k('\\operatorname{rg}(A^{*}) = ' + est.res.rAmp) + ', ' + est.res.n + ' incògnites.');
-        }
-      } else {
-        var partes = txt.split(/[\s,]+/).filter(function (s) { return s.length; });
-        if (partes.length !== est.n) {
-          out.innerHTML = h + err('Escriu ' + est.n + ' valors separats per espais.');
-          S.renderTex(out); return;
-        }
-        var mios = [], malo = false;
-        partes.forEach(function (s) {
-          var q = S.parseEntry(s);
-          if (!q) malo = true; else mios.push(q);
-        });
-        if (malo) { out.innerHTML = h + err('Algun valor no s\'entén. Usa enters, decimals amb punt o fraccions com 3/4.'); S.renderTex(out); return; }
-        var bien = mios.every(function (q, j) { return F.eq(q, est.esperado[j]); });
-        if (bien) { aciertos++; h += ok('Correcte'); }
-        else {
-          h += err('No coincideix. El correcte és ' +
-            est.esperado.map(function (q, j) { return k(nombre(j, est.n) + ' = ' + F.tex(q)); }).join(', ') + '.');
-          h += info('Substitueix els vostres valors en la primera equació i veureu de seguida si l\'error està ' +
-            'aquí o en una de les altres.');
-        }
+    function anota(bien) {
+      if (est.intentado) return;
+      est.intentado = true; intentos++;
+      if (bien) aciertos++;
+    }
+    function comprobar(txt) {
+      if (est.clas) {
+        var mio = String(txt).toUpperCase().replace(/[^A-Z]/g, '');
+        if (!mio) return;
+        var bien = mio === est.res.tipo;
+        anota(bien);
+        pinta(bien
+          ? ok(t('Correcto. Es ', 'Correcte. És ', 'Correct. It is ') + etiqueta(est.res.tipo) + ': ' + k('\\operatorname{rg}(A) = ' + est.res.rA) + ', ' + k('\\operatorname{rg}(A^{*}) = ' + est.res.rAmp) + '.')
+          : err(t('No es ' + mio + '. Calcula ', 'No és ' + mio + '. Calcula ', 'It is not ' + mio + '. Compute ') + k('\\operatorname{rg}(A)') + t(' y ', ' i ', ' and ') + k('\\operatorname{rg}(A^{*})') +
+              t(' y compáralos con el número de incógnitas.', ' i compara’ls amb el nombre d’incògnites.', ' and compare them with the number of unknowns.')));
+        return;
       }
-      h += '<p class="mx-mono">Marcador: ' + aciertos + ' de ' + intentos + '.</p>';
-      out.innerHTML = h;
-      S.renderTex(out);
+      var partes = S.celdas(txt);
+      var mios = partes.map(S.parseEntry);
+      if (partes.length !== est.x.length || mios.some(function (x) { return !x; })) {
+        pinta(err(t('Escribe ' + est.x.length + ' valores separados por espacios (por ejemplo, 2 -1 o 3/4).',
+          'Escriu ' + est.x.length + ' valors separats per espais (per exemple, 2 -1 o 3/4).',
+          'Type ' + est.x.length + ' values separated by spaces (for example, 2 -1 or 3/4).')));
+        return;
+      }
+      var fallan = [];
+      est.A.forEach(function (f, i) {
+        var s = f.reduce(function (acc, a, j) { return F.add(acc, F.mul(a, mios[j])); }, CERO);
+        if (!F.eq(s, est.b[i])) fallan.push(i + 1);
+      });
+      anota(!fallan.length);
+      pinta(!fallan.length
+        ? ok(t('Correcto: tus valores cumplen todas las ecuaciones.', 'Correcte: els teus valors compleixen totes les equacions.', 'Correct: your values satisfy every equation.'))
+        : err(t('No es correcto. Sustituye tus valores: ' + (fallan.length === 1 ? 'no se cumple la ecuación ' : 'no se cumplen las ecuaciones ') + fallan.join(', ') + '. Puedes intentarlo otra vez.',
+          'No és correcte. Substitueix els teus valors: ' + (fallan.length === 1 ? 'no es compleix l’equació ' : 'no es compleixen les equacions ') + fallan.join(', ') + '. Ho pots tornar a provar.',
+          'Not correct. Substitute your values: equation' + (fallan.length === 1 ? ' ' : 's ') + fallan.join(', ') + (fallan.length === 1 ? ' does' : ' do') + ' not hold. You can try again.')));
     }
-
     function solucion() {
-      var h = est.enun;
-      if (typeof est.esperado === 'string') h += info('Solució: és ' + S.etiqueta(est.esperado) + '.');
-      else h += info('Solució: ' + est.esperado.map(function (q, j) {
-        return k(nombre(j, est.n) + ' = ' + F.tex(q));
-      }).join(', '));
-      h += warn('Mirar la solució abans d\'intentar-ho produeix la sensació d\'haver après ' +
-        'sense haver après. Aquest autoengany es paga el dia de l\'examen.');
-      out.innerHTML = h;
-      S.renderTex(out);
+      if (!est.intentado) est.intentado = true;
+      var h = '';
+      if (est.clas) {
+        h = info(t('Solución: ', 'Solució: ', 'Solution: ') + etiqueta(est.res.tipo) + ', ' + k('\\operatorname{rg}(A) = ' + est.res.rA) + ', ' + k('\\operatorname{rg}(A^{*}) = ' + est.res.rAmp) + '.') +
+          (est.res.tipo !== 'SI' ? kd(S.texSolucion(est.res)) : '');
+      } else {
+        if (est.tipo === 'cr2') {
+          var cr = S.cramer(est.A, est.b);
+          h += kd('|A| = ' + F.tex(cr.det) + ',\\quad ' + cr.dets.map(function (d, j) {
+            return nombre(j, 2) + ' = \\dfrac{' + S.texM(d.M, { bars: true, hiCol: j }) + '}{|A|} = \\dfrac{' + F.tex(d.val) + '}{' + F.tex(cr.det) + '}';
+          }).join(',\\quad '));
+        }
+        h += info(t('Solución: ', 'Solució: ', 'Solution: ') + est.x.map(function (x, j) { return k(nombre(j, est.x.length) + ' = ' + F.tex(x)); }).join(', ') + '.');
+      }
+      pinta(h + warn(t('Intenta siempre el ejercicio antes de mirar la solución: es así como se aprende.', 'Intenta sempre l’exercici abans de mirar la solució: així és com s’aprèn.', 'Always try the exercise before looking at the solution: that is how you learn.')));
     }
 
-    bC.addEventListener('click', comprobar);
-    bS.addEventListener('click', solucion);
-    bN.addEventListener('click', nuevo);
+    resp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); comprobar(resp.value); } });
+    out.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('button[data-resp]') : null;
+      if (b) comprobar(b.getAttribute('data-resp'));
+    });
     sel.addEventListener('change', nuevo);
     nuevo();
   });
 
-  /* ==================================================================
-     DIAGNÓSTICO
-     ================================================================== */
-
+  /* ------------------------------------------------------------------
+     Diagnóstico (uso interno)
+     ------------------------------------------------------------------ */
   S.reg('diagnostico', function (node) {
+    var claves = ['anadir', 'clasifica', 'cramer', 'cramercheck', 'cramergen', 'datos', 'diagnostico', 'ecuacionlineal',
+      'entrenador', 'escalonado', 'gauss', 'gaussdisc', 'gaussparam', 'grafico2', 'homobase', 'homogeneo',
+      'inversamat', 'matricial', 'paramrouche', 'paramtabla', 'problema', 'rouche', 'rouchegrado'];
+    var faltan = claves.filter(function (c) { return !S.registry[c]; });
+    var r = S.analiza([[UNO, UNO], [UNO, R(-1)]], [R(3), UNO]);
+    var pruebas = [
+      ['window.SIS', !!S], ['KaTeX', !!window.katex], ['applets', !faltan.length],
+      ['x = 2, y = 1', r.tipo === 'SCD' && F.eq(r.sol[0].cte, R(2)) && F.eq(r.sol[1].cte, UNO)]
+    ];
     node.classList.add('applet');
-
-    function fila(nombre2, valor, bien) {
-      return '<tr><td>' + nombre2 + '</td><td style="color:' + (bien ? '#1b5e20' : '#b71c1c') +
-        ';font-weight:600">' + valor + (bien ? ' \u2714' : ' \u2717') + '</td></tr>';
-    }
-
-    var esperadas = ['anadir', 'clasifica', 'cramer', 'cramercheck', 'cramergen', 'datos',
-      'diagnostico', 'ecuacionlineal', 'entrenador', 'escalonado', 'gauss', 'gaussdisc',
-      'gaussparam', 'grafico2', 'homobase', 'homogeneo', 'inversamat', 'matricial',
-      'paramrouche', 'paramtabla', 'problema', 'rouche', 'rouchegrado'];
-    var faltan = esperadas.filter(function (c) { return !S.registry[c]; });
-    var nReg = Object.keys(S.registry).length;
-
-    var tA = F.eq(F.add(R(1, 3), R(1, 6)), R(1, 2));
-    var A1 = [[R(1), R(1)], [R(1), R(-1)]];
-    var b1 = [R(3), R(1)];
-    var r1 = S.analiza(A1, b1);
-    var tSCD = (r1.tipo === 'SCD' && F.eq(r1.sol[0].cte, R(2)) && F.eq(r1.sol[1].cte, R(1)));
-    var A2 = [[R(1), R(1)], [R(2), R(2)]];
-    var tSI = (S.analiza(A2, [R(3), R(7)]).tipo === 'SI');
-    var tSCI = (S.analiza(A2, [R(3), R(6)]).tipo === 'SCI');
-    var cr = S.cramer(A1, b1);
-    var tCr = (!cr.err && F.eq(cr.sol[0], R(2)));
-    var tHom = (S.analiza([[R(1), R(1), R(1)]], [R(0)]).libertad === 2);
-    var cssOk = getComputedStyle(node).paddingTop !== '0px';
-
-    var h = '<h4 class="mx-title">Applet · Diagnòstic del motor</h4><table class="ap-tbl"><tbody>';
-    h += fila('Nucli <code>window.SIS</code>', window.SIS ? 'activo' : 'ausente', !!window.SIS);
-    h += fila('KaTeX local <code>window.katex</code>', window.katex ? 'cargado' : 'AUSENTE', !!window.katex);
-    h += fila('Full <code>applets.css</code>', cssOk ? 'aplicada' : 'no aplicada', cssOk);
-    h += fila('Applets registrats', String(nReg) + (faltan.length ? ' (falten: ' + faltan.join(', ') + ')' : ''), faltan.length === 0);
-    h += fila('Aritmètica exacta', '1/3 + 1/6 = 1/2', tA);
-    h += fila('Sistema determinat', 'x = 2, y = 1', tSCD);
-    h += fila('Sistema incompatible', 'detectado', tSI);
-    h += fila('Sistema indeterminat', 'detectado', tSCI);
-    h += fila('Regla de Cramer', 'x = 2', tCr);
-    h += fila('Graus de llibertat', '2 amb un pla', tHom);
-    h += '</tbody></table>';
-    h += '<p class="mx-mono" data-sis-count="1">comptant miniaplicacions…</p>';
-    h += '<p class="mx-mono">claves: ' + Object.keys(S.registry).sort().join(' \u00b7 ') + '</p>';
-    node.innerHTML = h;
-    S.renderTex(node);
-
-    setTimeout(function () {
-      var todos = document.querySelectorAll('[data-applet-sis]');
-      var mont = document.querySelectorAll('[data-applet-sis][data-mounted="1"]');
-      var sin = [];
-      for (var i = 0; i < todos.length; i++) {
-        if (todos[i].getAttribute('data-mounted') !== '1') sin.push(todos[i].getAttribute('data-applet-sis'));
-      }
-      var dest = node.querySelector('[data-sis-count="1"]');
-      if (!dest) return;
-      var bien = (mont.length === todos.length);
-      dest.innerHTML = 'miniaplicacions en la pàgina: ' + todos.length + ', muntats: ' + mont.length + (bien ? ' \u2714' : ' \u2717');
-      dest.style.color = bien ? '#1b5e20' : '#b71c1c';
-      dest.style.fontWeight = '600';
-      if (!bien) {
-        var av = document.createElement('div');
-        av.className = 'mx-bad';
-        av.innerHTML = 'Sense muntar: <code>' + sin.join('</code>, <code>') + '</code>.';
-        node.appendChild(av);
-      }
-      if (S.log.length) {
-        var e2 = document.createElement('div');
-        e2.className = 'mx-warn';
-        e2.innerHTML = 'Incidències a <code>window.SIS.log</code>: ' + S.log.length +
-          '. Consulta la consola amb <code>SIS.log</code>.';
-        node.appendChild(e2);
-      }
-    }, 120);
+    node.innerHTML = '<h4 class="mx-title">' + t('Applet · diagnóstico', 'Applet · diagnòstic', 'Applet · diagnostics') + '</h4><table class="ap-tbl"><tbody>' + pruebas.map(function (p) {
+      return '<tr><td>' + p[0] + '</td><td>' + (p[1] ? '✔' : '✗') + '</td></tr>';
+    }).join('') + '</tbody></table>';
   });
 
-  /* ------------------------------------------------------------------
-     MONTAJE DE LOS NODOS PENDIENTES
-     ------------------------------------------------------------------ */
-
-  function mount() {
-    var nodes = document.querySelectorAll('[data-applet-sis]');
-    for (var i = 0; i < nodes.length; i++) {
-      var node = nodes[i];
-      if (node.getAttribute('data-mounted') === '1') continue;
-      var key = node.getAttribute('data-applet-sis');
-      var fn = S.registry[key];
-      node.setAttribute('data-mounted', '1');
-      if (!fn) {
-        node.classList.add('applet');
-        node.innerHTML = '<div class="mx-bad ap-err">No existeix cap applet amb la clau <code>' +
-          S.esc(key) + '</code>. Claus disponibles: <code>' +
-          Object.keys(S.registry).sort().join('</code>, <code>') + '</code>.</div>';
-        S.log.push({ clave: key, error: 'clau inexistent' });
-        continue;
-      }
-      try { fn(node); }
-      catch (e) {
-        node.classList.add('applet');
-        node.innerHTML = '<div class="mx-bad ap-err">L\'applet <code>' + S.esc(key) +
-          '</code> no ha pogut muntar-se: ' + S.esc(e.message) + '</div>';
-        S.log.push({ clave: key, error: e.message, stack: e.stack });
-      }
-    }
-  }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', function () { setTimeout(mount, 0); });
-  } else {
-    setTimeout(mount, 0);
-  }
+  if (document.readyState === 'complete') setTimeout(S.boot, 0);
 })();

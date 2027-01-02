@@ -194,7 +194,7 @@
       try {
         var h = fn(v, ctl, out, api);
         return (h === undefined || h === null || h === '')
-          ? '<div class="mx-bad mtxb-err">No hi ha res a mostrar encara: revisa les dades que heu escrit.</div>'
+          ? '<div class="mx-bad mtxb-err">No hi ha res a mostrar encara: revisa les dades que has escrit.</div>'
           : h;
       } catch (e) {
         var m = (e && e.message) ? e.message : 'No he pogut calcular amb aquestes dades.';
@@ -251,7 +251,7 @@
     var lim = maxOrden || 6;
     if (A.f > lim || A.c > lim) {
       throw Error(nombre.charAt(0).toUpperCase() + nombre.slice(1) + ' és de ' + S.dimTxt(A) +
-        ' i aquesta miniaplicació treballa fins a ' + lim + '×' + lim + ', perquè la figura segueixi ' +
+        ' i aquest applet treballa fins a ' + lim + '×' + lim + ', perquè la figura segueixi ' +
         'llegint-se bé en la pissarra. Prova amb una matriu més petita.');
     }
     return A;
@@ -274,18 +274,18 @@
       '<strong>exactament la mateixa dimensió</strong>.');
     var faltan = [];
     if (A.f !== B.f) {
-      faltan.push('el número de <strong>files</strong> no coincideix: ' + A.f + ' enfront de ' + B.f +
+      faltan.push('el nombre de <strong>files</strong> no coincideix: ' + A.f + ' enfront de ' + B.f +
         ' (' + (A.f > B.f ? 'a la segona li falten ' + (A.f - B.f) : 'a la primera li falten ' + (B.f - A.f)) +
         ' files)');
     }
     if (A.c !== B.c) {
-      faltan.push('el número de <strong>columnes</strong> no coincideix: ' + A.c + ' enfront de ' + B.c +
+      faltan.push('el nombre de <strong>columnes</strong> no coincideix: ' + A.c + ' enfront de ' + B.c +
         ' (' + (A.c > B.c ? 'a la segona li falten ' + (A.c - B.c) : 'a la primera li falten ' + (B.c - A.c)) +
         ' columnes)');
     }
     h += '<ul class="mtxb-avisos"><li>' + faltan.join('</li><li>') + '</li></ul>';
     h += parrafo('<strong>Què faria falta:</strong> escriu la segona matriu amb ' + A.f + ' files i ' +
-      A.c + ' columnes (o canvia la primera perquè sigui de ' + S.dimTxt(B) + '). Fixa\'t en què ' +
+      A.c + ' columnes (o canvia la primera perquè sigui de ' + S.dimTxt(B) + '). Fixa\'t que ' +
       '<em>cap</em> operació arregla això: no existeix la suma de matrius de dimensions diferents.');
     h += parrafo('Ull: per al <strong>producte</strong> la condició és una altra ' +
       '($(m\\times n)\\cdot(n\\times p)$, columnes de la primera iguals a files de la segona). ' +
@@ -298,7 +298,7 @@
     h += '<p class="mtxb-imposible-tit">Aquestes dues matrius no es poden multiplicar en aquest ordre</p>';
     h += parrafo('La primera és de <strong>' + S.dimTxt(A) + '</strong> i la segona de ' +
       '<strong>' + S.dimTxt(B) + '</strong>. Per a multiplicar $A\\cdot B$ cal que el nombre de ' +
-      '<strong>columnes de la primera</strong> coincideixi amb el número de <strong>files de la segona</strong>, ' +
+      '<strong>columnes de la primera</strong> coincideixi amb el nombre de <strong>files de la segona</strong>, ' +
       'perquè cada element del resultat és una fila de $A$ multiplicada per una columna de $B$ ' +
       'terme a terme, i aquests termes cal aparellar-los un a un.');
     h += '<ul class="mtxb-avisos"><li>columnes de la primera: <strong>' + A.c + '</strong></li>' +
@@ -309,7 +309,7 @@
       ' files</strong> (de dimensió ' + A.c + '×p, amb la p que vulguis); llavors el producte ' +
       'existiria i seria de dimensió ' + A.f + '×p. ' +
       (B.c === A.f
-        ? 'Fixa\'t en què, en canvi, el producte <em>al revés</em> $B\\cdot A$ sí que existeix, perquè ' +
+        ? 'Fixa\'t que, en canvi, el producte <em>al revés</em> $B\\cdot A$ sí que existeix, perquè ' +
           B.c + ' = ' + A.f + ': una altra prova més que el producte de matrius no és commutatiu.'
         : 'Amb aquestes dimensions tampoc existeix el producte al revés $B\\cdot A$, perquè ' + B.c +
           ' ≠ ' + A.f + '.'));
@@ -460,12 +460,12 @@
      ================================================================== */
   R.suma = function (node) {
     S.shell(node, 'Suma i resta de matrius',
-      'Escriu cada matriu <strong>per files</strong>: les files se separen amb «;» (o amb un salt de salt de ' +
+      'Escriu cada matriu <strong>per files</strong>: les files se separen amb «;» (o amb un salt de ' +
       'línia) i els elements amb espais. Exemple copiable per a $A$: <code>1 2 3; 4 5 6</code>, ' +
-      'i per a $B$: <code>0 -1 2; 3 3 -4</code>. Podeu utilitzar fraccions i decimals amb coma: ' +
-      '<code>1/2 3; 0 -2,5</code>. Trieu amb el selector si voleu calcular $A+B$ o $A-B$, i mou el selector ' +
-      'deslizador <em>pas</em> per a anar encenent els elements del resultat d\'un en un ' +
-      '(pas 0 = ver el resultat sencer). Si les dimensions no coincideixen, l\'applet no dóna un error: ' +
+      'i per a $B$: <code>0 -1 2; 3 3 -4</code>. Pots utilitzar fraccions i decimals amb coma: ' +
+      '<code>1/2 3; 0 -2,5</code>. Tria amb el selector si vols calcular $A+B$ o $A-B$, i mou el selector ' +
+      'control lliscant <em>pas</em> per a anar encenent els elements del resultat d\'un en un ' +
+      '(pas 0 = veure el resultat sencer). Si les dimensions no coincideixen, l\'applet no dona un error: ' +
       't\'explica exactament per què aquesta suma no existeix.',
       [
         { id: 'A', type: 'textarea', label: 'Matriu A', rows: 3, value: '1 2 3; 4 5 6', place: '1 2 3; 4 5 6', ancho: '260px' },
@@ -473,7 +473,7 @@
         { id: 'op', type: 'select', label: 'Operació', value: 'suma', options: [
           { value: 'suma', label: 'A + B' }, { value: 'resta', label: 'A − B' }
         ] },
-        { id: 'paso', type: 'range', label: 'Pas (0 = todo)', min: 0, max: 25, step: 1, value: 0 },
+        { id: 'paso', type: 'range', label: 'Pas (0 = tot)', min: 0, max: 25, step: 1, value: 0 },
         chips([
           { txt: 'Suma 2×3', tip: 'El cas bàsic, amb sencers positius i negatius',
             set: { A: '1 2 3; 4 5 6', B: '0 -1 2; 3 3 -4', op: 'suma', paso: 0 } },
@@ -487,7 +487,7 @@
             set: { A: '7 -1; 2 0', B: '0 0; 0 0', op: 'suma', paso: 0 } },
           { txt: 'Dimensions incompatibles', tip: 'Una 2×3 i una 3×2: l\'applet explica per què no es pot',
             set: { A: '1 2 3; 4 5 6', B: '1 2; 3 4; 5 6', op: 'suma', paso: 0 } },
-          { txt: 'Gairebé compatibles', tip: 'Memmes files, diferent nombre de columnes',
+          { txt: 'Gairebé compatibles', tip: 'Mateixes files, diferent nombre de columnes',
             set: { A: '1 2 3; 4 5 6', B: '1 2; 3 4', op: 'suma', paso: 0 } },
           { txt: 'Matrius a l\'atzar', tip: 'Genera dues matrius 3×3 enters', set: {},
             extra: function (ctl) {
@@ -543,10 +543,10 @@
           }
         });
         var body = '';
-        body += S.txt(40, 46, 'La suma i la resta es fan elements a element: cada casella amb la casella del mateix lloc',
+        body += S.txt(40, 46, 'La suma i la resta es fan element a element: cada casella amb la casella del mateix lloc',
           { size: 17, weight: '700', anchor: 'start', fill: COL.azulOsc });
         body += S.txt(40, 72, 'Dimensions: ' + A.f + '\u00d7' + A.c + '  i  ' + B.f + '\u00d7' + B.c +
-          '  \u2192  resultado ' + Cm.f + '\u00d7' + Cm.c, { size: 17, weight: '600', anchor: 'start', fill: COL.gris });
+          '  \u2192  resultat ' + Cm.f + '\u00d7' + Cm.c, { size: 17, weight: '600', anchor: 'start', fill: COL.gris });
         body += gA.svg + gB.svg + gC.svg;
         body += operador((gA.x1 + xB) / 2, y0 + gA.H / 2, signo);
         body += operador((gB.x1 + xC) / 2, y0 + gA.H / 2, '=');
@@ -562,13 +562,13 @@
           body += S.line(gA.cx(pj) + cw / 2 - 6, yy, gB.cx(pj) - cw / 2 + 6, yy, COL.rojo, 2.4, '6 5');
           body += S.line(gB.cx(pj) + cw / 2 - 6, yy, gC.cx(pj) - cw / 2 + 6, yy, COL.rojo, 2.4, '6 5');
         } else {
-          body += S.txt(40, yPie, 'Deslitzador «pas» en 0: es veu el resultat complet. Moveu-ho per a veure\'l una casella de selecció.',
+          body += S.txt(40, yPie, 'Control lliscant «pas» a 0: es veu el resultat complet. Mou-lo per veure\'l casella a casella.',
             { size: 17, weight: '600', anchor: 'start', fill: COL.gris });
         }
         var W = gC.x1 + 46, H = yPie + 60;
 
         var cap = 'Element a element: ' +
-          K('c_{ij} = a_{ij} ' + signoTex + ' b_{ij}') + ', ' + K('1 \\le i \\le ' + A.f) +
+          K('c_{ij} = a_{ij} ' + signoTex + ' b_{ij}') + ', amb ' + K('1 \\le i \\le ' + A.f) +
           ' i ' + K('1 \\le j \\le ' + A.c) + '.';
         var h = figura(body, W, H, 'Suma de matrius element a element', cap);
 
@@ -581,7 +581,7 @@
           for (j = 0; j < A.c; j++) {
             var f2 = [
               K('c_{' + (i + 1) + (j + 1) + '}'),
-              K(FT(A.a[i][j]) + signoTex + '\\left(' + FT(B.a[i][j]) + '\\right)'),
+              K(FT(A.a[i][j]) + signoTex + S.parNegTex(FT(B.a[i][j]))),
               K(FT(Cm.a[i][j]))
             ];
             f2.clase = (hayPaso && i === pi && j === pj) ? 'mtxb-ok' : '';
@@ -589,21 +589,21 @@
           }
         }
         h += titulillo('Les ' + n + ' comptes, una per casella');
-        h += S.tabla(['casilla', 'operació', 'resultado'], filas);
+        h += S.tabla(['casella', 'operació', 'resultat'], filas);
 
         /* --- comentario didáctico --- */
         if (S.esNula(Cm)) {
           h += parrafo(S.badge('resultat: la matriu nul·la', 'info') +
-            ' Tots els elements s\'han anul·lat dos a dos: la segona matriu és la ' +
+            ' Tots els elements s\'han anul·lat dos a dos: la segona matriu és l\'' +
             '<strong>oposada</strong> de la primera, $B = -A$, i per això $A + (-A) = 0$.');
         }
         if (!resta && S.esNula(B)) {
           h += parrafo(S.badge('element neutre', 'si') +
-            ' Heu sumat la <strong>matriu nul·la</strong> de dimensió ' + S.dimTxt(B) +
+            ' Has sumat la <strong>matriu nul·la</strong> de dimensió ' + S.dimTxt(B) +
             ': el resultat és $A$ una altra vegada. Per això es diu que la matriu nul·la és l\'element ' +
             'neutre de la suma en el conjunt de les matrius d\'aquesta dimensió.');
         }
-        h += parrafo('Fixa\'t en què el resultat té <strong>la mateixa dimensió</strong> que els dos ' +
+        h += parrafo('Fixa\'t que el resultat té <strong>la mateixa dimensió</strong> que els dos ' +
           'sumands: la suma mai canvia la grandària de la matriu. I que la resta és simplement ' +
           '$A - B = A + (-B)$, és a dir, sumar l\'oposada de $B$.');
         return h;
@@ -618,7 +618,7 @@
       'Escriu tres matrius <strong>de la mateixa dimensió</strong>, per files i separant les files amb ' +
       '«;»: per exemple $A$ = <code>1 2; 3 4</code>, $B$ = <code>0 -1; 5 2</code> i ' +
       '$C$ = <code>2 2; -1 0</code>. També valen fraccions (<code>1/2 3; 0 -2</code>). ' +
-      'Trieu la propietat que voleu comprovar i l\'applet fa <strong>dos comptes en paral·lel</strong> ' +
+      'Tria la propietat que vols comprovar i l\'applet fa els <strong>dos comptes en paral·lel</strong> ' +
       'i compara els resultats casella per casella. Amb el botó «Matrius a l\'atzar» es generen tres ' +
       'matrius noves per a tornar a comprovar-ho.',
       [
@@ -755,11 +755,11 @@
   R.escalar = function (node) {
     S.shell(node, 'Producte d\'una matriu per un nombre',
       'Escriu la matriu $A$ per files (<code>1 2 3; 4 5 6</code>; també valen fraccions com a ' +
-      '<code>1/2 3; 0 -2</code>) i mou el deslizador de $k$: avança de <strong>0,25 en 0,25</strong>, ' +
-      'així que pots provar valors negatius i fraccionaris. A la figura veureu dins de cada casella ' +
+      '<code>1/2 3; 0 -2</code>) i mou el control lliscant de $k$: avança de <strong>0,25 en 0,25</strong>, ' +
+      'així que pots provar valors negatius i fraccionaris. A la figura veuràs dins de cada casella ' +
       'el compte $k\\cdot a_{ij}$ i el seu resultat. Amb el selector de propietat i la matriu $B$ ' +
-      '(<code>0 -1 2; 3 3 -4</code>) i el segon número $h$ es comprova $k(A+B)=kA+kB$, ' +
-      '$(k+h)A=kA+hA$ y $k(hA)=(kh)A$.',
+      '(<code>0 -1 2; 3 3 -4</code>) i el segon número $h$ es comproven $k(A+B)=kA+kB$, ' +
+      '$(k+h)A=kA+hA$ i $k(hA)=(kh)A$.',
       [
         { id: 'A', type: 'textarea', label: 'Matriu A', rows: 3, value: '1 2 3; 4 5 6', ancho: '240px' },
         { id: 'k', type: 'range', label: 'Número k', min: -4, max: 4, step: 0.25, value: 2 },
@@ -772,14 +772,14 @@
         { id: 'B', type: 'textarea', label: 'Matriu B', rows: 3, value: '0 -1 2; 3 3 -4', ancho: '240px' },
         { id: 'h', type: 'range', label: 'Número h', min: -4, max: 4, step: 0.25, value: -1 },
         chips([
-          { txt: 'k = 3 (agranda)', tip: 'Multiplica per un enter positiu', set: { A: '1 2 3; 4 5 6', k: 3, prop: 'ninguna' } },
-          { txt: 'k = −1 (matriz opuesta)', tip: 'Multiplicar por −1 dona l\'oposada de l\'A', set: { A: '1 2 3; 4 5 6', k: -1, prop: 'ninguna' } },
-          { txt: 'k = 0 (matriz nula)', tip: 'Multiplica per 0 aixafa la matriu a la nul·la', set: { A: '1 2 3; 4 5 6', k: 0, prop: 'ninguna' } },
+          { txt: 'k = 3 (engrandeix)', tip: 'Multiplica per un enter positiu', set: { A: '1 2 3; 4 5 6', k: 3, prop: 'ninguna' } },
+          { txt: 'k = −1 (matriu oposada)', tip: 'Multiplicar per −1 dona l\'oposada d\'A', set: { A: '1 2 3; 4 5 6', k: -1, prop: 'ninguna' } },
+          { txt: 'k = 0 (matriu nul·la)', tip: 'Multiplica per 0 aixafa la matriu a la nul·la', set: { A: '1 2 3; 4 5 6', k: 0, prop: 'ninguna' } },
           { txt: 'k = 1/2', tip: 'Un escalar fraccionari: cada element es divideix entre 2', set: { A: '2 4 6; 8 -10 0', k: 0.5, prop: 'ninguna' } },
           { txt: 'Treure factor comú', tip: 'Tots els elements són múltiples de 3', set: { A: '3 -6 9; 12 0 -3', k: 0.25, prop: 'ninguna' } },
           { txt: 'Distributiva k(A+B)', tip: 'k(A + B) = kA + kB', set: { A: '1 2 3; 4 5 6', B: '0 -1 2; 3 3 -4', k: 2, prop: 'distrib1' } },
           { txt: 'Distributiva (k+h)A', tip: '(k + h)A = kA + hA', set: { A: '1 2 3; 4 5 6', k: 3, h: -1, prop: 'distrib2' } },
-          { txt: 'Asociativa k(hA)', tip: 'k(hA) = (kh)A', set: { A: '1 2 3; 4 5 6', k: 2, h: 0.5, prop: 'asoc' } }
+          { txt: 'Associativa k(hA)', tip: 'k(hA) = (kh)A', set: { A: '1 2 3; 4 5 6', k: 2, h: 0.5, prop: 'asoc' } }
         ])
       ],
       safe(function (v) {
@@ -820,7 +820,7 @@
 
         var h = figura(body, W, H, 'Producte d\'una matriu per un nombre',
           'Definició: ' + K('k\\cdot A = k\\cdot (a_{ij}) = (k\\, a_{ij})') + '. ' +
-          'El nombre $k$ s\'anomena <em>escala</em>.');
+          'El nombre $k$ s\'anomena <em>escalar</em>.');
 
         h += KD(FT(k) + '\\cdot' + S.matTex(A) + '=' + S.matTex(kA));
 
@@ -830,13 +830,13 @@
             S.dimTxt(A) + '. Fixa\'t en l\'avís important: $k\\cdot A = 0$ pot ocórrer perquè $k=0$ ' +
             '<em>o</em> perquè $A$ sigui la matriu nul·la. No hi ha més possibilitats.');
         } else if (igF(k, new Frac(1))) {
-          h += parrafo(S.badge('k = 1', 'si') + ' Multiplicar per 1 deixa la matriu igual: el número 1 és el ' +
+          h += parrafo(S.badge('k = 1', 'si') + ' Multiplicar per 1 deixa la matriu igual: el número 1 és l\'' +
             'element neutre d\'aquest producte.');
         } else if (igF(k, new Frac(-1))) {
           h += parrafo(S.badge('k = −1', 'info') + ' El resultat és la <strong>matriu oposada</strong> $-A$: ' +
             'multiplicar per $-1$ és exactament canviar de signe tots els elements.');
         } else if (negF(k)) {
-          h += parrafo('Amb $k$ negatiu tots els elements canvien de signe <em>a més</em> de canviar de signe ' +
+          h += parrafo('Amb $k$ negatiu tots els elements canvien de signe <em>a més</em> de canviar de ' +
             'mida. Comprova-ho casella per casella a la figura.');
         }
 
@@ -885,10 +885,10 @@
     S.shell(node, 'Combinacions lineals de matrius',
       'Una <strong>combinació lineal</strong> de $A$ i $B$ és qualsevol matriu de la forma ' +
       '$\\alpha A + \\beta B$. Escriu les dues matrius per files —per exemple $A$ = <code>1 0; 0 1</code> ' +
-      'i $B$ = <code>0 1; 1 0</code>— i mou els dos deslizadores: $\\alpha$ i $\\beta$ van de ' +
-      '<strong>0,5 en 0,5</strong> entre $-4$ i $4$. A «matriu objectiu» podeu escriure la matriu que ' +
-      'vols aconseguir (<code>2 3; 3 2</code>) i la miniaplicació et diu si la combinació actual l\'aconsegueix ' +
-      'i en quines caselles falla. Deixeu-ho buit si no vols objectiu.',
+      'i $B$ = <code>0 1; 1 0</code>— i mou els dos controls lliscants: $\\alpha$ i $\\beta$ van de ' +
+      '<strong>0,5 en 0,5</strong> entre $-4$ i $4$. A «matriu objectiu» pots escriure la matriu que ' +
+      'vols aconseguir (<code>2 3; 3 2</code>) i l\'applet et diu si la combinació actual l\'aconsegueix ' +
+      'i en quines caselles falla. Deixa-ho buit si no vols objectiu.',
       [
         { id: 'A', type: 'textarea', label: 'Matriu A', rows: 3, value: '1 0; 0 1', ancho: '210px' },
         { id: 'B', type: 'textarea', label: 'Matriu B', rows: 3, value: '0 1; 1 0', ancho: '210px' },
@@ -896,7 +896,7 @@
         { id: 'be', type: 'range', label: 'β (coeficient de B)', min: -4, max: 4, step: 0.5, value: 3 },
         { id: 'obj', type: 'textarea', label: 'Matriu objectiu (opcional)', rows: 3, value: '2 3; 3 2', ancho: '210px' },
         chips([
-          { txt: 'Objectiu aconseguit', tip: '2A + 3B dóna just la matriu objectiu',
+          { txt: 'Objectiu aconseguit', tip: '2A + 3B dona just la matriu objectiu',
             set: { A: '1 0; 0 1', B: '0 1; 1 0', al: 2, be: 3, obj: '2 3; 3 2' } },
           { txt: 'Anul·la la combinació', tip: 'Amb B = −A n\'hi ha prou amb β = α per a obtenir la nul·la',
             set: { A: '1 2; 3 4', B: '-1 -2; -3 -4', al: 1, be: 1, obj: '0 0; 0 0' } },
@@ -904,7 +904,7 @@
             set: { A: '2 4; 6 8', B: '0 -2; 4 2', al: 0.5, be: 0.5, obj: '1 1; 5 5' } },
           { txt: 'Només A (β = 0)', tip: 'Una combinació lineal pot utilitzar una sola matriu',
             set: { A: '1 2; 3 4', B: '0 1; 1 0', al: 3, be: 0, obj: '3 6; 9 12' } },
-          { txt: 'Combinació nul·la trivial', tip: 'α = β = 0 sempre dóna la matriu nul·la',
+          { txt: 'Combinació nul·la trivial', tip: 'α = β = 0 sempre dona la matriu nul·la',
             set: { A: '1 2; 3 4', B: '5 -1; 0 2', al: 0, be: 0, obj: '0 0; 0 0' } },
           { txt: 'Rectangulars 2×3', tip: 'Les combinacions lineals no necessiten matrius quadrades',
             set: { A: '1 0 2; -1 3 1', B: '2 1 0; 0 -1 4', al: 1, be: -2, obj: '-3 -2 2; -1 5 -7' } },
@@ -971,11 +971,11 @@
         if (Obj && Obj.f === Rm.f && Obj.c === Rm.c) {
           pieTxt = alcanzado
             ? 'Objectiu assolit: la combinació coincideix amb la matriu objectiu en totes les caselles.'
-            : 'Encara no: fallen ' + dif.length + ' casilla' + (dif.length === 1 ? '' : 's') +
+            : (dif.length === 1 ? 'Encara no: falla 1 casella' : 'Encara no: fallen ' + dif.length + ' caselles') +
               ' (marcades en vermell). Mou els controls lliscants.';
           pieCol = alcanzado ? COL.verde : COL.rojo;
         } else if (S.esNula(Rm)) {
-          pieTxt = 'La combinació s\'ha ANUL·lat: el resultat és la matriu nul·la.';
+          pieTxt = 'La combinació s\'ha ANUL·LAT: el resultat és la matriu nul·la.';
           pieCol = COL.verde;
         } else {
           pieTxt = 'Mou els controls lliscants i observa com canvia cada casella del resultat.';
@@ -987,7 +987,7 @@
         var h = figura(body,
           Math.max(g3.x1 + 46, 40 + anchoLineas(pieL, pieSize) + 40),
           yPie + 60 + (pieL.length - 1) * 26, 'Combinació lineal de dues matrius',
-          'La combinació lineal és ' + K('\\alpha A + \\beta B') + ', ' +
+          'La combinació lineal és ' + K('\\alpha A + \\beta B') + ', amb ' +
           K('\\alpha = ' + FT(al)) + ' i ' + K('\\beta = ' + FT(be)) + '.');
 
         h += KD(FT(al) + '\\cdot' + S.matTex(A) + '+' + FT(be) + '\\cdot' + S.matTex(B) + '=' + S.matTex(Rm));
@@ -1015,7 +1015,7 @@
               'la matriu objectiu <strong>és combinació lineal</strong> de $A$ i $B$.');
           } else {
             h += parrafo(S.badge('encara no', 'no') + ' La combinació actual i l\'objectiu difereixen en ' +
-              K(posTex(dif)) + '. Heu de moure primer $\\alpha$ mirant només una d\'aquestes caselles.');
+              K(posTex(dif)) + '. Has de moure primer $\\alpha$ mirant només una d\'aquestes caselles.');
             h += comparaMatrices(K('\\alpha A + \\beta B'), Rm, 'objetivo', Obj).html;
           }
         }
@@ -1037,18 +1037,18 @@
       '<code>4 5 -2</code> o <code>4; 5; -2</code>; les dues formes valen. S\'admeten fraccions ' +
       '(<code>1/2 3 -1/4</code>). Mou el control lliscant <em>pas</em> per a anar aparellant els termes ' +
       'd\'un en un: pas 0 mostra tots els aparellaments alhora. Si les longituds no coincideixen, ' +
-      'la miniaplicació et diu quants elements sobren o falten.',
+      'l\'applet et diu quants elements sobren o falten.',
       [
         { id: 'F', type: 'text', label: 'Fila (1×n)', value: '2 -1 3', place: '2 -1 3', ancho: '220px' },
         { id: 'C', type: 'text', label: 'Columna (n×1)', value: '4; 5; -2', place: '4; 5; -2', ancho: '220px' },
-        { id: 'paso', type: 'range', label: 'Pas (0 = todo)', min: 0, max: 6, step: 1, value: 0 },
+        { id: 'paso', type: 'range', label: 'Pas (0 = tot)', min: 0, max: 6, step: 1, value: 0 },
         chips([
           { txt: 'Cas bàsic 1×3 · 3×1', tip: 'Tres productes i una suma', set: { F: '2 -1 3', C: '4; 5; -2', paso: 0 } },
           { txt: 'Pas a pas', tip: 'Comença pel primer aparellament', set: { F: '2 -1 3', C: '4; 5; -2', paso: 1 } },
           { txt: 'Resultat zero', tip: 'La suma de productes s\'anul·la sense que cap factor sigui 0', set: { F: '1 2 3', C: '3; 0; -1', paso: 0 } },
           { txt: 'Amb fraccions', tip: 'Aritmètica exacta amb denominadors', set: { F: '1/2 2/3 -1', C: '4; 3; 1/2', paso: 0 } },
           { txt: 'Longitud 5', tip: 'El mateix mecanisme amb cinc termes', set: { F: '1 -2 0 3 1', C: '2; 1; 7; -1; 4', paso: 0 } },
-          { txt: 'Precios × cantidadés', tip: 'La interpretació econòmica del producte fila per columna', set: { F: '3 5 2', C: '10; 4; 6', paso: 0 } },
+          { txt: 'Preus × quantitats', tip: 'La interpretació econòmica del producte fila per columna', set: { F: '3 5 2', C: '10; 4; 6', paso: 0 } },
           { txt: 'Longituds diferents', tip: 'Una fila de 3 i una columna de 2: impossible', set: { F: '2 -1 3', C: '4; 5', paso: 0 } }
         ])
       ],
@@ -1057,12 +1057,12 @@
         var colm = leeMat(v.C, 'la columna');
         if (fila.f !== 1) {
           if (fila.c === 1) fila = S.matTrans(fila);
-          else throw Error('La fila ha de tenir una sola fila ($1 \\times n$) i la que heu escrit és de ' +
+          else throw Error('La fila ha de tenir una sola fila ($1 \\times n$) i la que has escrit és de ' +
             S.dimTxt(fila) + '. Escriu els elements separats per espais en una sola línia: 2 -1 3.');
         }
         if (colm.c !== 1) {
           if (colm.f === 1) colm = S.matTrans(colm);
-          else throw Error('La columna ha de tenir una sola columna ($n \\times 1$) i la que heu escrit és de ' +
+          else throw Error('La columna ha de tenir una sola columna ($n \\times 1$) i la que has escrit és de ' +
             S.dimTxt(colm) + '. Escriu els elements separats per «;» o per espais: 4; 5; -2.');
         }
         var n = fila.c, m = colm.f;
@@ -1076,8 +1076,8 @@
             'primer element de la fila amb el primer de la columna, el segon amb el segon, i així ' +
             'successivament, multiplicar cada parella i sumar-ho tot. Amb ' + n + ' i ' + m +
             ' elements aquest aparellament no es pot completar: ' +
-            (n > m ? 'sobran ' + (n - m) + ' element' + (n - m === 1 ? '' : 's') + ' en la fila'
-                   : 'sobran ' + (m - n) + ' element' + (m - n === 1 ? '' : 's') + ' en la columna') + '.');
+            (n > m ? (n - m === 1 ? 'sobra 1 element' : 'sobren ' + (n - m) + ' elements') + ' a la fila'
+                   : (m - n === 1 ? 'sobra 1 element' : 'sobren ' + (m - n) + ' elements') + ' a la columna') + '.');
           hb += parrafo('<strong>Què faria falta:</strong> que la fila i la columna tinguin el ' +
             '<em>mateix</em> número $n$ d\'elements. Escriu ' +
             (n > m ? 'una columna amb ' + n + ' elements' : 'una fila amb ' + m + ' elements') +
@@ -1161,7 +1161,7 @@
           40 + anchoLineas(titFC, 18) + 40, 60 + anchoTxt(sumaTxt, 24) + 40), H = yS + 64;
 
         var h = figura(body, W, H, 'Producte d\'una fila per una columna',
-          'En símbols: ' + K('F\\cdot C = a_1b_1 + a_2b_2 + \\dots + a_' + n + 'b_' + n) +
+          'En símbols: ' + K('F\\cdot C = ' + (n > 3 ? 'a_1b_1 + a_2b_2 + \\dots + a_{' + n + '}b_{' + n + '}' : ['a_1b_1', 'a_2b_2', 'a_3b_3'].slice(0, n).join(' + '))) +
           '. El resultat és una matriu ' + K('1\\times 1') + ', és a dir, <strong>un número</strong>.');
 
         h += KD(S.matTex(fila) + '\\cdot' + S.matTex(colm) + '=' + fc.tex);
@@ -1171,25 +1171,25 @@
         for (i = 0; i < n; i++) {
           var ft = [
             K('a_{' + (i + 1) + '}\\cdot b_{' + (i + 1) + '}'),
-            K(FT(fc.pasos[i].a) + '\\cdot\\left(' + FT(fc.pasos[i].b) + '\\right)'),
+            K(FT(fc.pasos[i].a) + '\\cdot ' + S.parNegTex(FT(fc.pasos[i].b))),
             K(FT(fc.pasos[i].prod))
           ];
           ft.clase = activo(i) && paso !== 0 ? 'mtxb-ok' : '';
           filasT.push(ft);
         }
         filasT.push({ celdas: ['<strong>suma</strong>', '', '<strong>' + K(FT(fc.valor)) + '</strong>'], clase: 'mtxb-ok' });
-        h += titulillo('Els ' + n + ' emparejamientos');
-        h += S.tabla(['pareja', 'producto', 'valor'], filasT);
+        h += titulillo('Els ' + n + ' aparellaments');
+        h += S.tabla(['parella', 'producte', 'valor'], filasT);
 
         if (paso >= 1) {
-          h += parrafo(S.badge('paso ' + paso + ' de ' + n, 'info') +
+          h += parrafo(S.badge('pas ' + paso + ' de ' + n, 'info') +
             ' Ara mateix només està encesa la parella número ' + paso +
             ': l\'element ' + K('a_{' + paso + '} = ' + FT(fc.pasos[paso - 1].a)) + ' de la fila i l\'element ' +
-            K('b_{' + paso + '} = ' + FT(fc.pasos[paso - 1].b)) + ' de la columna. Segueix movent el lliscador.');
+            K('b_{' + paso + '} = ' + FT(fc.pasos[paso - 1].b)) + ' de la columna. Segueix movent el control lliscant.');
         }
         if (cero(fc.valor)) {
           var hayCero = fc.pasos.some(function (p) { return cero(p.a) || cero(p.b); });
-          h += parrafo(S.badge('resultado 0', 'info') + ' El producte val 0' +
+          h += parrafo(S.badge('resultat 0', 'info') + ' El producte val 0' +
             (hayCero ? '.' : ' <strong>encara que cap factor és zero</strong>: els productes positius i ' +
               'negatius s\'han compensat. Aquesta és l\'arrel d\'un fenomen que veuràs en el producte de ' +
               'matrius: pot sortir la matriu nul·la sense que cap de les dues matrius ho sigui.'));
@@ -1208,9 +1208,9 @@
     S.shell(node, 'Producte de matrius pas a pas',
       'Escriu les dues matrius per files, separant les files amb «;»: per exemple $A$ = ' +
       '<code>1 2 3; 4 5 6</code> i $B$ = <code>1 0; 0 1; 2 -1</code>. També valen fraccions ' +
-      '(<code>1/2 3; 0 -2</code>). En el mode <em>cel·la a cel·la</em> trieu la fila $i$ i la columna $j$ ' +
-      'amb els dos selectors i la miniaplicació encén <strong>la fila $i$ de $A$ i la columna $j$ de $B$</strong>, ' +
-      'que són just les que intervenen en $c_{ij}$; en la manera <em>automàtic</em> es calcula la matriu ' +
+      '(<code>1/2 3; 0 -2</code>). En el mode <em>cel·la a cel·la</em> tria la fila $i$ i la columna $j$ ' +
+      'amb els dos selectors i l\'applet encén <strong>la fila $i$ de $A$ i la columna $j$ de $B$</strong>, ' +
+      'que són just les que intervenen en $c_{ij}$; en el mode <em>automàtic</em> es calcula la matriu ' +
       'sencera. Si les dimensions no encaixen, l\'applet explica per què i què faria falta.',
       [
         { id: 'A', type: 'textarea', label: 'Matriu A', rows: 3, value: '1 2 3; 4 5 6', ancho: '230px' },
@@ -1223,7 +1223,7 @@
         chips([
           { txt: '2×3 · 3×2', tip: 'El resultat és 2×2: «perden» les dimensions interiors',
             set: { A: '1 2 3; 4 5 6', B: '1 0; 0 1; 2 -1', modo: 'celda', i: 1, j: 1 } },
-          { txt: 'Elige c₂₂', tip: 'Fila 2 d\'A per columna 2 de B',
+          { txt: 'Tria c₂₂', tip: 'Fila 2 d\'A per columna 2 de B',
             set: { A: '1 2 3; 4 5 6', B: '1 0; 0 1; 2 -1', modo: 'celda', i: 2, j: 2 } },
           { txt: 'Matriu per vector 3×3 · 3×1', tip: 'El cas dels sistemes d\'equacions',
             set: { A: '1 1 1; 2 -1 1; 1 2 -1', B: '6; 3; 4', modo: 'auto', i: 1, j: 1 } },
@@ -1233,9 +1233,9 @@
             set: { A: '2 -1; 3 5', B: '0 0; 0 0', modo: 'auto', i: 1, j: 1 } },
           { txt: 'Quadrades 3×3', tip: 'Nou elements, nou productes fila per columna',
             set: { A: '1 2 0; 0 1 3; 2 0 1', B: '1 0 2; 3 1 0; 0 2 1', modo: 'auto', i: 1, j: 1 } },
-          { txt: 'Incompatible 2×3 · 2×3', tip: 'La mida mitjana, però el producte no existeix',
+          { txt: 'Incompatible 2×3 · 2×3', tip: 'La mateixa mida, però el producte no existeix',
             set: { A: '1 2 3; 4 5 6', B: '1 0 1; 2 1 0', modo: 'auto', i: 1, j: 1 } },
-          { txt: 'Columna per fila (1×3 · 3×1)', tip: 'Un producte que dóna una matriu 1×1',
+          { txt: 'Columna per fila (1×3 · 3×1)', tip: 'Un producte que dona una matriu 1×1',
             set: { A: '2 -1 3', B: '4; 5; -2', modo: 'auto', i: 1, j: 1 } }
         ])
       ],
@@ -1253,14 +1253,14 @@
         if (celda) {
           if (i < 1 || i > P.f) {
             aviso += parrafo(S.badge('fila fora de rang', 'info') + ' El resultat té ' + P.f +
-              ' fila' + (P.f === 1 ? '' : 's') + ', de manera que $i$ ha d\'estar entre 1 i ' + P.f +
-              '. He usado $i = ' + Math.min(Math.max(i, 1), P.f) + '$.');
+              (P.f === 1 ? ' fila' : ' files') + ', de manera que $i$ ha d\'estar entre 1 i ' + P.f +
+              '. He fet servir $i = ' + Math.min(Math.max(i, 1), P.f) + '$.');
             i = Math.min(Math.max(i, 1), P.f);
           }
           if (j < 1 || j > P.c) {
             aviso += parrafo(S.badge('columna fora de rang', 'info') + ' El resultat té ' + P.c +
-              ' columna' + (P.c === 1 ? '' : 's') + ', de manera que $j$ ha d\'estar entre 1 i ' + P.c +
-              '. He usado $j = ' + Math.min(Math.max(j, 1), P.c) + '$.');
+              (P.c === 1 ? ' columna' : ' columnes') + ', de manera que $j$ ha d\'estar entre 1 i ' + P.c +
+              '. He fet servir $j = ' + Math.min(Math.max(j, 1), P.c) + '$.');
             j = Math.min(Math.max(j, 1), P.c);
           }
         }
@@ -1294,8 +1294,8 @@
         });
         var body = S.txt(40, 44, 'Esquema del producte: B amunt, A a l\'esquerra i el resultat en l\'encreuament',
           { size: 18, weight: '700', anchor: 'start', fill: COL.azulOsc });
-        body += S.txt(40, 72, 'Compatibilitat:' + A.f + '\u00d7' + A.c + ') \u00b7 (' + B.f + '\u00d7' +
-          B.c + ') = ' + P.f + '\u00d7' + P.c + '   \u2192  coinciden ' + A.c + ' columnes de A amb ' +
+        body += S.txt(40, 72, 'Compatibilitat: (' + A.f + '\u00d7' + A.c + ') \u00b7 (' + B.f + '\u00d7' +
+          B.c + ') = ' + P.f + '\u00d7' + P.c + '   \u2192  coincideixen ' + A.c + ' columnes de A amb ' +
           B.f + ' files de B', { size: 17, weight: '600', anchor: 'start', fill: COL.gris });
         if (celda) {
           body += S.line(gA.x1 + 6, gA.cy(ii), gP.x - 6, gA.cy(ii), COL.azul, 2.6, '7 6');
@@ -1340,10 +1340,10 @@
             KD('c_{' + i + j + '} = ' + FT(c3.valor)));
           var filasD = c3.sumandos.map(function (p, k) {
             return [K('a_{' + i + (k + 1) + '}\\cdot b_{' + (k + 1) + j + '}'),
-              K(FT(p.a) + '\\cdot\\left(' + FT(p.b) + '\\right)'), K(FT(p.prod))];
+              K(FT(p.a) + '\\cdot ' + S.parNegTex(FT(p.b))), K(FT(p.prod))];
           });
           filasD.push({ celdas: ['<strong>suma</strong>', '', '<strong>' + K(FT(c3.valor)) + '</strong>'], clase: 'mtxb-ok' });
-          h += S.tabla(['pareja', 'producto', 'valor'], filasD);
+          h += S.tabla(['parella', 'producte', 'valor'], filasD);
         } else {
           h += titulillo('Les ' + (P.f * P.c) + ' caselles del resultat');
           var filasA = [];
@@ -1354,19 +1354,19 @@
                 K(pp.celdas[r][c4].texCorto), K(FT(P.a[r][c4]))]);
             }
           }
-          h += S.tabla(['casilla', 'fila · columna', 'valor'], filasA);
+          h += S.tabla(['casella', 'fila · columna', 'valor'], filasA);
         }
 
         /* --- lecturas notables --- */
         if (S.esIdentidad && B.f === B.c && S.esIdentidad(B)) {
-          h += parrafo(S.badge('A · I = A', 'si') + ' Heu multiplicat per la <strong>matriu identitat</strong> ' +
+          h += parrafo(S.badge('A · I = A', 'si') + ' Has multiplicat per la <strong>matriu identitat</strong> ' +
             'd\'ordre ' + B.f + ': el resultat és $A$ una altra vegada. La identitat és l\'element neutre del ' +
             'producte de matrius, igual que l\'1 en els números.');
         }
         if (S.esNula(P) && !S.esNula(A) && !S.esNula(B)) {
-          h += parrafo(S.badge('divisors de zero', 'info') + ' Atenció El producte ha donat ' +
+          h += parrafo(S.badge('divisors de zero', 'info') + ' Atenció: el producte ha donat ' +
             '<strong>matriu nul·la</strong> sense que $A$ ni $B$ ho siguin. En els números això és impossible; ' +
-            'en les matrius, no. Ho estudiaran en l\'applet del producte no commutatiu.');
+            'en les matrius, no. Ho estudiaràs en l\'applet del producte no commutatiu.');
         }
         h += parrafo('Fixa\'t a les dimensions: <em>interiors</em> ($' + A.c + '$ y $' + B.f +
           '$) han de coincidir i desapareixen; les <em>exteriors</em> ($' + A.f + '$ y $' + B.c +
@@ -1381,11 +1381,11 @@
   R.noConmuta = function (node) {
     S.shell(node, 'El producte de matrius no és commutatiu',
       'Escriu $A$ i $B$ per files, separant les files amb «;»: per exemple $A$ = <code>1 2; 3 4</code> ' +
-      'i $B$ = <code>0 1; 1 0</code>. La miniaplicació calcula $A\\cdot B$ i $B\\cdot A$ <strong>alhora</strong> i ' +
-      'marca les caselles en les quals difereixen. Si a més escriviu una tercera matriu $C$ ' +
+      'i $B$ = <code>0 1; 1 0</code>. L\'applet calcula $A\\cdot B$ i $B\\cdot A$ <strong>alhora</strong> i ' +
+      'marca les caselles en les quals difereixen. Si a més escrius una tercera matriu $C$ ' +
       '(<code>2 1; 0 3</code>) comprova també si $A\\cdot B = A\\cdot C$ amb $B \\ne C$, és a dir, si ' +
-      'falla la propietat cancelativa. Deixa $C$ buida si no ho necessiteu. Prova tots els escenaris: ' +
-      'hi ha divisors de zero, una fallada de la cancelativa i matrius que sí que commuten.',
+      'falla la propietat cancel·lativa. Deixa $C$ buida si no ho necessites. Prova tots els escenaris: ' +
+      'hi ha divisors de zero, una fallada de la cancel·lativa i matrius que sí que commuten.',
       [
         { id: 'A', type: 'textarea', label: 'Matriu A', rows: 3, value: '1 2; 3 4', ancho: '210px' },
         { id: 'B', type: 'textarea', label: 'Matriu B', rows: 3, value: '0 1; 1 0', ancho: '210px' },
@@ -1393,11 +1393,11 @@
         chips([
           { txt: 'No commuten (cas típic)', tip: 'AB i BA existeixen, són de la mateixa grandària i són diferents',
             set: { A: '1 2; 3 4', B: '0 1; 1 0', C: '' } },
-          { txt: 'Sí commuten: A i el seu quadrat', tip: 'Tota matriu commuta amb les seves pròpies potències',
+          { txt: 'Sí que commuten: A i el seu quadrat', tip: 'Tota matriu commuta amb les seves pròpies potències',
             set: { A: '1 2; 3 4', B: '7 10; 15 22', C: '' } },
-          { txt: 'Sí commuta: identitat', tip: 'A · I = I · A = A sempre',
+          { txt: 'Sí que commuta: identitat', tip: 'A · I = I · A = A sempre',
             set: { A: '3 -1; 2 5', B: '1 0; 0 1', C: '' } },
-          { txt: 'Sí commuta: matriu escalar', tip: 'Les matrius escalars commuten amb totes',
+          { txt: 'Sí que commuta: matriu escalar', tip: 'Les matrius escalars commuten amb totes',
             set: { A: '3 -1; 2 5', B: '4 0; 0 4', C: '' } },
           { txt: 'Divisors de zero', tip: 'A·B = 0 amb A ≠ 0 i B ≠ 0',
             set: { A: '1 1; 1 1', B: '1 1; -1 -1', C: '' } },
@@ -1434,7 +1434,7 @@
           h += parrafo(S.badge('la no commutativitat, en la seva forma més radical', 'info') +
             ' Existeix ' + K(existe) + ', que és de dimensió ' + K(S.dimTex(Pex)) +
             ', però <strong>no existeix</strong> ' + K(noExiste) + '. Així que ni tan sols té ' +
-            'preguntar-se si són iguals: la pròpia <em>escriptura</em> $A\\cdot B$ i $B\\cdot A$ ja no és ' +
+            'preguntar-se si són iguals: la mateixa <em>escriptura</em> $A\\cdot B$ i $B\\cdot A$ ja no és ' +
             'simètrica. L\'ordre dels factors no només canvia el resultat: pot fer-ho desaparèixer.');
           h += KD(existe + '=' + S.matTex(Pex));
           h += ppAB.compatible ? avisoProd(B, A) : avisoProd(A, B);
@@ -1464,8 +1464,8 @@
         var body = S.txt(40, 46, 'Els dos productes, calculats alhora',
           { size: 19, weight: '700', anchor: 'start', fill: COL.azulOsc });
         body += S.txt(40, 76, conmutan
-          ? 'Aquestes dues matrius SÍ commuten: A·B = B·A.'
-          : (mismaDim ? 'NO commuten: difereixen en ' + dif.length + ' casilla' + (dif.length === 1 ? '' : 's') +
+          ? 'Aquestes dues matrius SÍ que commuten: A·B = B·A.'
+          : (mismaDim ? 'NO commuten: difereixen en ' + dif.length + (dif.length === 1 ? ' casella' : ' caselles') +
               ' (marcades en vermell).'
             : 'NO commuten: ni tan sols tenen la mateixa dimensió (' + S.dimTxt(AB) + ' enfront de ' +
               S.dimTxt(BA) + ').'),
@@ -1503,13 +1503,13 @@
         h += titulillo('Hi ha divisors de zero?');
         if (S.esNula(AB) && !S.esNula(A) && !S.esNula(B)) {
           h += parrafo(S.badge('sí: divisors de zero', 'info') + ' $A\\cdot B = 0$ i no obstant això ' +
-            '$A \\ne 0$ i $B \\ne 0$. En els nombres reals això és impossible: si $x\\cdot y = 0$, un de ' +
-            'els dos ha de ser 0. A les matrius <strong>no</strong>: existeixen «divisors de zero». ' +
-            'Conseqüència pràctica: de $A\\cdot B = 0$ no podeu deduir que alguna de les dues sigui nul·la.');
+            '$A \\ne 0$ i $B \\ne 0$. En els nombres reals això és impossible: si $x\\cdot y = 0$, un dels' +
+            ' dos ha de ser 0. A les matrius <strong>no</strong>: existeixen «divisors de zero». ' +
+            'Conseqüència pràctica: de $A\\cdot B = 0$ no pots deduir que alguna de les dues sigui nul·la.');
           h += KD(S.matTex(A) + '\\cdot' + S.matTex(B) + '=' + S.matTex(AB));
         } else if (S.esNula(BA) && !S.esNula(A) && !S.esNula(B)) {
           h += parrafo(S.badge('sí: divisors de zero', 'info') + ' $B\\cdot A = 0$ amb $A \\ne 0$ i ' +
-            '$B \\ne 0$: són divisors de zero en aquest ordre. Fixa\'t en què $A\\cdot B$ no és la matriu nul·la, ' +
+            '$B \\ne 0$: són divisors de zero en aquest ordre. Fixa\'t que $A\\cdot B$ no és la matriu nul·la, ' +
             'una altra mostra que l\'ordre importa.');
         } else {
           h += parrafo('En aquesta parella no apareix el fenomen: cap dels dos productes és la matriu nul·la ' +
@@ -1519,7 +1519,7 @@
         /* --- propiedad cancelativa --- */
         var cTxt = String(v.C === undefined || v.C === null ? '' : v.C).trim();
         if (cTxt !== '') {
-          h += titulillo('Es pot cancel·lar A? (propietat cancel·latiu)');
+          h += titulillo('Es pot cancel·lar A? (propietat cancel·lativa)');
           var C = leeMat(cTxt, 'la matriu C');
           var ppAC = S.matProdPasos(A, C);
           if (!ppAC.compatible) {
@@ -1533,16 +1533,16 @@
             var cmp = comparaMatrices(K('A \\cdot B'), AB, K('A \\cdot C'), AC);
             h += cmp.html;
             if (igualProd && !igualBC) {
-              h += parrafo(S.badge('la cancelativa FALLA', 'no') + ' Es compleix $A\\cdot B = A\\cdot C$ i sense ' +
-                'embargament $B \\ne C$. És a dir: <strong>de $AB = AC$ no es dedueix $B = C$</strong>, encara que ' +
-                '$A$ no sigui la matriu nul·la. En els nombres sí valdria (basta dividir entre $x\\ne0$), però ' +
+              h += parrafo(S.badge('la cancel·lativa FALLA', 'no') + ' Es compleix $A\\cdot B = A\\cdot C$ i no obstant això' +
+                ' $B \\ne C$. És a dir: <strong>de $AB = AC$ no es dedueix $B = C$</strong>, encara que ' +
+                '$A$ no sigui la matriu nul·la. En els nombres sí que valdria (n\'hi ha prou dividint per $x\\ne0$), però ' +
                 'les matrius no es divideixen. La cancel·lació només és lícita quan $A$ té inversa, i ' +
                 'llavors es multiplica per $A^{-1}$ per l\'esquerra: $A^{-1}AB = A^{-1}AC$.');
               h += KD('A\\cdot B = A\\cdot C = ' + S.matTex(AB) + '\\quad\\text{i no obstant això}\\quad B \\ne C');
             } else if (igualProd && igualBC) {
               h += parrafo(S.badge('no és un contraexemple', 'info') + ' Aquí $A\\cdot B = A\\cdot C$ ' +
                 'perquè $B$ i $C$ són la mateixa matriu: no prova res. Escriu una $C$ diferent de $B$ ' +
-                'o prem l\'escenari «Falla la cancelativa».');
+                'o prem l\'escenari «Falla la cancel·lativa».');
             } else {
               h += parrafo('En aquest cas $A\\cdot B \\ne A\\cdot C$' + (igualBC ? '' : ' i $B \\ne C$') +
                 ', així que no hi ha res a cancel·lar. Fes clic a l\'escenari «Falla la cancel·lativa» per a veure ' +
@@ -1551,7 +1551,7 @@
           }
         } else {
           h += titulillo('Es pot cancel·lar A? (propietat cancel·latiu)');
-          h += parrafo('Escriu una tercera matriu $C$ (o premeu l\'escenari «Falla la cancel·lativa») per a ' +
+          h += parrafo('Escriu una tercera matriu $C$ (o prem l\'escenari «Falla la cancel·lativa») per a ' +
             'comprovar si pot ocórrer $A\\cdot B = A\\cdot C$ amb $B \\ne C$. Avançament: sí que pot ocórrer.');
         }
         return h;
@@ -1566,7 +1566,7 @@
       'Escriu una matriu <strong>quadrada</strong> per files, separant les files amb «;»: per exemple ' +
       '<code>1 1; 0 1</code> o <code>0 -1; 1 0</code>. També valen fraccions (<code>1/2 0; 0 1/2</code>). ' +
       'Mou el control lliscant de $n$ per a veure la taula $A, A^2, A^3, \\dots, A^n$: l\'applet cerca ' +
-      'automàticament si hi ha <em>patró</em> (periodicitat, idempotencia o nilpotencia) i, si n\'hi ha, ' +
+      'automàticament si hi ha <em>patró</em> (periodicitat, idempotència, nilpotència o una regla per a $A^n$) i, si n\'hi ha, ' +
       'respon a la pregunta «quant val $A^{100}$?» sense calcular les cent potències. Recorda que ' +
       'per definició $A^0 = I$ i $A^{k+1} = A^k \\cdot A$.',
       [
@@ -1598,10 +1598,10 @@
         if (A.f !== A.c) {
           var hb = '<div class="mtxb-imposible">';
           hb += '<p class="mtxb-imposible-tit">Aquesta matriu no té potències</p>';
-          hb += parrafo('La matriu que heu escrit és de <strong>' + S.dimTxt(A) + '</strong>, és a dir, ' +
+          hb += parrafo('La matriu que has escrit és de <strong>' + S.dimTxt(A) + '</strong>, és a dir, ' +
             'rectangular. Per a calcular $A^2 = A\\cdot A$ caldria multiplicar $A$ per si mateixa, i això ' +
-            'exigeix que el número de <strong>columnes</strong> de $A$ (' + A.c + ') coincideixi amb el seu nombre de ' +
-            '<strong>files</strong> (' + A.f + '). Com a ' + A.c + ' ≠ ' + A.f + ', el producte $A\\cdot A$ ' +
+            'exigeix que el nombre de <strong>columnes</strong> de $A$ (' + A.c + ') coincideixi amb el seu nombre de ' +
+            '<strong>files</strong> (' + A.f + '). Com que ' + A.c + ' ≠ ' + A.f + ', el producte $A\\cdot A$ ' +
             'no existeix.');
           hb += parrafo('<strong>Què faria falta:</strong> una matriu <strong>quadrada</strong>, amb aquest ' +
             'nombre de files que de columnes: ' + A.f + '×' + A.f + ' o ' + A.c + '×' + A.c + '. ' +
@@ -1647,14 +1647,17 @@
         var pie = pp.nilpotente ? 'La matriu és nilpotent: a partir de A' + expTxt(pp.indice) + ' tot és zero.'
           : pp.idempotente ? 'La matriu és idempotent: A² = A, i totes les potències valen A.'
           : (pp.periodo !== null && pp.desde === 0) ? 'Les potències es repeteixen cada ' + pp.periodo + ' passos: A' + expTxt(pp.periodo) + ' = I.'
-          : (pp.periodo !== null) ? 'A partir de A' + expTxt(pp.desde) + ' les potències es repeteixen cada ' + pp.periodo + ' pasos.'
+          : (pp.periodo !== null) ? 'A partir de A' + expTxt(pp.desde) + ' les potències es repeteixen cada ' + pp.periodo + ' passos.'
+          : pp.diagonal ? 'Matriu diagonal: s\'eleva cada element de la diagonal.'
+          : pp.lineal ? 'Hi ha una regla lineal: A\u207f = I + n \u00b7 (A \u2212 I).'
+          : pp.lambda !== null ? 'A\u00b2 \u00e9s un m\u00faltiple d\'A: cada pot\u00e8ncia repeteix aquest factor.'
           : 'Aquí les potències no es repeteixen: cal buscar el patró en els nombres.';
         body += S.txt(40, ymax + 66, pie, { size: 19, weight: '700', anchor: 'start', fill: COL.morado });
         var W = Math.max(x + 10, 780), H = ymax + 110;
 
         var h = figura(body, W, H, 'Taula gràfica de les primeres potències d\'A',
           'Definició: ' + K('A^{0}=I') + ', ' + K('A^{k+1}=A^{k}\\cdot A') + '. ' +
-          'Ull: eleva una matriu al quadrat ' + K('\\textbf{no}') + ' és elevar al quadrat cada element.');
+          'Ull: elevar una matriu al quadrat ' + K('\\textbf{no}') + ' és elevar al quadrat cada element.');
 
         /* --- tabla de potencias --- */
         h += titulillo('Taula de potències fins a ' + K('A^{' + n + '}'));
@@ -1667,7 +1670,7 @@
           else if (p.M.igual(A) && p.k > 1) nota = 'torna a sortir A';
           filas.push([K('A^{' + p.k + '}'), KD(S.matTex(p.M)), nota]);
         });
-        h += S.tabla(['potencia', 'valor', 'observació'], filas);
+        h += S.tabla(['potència', 'valor', 'observació'], filas);
 
         /* --- patrón detectado --- */
         if (pp.patron) {
@@ -1682,19 +1685,19 @@
         /* --- la pregunta de examen: ¿cuánto vale A^100? --- */
         h += titulillo('La pregunta de sempre: quant val ' + K('A^{100}') + '?');
         if (pp.nilpotente) {
-          h += parrafo('Com $A^{' + pp.indice + '} = 0$ i multiplicar per la matriu nul·la torna a donar la ' +
-            'matriu nul·la, totes les potències a partir de la ' + pp.indice + '-èsima són nul·les. En particular:');
+          h += parrafo('Com que $A^{' + pp.indice + '} = 0$ i multiplicar per la matriu nul·la torna a donar la ' +
+            'matriu nul·la, totes les potències a partir d\'$A^{' + pp.indice + '}$ són nul·les. En particular:');
           h += KD('A^{100} = ' + S.matTex(S.matNula(A.f, A.f)));
         } else if (pp.idempotente) {
-          h += parrafo('Com $A^2 = A$, en multiplicar una altra vegada per $A$ es torna a obtenir $A$, i així ' +
+          h += parrafo('Com que $A^2 = A$, en multiplicar una altra vegada per $A$ es torna a obtenir $A$, i així ' +
             'indefinidament: $A^n = A$ per a tot $n \\ge 1$. Per tant:');
           h += KD('A^{100} = A = ' + S.matTex(A));
         } else if (pp.periodo !== null && pp.desde === 0) {
           var r100 = 100 % pp.periodo;
           var M100 = r100 === 0 ? I : S.matPot(A, r100);
-          h += parrafo('Com $A^{' + pp.periodo + '} = I$, les potències es repeteixen en cicles de ' +
+          h += parrafo('Com que $A^{' + pp.periodo + '} = I$, les potències es repeteixen en cicles de ' +
             pp.periodo + '. N\'hi ha prou amb dividir l\'exponent entre ' + pp.periodo + ' i quedar-se amb el ' +
-            '<strong>resto</strong>: $100 = ' + pp.periodo + '\\cdot' + Math.floor(100 / pp.periodo) +
+            '<strong>residu</strong>: $100 = ' + pp.periodo + '\\cdot' + Math.floor(100 / pp.periodo) +
             ' + ' + r100 + '$, per tant $A^{100} = \\left(A^{' + pp.periodo + '}\\right)^{' +
             Math.floor(100 / pp.periodo) + '}\\cdot A^{' + r100 + '} = I\\cdot A^{' + r100 + '}$.');
           h += KD('A^{100} = A^{' + r100 + '} = ' + S.matTex(M100));
@@ -1702,28 +1705,33 @@
           var r2 = pp.desde + ((100 - pp.desde) % pp.periodo);
           var M2 = S.matPot(A, r2);
           h += parrafo('Les potències es repeteixen amb període ' + pp.periodo + ' a partir de $A^{' +
-            pp.desde + '}$. Com $100 \\ge ' + pp.desde + '$, es pot baixar l\'exponent de ' +
+            pp.desde + '}$. Com que $100 \\ge ' + pp.desde + '$, es pot baixar l\'exponent de ' +
             pp.periodo + ' en ' + pp.periodo + ' fins a arribar a $A^{' + r2 + '}$:');
           h += KD('A^{100} = A^{' + r2 + '} = ' + S.matTex(M2));
+        } else if (pp.diagonal) {
+          h += parrafo('Com que és diagonal, n\'hi ha prou d\'elevar cada element de la diagonal:');
+          h += KD('A^{100} = ' + S.diagPot(A, '100'));
+        } else if (pp.lineal) {
+          h += parrafo('Amb la regla $A^n = I + n(A - I)$, n\'hi ha prou de substituir $n = 100$:');
+          h += KD('A^{100} = I + 100\\,(A - I) = ' + S.matTex(S.matSuma(I, S.matEscalar(pp.lineal, 100))));
+        } else if (pp.lambda !== null) {
+          h += parrafo('Amb la regla $A^n = k^{n-1}A$, on $k$ és el factor, n\'hi ha prou de substituir $n = 100$ (no cal calcular el nombre):');
+          h += KD('A^{100} = ' + S.conParentesis(pp.lambda) + '^{99}\\,' + S.matTex(A));
         } else {
-          h += parrafo('Amb aquesta matriu no es detecta cap periodicitat, de manera que $A^{100}$ no es pot ' +
-            'obtenir amb un truc de restes. En un examen caldria <strong>conjecturar la fórmula ' +
-            'general de $A^n$</strong> mirant les primeres potències i després demostrar-la per ' +
-            'inducció. Prova els escenaris «Patró visible», «Periòdica» o «Nilpotent»: aquí sí ' +
-            'apareix la regla.');
-          if (A.f === 2 && cero(A.a[1][0]) && igF(A.a[0][0], F1()) && igF(A.a[1][1], F1())) {
-            h += parrafo('Pista per a aquesta matriu concreta: fixeu a la cantonada superior dreta de cada ' +
-              'potència i compara-la amb l\'exponent.');
-          }
+          h += parrafo('Amb aquesta matriu no apareix cap regla senzilla (ni periodicitat, ni ' +
+            'nilpotència, ni una fórmula per a $A^n$), de manera que no hi ha cap drecera per a $A^{100}$. Quan ' +
+            'un exercici demana $A^{100}$, la matriu sí que segueix alguna regla: es calculen $A^2, A^3, A^4$, ' +
+            'es <strong>conjectura la fórmula d\'$A^n$</strong> i es demostra per inducció. Prova els ' +
+            'escenaris «Patró visible», «Periòdica» o «Nilpotent».');
         }
 
         /* --- avisos didácticos --- */
         h += parrafo(S.badge('error típic', 'no') + ' $A^2$ <strong>no</strong> és «elevar al quadrat cada ' +
           'element»: és el producte $A\\cdot A$, amb la seva suma de productes fila per columna. Comprova-ho ' +
-          'amb la matriu <code>1 1; 0 1</code>: al quadrat dóna <code>1 2; 0 1</code>, no <code>1 1; 0 1</code>.');
+          'amb la matriu <code>1 1; 0 1</code>: al quadrat dona <code>1 2; 0 1</code>, no <code>1 1; 0 1</code>.');
         h += parrafo('I un altre avís important per a l\'examen: com el producte no és commutatiu, ' +
-          '$(A\\cdot B)^2 \\ne A^2\\cdot B^2$ en general. Només es pot desenvolupar quan $A$ i $B$ ' +
-          'conmutan.');
+          '$(A\\cdot B)^2 \\ne A^2\\cdot B^2$ en general. Només es pot desenvolupar així quan $A$ i $B$ ' +
+          'commuten.');
         return h;
       }));
   };
@@ -1745,7 +1753,7 @@
     triangulo: { nombre: 'triangle', pts: [[0, 0], [2, 0], [1, 2]] },
     casa: { nombre: 'casa', pts: [[0, 0], [2, 0], [2, 1.5], [1, 2.5], [0, 1.5]] },
     efe: {
-      nombre: 'letra F',
+      nombre: 'lletra F',
       pts: [[0, 0], [0.6, 0], [0.6, 1.1], [1.5, 1.1], [1.5, 1.7], [0.6, 1.7],
         [0.6, 2.4], [1.8, 2.4], [1.8, 3], [0, 3]]
     }
@@ -1776,14 +1784,14 @@
 
   R.transforma = function (node) {
     S.shell(node, 'La matriu com a transformació del pla',
-      'Mou els quatre lliscadors: són els elements de la matriu ' +
+      'Mou els quatre controls lliscants: són els elements de la matriu ' +
       '$A=\\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix}$, que transforma cada punt $(x,y)$ del pla ' +
       'en el punt $A\\cdot\\begin{pmatrix} x \\\\ y \\end{pmatrix}$. Tria la figura de partida ' +
       '(quadrat unitat, triangle, casa o lletra F) i observa on pararan els vectors $(1,0)$ i ' +
-      '$(0,1)$: <strong>són exactament les dues columnes de $A$</strong>. Si a més escriviu una segona ' +
-      'matriu $B$ per files (per exemple <code>0 -1; 1 0</code>), la miniaplicació aplica primer $A$ i després ' +
+      '$(0,1)$: <strong>són exactament les dues columnes de $A$</strong>. Si a més escrius una segona ' +
+      'matriu $B$ per files (per exemple <code>0 -1; 1 0</code>), l\'applet aplica primer $A$ i després ' +
       '$B$, i comprova que el resultat és la figura transformada pel producte $B\\cdot A$: ' +
-      'multiplicar matrius és <em>compondre</em> transformacions. Deixa $B$ buida si no ho necessiteu.',
+      'multiplicar matrius és <em>compondre</em> transformacions. Deixa $B$ buida si no ho necessites.',
       [
         { id: 'a', type: 'range', label: 'a  (fila 1, columna 1)', min: -3, max: 3, step: 0.5, value: 1 },
         { id: 'b', type: 'range', label: 'b  (fila 1, columna 2)', min: -3, max: 3, step: 0.5, value: 0 },
@@ -1799,13 +1807,13 @@
         chips([
           { txt: 'Identitat', tip: 'No mou res: cada punt pararà a si mateix',
             set: { a: 1, b: 0, c: 0, d: 1, fig: 'casa', B: '' } },
-          { txt: 'Giro de 90°', tip: 'Els eixos s\'intercanvien: (1,0) va a (0,1)',
+          { txt: 'Gir de 90°', tip: 'Els eixos s\'intercanvien: (1,0) va a (0,1)',
             set: { a: 0, b: -1, c: 1, d: 0, fig: 'casa', B: '' } },
           { txt: 'Simetria respecte de l\'eix X', tip: 'Determinant negatiu: la figura es reflecteix',
             set: { a: 1, b: 0, c: 0, d: -1, fig: 'efe', B: '' } },
           { txt: 'Homotècia de raó 2', tip: 'Tot es duplica i l\'àrea es multiplica per 4',
             set: { a: 2, b: 0, c: 0, d: 2, fig: 'cuadrado', B: '' } },
-          { txt: 'Cizalla', tip: 'Inclina la figura sense canviar l\'àrea: determinant 1',
+          { txt: 'Cisallament', tip: 'Inclina la figura sense canviar l\'àrea: determinant 1',
             set: { a: 1, b: 1.5, c: 0, d: 1, fig: 'cuadrado', B: '' } },
           { txt: 'Estira en x, aixafa en y', tip: 'Dos factors diferents en cada eix',
             set: { a: 2.5, b: 0, c: 0, d: 0.5, fig: 'casa', B: '' } },
@@ -1833,7 +1841,7 @@
           B = leeMat(v.B, 'la matriu B', 2);
           if (B.f !== 2 || B.c !== 2) {
             throw Error('Per a compondre transformacions del pla, la matriu B ha de ser de 2×2 i la que ' +
-              'has escrit és de ' + S.dimTxt(B) + '. Escríbela així: 0 -1; 1 0.');
+              'has escrit és de ' + S.dimTxt(B) + '. Escriu-la així: 0 -1; 1 0.');
           }
           BA = S.matProd(B, A);
           img2 = orig.map(function (p) { return aplica(BA, p); });
@@ -1865,8 +1873,8 @@
         var leyendas = [
           [COL.azul, 'figura original (' + F.nombre + ')'],
           [COL.rojo, 'figura transformada per A'],
-          [COL.verde, 'imatge de e1 = (1, 0): primera columna de A'],
-          [COL.naranja, 'imatge de e2 = (0, 1): segona columna de A']
+          [COL.verde, 'imatge d\'e1 = (1, 0): primera columna de A'],
+          [COL.naranja, 'imatge d\'e2 = (0, 1): segona columna de A']
         ];
         if (img2) leyendas.push([COL.morado, 'després de B: la figura de B·A']);
 
@@ -1908,7 +1916,7 @@
             'només punt, si $A$ és la matriu nul·la). L\'àrea passa de ' + S.nc(aO, 3) + ' a 0.');
           h += parrafo('I això explica de cop per què una matriu singular <strong>no té inversa</strong>: ' +
             'la transformació ha perdut informació. Molts punts diferents del pla acaben en el mateix ' +
-            'punt de la recta, i no hi ha cap matriu capaç de desfer-ho. Ho estudiaran amb detall en ' +
+            'punt de la recta, i no hi ha cap matriu capaç de desfer-ho. Ho estudiaràs amb detall en ' +
             'l\'apartat de la matriu inversa.');
         } else {
           h += parrafo('L\'àrea de la figura original és ' + S.nc(aO, 3) + ' i la de la figura transformada ' +
@@ -1918,14 +1926,14 @@
           if (numF(dA) < 0) {
             h += parrafo(S.badge('determinant negatiu', 'info') + ' A més, en ser $\\det(A) < 0$, la ' +
               'transformació <strong>inverteix l\'orientació</strong>: recorre la figura a l\'inrevés, com si ' +
-              'l\'hauria mirat en un mirall. Es veu molt bé amb la lletra F.');
+              'l\'hagués mirat en un mirall. Es veu molt bé amb la lletra F.');
           }
         }
 
         /* --- composición --- */
         if (BA) {
-          h += titulillo('Composa les transformacions és multiplicar matrius');
-          h += parrafo('Heu aplicat primer $A$ i després $B$. Aplica $B$ al que ja havia transformat ' +
+          h += titulillo('Compondre transformacions és multiplicar matrius');
+          h += parrafo('Has aplicat primer $A$ i després $B$. Aplicar $B$ al que ja havia transformat ' +
             '$A$ és el mateix que aplicar d\'una sola vegada la matriu producte $B\\cdot A$ (en aquest ordre: ' +
             'la que s\'aplica primer va a la <strong>dreta</strong>!).');
           h += KD('B\\cdot A = ' + S.matTex(B) + '\\cdot' + S.matTex(A) + '=' + S.matTex(BA));
@@ -1941,7 +1949,7 @@
               'simetria no és el mateix que aplicar la simetria i després el gir. Aquesta és, geomètricament, ' +
               'raó que el producte de matrius no sigui commutatiu.');
           h += parrafo('Comprovació dels determinants: $\\det(B\\cdot A) = \\det(B)\\cdot\\det(A) = ' +
-            FT(S.det(B)) + '\\cdot' + FT(dA) + ' = ' + FT(S.det(BA)) + '$. Els factors d\'àrea s\'han de ' +
+            FT(S.det(B)) + '\\cdot' + FT(dA) + ' = ' + FT(S.det(BA)) + '$. Els factors d\'àrea es ' +
             'multipliquen, igual que les transformacions es componen.');
         } else {
           h += parrafo('Escriu una matriu $B$ en el camp de composició (p. ex. <code>0 -1; 1 0</code>) ' +

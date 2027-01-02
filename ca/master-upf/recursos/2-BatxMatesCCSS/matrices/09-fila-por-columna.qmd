@@ -22,7 +22,7 @@ format:
 
 ## El compte que ja saps fer
 
-Imagina que entra en una fruteria i compres $3$ quilos de pomes, $2$ quilos de peres i $5$ quilos de taronges. En el cartell de preus llis: pomes a $2$ euros el quilo, peres a $3$ euros el quilo i taronges a $1$ euro el quilo. Quant pagues?
+Imagina que entres en una fruiteria i compres $3$ quilos de pomes, $2$ quilos de peres i $5$ quilos de taronges. En el cartell de preus llegeixes: pomes a $2$ euros el quilo, peres a $3$ euros el quilo i taronges a $1$ euro el quilo. Quant pagues?
 
 Ningú dubte de la resposta:
 
@@ -30,16 +30,16 @@ $$
 3\cdot 2 + 2\cdot 3 + 5\cdot 1 = 6 + 6 + 5 = 17 \text{ euros}
 $$
 
-Heu multiplicat **cada quantitat pel seu preu** i heu **sumat** els resultats. Aquest compte, tan quotidiana que ni la pensa, té un nom en el llenguatge de les matrius: és el **producte d'una matriu fila per una matriu columna**. I no és una curiositat menor. És, literalment, l'operació de la qual està fet tot el producte de matrius que veuràs en l'apartat següent: multiplicar dues matrius consisteix a repetir aquest mateix compte moltes vegades, canviant cada vegada la fila i la columna que s'aparellen.
+Has multiplicat **cada quantitat pel seu preu** i has **sumat** els resultats. Aquest compte, tan quotidiana que ni la pensa, té un nom en el llenguatge de les matrius: és el **producte d'una matriu fila per una matriu columna**. I no és una curiositat menor. És, literalment, l'operació de la qual està fet tot el producte de matrius que veuràs en l'apartat següent: multiplicar dues matrius consisteix a repetir aquest mateix compte moltes vegades, canviant cada vegada la fila i la columna que s'aparellen.
 
 Per això convé dedicar-li un apartat sencer. Si aquesta operació et surt automàtica, amb les quantitats ben col·locades i sense perdre cap terme, el producte de matrius deixa de ser un laberint i es converteix en una rutina ordenada.
 
 ::: {.callout-tip}
-## Per què la informació es col·loca
+## Per què la informació es col·loca així
 
-Fixa't en com està organitzat el problema de la fruteria. Les **quantitats** formen una llista horitzontal, una fila: $\begin{pmatrix} 3 & 2 & 5 \end{pmatrix}$. Els **preus** formen una llista vertical, una columna. Aquesta disposició no és un capritx tipogràfic: és la que fa que l'operació funcioni mecànicament, aparellant el primer element de la fila amb el primer de la columna, el segon amb el segon, i així fins al final.
+Fixa't en com està organitzat el problema de la fruiteria. Les **quantitats** formen una llista horitzontal, una fila: $\begin{pmatrix} 3 & 2 & 5 \end{pmatrix}$. Els **preus** formen una llista vertical, una columna. Aquesta disposició no és un capritx tipogràfic: és la que fa que l'operació funcioni mecànicament, aparellant el primer element de la fila amb el primer de la columna, el segon amb el segon, i així fins al final.
 
-Quan en un examen et donin una taula de dades i una altra de preus o de pesos, el primer que has de decidir és **qual escrius en files i quin en columnes**. Col·locar-les a l'inrevés impedeix multiplicar.
+Quan en un examen et donin una taula de dades i una altra de preus o de pesos, el primer que has de decidir és **quin escrius en files i quin en columnes**. Col·locar-les a l'inrevés impedeix multiplicar.
 :::
 
 ## Definició
@@ -66,7 +66,7 @@ Per a poder efectuar aquesta operació és **imprescindible** que la fila i la c
 
 Val la pena llegir a poc a poc l'última frase. La condició es pot enunciar de dues maneres equivalents, i les dues són útils:
 
-- **Versió intuïtiva**: la fila i la columna han de tenir la mateixa **longitud**, perquè cal aparellar els seus elements un a un i no pot sobrar cap.
+- **Versió intuïtiva**: la fila i la columna han de tenir la mateixa **longitud**, perquè cal aparellar els seus elements un a un i no en pot sobrar cap.
 - **Versió de dimensions**: $(1\times n)\cdot(n\times 1)$. El nombre que apareix a la dreta de la primera dimensió ha de coincidir amb el que apareix a l'esquerra de la segona. Aquest $n$ compartit és el que «es cancel·la» i deixa com a resultat una matriu $1\times 1$, és a dir, un nombre.
 
 ::: {.callout-important}
@@ -78,21 +78,21 @@ $$
 \begin{pmatrix} 3 & 2 & 5 \end{pmatrix}\cdot\begin{pmatrix} 2 \\ 3 \\ 1 \end{pmatrix} = \begin{pmatrix} 17 \end{pmatrix}
 $$
 
-Com una matriu $1\times 1$ conté exactament la mateixa informació que el nombre que hi ha dins, el costum universal és **identificar-les** i escriure simplement $17$. En aquest curs farem el mateix, sense més cerimònia; escriu el resultat com un número i ningú t'ho corregirà.
+Com que una matriu $1\times 1$ conté exactament la mateixa informació que el nombre que hi ha dins, el costum universal és **identificar-les** i escriure simplement $17$. En aquest curs farem el mateix, sense més cerimònia; escriu el resultat com un número i ningú t'ho corregirà.
 
 El que sí que has de conservar és la idea que aquest nombre **procedeix d'una matriu**, perquè quan l'operació es repeteixi dins d'un producte de matrius gran, cadascun d'aquests nombres anirà a parar a una casella concreta del resultat.
 :::
 
 ## El procediment, pas a pas
 
-El càlcul es fa sempre en el mateix ordre, i convé escriure'l sencer abans d'operar. Els errors en aquest apartat no vénen de multiplicar malament, sinó d'emparellar malament.
+El càlcul es fa sempre en el mateix ordre, i convé escriure'l sencer abans d'operar. Els errors en aquest apartat no venen de multiplicar malament, sinó d'emparellar malament.
 
 ::: {.callout-note}
 ## Com es calcula
 
 **Pas 1. Comprova la compatibilitat.** Compte els elements de la fila i els de la columna. Si no coincideixen, l'operació **no existeix** i cal dir-ho així, no inventar un resultat parcial.
 
-**Pas 2. Emparejar.** El primer element de la fila amb el primer de la columna, el segon amb el segon, i així successivament. És còmode imaginar que la fila «es tomba» sobre la columna.
+**Pas 2. Emparellar.** El primer element de la fila amb el primer de la columna, el segon amb el segon, i així successivament. És còmode imaginar que la fila «es tomba» sobre la columna.
 
 **Pas 3. Multiplica cada parella.** Escriu els $n$ productes sense simplificar encara, respectant els signes amb parèntesis: $a_3\cdot(-4)$, no $a_3\cdot-4$.
 
@@ -101,7 +101,7 @@ El càlcul es fa sempre en el mateix ordre, i convé escriure'l sencer abans d'o
 
 ### Exemple resolt 1: el cas bàsic
 
-Sean
+Siguin
 
 $$
 A = \begin{pmatrix} 6 & 2 & 1 \end{pmatrix},
@@ -109,7 +109,7 @@ A = \begin{pmatrix} 6 & 2 & 1 \end{pmatrix},
 B = \begin{pmatrix} 2 \\ 3 \\ -1 \end{pmatrix}
 $$
 
-**Compatibilitat.** $A$ és $1\times 3$ i $B$ és $3\times 1$. El nombre de columnes de $A$ és $3$ i el nombre de files de $B$ és $3$: coincideixen, després el producte es pot fer.
+**Compatibilitat.** $A$ és $1\times 3$ i $B$ és $3\times 1$. El nombre de columnes de $A$ és $3$ i el nombre de files de $B$ és $3$: coincideixen, per tant el producte es pot fer.
 
 **Càlcul.**
 
@@ -123,7 +123,7 @@ Observa que hem escrit $1\cdot(-1)$ amb parèntesi. Aquest parèntesi no és dec
 
 ### Exemple resolt 2: quan no es pot
 
-Sean
+Siguin
 
 $$
 C = \begin{pmatrix} 2 & 1 & 0 & 4 \end{pmatrix},
@@ -133,9 +133,9 @@ $$
 
 Es pot calcular $C\cdot A$?
 
-$C$ és una matriu fila $1\times 4$; per a multiplicar-la necessita a la seva dreta una matriu amb **quatre files**, és a dir, una columna $4\times 1$. Però $A$ és $1\times 3$: té una sola fila. Com $4 \neq 1$, el producte $C\cdot A$ **no està definit**.
+$C$ és una matriu fila $1\times 4$; per a multiplicar-la necessita a la seva dreta una matriu amb **quatre files**, és a dir, una columna $4\times 1$. Però $A$ és $1\times 3$: té una sola fila. Com que $4 \neq 1$, el producte $C\cdot A$ **no està definit**.
 
-La resposta correcta a la pregunta és exactament això: «no es pot efectuar, perquè el nombre de columnes de $C$, que és $4$, no coincideix amb el nombre de files de $A$, que és $1$». En una prova, aquesta frase val tota la puntuació de l'apartat; escriure qualsevol número, en canvi, la perd sencera.
+La resposta correcta a la pregunta és exactament això: «no es pot efectuar, perquè el nombre de columnes de $C$, que és $4$, no coincideix amb el nombre de files de $A$, que és $1$». En una prova, aquesta frase és la resposta que s'espera; escriure un nombre, en canvi, és un error.
 
 ### Exemple resolt 3: l'import d'una comanda
 
@@ -153,7 +153,7 @@ $$
 Q\cdot P = 8\cdot 6 + 5\cdot 5 + 12\cdot 9 = 48 + 25 + 108 = 181
 $$
 
-La comanda costa $181$ euros. I aquí hi ha la part interessant: la **estructura** del compte és la mateixa que en la fruteria, encara que les dades no tinguin res a veure. Sempre que tinguis «tantes unitats de cada cosa» d'una banda i «tant val cada cosa» per l'altre, el total és un producte fila per columna.
+La comanda costa $181$ euros. I aquí hi ha la part interessant: l'**estructura** del compte és la mateixa que en la fruiteria, encara que les dades no tinguin res a veure. Sempre que tinguis «tantes unitats de cada cosa» d'una banda i «tant val cada cosa» per l'altre, el total és un producte fila per columna.
 
 ### Exemple resolt 4: la nota mitjana ponderada
 
@@ -188,7 +188,7 @@ $$
 
 Quan els pesos estan expressats en tant per un i sumen $1$, com en l'exemple ($0{,}60+0{,}25+0{,}15 = 1$), el denominador val $1$ i desapareix. El que queda, $w_1x_1 + \cdots + w_nx_n$, és **literalment** un producte fila per columna.
 
-És a dir: la mitjana aritmètica que porta calculant des de primària és un cas particular d'aquesta operació, amb tots els pesos iguals a $\tfrac1n$. Les matrius no inventen un compte nou; li posen nom i notació a una que ja usades.
+És a dir: la mitjana aritmètica que calcula des de primària és un cas particular d'aquesta operació, amb tots els pesos iguals a $\tfrac1n$. Les matrius no inventen un compte nou; li posen nom i notació a una que ja usades.
 :::
 
 ### Exemple resolt 5: amb fraccions i signes
@@ -223,7 +223,7 @@ Dues observacions útils. Primera: l'element nul de la fila anul·la la seva par
 ::: {.callout-tip}
 ## El pont amb la geometria de 1r de Batxillerat
 
-Si en $1$.º vesteix vectors, aquesta operació et resultarà familiar amb un altre nom. Atesos els vectors $\vec{u} = (u_1, u_2, u_3)$ i $\vec{v} = (v_1, v_2, v_3)$, el seu **producte escalar** és
+Si a 1r vas veure vectors, aquesta operació et resultarà familiar amb un altre nom. Atesos els vectors $\vec{u} = (u_1, u_2, u_3)$ i $\vec{v} = (v_1, v_2, v_3)$, el seu **producte escalar** és
 
 $$
 \vec{u}\cdot\vec{v} = u_1v_1 + u_2v_2 + u_3v_3
@@ -231,7 +231,7 @@ $$
 
 que és exactament el que acabem de definir. Per això de vegades es diu que $c_{ij}$ s'obté «multiplicant escalarment» la fila $i$ per la columna $j$.
 
-La conseqüència interessant és la interpretació: el producte escalar mesura **quant s'assemblen dues llistes de nombres**. Si dues files de dades creixen i decreuen alhora, el seu producte escalar és gran; si una puja on l'altra baixa, surt petit o negatiu. Sobre aquesta idea es construeixen els coeficients de correlació d'estadística i els sistemes que recomanen pel·lícules o cançons a partir de les teves valoracions.
+La conseqüència interessant és la interpretació: el producte escalar mesura **quant s'assemblen dues llistes de nombres**. Si dues files de dades creixen i decreixen alhora, el seu producte escalar és gran; si una puja on l'altra baixa, surt petit o negatiu. Sobre aquesta idea es construeixen els coeficients de correlació d'estadística i els sistemes que recomanen pel·lícules o cançons a partir de les teves valoracions.
 :::
 
 ### Fila per columna i columna per fila no són el mateix
@@ -257,7 +257,7 @@ Cada casella s'obté multiplicant l'element corresponent de la columna pel de la
 ::: {.callout-caution}
 ## Errors típics d'aquest apartat
 
-- **Multiplica la fila per fila o columna per columna.** No existeix tal operació. Si et donen dues matrius fila i et demanen el seu producte, la resposta és que no es pot, tret que transposes una d'elles (i llavors has de dir-ho expressament).
+- **Multiplicar la fila per fila o columna per columna.** No existeix tal operació. Si et donen dues matrius fila i et demanen el seu producte, la resposta és que no es pot, tret que transposes una d'elles (i llavors has de dir-ho expressament).
 - **Sumar els productes «a mig fer».** El resultat és **un sol número**: cal sumar els $n$ productes, tots. Deixar escrit $12+6-1$ sense rematar la suma és deixar l'exercici incomplet.
 - **Perdre un signe.** L'error més freqüent, amb diferència. Escriu cada producte entre parèntesis quan hi hagi negatius: $2\cdot(-3) = -6$, i no $2\cdot -3$.
 - **Confondre el nombre d'elements amb la dimensió.** Una fila $1\times 5$ té cinc elements, no cinc files. La condició de compatibilitat es refereix a **columnes de la primera** contra **files de la segona**.
@@ -267,7 +267,7 @@ Cada casella s'obté multiplicant l'element corresponent de la columna pel de la
 
 ### Applet · Producte d'una fila per una columna {.unnumbered}
 
-Escriu una matriu fila i una matriu columna amb els elements que vulguis i observa com s'emparellen terme a terme, quin producte genera cada parella i com s'acumulen en la suma final; prova també a posar longituds diferents per veure quin missatge apareix i per què l'operació deixa de tenir sentit.
+Escriu una matriu fila i una matriu columna amb els elements que vulguis i observa com s'emparellen terme a terme, quin producte genera cada parella i com s'acumulen en la suma final; prova també de posar longituds diferents per veure quin missatge apareix i per què l'operació deixa de tenir sentit.
 
 ::: {#panel-filaColumna .applet-panel data-applet-mtx="filaColumna"}
 :::
@@ -324,7 +324,7 @@ En qualsevol exercici de matrius, dedicar una línia a escriure $(1\times 3)\cdo
 - Formalment el resultat és una matriu $1\times 1$, que s'identifica amb el nombre que conté.
 - Coincideix amb el **producte escalar** de dos vectors i apareix sempre que cal combinar «quantitats» amb «preus», «notes» amb «pesos» o «resultats» amb «puntuacions».
 - La **mitjana ponderada** amb pesos que sumen $1$ és exactament aquest producte.
-- Fila per columna dóna un nombre; **columna per fila** dóna una matriu quadrada. L'ordre importa moltíssim.
+- Fila per columna dona un nombre; **columna per fila** dona una matriu quadrada. L'ordre importa moltíssim.
 - L'operació és **lineal**: $A(B+C) = AB + AC$ i $A(kB) = k(AB)$. D'aquí sortirà la propietat distributiva del producte de matrius.
 - Aquest compte és la **peça elemental** amb la qual es construeix el producte de dues matrius qualssevol: l'element $c_{ij}$ del producte serà la fila $i$ de la primera per la columna $j$ de la segona.
 
@@ -348,9 +348,9 @@ $$
 \begin{pmatrix} x & 3 & -1 \end{pmatrix}\cdot\begin{pmatrix} 2 \\ x \\ 4 \end{pmatrix} = 0
 $$
 
-**6.** Calcula $\begin{pmatrix} 3 \\ -1 \\ 2 \end{pmatrix}\cdot\begin{pmatrix} 1 & 0 & -4 \end{pmatrix}$ i indica la dimensió del resultat. Comparà-ho amb el producte en l'ordre contrari.
+**6.** Calcula $\begin{pmatrix} 3 \\ -1 \\ 2 \end{pmatrix}\cdot\begin{pmatrix} 1 & 0 & -4 \end{pmatrix}$ i indica la dimensió del resultat. Compara-ho amb el producte en l'ordre contrari.
 
-**7.** Dues fàbriques venen quatre articles $A$, $B$, $C$ i $D$. Els preus de la primera fàbrica són $34$, $11$, $23$ i $25$ euros. Es vol comprar $25$ unitats de $A$, $30$ de $B$, $60$ de $C$ i $75$ de $D$. Quant costaria la comanda en aquesta fàbrica? Escriu la fila i la columna que utilitzeu.
+**7.** Una fàbrica ven quatre articles $A$, $B$, $C$ i $D$, que costen $34$, $11$, $23$ i $25$ euros. Es volen comprar $25$ unitats de $A$, $30$ de $B$, $60$ de $C$ i $75$ de $D$. Quant costaria la comanda? Escriu la fila i la columna que fas servir.
 
 **8.** Justifica, sense fer cap compte, que si una matriu fila té tots els seus elements positius i una matriu columna compatible té tots els seus negatius, el producte és negatiu.
 
@@ -361,11 +361,11 @@ $$
 
 a) $(1\times3)\cdot(3\times1)$, compatible. $2\cdot3 + (-1)\cdot4 + 5\cdot(-2) = 6 - 4 - 10 = -8$.
 
-b) **No es pot.** La primera matriu és $1\times 4$ i necessiteu una matriu de $4$ files; la segona només té $3$. Com $4\neq 3$, el producte no està definit.
+b) **No es pot.** La primera matriu és $1\times 4$ i necessites una matriu de $4$ files; la segona només té $3$. Com que $4\neq 3$, el producte no està definit.
 
 c) $(1\times2)\cdot(2\times1)$, compatible. $(-3)\cdot(-4) + 6\cdot(-2) = 12 - 12 = 0$. Observa que el resultat és zero sense que cap de les dues matrius sigui nul·la: això ja anticipa l'existència de divisors de zero.
 
-**2.** Hi ha infinites solucions. Heu d'imposar $1x_1 + 2x_2 + 3x_3 + 4x_4 = 0$ i triar valors. Per exemple, prenent $x_1 = 2$, $x_2 = -1$, $x_3 = 0$, $x_4 = 0$:
+**2.** Hi ha infinites solucions. N'hi ha prou amb imposar $1x_1 + 2x_2 + 3x_3 + 4x_4 = 0$ i triar valors. Per exemple, prenent $x_1 = 2$, $x_2 = -1$, $x_3 = 0$, $x_4 = 0$:
 
 $$
 B = \begin{pmatrix} 2 \\ -1 \\ 0 \\ 0 \end{pmatrix},
@@ -389,9 +389,9 @@ $$
 \begin{pmatrix} 6{,}8 & 7{,}2 & 8{,}5 \end{pmatrix}\cdot\begin{pmatrix} 0{,}3 \\ 0{,}3 \\ 0{,}4 \end{pmatrix} = 2{,}04 + 2{,}16 + 3{,}4 = 7{,}6
 $$
 
-La nota final és $7{,}6$. Com els pesos sumen $1$, no cal dividir per res.
+La nota final és $7{,}6$. Com que els pesos sumen $1$, no cal dividir per res.
 
-**5.** El producte val $2x + 3x - 4 = 5x - 4$. Igualant a zero, $5x = 4$, després
+**5.** El producte val $2x + 3x - 4 = 5x - 4$. Igualant a zero, $5x = 4$, per tant
 
 $$
 x = \frac{4}{5} = 0{,}8
@@ -419,5 +419,5 @@ $$
 
 La comanda costaria $4\,435$ euros en aquesta fàbrica.
 
-**8.** Cada producte $a_kb_k$ és el producte d'un nombre positiu per un de negatiu, després és negatiu. La suma de nombres tots negatius és negativa, així que el resultat ho és. No fa falta calcular res: basta raonar sobre els signes, i aquest raonament és la resposta completa.
+**8.** Cada producte $a_kb_k$ és el producte d'un nombre positiu per un de negatiu, per tant és negatiu. La suma de nombres tots negatius és negativa, així que el resultat ho és. No fa falta calcular res: basta raonar sobre els signes, i aquest raonament és la resposta completa.
 :::

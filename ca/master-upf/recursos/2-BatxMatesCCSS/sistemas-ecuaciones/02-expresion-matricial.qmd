@@ -24,7 +24,7 @@ format:
 
 En el tema 1 vam veure que una igualtat entre matrius condensa moltes equacions alhora. Ara utilitzarem això a l'inrevés: **converteix un sistema en una sola igualtat matricial**.
 
-L'avantatge no és només estètica. Una bona idea és substituir els sistemes pels seus coeficients i treballar amb matrius; i una altra bona idea és simplificar aquestes matrius aconseguint que molts coeficients siguin nuls, que és en el que consistirà el mètode de Gauss.
+L'avantatge no és només estètic. Una bona idea és substituir els sistemes pels seus coeficients i treballar amb matrius; i una altra bona idea és simplificar aquestes matrius aconseguint que molts coeficients siguin nuls, que és en el que consistirà el mètode de Gauss.
 
 ## Les tres matrius
 
@@ -47,7 +47,7 @@ $$
 ::: {.callout-important}
 ## Comprova que el producte reprodueix el sistema
 
-No et creas la fórmula: multiplica. En fer $A\cdot X$ obtindreu una matriu columna la primera fila de la qual és exactament $a_{11}x_1 + \cdots + a_{1n}x_n$, és a dir, el membre esquerre de la primera equació.
+No et creguis la fórmula: multiplica. En fer $A\cdot X$ obtindràs una matriu columna la primera fila de la qual és exactament $a_{11}x_1 + \cdots + a_{1n}x_n$, és a dir, el membre esquerre de la primera equació.
 
 Igualar-la a $B$ significa igualar fila a fila, i això són les $m$ equacions del sistema. L'expressió matricial no és una notació capritxosa: és **el mateix sistema** escrit d'una altra manera.
 :::
@@ -65,16 +65,16 @@ La línia vertical no és obligatòria, però convé dibuixar-la: recorda que l'
 ::: {.callout-note}
 ## La matriu ampliada és la protagonista del tema
 
-Sobre ella es treballa a Gauss, i el seu rang és la meitat del teorema de Rouché-Frobenius. És, amb diferència, l'objecte que més manejarà en les nou parts.
+Sobre ella es treballa a Gauss, i el seu rang és la meitat del teorema de Rouché-Frobenius. És, amb diferència, l'objecte que més manejaràs en les nou parts.
 
-I fixeu en un detall que s'utilitzarà molt: $A^{*}$ té exactament **una columna més** que $A$. Per això el seu rang només pot ser igual al de $A$ o un més. No hi ha una altra possibilitat.
+I fixa't en un detall que s'utilitzarà molt: $A^{*}$ té exactament **una columna més** que $A$. Per això el seu rang només pot ser igual al de $A$ o un més. No hi ha una altra possibilitat.
 :::
 
 ### Applet · Expressió matricial {.unnumbered}
 
 <div data-applet-sis="matricial"></div>
 
-## S'està resolent X
+## Resoldre aïllant X
 
 Si el sistema s'escriu $AX = B$, és temptador aïllar $X$ com en una equació de primer grau. I es pot, amb dues condicions:
 
@@ -91,7 +91,7 @@ Perquè existeixi $A^{-1}$ calen dues coses:
 
 **Que $|A| \neq 0$**, és a dir, que les equacions siguin linealment independents.
 
-I aquestes condicions no són un tecnicisme. Ens estan dient alguna cosa sobre el sistema: perquè tingui solució única, el nombre d'equacions **linealment independents** ha de coincidir amb el nombre d'incògnites.
+I aquestes condicions no són un tecnicisme. Ens diuen alguna cosa sobre el sistema: perquè tingui solució única, el nombre d'equacions **linealment independents** ha de coincidir amb el nombre d'incògnites.
 :::
 
 ### Exemple del llibre
@@ -102,23 +102,23 @@ $$
 \left\{\begin{aligned} x+y-z &= 0 \\ -2x-y+z &= -1 \\ x-y+2z &= 0 \end{aligned}\right.
 $$
 
-La matriu de coeficients té determinant $|A| = 1 \neq 0$, així que existeix $A^{-1}$. S'està calculant i multiplicant:
+La matriu de coeficients té determinant $|A| = 1 \neq 0$, així que existeix $A^{-1}$. Es calcula i es multiplica:
 
 $$
 X = A^{-1}B = \begin{pmatrix} -1 & -1 & 0 \\ 5 & 3 & 1 \\ 3 & 2 & 1 \end{pmatrix}\begin{pmatrix} 0 \\ -1 \\ 0 \end{pmatrix} = \begin{pmatrix} 1 \\ -3 \\ -2 \end{pmatrix}
 $$
 
-Després $x=1$, $y=-3$, $z=-2$.
+Per tant, $x=1$, $y=-3$, $z=-2$.
 
 ::: {.callout-warning}
-## Cura amb l'ordre i amb el determinant
+## Compte amb l'ordre i amb el determinant
 
 És $X = A^{-1}B$, amb la inversa **a l'esquerra**. Escriure $BA^{-1}$ donaria una altra cosa, o directament no existiria, perquè les dimensions no encaixen.
 
-I si $|A| = 0$, aquest mètode **no es pot aplicar**. Això no significa que el sistema no tingui solució: pot ser incompatible o compatible indeterminat. Per saber-ho fan falta Gauss o Rouché-Frobenius, i per aquest motiu aquest mètode sigui el més limitat dels tres del tema.
+I si $|A| = 0$, aquest mètode **no es pot aplicar**. Això no significa que el sistema no tingui solució: pot ser incompatible o compatible indeterminat. Per saber-ho fan falta Gauss o Rouché-Frobenius, i per aquest motiu aquest mètode és el més limitat dels tres del tema.
 :::
 
-### Applet · Resol amb la matriu inversa {.unnumbered}
+### Applet · Resoldre amb la matriu inversa {.unnumbered}
 
 <div data-applet-sis="inversamat"></div>
 
@@ -128,12 +128,12 @@ I si $|A| = 0$, aquest mètode **no es pot aplicar**. Això no significa que el 
 |---|---|---|
 | Matriu inversa | Només si $A$ és quadrada i $\lvert A\rvert \neq 0$ | Elegant i directe |
 | Gauss | **Sempre** | A més classifica el sistema |
-| Cramer | Quadrat amb $\lvert A\rvert \neq 0$, o generalitzat | Da cada incògnita per separat |
+| Cramer | Quadrat amb $\lvert A\rvert \neq 0$, o generalitzat | Dona cada incògnita per separat |
 
 ::: {.callout-tip}
-## Quan s'ha seleccionat la matriu inversa
+## Quan convé triar la matriu inversa
 
-Gairebé mai, si l'objectiu és només resoldre: calcular una inversa d'ordre 3 costa més que escalonar.
+Gairebé mai, si l'objectiu és només resoldre: calcular una inversa d'ordre 3 costa més que esglaonar.
 
 Però hi ha un cas en què és la millor opció: quan has de resoldre **diversos sistemes amb la mateixa matriu $A$** i diferents termes independents. Calcules $A^{-1}$ una vegada i només multipliques. És exactament el que fa un ordinador quan resol el mateix model amb dades noves.
 :::
@@ -183,9 +183,21 @@ $$
 
 Fixa't en la tercera equació: els zeros de la matriu signifiquen que $x$ i $z$ **no apareixen** en ella. És l'error de lectura més comú.
 
-**2.** El determinant de la matriu de coeficients no s'anul·la, així que existeix la inversa i el sistema té solució única. Comprova-la amb l'applet, que mostra la inversa i la verificació.
+**2.** En forma matricial és $AX=B$, amb
 
-**3.** En la matriu de coeficients és $\begin{pmatrix} 1&2&-3 \\ -1&-1&2 \\ 0&3&-5 \end{pmatrix}$ i en b és $\begin{pmatrix} 6&1 \\ 2&-3 \end{pmatrix}$. Cura en a amb la tercera equació: el coeficient de $x$ és **zero**, no s'omet.
+$$
+A=\begin{pmatrix} -3 & 1 & 2 \\ -1 & -2 & 1 \\ 1 & -1 & 1 \end{pmatrix},\quad X=\begin{pmatrix} x \\ y \\ z \end{pmatrix},\quad B=\begin{pmatrix} 0 \\ -2 \\ 1 \end{pmatrix}
+$$
+
+Com que $|A|=11\neq 0$, existeix la inversa i el sistema té solució única:
+
+$$
+X=A^{-1}B=\dfrac{1}{11}\begin{pmatrix} -1 & -3 & 5 \\ 2 & -5 & 1 \\ 3 & -2 & 7 \end{pmatrix}\begin{pmatrix} 0 \\ -2 \\ 1 \end{pmatrix}=\begin{pmatrix} 1 \\ 1 \\ 1 \end{pmatrix}
+$$
+
+És a dir, $x=y=z=1$. Comprova-ho amb l'applet, que mostra la inversa pas a pas i la verificació.
+
+**3.** En la matriu de coeficients és $\begin{pmatrix} 1&2&-3 \\ -1&-1&2 \\ 0&3&-5 \end{pmatrix}$ i en b és $\begin{pmatrix} 6&1 \\ 2&-3 \end{pmatrix}$. Atenció a la tercera equació de l'apartat a: el coeficient de $x$ és **zero**, no s'omet.
 
 **4.** En a, $|A| = 1$ i la solució és $x=-1$, $y=-2$. En b, $|A| = -3$ i la solució és $x=-2$, $y=-3$. Comprova les dues substituint.
 

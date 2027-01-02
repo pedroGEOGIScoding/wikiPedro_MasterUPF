@@ -1022,10 +1022,10 @@
             'es el desarrollo del determinante por esa fila', K('|A| = ' + FT(D)),
             'desarrollo por los adjuntos (2.7)'],
           [K('i \\ne j') + ' (fuera)', 'los elementos de una fila por los adjuntos de <b>otra</b> fila',
-            K('0'), 'la fila ajena (2.7, applet <b>filaAjena</b>)']
+            K('0'), 'la fila ajena (2.7, applet «Adjuntos de una línea ajena»)']
         ]);
         h += parrafo('El caso de fuera de la diagonal es exactamente lo que se ve en el applet ' +
-          '<b>filaAjena</b> del apartado 2.7: multiplicar los elementos de una l\u00EDnea por los ' +
+          '<b>«Adjuntos de una línea ajena»</b> del apartado 2.7: multiplicar los elementos de una l\u00EDnea por los ' +
           'adjuntos de <b>otra</b> l\u00EDnea siempre da cero, porque equivale a desarrollar el ' +
           'determinante de una matriz que tiene <b>dos filas iguales</b>.');
 
@@ -1868,7 +1868,7 @@
               '. Escribe un entero (3), un decimal con coma (0,5) o una fracci\u00F3n (3/4).');
           }
           var Ak = alg().evalMatParam(Q, k0);
-          h += caja('Matriz para ' + letra + ' = ' + FT(k0),
+          h += caja('Matriz para ' + letra + ' = ' + k0.txt(),
             'A(' + FT(k0) + ') = ' + alg().matTex(Ak));
           var dk = alg().det(Ak);
           h += caja('Su determinante', '|A(' + FT(k0) + ')| = ' + FT(dk));
@@ -2528,7 +2528,7 @@
       'son de <b>opci\u00F3n m\u00FAltiple</b> (contesta con la letra: <code>a</code>, <code>b</code>, ' +
       '<code>c</code> o <code>d</code>) y otras de <b>respuesta num\u00E9rica</b> (contesta con un ' +
       'n\u00FAmero: <code>-3</code>, <code>0,5</code> o <code>-1/3</code>, siempre en fracci\u00F3n ' +
-      'exacta). Pulsa <b>Guardar respuesta</b> en cada una, mu\u00E9vete con <b>Siguiente</b> y ' +
+      'exacta). Pulsa <b>Guardar respuesta</b> en cada una, mu\u00E9vete con <b>Guardar y siguiente</b> y ' +
       '<b>Anterior</b>, y cuando las tengas todas pulsa <b>Corregir todo</b>: ah\u00ED aparece la ' +
       'puntuaci\u00F3n y, para cada fallo, la explicaci\u00F3n y el apartado que hay que repasar.',
       [

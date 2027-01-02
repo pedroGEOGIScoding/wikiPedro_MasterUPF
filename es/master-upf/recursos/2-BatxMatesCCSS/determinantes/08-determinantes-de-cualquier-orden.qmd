@@ -190,7 +190,7 @@ La conclusión práctica es la del apartado siguiente: si la matriz no trae cero
 
 ### Applet · Coste del cálculo {.unnumbered}
 
-Cambia el orden del determinante y el número de ceros de la línea elegida y observa cómo evolucionan el número de productos de la definición, el de determinantes intermedios y el ahorro conseguido. Experimenta sobre todo con el salto del orden $4$ al orden $5$ para hacerte una idea de por qué el crecimiento factorial hace inviable el cálculo directo.
+Elige el tramo de órdenes (de $2$ a $6$) y la escala, y observa cuántas multiplicaciones exige cada camino: la definición general, el desarrollo por adjuntos sin ningún cero y el desarrollo después de hacer ceros. Fíjate sobre todo en el salto del orden $4$ al orden $5$ para hacerte una idea de por qué el crecimiento factorial hace inviable el cálculo directo.
 
 ::: {#panel-coste .applet-panel data-applet-det="coste"}
 :::
@@ -247,7 +247,7 @@ El determinante de orden $5$ vale $32$, y para obtenerlo solo hemos calculado **
 
 ### Applet · Cálculo recursivo {.unnumbered}
 
-Introduce un determinante de orden $4$ o $5$ y despliega el árbol completo de reducciones, viendo en cada nivel qué línea se ha elegido y qué subdeterminantes genera. Experimenta plegando y desplegando las ramas para contar cuántos determinantes de orden $3$ y de orden $2$ acaban calculándose, y comprueba que cada elemento nulo de la línea elegida poda una rama entera del árbol.
+Elige el orden (de $2$ a $5$) y observa el árbol de la recursión: cada determinante se parte en otros de un orden menor hasta llegar al orden $2$, que se resuelve de cabeza. No hay ninguna matriz que escribir, porque el applet cuenta el **trabajo**, no calcula números. Comprueba que en orden $5$ aparecen $60$ determinantes de orden $2$ y piensa cuántas ramas te ahorrarías en cada nivel si la línea elegida tuviera ceros: cada elemento nulo poda una rama entera.
 
 ::: {#panel-recursivo .applet-panel data-applet-det="recursivo"}
 :::
@@ -279,7 +279,7 @@ Estos cinco controles resuelven de golpe una fracción sorprendente de los deter
 ::: {.callout-tip}
 ## Cómo lo hace un ordenador
 
-Un programa de cálculo numérico **no** usa el desarrollo por adjuntos para matrices grandes. El motivo es exactamente el que acabamos de contar: el número de operaciones crece como $n!$, y con $n = 20$ eso son más de dos trillones de productos, fuera del alcance de cualquier máquina.
+Un programa de cálculo numérico **no** usa el desarrollo por adjuntos para matrices grandes. El motivo es exactamente el que acabamos de contar: el número de operaciones crece como $n!$, y con $n = 20$ eso son más de dos trillones de productos: un ordenador doméstico tardaría años en calcularlos todos.
 
 Lo que hace un ordenador es escalonar la matriz con transformaciones elementales —el método de Gauss— y multiplicar después los elementos de la diagonal, llevando la cuenta de los cambios de signo producidos por los intercambios de filas. Ese procedimiento tiene un coste proporcional a $n^3$: para $n = 20$ son unas ocho mil operaciones, un suspiro.
 

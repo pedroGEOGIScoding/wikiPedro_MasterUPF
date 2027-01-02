@@ -1,12 +1,12 @@
 ---
-title: "Topic 2.5 Minor complementary to an element"
-subtitle: "Mathematics Applied to CCSS · 2nd Baccalaureate   Determinants (Part 5 of 16)"
+title: "Topic 2.5 The minor of an entry"
+subtitle: "Mathematics applied to the Social Sciences · Year 2 Baccalaureate — Determinants (Part 5 of 16)"
 filename: 05-menor-complementario
 author: "Pedro Martínez Durán"
 date-modified: last-modified
 date-format: full
-description: "Definition of minor of an element as determinant of the matrix that remains when deleting its row y its column, notation, systematic calculation in matrices of order 3 and of order 4, complete table of minors, count of how many there are, relation to the reduction of order y clear separation from the concept of cofactor, with solved examples, typical errors and manipulable applets."
-categories: [Determinants, minor, Submatrices, reduction of order, 2 Batx, CCSS Mathematics]
+description: Definition of the minor of an entry as the determinant of the matrix left after deleting its row and its column, notation, systematic calculation in matrices of order 3 and order 4, the complete table of minors, counting how many there are, its relation with the reduction of order and a clear separation from the concept of cofactor, with worked examples, typical mistakes and hands-on applets.
+categories: [determinants, minors, submatrices, reduction of order, 2 Batx, CCSS Mathematics]
 toc: true
 number-sections: true
 lightbox:
@@ -20,160 +20,160 @@ format:
     html-math-method: katex
 ---
 
-## What is this paragraph about?
+## What this section is about
 
-So far you know how to calculate determinants of order $2$ with the formula of the cross product and order $3$ with the Sarrus rule. You also know how to use properties to simplify before calculating. But if an order determinant appears to you on an exam $4$, neither of these two tools are useful: the order formula $2$ is too short and **Sarrus’s rule cannot be extended to order 4**, however tempting the diagonals may be.
+So far you know how to compute determinants of order $2$ with the cross-multiplication formula and of order $3$ with the Sarrus rule. You also know how to use the properties to simplify before calculating. But if a determinant of order $4$ appears in an exam, neither of those two tools is any use: the order $2$ formula is too short and **the Sarrus rule cannot be extended to order 4**, however tempting the diagonals may look.
 
-It takes a different idea, and that idea is so simple that it’s almost disappointing: **reduce the order**. If we knew how to convert a determinant of order $4$ into a combination of determinants of order $3$, the problem would be solved, because those of order $3$ we already know how to calculate. And if it can be lowered from $4$ to $3$, it can also be lowered from $5$ to $4$, from $6$ to $5$, and so on as far as needed.
+A different idea is needed, and that idea is so simple that it is almost disappointing: **reduce the order**. If we knew how to turn a determinant of order $4$ into a combination of determinants of order $3$, the problem would be solved, because we already know how to compute those of order $3$. And if we can go down from $4$ to $3$, we can also go down from $5$ to $4$, from $6$ to $5$, and so on as far as necessary.
 
-The basic part of this reduction machinery is the complementary **minor**. It is simply the determinant that remains when you cover with your finger the row and column of an element and calculate the determinant of what is left over. Nothing more. In this section you will learn to build it without mistake of row or column, to organize them all in a table y to distinguish it clearly from the concept that comes immediately after, the **cofactor**, with which it is confused ninety percent of the time.
+The basic piece of this reduction machinery is the **minor**. It is simply the determinant left when you cover with your finger the row and the column of an entry and compute the determinant of what remains. Nothing else. In this section you will learn to build it without getting the row or the column wrong, to organize all of them in a table and to distinguish it sharply from the concept that comes immediately after, the **cofactor**, with which it is confused ninety per cent of the time.
 
-It is worth taking this paragraph in stride. It is short in theory but decisive in consequences: on it are supported the development by cofactors, the calculation of determinants of any order, the rank by minors and the inverse matrix. A misconception here creeps throughout the topic.
+It is worth taking this section calmly. It is short in theory but decisive in its consequences: cofactor expansion, the calculation of determinants of any order, rank by minors and the inverse matrix all rest on it. A conceptual mistake here is carried through the whole topic.
 
-## Delete a row and column
+## Deleting a row and a column
 
-Before defining anything, it is convenient to set precisely the operation that is at the center of everything: to remove an entire row and an entire column from a matrix.
+Before defining anything, it is worth fixing precisely the operation at the heart of it all: removing a whole row and a whole column from a matrix.
 
 ::: {.callout-note}
-## Definition: complementary submatrix of an element
+## Definition: complementary submatrix of an entry
 
-Be $A$ a Matrix **square** of order $n$ and be $a_{ij}$ one of its elements. **Complementary subarray** of $a_{ij}$ is called the order matrix $n-1$ which is obtained **by completely deleting the row $i$ and column $j$** of $A$.
+Let $A$ be a **square** matrix of order $n$ and let $a_{ij}$ be one of its entries. The **complementary submatrix** of $a_{ij}$ is the matrix of order $n-1$ obtained by **completely deleting row $i$ and column $j$** of $A$.
 
-The surviving elements retain their relative position: those on the left are still on the left and those on the top are still on the top. They just close the gaps.
+The surviving entries keep their relative position: those on the left stay on the left and those above stay above. The gaps are simply closed.
 :::
 
-Notice two details that seem obvious and yet are a constant source of failure:
+Notice two details that seem obvious and are nevertheless a constant source of errors:
 
-- Deleted **the whole row and the whole column**, not just the element $a_{ij}$. The element itself disappears, of course, but also disappears its $n-1$ rowmates y its $n-1$ columnmates. Of the $n^2$ initial elements remain $(n-1)^2$.
-- The remaining submatrix is again **square**, of order $n-1$. This is no coincidence: we remove a row and a column, so the matrix loses one unit in each dimension. And since it is square, it has a determinant.
+- **The whole row and the whole column** are deleted, not just the entry $a_{ij}$. The entry itself disappears, of course, but its $n-1$ companions in the row and its $n-1$ companions in the column disappear too. Of the initial $n^2$ entries, $(n-1)^2$ remain.
+- The remaining submatrix is again **square**, of order $n-1$. This is no coincidence: we remove one row and one column, so the matrix loses one unit in each dimension. And since it is square, it has a determinant.
 
-That determinant is precisely what interests us.
+That determinant is precisely what we are interested in.
 
 ## Definition of minor
 
 ::: {.callout-note}
 ## Definition: minor
 
-Given a square matrix $A$ of order $n$, it is called **minor complementary** of element $a_{ij}$, and is written $\alpha_{ij}$, to the **determinant of order $n-1$** formed by all elements of $A$ except those belonging to row $i$ and column $j$:
+Given a square matrix $A$ of order $n$, the **minor** of the entry $a_{ij}$, written $\alpha_{ij}$, is the **determinant of order $n-1$** formed by all the entries of $A$ except those belonging to row $i$ and column $j$:
 
 $$
 \alpha_{ij} = \det\bigl(\text{submatrix of } A \text{ without the row } i \text{ nor the column } j\bigr)
 $$
 
-The least complementary is therefore **a number**, not a matrix.
+The minor is therefore **a number**, not a matrix.
 :::
 
 ::: {.callout-warning}
 ## A minor is a number
 
-This is the first point where you should be strict. The submatrix that remains when covering the row and column **is a matrix**; its determinant **is a number**. When asked $\alpha_{23}$ the correct answer is something like $-2$, never a table of numbers in parentheses.
+This is the first point where it pays to be strict. The submatrix left after covering the row and the column **is a matrix**; its determinant **is a number**. When $\alpha_{23}$ is asked for, the correct answer is something like $-2$, never a table of numbers between brackets.
 
-In some texts the letter $M_{ij}$ is reserved for the submatrix and is written $\alpha_{ij} = \det(M_{ij})$; in others the number is called directly $M_{ij}$. Here we will always use $\alpha_{ij}$ for the number, which is the most widespread notation in Baccalaureate, but if you see $M_{ij}$ you know that it refers to the same thing.
+In some books the letter $M_{ij}$ is reserved for the submatrix and one writes $\alpha_{ij} = \det(M_{ij})$; in others the number itself is called $M_{ij}$. Here we will always use $\alpha_{ij}$ for the number, which is the most widespread notation at Baccalaureate level, but if you see $M_{ij}$ in a question you already know it means the same thing.
 :::
 
-Look at a surprising fact at the beginning: **the value of $a_{ij}$ does not intervene in its own minor**. The item marks the position, says which row y which column to delete, and then disappears from scene. Two matrices that differ only in the element $a_{23}$ have exactly the same $\alpha_{23}$.
+Notice a fact that is surprising at first: **the value of $a_{ij}$ plays no part in its own minor**. The entry marks the position, it says which row and which column must be deleted, and then it leaves the stage. Two matrices that differ only in the entry $a_{23}$ have exactly the same $\alpha_{23}$.
 
-### Resolved Example 1: Two minors of a matrix of order 3
+### Worked example 1: two minors of a matrix of order 3
 
-Identify minors $\alpha_{11}$ and $\alpha_{23}$ of
+Find the minors $\alpha_{11}$ and $\alpha_{23}$ of
 
 $$
 A = \begin{pmatrix} 2 & -1 & 0 \\ 0 & 1 & -2 \\ -2 & 0 & 1 \end{pmatrix}
 $$
 
-**Calculation of $\alpha_{11}$** The element is $a_{11} = 2$, which occupies the row $1$ and column $1$. We delete that row y that column, i.e. we delete the first complete row $(2,\ -1,\ 0)$ and the first complete column $(2,\ 0,\ -2)$. The four elements of the lower right square remain:
+**Computing $\alpha_{11}$.** The entry is $a_{11} = 2$, which lies in row $1$ and column $1$. We delete that row and that column, that is, we remove the whole first row $(2,\ -1,\ 0)$ and the whole first column $(2,\ 0,\ -2)$. The four entries of the bottom right square remain:
 
 $$
 \alpha_{11} = \begin{vmatrix} 1 & -2 \\ 0 & 1 \end{vmatrix} = 1\cdot 1 - (-2)\cdot 0 = 1
 $$
 
-**Calculation of $\alpha_{23}$** Now the element is $a_{23} = -2$, in row $2$ and column $3$. The second row $(0,\ 1,\ -2)$ and the third column $(0,\ -2,\ 1)$ are deleted. The first and third rows survive, restricted to the first and second columns:
+**Computing $\alpha_{23}$.** Now the entry is $a_{23} = -2$, in row $2$ and column $3$. We remove the second row $(0,\ 1,\ -2)$ and the third column $(0,\ -2,\ 1)$. The first and third rows survive, restricted to the first and second columns:
 
 $$
 \alpha_{23} = \begin{vmatrix} 2 & -1 \\ -2 & 0 \end{vmatrix} = 2\cdot 0 - (-1)\cdot(-2) = 0 - 2 = -2
 $$
 
-Notice that the $-2$ that occupied the position $(2,3)$ does not appear anywhere in the calculation. His paper has been exhausted by telling us which line and which column to cover.
+Notice that the $-2$ that occupied position $(2,3)$ does not appear anywhere in the calculation. Its role was over once it told us which row and which column to cover.
 
-### Applet · minor {.unnumbered}
+### Applet · The minor {.unnumbered}
 
-Type a square matrix, click on an element, and see how the row and column to be deleted are highlighted before the resulting determinant appears. Experiment by changing **only the selected element**: you will see that its minor does not vary, because that number does not intervene in the calculation. Also try choosing items from the corners and center to see which submatrix is left in each case.
+Write a square matrix, click on an entry and watch how the row and the column to be deleted are highlighted before the resulting determinant appears. Experiment by changing **only the selected entry**: you will find that its minor does not change, because that number plays no part in the calculation. Also try choosing entries at the corners and in the center to see which submatrix remains in each case.
 
 ::: {#panel-menorComp .applet-panel data-applet-det="menorComp"}
 :::
 
-### Resolved Example 2: All Minors Complementary to a matrix of Order 3
+### Worked example 2: all the minors of a matrix of order 3
 
-Compute the nine minors of
+Find the nine minors of
 
 $$
 B = \begin{pmatrix} 2 & 0 & 4 \\ 3 & 2 & -1 \\ 1 & 1 & 2 \end{pmatrix}
 $$
 
-It is convenient to work in an orderly manner, row by row, so as not to skip any.
+It is best to work in an orderly way, row by row, so as not to skip any.
 
-**Front row.**
+**First row.**
 
 $$
-\alpha_{11} = \begin{vmatrix} 2 & -1 \\ 1 & 2 \end{vmatrix} = 4 - (-1) = 5,
-\qquad
-\alpha_{12} = \begin{vmatrix} 3 & -1 \\ 1 & 2 \end{vmatrix} = 6 - (-1) = 7,
-\qquad
-\alpha_{13} = \begin{vmatrix} 3 & 2 \\ 1 & 1 \end{vmatrix} = 3 - 2 = 1
+\begin{aligned}
+\alpha_{11} &= \begin{vmatrix} 2 & -1 \\ 1 & 2 \end{vmatrix} = 4 - (-1) = 5, \\[4pt]
+\alpha_{12} &= \begin{vmatrix} 3 & -1 \\ 1 & 2 \end{vmatrix} = 6 - (-1) = 7, \\[4pt]
+\alpha_{13} &= \begin{vmatrix} 3 & 2 \\ 1 & 1 \end{vmatrix} = 3 - 2 = 1
+\end{aligned}
 $$
 
 **Second row.**
 
 $$
-\alpha_{21} = \begin{vmatrix} 0 & 4 \\ 1 & 2 \end{vmatrix} = 0 - 4 = -4,
-\qquad
-\alpha_{22} = \begin{vmatrix} 2 & 4 \\ 1 & 2 \end{vmatrix} = 4 - 4 = 0,
-\qquad
-\alpha_{23} = \begin{vmatrix} 2 & 0 \\ 1 & 1 \end{vmatrix} = 2 - 0 = 2
+\begin{aligned}
+\alpha_{21} &= \begin{vmatrix} 0 & 4 \\ 1 & 2 \end{vmatrix} = 0 - 4 = -4, \\[4pt]
+\alpha_{22} &= \begin{vmatrix} 2 & 4 \\ 1 & 2 \end{vmatrix} = 4 - 4 = 0, \\[4pt]
+\alpha_{23} &= \begin{vmatrix} 2 & 0 \\ 1 & 1 \end{vmatrix} = 2 - 0 = 2
+\end{aligned}
 $$
 
 **Third row.**
 
 $$
-\alpha_{31} = \begin{vmatrix} 0 & 4 \\ 2 & -1 \end{vmatrix} = 0 - 8 = -8,
-\qquad
-\alpha_{32} = \begin{vmatrix} 2 & 4 \\ 3 & -1 \end{vmatrix} = -2 - 12 = -14,
-\qquad
-\alpha_{33} = \begin{vmatrix} 2 & 0 \\ 3 & 2 \end{vmatrix} = 4 - 0 = 4
+\begin{aligned}
+\alpha_{31} &= \begin{vmatrix} 0 & 4 \\ 2 & -1 \end{vmatrix} = 0 - 8 = -8, \\[4pt]
+\alpha_{32} &= \begin{vmatrix} 2 & 4 \\ 3 & -1 \end{vmatrix} = -2 - 12 = -14, \\[4pt]
+\alpha_{33} &= \begin{vmatrix} 2 & 0 \\ 3 & 2 \end{vmatrix} = 4 - 0 = 4
+\end{aligned}
 $$
 
-In table form, the minors of $B$ are
+Arranged as a table, the minors of $B$ are
 
 $$
 \begin{pmatrix} 5 & 7 & 1 \\ -4 & 0 & 2 \\ -8 & -14 & 4 \end{pmatrix}
 $$
 
-Three comments on this table:
+Three comments about this table:
 
-- **A zero appears.**$\alpha_{22} = 0$ because the submatrix $\begin{pmatrix} 2 & 4 \\ 1 & 2\end{pmatrix}$ has proportional rows. That a minor is annulled is perfectly normal and does not indicate any error.
-- **The table does not look like $B$.** There is no position-to-position relationship between $b_{ij}$ and $\alpha_{ij}$: the first is a starting data and the second is the result of a calculation with all other elements.
-- **The signs of the table are those that come out of the determinants.** We have not yet applied any additional signs. That will come in the next section and is exactly what turns a minor into a cofactor.
+- **A zero appears.** $\alpha_{22} = 0$ because the submatrix $\begin{pmatrix} 2 & 4 \\ 1 & 2\end{pmatrix}$ has proportional rows. It is perfectly normal for a minor to be zero and it does not indicate any mistake.
+- **The table does not look like $B$.** There is no position-by-position relation between $b_{ij}$ and $\alpha_{ij}$: the first is given data and the second is the result of a calculation with all the other entries.
+- **The signs in the table are those that come out of the determinants.** We have not yet applied any additional sign. That will come in the next section and it is exactly what turns a minor into a cofactor.
 
-### Applet · Complete Table of Minors {.unnumbered}
+### Applet · Complete table of minors {.unnumbered}
 
-Enter a square matrix of order $3$ or $4$ and generate the table with all its minors at once; then check one or two of them by hand to make sure that the criterion you use when deleting rows and columns matches that of the applet. Look in particular at whether zeros appear and look in the original matrix for the reason that produces them.
+Enter a square matrix of order $3$ or $4$ and generate the table with all its minors at once; then check one or two of them by hand to make sure that your criterion when deleting rows and columns matches that of the applet. Pay special attention to whether zeros appear and look in the original matrix for the reason that produces them.
 
 ::: {#panel-tablaMenores .applet-panel data-applet-det="tablaMenores"}
 :::
 
-## minors in order 4
+## Minors for order 4
 
-In order $3$ minors are determinants of order $2$ and are calculated head first. In order $4$ they are determinants of order $3$, so each one demands a complete Sarrus rule. The procedure, however, is identical.
+For order $3$ the minors are determinants of order $2$ and are computed in your head. For order $4$ they are determinants of order $3$, so each one requires a complete Sarrus rule. The procedure, however, is identical.
 
-### Solved example 3: minors of a matrix of order 4
+### Worked example 3: minors of a matrix of order 4
 
-Be
+Let
 
 $$
 C = \begin{pmatrix} 2 & 1 & 0 & 7 \\ 1 & 2 & 3 & 6 \\ 2 & 4 & 0 & 3 \\ 1 & 0 & -1 & 2 \end{pmatrix}
 $$
 
-**minor $\alpha_{11}$** The first row and the first column are deleted:
+**Minor $\alpha_{11}$.** We delete the first row and the first column:
 
 $$
 \alpha_{11} = \begin{vmatrix} 2 & 3 & 6 \\ 4 & 0 & 3 \\ 0 & -1 & 2 \end{vmatrix}
@@ -185,151 +185,151 @@ $$
 \alpha_{11} = \bigl(0 + 0 + (-24)\bigr) - \bigl(0 + (-6) + 24\bigr) = -24 - 18 = -42
 $$
 
-**minor $\alpha_{22}$** The second row and the second column are deleted:
+**Minor $\alpha_{22}$.** We delete the second row and the second column:
 
 $$
 \alpha_{22} = \begin{vmatrix} 2 & 0 & 7 \\ 2 & 0 & 3 \\ 1 & -1 & 2 \end{vmatrix}
 $$
 
-The positive products are $2\cdot 0\cdot 2 = 0$, $0\cdot 3\cdot 1 = 0$ and $7\cdot 2\cdot(-1) = -14$; the negative ones are $7\cdot 0\cdot 1 = 0$, $2\cdot 3\cdot(-1) = -6$ and $0\cdot 2\cdot 2 = 0$. Thus:
+The positive products are $2\cdot 0\cdot 2 = 0$, $0\cdot 3\cdot 1 = 0$ and $7\cdot 2\cdot(-1) = -14$; the negative ones, $7\cdot 0\cdot 1 = 0$, $2\cdot 3\cdot(-1) = -6$ and $0\cdot 2\cdot 2 = 0$. So:
 
 $$
 \alpha_{22} = -14 - (-6) = -8
 $$
 
-**minor $\alpha_{43}$** The fourth row and the third column are deleted. The first three rows are left with the first, second and fourth columns:
+**Minor $\alpha_{43}$.** We delete the fourth row and the third column. The first three rows remain, with the first, second and fourth columns:
 
 $$
 \alpha_{43} = \begin{vmatrix} 2 & 1 & 7 \\ 1 & 2 & 6 \\ 2 & 4 & 3 \end{vmatrix} = (12 + 12 + 28) - (28 + 48 + 3) = 52 - 79 = -27
 $$
 
-**minor $\alpha_{34}$** The third row and the fourth column are deleted:
+**Minor $\alpha_{34}$.** We delete the third row and the fourth column:
 
 $$
 \alpha_{34} = \begin{vmatrix} 2 & 1 & 0 \\ 1 & 2 & 3 \\ 1 & 0 & -1 \end{vmatrix} = \bigl(-4 + 3 + 0\bigr) - \bigl(0 + 0 - 1\bigr) = -1 - (-1) = 0
 $$
 
-That $\alpha_{34}$ is worth $0$ has nothing of particular: the third column of that submatrix is a linear combination of the other two.
+There is nothing special about $\alpha_{34}$ being equal to $0$: the third column of that submatrix is a linear combination of the other two.
 
 ::: {.callout-caution}
-## The mistake of deleting the line wrong
+## The mistake of deleting the wrong line
 
-When the matrix is of order $4$ or $5$, the most frequent failure is not in the calculation of the small determinant, but in **having crossed out the wrong row or column**. It is usually due to two causes:
+When the matrix has order $4$ or $5$, the most frequent error is not in computing the small determinant but in **having crossed out the wrong row or column**. It is usually due to two causes:
 
-- **Counting from scratch.** The indexes are counted from $1$: the first row is the row $1$, not the row $0$. If in $\alpha_{23}$ crosses the Row $3$ and the column $4$, everything else is left over.
-- **Reverse the order of the indices.** In $\alpha_{ij}$, the first index is **always the row** and the second is **always the column**. $\alpha_{23}$ and $\alpha_{32}$ are in general different numbers: in the matrix $C$ of the example, $\alpha_{34} = 0$ while $\alpha_{43} = -27$.
+- **Counting from zero.** Indices are counted from $1$: the first row is row $1$, not row $0$. If for $\alpha_{23}$ you cross out row $3$ and column $4$, you will be computing $\alpha_{34}$, which is a different minor.
+- **Reversing the order of the indices.** In $\alpha_{ij}$, the first index is **always the row** and the second is **always the column**. $\alpha_{23}$ and $\alpha_{32}$ are in general different numbers: in the matrix $C$ of the example, $\alpha_{34} = 0$ whereas $\alpha_{43} = -27$.
 
-A very effective trick: before writing anything, physically cross out the row and column on the statement with the pencil. What remains unchecked is exactly the submatrix.
+A very effective trick: before writing anything, physically cross out the row and the column with your pencil on the question sheet. What is left uncrossed is exactly the submatrix.
 :::
 
-## How many minors does a matrix have?
+## How many minors a matrix has
 
 Each position $(i,j)$ of the matrix gives rise to a minor, so a square matrix of order $n$ has exactly $n^2$ minors:
 
-- order $2$: $4$ minor, and all are determinants of order $1$, i.e. loose numbers;
+- order $2$: $4$ minors, and all of them are determinants of order $1$, that is, single numbers;
 - order $3$: $9$ minors, all of order $2$;
 - order $4$: $16$ minors, all of order $3$;
-- $5$: $25$ minors, all of order $4$.
+- order $5$: $25$ minors, all of order $4$.
 
 ::: {.callout-tip}
-## The case of order 2, which looks like a pun
+## The case of order 2, which looks like a play on words
 
-In a matrix $A = \begin{pmatrix} a & b \\ c & d\end{pmatrix}$, the minor of $a$ is obtained by capping the first row and the first column. There remains a single element, $d$, and the order determinant $1$ of the matrix $(d)$ is itself $d$. That is:
+In a matrix $A = \begin{pmatrix} a & b \\ c & d\end{pmatrix}$, the minor of $a$ is obtained by covering the first row and the first column. A single entry remains, $d$, and the determinant of order $1$ of the matrix $(d)$ is $d$ itself. That is:
 
 $$
 \alpha_{11} = d, \qquad \alpha_{12} = c, \qquad \alpha_{21} = b, \qquad \alpha_{22} = a
 $$
 
-Each minor is simply **the element of the opposite corner**. This seemingly trivial case explains where the formula $|A| = ad - bc$ comes from when we write it as $a\cdot\alpha_{11} - b\cdot\alpha_{12} = a d - b c$. The development by cofactors that you will see in the following sections was already hidden in the order formula $2$ from the beginning.
+Each minor is simply **the entry in the opposite corner**. This case, apparently trivial, explains where the formula $|A| = ad - bc$ comes from when we write it as $a\cdot\alpha_{11} - b\cdot\alpha_{12} = a d - b c$. The cofactor expansion that you will see in the following sections was already hidden in the order $2$ formula from the very beginning.
 :::
 
 ::: {.callout-important}
 ## Why this definition is so useful
 
-A determinant of order $n$ is, by definition, a sum of $n!$ products. For $n = 4$ that is $24$ products of four factors; for $n = 5$, $120$ products of five factors. Calculating them one by one is unfeasible on a test y almost by hand in any circumstance.
+A determinant of order $n$ is, by definition, a sum of $n!$ products. For $n = 4$ that is $24$ products of four factors; for $n = 5$, $120$ products of five factors. Computing them one by one is unfeasible in an exam and almost so by hand in any circumstance.
 
-The minors allow to reorganize that gigantic sum **grouping the products according to which element of a fixed line appears in them**. Of the $n!$ products, exactly $(n-1)!$ contain the element $a_{i1}$, others $(n-1)!$ contain $a_{i2}$, and so on. When the common factor a $a_{ij}$ is removed in its group, what is left in parentheses is  except for a sign  the minor $\alpha_{ij}$.
+Minors let us reorganize that gigantic sum by **grouping the products according to which entry of a fixed line appears in them**. Of the $n!$ products, exactly $(n-1)!$ contain the entry $a_{i1}$, another $(n-1)!$ contain $a_{i2}$, and so on. When $a_{ij}$ is taken out as a common factor in its group, what remains in brackets is —up to a sign— the minor $\alpha_{ij}$.
 
-That is the deep reason why the formula of development by cofactors works, and explains why the minor appears everywhere in the rest of the subject: it is the piece that turns a problem of order $n$ into several problems of order $n-1$.
+That is the deep reason why the cofactor expansion formula works, and it explains why the minor appears everywhere in the rest of the topic: it is the piece that turns a problem of order $n$ into several problems of order $n-1$.
 :::
 
-## The distinction that needs to be clear
+## The distinction you must have very clear
 
-This section and the next introduce two almost identical objects with similar names. It is worth putting forward here, because it is **the central typical error of the whole subject**.
+This section and the next one introduce two almost identical objects with similar roles. It is worth anticipating it here, because it is **the central typical mistake of the whole topic**.
 
 ::: {.callout-caution}
-## minor is not the same as cofactor
+## A minor is not the same as a cofactor
 
-- The **minor** $\alpha_{ij}$ is the determinant of the submatrix that remains when covering the row $i$ and the column $j$. It is calculated y already: no sign is added to it.
-- The **cofactor** $A_{ij}$ it is the same number **multiplied by $(-1)^{i+j}$**, that is, with the sign preserved or changed according to the position.
+- The **minor** $\alpha_{ij}$ is the determinant of the submatrix left after covering row $i$ and column $j$. You compute it and that is it: no sign is added.
+- The **cofactor** $A_{ij}$ is that same number **multiplied by $(-1)^{i+j}$**, that is, with its sign kept or changed depending on the position.
 
-Accordingly:
+Consequently:
 
 $$
 A_{ij} = (-1)^{i+j}\,\alpha_{ij}
 $$
 
-The two coincide when $i+j$ is even and are **opposite** when $i+j$ it is odd. In the matrix $B$ of the solved example 2, $\alpha_{12} = 7$ but $A_{12} = -7$; instead $\alpha_{11} = 5$ and also $A_{11} = 5$.
+The two coincide when $i+j$ is even and are **opposites** when $i+j$ is odd. In the matrix $B$ of worked example 2, $\alpha_{12} = 7$ but $A_{12} = -7$; on the other hand $\alpha_{11} = 5$ and also $A_{11} = 5$.
 
-Practice rule: if the statement says “minor,” **don’t touch the sign**. If it says "cofactor," look at the parity of $i+j$. Putting a plus or minus sign where it does not touch changes the final outcome of the determinant and is the number one cause of erroneous results in this topic.
+Practical rule: if the question says «minor», **do not touch the sign**. If it says «cofactor», look at the parity of $i+j$. Putting an extra sign or leaving one out where it does not belong changes the final result of the determinant and is the number one cause of wrong results in this topic.
 :::
 
 ::: {.callout-tip}
-## Where will you find these numbers again?
+## Where you will meet these numbers again
 
-- In the **development by cofactors**, to calculate determinants of any order.
-- In the **calculation of the minor rank**, where the idea is generalized to any submatrices, not only those obtained by covering a row and a column.
-- In the **matrix of cofactors** and in the formula of the **inverse matrix**, where you have to calculate the $n^2$ cofactors at once. If you have learned to organize the table of minors, that calculation becomes mechanical.
+- In **cofactor expansion**, to compute determinants of any order.
+- In **computing rank by minors**, where the idea is generalized to arbitrary submatrices, not only those obtained by covering one row and one column.
+- In the **cofactor matrix** and in the formula for the **inverse matrix**, where all $n^2$ cofactors must be computed at once. If you have learnt to organize the table of minors, that calculation becomes mechanical.
 
-Compute minors with order y without sign errors is therefore an inversion that is amortized three or four times throughout the subject.
+Computing minors in an orderly way and without sign errors is therefore an investment that pays off three or four times throughout the topic.
 :::
 
-## Summary of paragraph
+## Summary of this section
 
-- The **complementary submatrix** of $a_{ij}$ is obtained by deleting the row $i$ and the column $j$ complete. It is square in order $n-1$.
-- The **complementary minor** $\alpha_{ij}$ is the determinant of that submatrix. It is a **number**, not a matrix.
-- The value of $a_{ij}$ **does not intervene** in the calculation of $\alpha_{ij}$: it only indicates which row y which column to delete.
-- The first index indicates the **row** and the second, the **column**. In general $\alpha_{ij} \neq \alpha_{ji}$.
+- The **complementary submatrix** of $a_{ij}$ is obtained by deleting the whole row $i$ and the whole column $j$. It is square, of order $n-1$.
+- The **minor** $\alpha_{ij}$ is the determinant of that submatrix. It is a **number**, not a matrix.
+- The value of $a_{ij}$ **plays no part** in the calculation of $\alpha_{ij}$: it only indicates which row and which column must be deleted.
+- The first index indicates the **row** and the second one, the **column**. In general $\alpha_{ij} \neq \alpha_{ji}$.
 - A matrix of order $n$ has $n^2$ minors, all of them of order $n-1$.
-- In order $2$, the least complementary of each element is the element in the opposite corner.
-- That a minor is valid $0$ is normal: it indicates that the subarray has proportional or dependent lines.
-- The **cofactor** is the minor complementary to the sign $(-1)^{i+j}$ in front: $A_{ij} = (-1)^{i+j}\alpha_{ij}$. They're not synonymous.
+- For order $2$, the minor of each entry is the entry in the opposite corner.
+- It is normal for a minor to be $0$: it indicates that the submatrix has proportional or dependent lines.
+- The **cofactor** is the minor with the sign $(-1)^{i+j}$ in front: $A_{ij} = (-1)^{i+j}\alpha_{ij}$. They are not synonyms.
 
-## Proposed exercises
+## Practice exercises
 
-**1 (basic).** Dada $A = \begin{pmatrix} 3 & -1 \\ 4 & 5 \end{pmatrix}$, calculates its four minors.
+**1 (basic).** Given $A = \begin{pmatrix} 3 & -1 \\ 4 & 5 \end{pmatrix}$, find its four minors.
 
 ::: {.callout-note collapse="true"}
 ## Solutions
 
-Each submatrix is of order $1$, so its determinant is the remaining element itself:
+Each submatrix has order $1$, so its determinant is the remaining entry itself:
 
 $$
 \alpha_{11} = 5, \qquad \alpha_{12} = 4, \qquad \alpha_{21} = -1, \qquad \alpha_{22} = 3
 $$
 
-As announced, each is the opposite corner element.
+As announced, each one is the entry in the opposite corner.
 :::
 
-**2 (basic).** He calculates $\alpha_{12}$ and $\alpha_{31}$ from $A = \begin{pmatrix} 1 & 2 & 3 \\ 2 & 4 & 1 \\ 5 & -1 & 0 \end{pmatrix}$.
+**2 (basic).** Find $\alpha_{12}$ and $\alpha_{31}$ of $A = \begin{pmatrix} 1 & 2 & 3 \\ 2 & 4 & 1 \\ 5 & -1 & 0 \end{pmatrix}$.
 
 ::: {.callout-note collapse="true"}
 ## Solutions
 
-For $\alpha_{12}$, row $1$ and column $2$ are deleted:
+For $\alpha_{12}$ we delete row $1$ and column $2$:
 
 $$
 \alpha_{12} = \begin{vmatrix} 2 & 1 \\ 5 & 0 \end{vmatrix} = 0 - 5 = -5
 $$
 
-For $\alpha_{31}$, row $3$ and column $1$ are deleted:
+For $\alpha_{31}$ we delete row $3$ and column $1$:
 
 $$
 \alpha_{31} = \begin{vmatrix} 2 & 3 \\ 4 & 1 \end{vmatrix} = 2 - 12 = -10
 $$
 :::
 
-**3 (basic).** Write the complete table of the nine minors of $A = \begin{pmatrix} 1 & 0 & 2 \\ 0 & 3 & -1 \\ 2 & 1 & 1 \end{pmatrix}$.
+**3 (basic).** Write down the complete table of the nine minors of $A = \begin{pmatrix} 1 & 0 & 2 \\ 0 & 3 & -1 \\ 2 & 1 & 1 \end{pmatrix}$.
 
 ::: {.callout-note collapse="true"}
 ## Solutions
@@ -361,7 +361,7 @@ $$
 The table is $\begin{pmatrix} 4 & 2 & -6 \\ -2 & -3 & 1 \\ -6 & -1 & 3 \end{pmatrix}$.
 :::
 
-**4 (medium).** Calculate $\alpha_{23}$ and $\alpha_{32}$ of $C = \begin{pmatrix} 2 & 1 & 0 & 7 \\ 1 & 2 & 3 & 6 \\ 2 & 4 & 0 & 3 \\ 1 & 0 & -1 & 2 \end{pmatrix}$ check that they are different.
+**4 (intermediate).** Find $\alpha_{23}$ and $\alpha_{32}$ of $C = \begin{pmatrix} 2 & 1 & 0 & 7 \\ 1 & 2 & 3 & 6 \\ 2 & 4 & 0 & 3 \\ 1 & 0 & -1 & 2 \end{pmatrix}$ and check that they are different.
 
 ::: {.callout-note collapse="true"}
 ## Solutions
@@ -378,65 +378,65 @@ $$
 \alpha_{32} = \begin{vmatrix} 2 & 0 & 7 \\ 1 & 3 & 6 \\ 1 & -1 & 2 \end{vmatrix} = (12 + 0 - 7) - (21 - 12 + 0) = 5 - 9 = -4
 $$
 
-In fact, $\alpha_{23} = -13 \neq -4 = \alpha_{32}$: the order of indices matters.
+Indeed, $\alpha_{23} = -13 \neq -4 = \alpha_{32}$: the order of the indices matters.
 :::
 
-**5 (medium).** Let $A$ be a matrix of order $3$ whose second row is $(0,\ 0,\ 0)$. What can you say about $\alpha_{21}$, $\alpha_{22}$ and $\alpha_{23}$? And about $\alpha_{11}$?
+**5 (intermediate).** Let $A$ be a matrix of order $3$ whose second row is $(0,\ 0,\ 0)$. What can you state about $\alpha_{21}$, $\alpha_{22}$ and $\alpha_{23}$? And about $\alpha_{11}$?
 
 ::: {.callout-note collapse="true"}
 ## Solutions
 
-When calculating $\alpha_{21}$, $\alpha_{22}$ or $\alpha_{23}$ precisely the row of zeros is deleted, so the resulting submatrix is formed by the first and third rows: **there is no reason for those minors to be nullified**, and in general they will be worth what they are worth.
+When computing $\alpha_{21}$, $\alpha_{22}$ or $\alpha_{23}$ it is precisely the row of zeros that is deleted, so the resulting submatrix is formed by the first and third rows: **there is no reason for those minors to vanish**, and in general they will be whatever they are.
 
-On the other hand, when calculating $\alpha_{11}$ the row $1$ is deleted, so that the row of zeros **is still present** in the subarray. A determinant with a line of zeros is valid $0$, then $\alpha_{11} = 0$. The same goes for $\alpha_{12}$, $\alpha_{13}$, $\alpha_{31}$, $\alpha_{32}$ and $\alpha_{33}$: all minor complementary elements that **are not** in the second row are null.
+On the other hand, when computing $\alpha_{11}$ row $1$ is deleted, so the row of zeros **is still present** in the submatrix. A determinant with a line of zeros is $0$, hence $\alpha_{11} = 0$. The same happens with $\alpha_{12}$, $\alpha_{13}$, $\alpha_{31}$, $\alpha_{32}$ and $\alpha_{33}$: all the minors of entries that are **not** in the second row are zero.
 :::
 
-**6 (medium).** It is known that in a matrix of order $4$ it is fulfilled $\alpha_{14} = 0$. It can be deduced from this that $a_{14} = 0$? Justify him.
+**6 (intermediate).** It is known that in a matrix of order $4$ we have $\alpha_{14} = 0$. Can we deduce from this that $a_{14} = 0$? Justify your answer.
 
 ::: {.callout-note collapse="true"}
 ## Solutions
 
-No. The minor $\alpha_{14}$ is calculated with the submatrix that **does not contain** neither the row $1$ nor the column $4$, so the value of $a_{14}$ does not intervene at all in it. That $\alpha_{14}$ is null only reports that that subarray of order $3$ has its rows linearly dependent.
+No. The minor $\alpha_{14}$ is computed with the submatrix that **contains neither** row $1$ nor column $4$, so the value of $a_{14}$ plays no part in it at all. The fact that $\alpha_{14}$ is zero only tells us that this submatrix of order $3$ has linearly dependent rows.
 
-For example, in the matrix $C$ of exercise 4 it is fulfilled $\alpha_{34} = 0$ and yet $a_{34} = 3 \neq 0$.
+For example, in the matrix $C$ of exercise 4 we have $\alpha_{34} = 0$ and yet $a_{34} = 3 \neq 0$.
 :::
 
-**7 (medium).** In the matrix $B = \begin{pmatrix} 2 & 0 & 4 \\ 3 & 2 & -1 \\ 1 & 1 & 2 \end{pmatrix}$ it is known that $|B| = 14$. Calculate the sum $2\alpha_{11} - 0\cdot\alpha_{12} + 4\alpha_{13}$ and compare it with $|B|$.
+**7 (intermediate).** For the matrix $B = \begin{pmatrix} 2 & 0 & 4 \\ 3 & 2 & -1 \\ 1 & 1 & 2 \end{pmatrix}$ it is known that $|B| = 14$. Calculate the sum $2\alpha_{11} - 0\cdot\alpha_{12} + 4\alpha_{13}$ and compare it with $|B|$.
 
 ::: {.callout-note collapse="true"}
 ## Solutions
 
-With the values calculated in the solved example 2, $\alpha_{11} = 5$, $\alpha_{12} = 7$ and $\alpha_{13} = 1$:
+With the values calculated in worked example 2, $\alpha_{11} = 5$, $\alpha_{12} = 7$ and $\alpha_{13} = 1$:
 
 $$
 2\cdot 5 - 0\cdot 7 + 4\cdot 1 = 10 - 0 + 4 = 14
 $$
 
-Matches $|B| = 14$. The alternate signs $+,\,-,\,+$ that we have used are exactly the factors $(-1)^{1+j}$: you have just unknowingly applied the development by the cofactors of the first row that is studied in section 2.7.
+It matches $|B| = 14$. The alternating signs $+,\,-,\,+$ that we have used are exactly the factors $(-1)^{1+j}$: you have just applied, without knowing it, the cofactor expansion along the first row, which is studied in section 2.7.
 :::
 
-**8 (advanced).** How many minors does a matrix have $6$? What order is each one? If an order determinant $2$ requires $2$ products and a order determinant $3$ requires $6$, estimate how many products it would cost to calculate **all** the minors of an order matrix $4$.
+**8 (advanced).** How many minors does a matrix of order $6$ have? What is the order of each one? If computing a determinant of order $2$ takes $2$ products and one of order $3$ takes $6$, estimate how many products it would take to compute **all** the minors of a matrix of order $4$.
 
 ::: {.callout-note collapse="true"}
 ## Solutions
 
 A matrix of order $6$ has $6^2 = 36$ minors, each of them a determinant of order $5$.
 
-In order $4$ there are $4^2 = 16$ minors, and each is a determinant of order $3$ that for Sarrus costs $6$ products of three factors. In total, $16\cdot 6 = 96$ products. It is a lot of work, and that is why in practice **the sixteen are never calculated**: in the development by cofactors it is enough with those of a single line, and if that line has zeros, with less still.
+For order $4$ there are $4^2 = 16$ minors, and each one is a determinant of order $3$ which by Sarrus costs $6$ products of three factors. In total, $16\cdot 6 = 96$ products. That is a lot of work, and that is why in practice **all sixteen are never computed**: cofactor expansion only needs those of a single line and, if that line has zeros, even fewer.
 :::
 
-**9 (advanced).** Let $A$ be a square matrix of order $3$ and let $A^{t}$ be its transpose. Relate the minor $\alpha_{ij}$ of $A$ to the corresponding minor of $A^{t}$.
+**9 (advanced).** Let $A$ be a square matrix of order $3$ and let $A^{t}$ be its transpose. Relate the minor $\alpha_{ij}$ of $A$ with the corresponding minor of $A^{t}$.
 
 ::: {.callout-note collapse="true"}
 ## Solutions
 
-When transposed, row $i$ of $A$ becomes column $i$ of $A^{t}$ and column $j$ of $A$ becomes row $j$ of $A^{t}$. Delete in $A$ the row $i$ and column $j$ is therefore equivalent to delete in $A^{t}$ the row $j$ and column $i$, and the two remaining submatrices are transposed from each other.
+When transposing, row $i$ of $A$ becomes column $i$ of $A^{t}$ and column $j$ of $A$ becomes row $j$ of $A^{t}$. Deleting row $i$ and column $j$ in $A$ is therefore equivalent to deleting row $j$ and column $i$ in $A^{t}$, and the two remaining submatrices are the transpose of each other.
 
-As the determinant of a matrix coincides with that of its transpose, we conclude:
+Since the determinant of a matrix is equal to that of its transpose, we conclude:
 
 $$
 \alpha_{ij}(A) = \alpha_{ji}\bigl(A^{t}\bigr)
 $$
 
-It is the translation to the minors of the first property of the determinants: everything that is valid for rows is valid for columns.
+It is the translation into minors of the first property of determinants: everything that holds for rows holds for columns.
 :::

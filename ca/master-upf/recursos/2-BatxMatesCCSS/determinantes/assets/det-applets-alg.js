@@ -167,7 +167,7 @@
   var S = window.DET;
   if (!S) {
     if (window.console && console.warn) {
-      console.warn('det-miniaplicacions-lin.js necessita det-miniaplicacions.js carregat abans.');
+      console.warn('det-applets-lin.js necessita det-applets.js carregat abans.');
     }
     return;
   }
@@ -251,13 +251,13 @@
     if (!(this instanceof Mat)) return new Mat(filas);
     if (filas && filas.a && filas.f !== undefined) filas = filas.a;
     if (!filas || !filas.length) {
-      throw Error('Una matriu necessita almenys una fila. Feu clic a un ratlla d\'arrays, per exemple S.matDe(1,2,3,4).');
+      throw Error('Una matriu necessita almenys una fila. Passa-li un array d\'arrays, per exemple S.matDe([[1,2],[3,4]]).');
     }
     var c = filas[0].length, i, j;
     var a = [];
     for (i = 0; i < filas.length; i++) {
       if (filas[i].length !== c) {
-        throw Error('Totes les files de la matriu tenen el mateix nombre d\'elements: la fila 1 té ' +
+        throw Error('Totes les files de la matriu han de tenir el mateix nombre d\'elements: la fila 1 té ' +
           c + ' i la fila ' + (i + 1) + ' té ' + filas[i].length + '. ' +
           'Si una equació no porta una incògnita, escriu un 0 en el seu lloc.');
       }
@@ -341,7 +341,7 @@
   function matPorVector(M, v) {
     M = (M && M.a) ? M : Mat(M);
     if (v.length !== M.c) {
-      throw Error('El vector ha de tenir tantes components' + v.length + ') com a columnes la matriu (' + M.c + ').');
+      throw Error('El vector ha de tenir tantes components (' + v.length + ') com a columnes la matriu (' + M.c + ').');
     }
     var r = [], i, k;
     for (i = 0; i < M.f; i++) {
@@ -569,7 +569,7 @@
     var A = F(a), B = F(b), C = F(c === undefined ? 0 : c);
     if (cero(A) && cero(B)) {
       throw Error('Una recta a·x + b·y = c necessita que a o b no sigui 0. ' +
-        'Si escriviu 0x+0y=c no esteu descrivint una recta: reviseu els coeficients.');
+        'Si escrius 0x+0y=c no estàs descrivint una recta: revisa els coeficients.');
     }
     return { a: A, b: B, c: C };
   }
@@ -611,7 +611,7 @@
     }
     if (!q || q.a === undefined || q.b === undefined) {
       throw Error('Una inequació es descriu com {a, b, c, rel}, per exemple {a:2, b:1, c:8, rel:"<="} ' +
-        'per a 2x + y <= 8 (la relación puede ser "<=", "<", ">=", ">" o "=").');
+        'per a 2x + y <= 8 (la relació pot ser "<=", "<", ">=", ">" o "=").');
     }
     var rel = q.rel || '<=';
     rel = String(rel).replace('≤', '<=').replace('≥', '>=').replace('=<', '<=').replace('=>', '>=');
@@ -817,7 +817,7 @@
     var regiones = (o.regiones || []).map(function (g) {
       if (typeof g.inecs === 'string') {
         throw Error('En aquest tema les regions es descriuen amb objectes: ' +
-          '{inecs:[{a:1, b:0, c:0, rel:">="}, ...]}. No se leen inecuaciones escritas en texto.');
+          '{inecs:[{a:1, b:0, c:0, rel:">="}, ...]}. No es llegeixen inequacions escrites en text.');
       }
       var ins = (g.inecs || []).map(normInec);
       return {
@@ -844,7 +844,7 @@
       var cu = c.curva || null;
       if (!cu || typeof cu.dibuja !== 'function') {
         throw Error('En aquest tema «corbes» només admet objectes amb el seu propi mètode dibuixa(): ' +
-          '{curva: miCurva}. Para dibujar rectas usa «rectas» y para tramos poligonales «segmentos».');
+          '{curva: miCurva}. Per a dibuixar rectes usa «rectas» i per a trams poligonals «segmentos».');
       }
       return {
         curva: cu, color: c.color || COL.verde,
@@ -1201,7 +1201,7 @@
       .replace(/\|/g, ' ')
       .trim();
     if (bruto === '') {
-      throw Error('No heu escrit cap matriu. ' + (ejemplo || AYUDA_TXT));
+      throw Error('No has escrit cap matriu. ' + (ejemplo || AYUDA_TXT));
     }
     var lineas = bruto.split(/[;\n\r]+/);
     var filas = [], i;
@@ -1261,12 +1261,12 @@
     s = s.replace(/[\[\{]/g, '(').replace(/[\]\}]/g, ')').replace(/(\d),(\d)/g, '$1.$2');
     if (s === '') {
       throw Error('Escriu la fórmula de l\'element general en funció d\'i i j. ' +
-        'Exemples: i+j, ij, i-j, 2i-j, (-1)^(i+j).');
+        'Exemples: i+j, i*j, i-j, 2i-j, (-1)^(i+j).');
     }
     if (!/^[0-9ij\+\-\*\^\(\)\.\/]*$/.test(s)) {
       var malo = s.split('').filter(function (c) { return !/[0-9ij\+\-\*\^\(\)\.\/]/.test(c); })[0];
-      throw Error('A la fórmula no podeu aparèixer «' + malo + '». Usa només les lletres i i j, ' +
-        'números i els signos + - * / ^ ( ). Exemples: i+j, ij, 2i-j, (-1)^(i+j).');
+      throw Error('A la fórmula no pot aparèixer «' + malo + '». Usa només les lletres i i j, ' +
+        'números i els signes + - * / ^ ( ). Exemples: i+j, i*j, 2i-j, (-1)^(i+j).');
     }
     var p = 0;
     function fin() { return p >= s.length; }
@@ -1330,7 +1330,7 @@
       var t2 = s.slice(k, p);
       if (t2 === '') {
         throw Error('No entenc la fórmula «' + expr + '» prop de la posició ' + (p + 1) +
-          '. Exemples correctes: i+j, ij, 2i-j, (-1)^(i+j).');
+          '. Exemples correctes: i+j, i*j, 2i-j, (-1)^(i+j).');
       }
       return numTxtAFrac(t2);
     }
@@ -1614,22 +1614,22 @@
     /* --- explicaciones: por qué sí y por qué no --- */
     var z = {};
     z.dimension = 'La matriu té ' + f + (f === 1 ? ' fila' : ' files') + ' i ' + c +
-      (c === 1 ? ' columna' : ' columnes') + ', després és de dimensió $' + dimTex(A) +
-      '$ i té $' + f + '\\cdot' + c + ' = ' + (f * c) + '$ elementos.';
+      (c === 1 ? ' columna' : ' columnes') + ', per tant és de dimensió $' + dimTex(A) +
+      '$ i té $' + f + '\\cdot' + c + ' = ' + (f * c) + '$ elements.';
     z.cuadrada = cuad
       ? 'Sí: té tantes files com columnes ($' + f + ' = ' + c + '$), així que és quadrada d\'ordre $' + f + '$.'
-      : 'Núm.: té ' + f + ' files i ' + c + ' columnes, i $' + f + ' \\ne ' + c + '$.';
+      : 'No: té ' + f + ' files i ' + c + ' columnes, i $' + f + ' \\ne ' + c + '$.';
     z.fila = r.fila ? 'Sí: només té una fila, és una matriu de fila $1 \\times ' + c + '$.'
-      : 'Núm.: té ' + f + ' files, i una matriu fila té exactament una.';
+      : 'No: té ' + f + ' files, i una matriu fila té exactament una.';
     z.columna = r.columna ? 'Sí: només té una columna, és una matriu columna $' + f + ' \\times 1$.'
-      : 'Núm.: té ' + c + ' columnes, i una matriu columna té exactament una.';
+      : 'No: té ' + c + ' columnes, i una matriu columna té exactament una.';
     z.rectangular = r.rectangular ? 'Sí: el nombre de files i el de columnes no coincideixen.'
       : 'No: en ser quadrada no se l\'anomena rectangular (encara que tot rectangle amb costats iguals sigui un quadrat, aquí es reserven els noms).';
     z.nula = r.nula ? 'Sí: tots els seus elements valen $0$.'
       : (function () {
         var i, j;
         for (i = 0; i < f; i++) for (j = 0; j < c; j++) if (!cero(A.a[i][j])) {
-          return 'Núm.: hi ha elements diferents de zero, per exemple $' + elemTex(A, i, j) + '$.';
+          return 'No: hi ha elements diferents de zero, per exemple $' + elemTex(A, i, j) + '$.';
         }
         return 'No.';
       })();
@@ -1668,19 +1668,19 @@
         ? 'Sí: és alhora triangular superior i inferior, és a dir, tot el que no està en la diagonal principal val $0$.'
         : 'No: per a ser diagonal s\'han d\'anul·lar tots els elements fora de la diagonal principal, i aquí no passa.';
       z.escalar = r.escalar
-        ? 'Sí: diagonal i tots els elements de la diagonal són iguals a $' + fTex(A.a[0][0]) + '$, és a dir, $A = ' + fTex(A.a[0][0]) + ' I_{' + f + '}$.'
+        ? 'Sí: és diagonal i tots els elements de la diagonal són iguals a $' + fTex(A.a[0][0]) + '$, és a dir, $A = ' + fTex(A.a[0][0]) + ' I_{' + f + '}$.'
         : (r.diagonal
           ? 'No: és diagonal, però els elements de la diagonal no són tots iguals ($' + fTex(A.a[0][0]) + '$ y $' + fTex(A.a[1][1]) + '$).'
           : 'No: una matriu escalar és diagonal amb tots els elements de la diagonal iguals.');
       z.identidad = r.identidad
-        ? 'Sí: diagonal i tots els elements de la diagonal valen $1$: és $I_{' + f + '}$.'
+        ? 'Sí: és diagonal i tots els elements de la diagonal valen $1$: és $I_{' + f + '}$.'
         : (r.escalar
           ? 'No: és escalar, però els elements de la diagonal valen $' + fTex(A.a[0][0]) + '$ i no $1$.'
           : 'No: la identitat té uns en la diagonal principal i zeros en tota la resta.');
       var fs = falloSimetria(A, 1);
       z.simetrica = r.simetrica
         ? 'Sí: $a_{ij} = a_{ji}$ en totes les posicions, és a dir, $A^t = A$.'
-        : 'Núm.: $a_{' + (fs.i + 1) + (fs.j + 1) + '} = ' + fTex(A.a[fs.i][fs.j]) + '$ però $a_{' +
+        : 'No: $a_{' + (fs.i + 1) + (fs.j + 1) + '} = ' + fTex(A.a[fs.i][fs.j]) + '$ però $a_{' +
           (fs.j + 1) + (fs.i + 1) + '} = ' + fTex(A.a[fs.j][fs.i]) + '$, i haurien de coincidir.';
       z.traspuestaIgual = z.simetrica;
       var fa = falloSimetria(A, -1);
@@ -1688,14 +1688,14 @@
         ? 'Sí: $a_{ij} = -a_{ji}$ en totes les posicions (i per això la diagonal principal és de zeros): $A^t = -A$.'
         : (fa.i === fa.j
           ? 'No: en una matriu antisimètrica la diagonal és de zeros, i aquí $' + elemTex(A, fa.i, fa.i) + ' \\ne 0$.'
-          : 'Núm.: $a_{' + (fa.i + 1) + (fa.j + 1) + '} = ' + fTex(A.a[fa.i][fa.j]) + '$ y $a_{' +
+          : 'No: $a_{' + (fa.i + 1) + (fa.j + 1) + '} = ' + fTex(A.a[fa.i][fa.j]) + '$ i $a_{' +
             (fa.j + 1) + (fa.i + 1) + '} = ' + fTex(A.a[fa.j][fa.i]) + '$, però hauria de ser $a_{ij} = -a_{ji}$.');
       z.regular = r.regular
         ? 'Sí: $\\det(A) = ' + fTex(r.det) + ' \\ne 0$ i $\\operatorname{rg}(A) = ' + f + '$, l\'ordre de la matriu, així que existeix $A^{-1}$.'
-        : 'No: $\\det(A) = 0$ i $\\operatorname{rg}(A) = ' + r.rango + ' < ' + f + '$, després no existeix $A^{-1}$.';
+        : 'No: $\\det(A) = 0$ i $\\operatorname{rg}(A) = ' + r.rango + ' < ' + f + '$, per tant no existeix $A^{-1}$.';
       z.singular = r.singular
         ? 'Sí: el seu determinant és $0$, de manera que no té inversa. Les seves files són linealment dependents.'
-        : 'No: el seu determinant és $' + fTex(r.det) + ' \\ne 0$, després és regular i té inversa.';
+        : 'No: el seu determinant és $' + fTex(r.det) + ' \\ne 0$, per tant és regular i té inversa.';
       z.traza = 'La traça és la suma de la diagonal principal: $\\operatorname{tr}(A) = ' + fTex(r.traza) + '$.';
     }
     z.rango = 'El rang és $\\operatorname{rg}(A) = ' + r.rango + '$: és el nombre de files ' +
@@ -1718,7 +1718,7 @@
     var S1 = matEscalar(matSuma(A, T), med);
     var H1 = matEscalar(matResta(A, T), med);
     var pasos = [
-      { desc: 'Partim de la matriu $A$ i calculem la vostra transposada $A^t$.',
+      { desc: 'Partim de la matriu $A$ i calculem la seva transposada $A^t$.',
         tex: 'A = ' + matTex(A) + ' \\qquad A^t = ' + matTex(T) },
       { desc: 'La <strong>part simètrica</strong> és la semisuma de $A$ i $A^t$.',
         tex: 'S = \\tfrac{1}{2}\\left(A + A^t\\right) = \\tfrac{1}{2}' + matTex(matSuma(A, T)) + ' = ' + matTex(S1) },
@@ -1788,7 +1788,7 @@
       if (v.f === 1) return v.a[0].slice();
       if (v.c === 1) return v.col(0).slice();
       throw Error(nombre + ' ha de ser una matriu fila ($1 \\times n$) o una matriu columna ' +
-        '($n \\times 1$), i la que heu escrit és de ' + dimTxt(v) + '.');
+        '($n \\times 1$), i la que has escrit és de ' + dimTxt(v) + '.');
     }
     if (v && v.length) return v.map(function (x) { return F(x); });
     throw Error('Falta ' + nombre + '. Escriu els elements separats per espais: 1 2 3.');
@@ -1915,7 +1915,7 @@
       patron = 'La matriu és idempotent: $A^2 = A$, de manera que $A^n = A$ per a tot $n \\ge 1$.';
     } else if (periodo !== null && desde === 0) {
       patron = 'Les potències són periòdiques de ' + periodo + ': $A^{' + periodo + '} = I$, ' +
-        'després $A^{n}$ només depèn de la resta de dividir $n$ entre ' + periodo + '.';
+        'per tant $A^{n}$ només depèn de la resta de dividir $n$ entre ' + periodo + '.';
     } else if (periodo !== null) {
       patron = 'Les potències es repeteixen a partir de $A^{' + desde + '}$ amb període ' + periodo +
         ': $A^{n+' + periodo + '} = A^{n}$ per a $n \\ge ' + desde + '$.';
@@ -1960,7 +1960,7 @@
     A = mat(A);
     var idx = Number(i);
     if (!isFinite(idx) || idx !== Math.round(idx) || idx < 0 || idx >= A.f) {
-      throw Error('La fila que voleu estudiar s\'ha d\'indicar amb el nombre des de 0: ' +
+      throw Error('La fila que vols estudiar s\'ha d\'indicar amb el nombre des de 0: ' +
         'de 0 a ' + (A.f - 1) + ' (la matriu té ' + A.f + ' files). Has escrit "' + i + '».');
     }
     var otras = [], k;
@@ -1999,7 +1999,7 @@
     return {
       dependiente: true, coef: coef, tex: tx,
       explicacion: 'Sí: la fila $F_{' + (idx + 1) + '}$ és combinació lineal de les altres, amb ' +
-        '$' + tx + '$. En no aportar informació nova, es pot eliminar sense que canviï el rang.'
+        '$' + tx + '$. Com que no aporta informació nova, es pot eliminar sense que canviï el rang.'
     };
   }
   /* Filas independientes (por orden) y dependencias de las demás */
@@ -2044,9 +2044,9 @@
       pasos: G.pasos, fin: G.fin, pivotes: G.pivotes, rango: G.rango,
       filasNulas: nulas,
       cota: Math.min(A.f, A.c),
-      resumen: 'En esglaonar queden ' + G.rango + ' fila' + (G.rango === 1 ? '' : 's') +
-        ' no nul·la' + (G.rango === 1 ? '' : 's') + ' i ' + nulas.length + ' fila' +
-        (nulas.length === 1 ? '' : 's') + ' nul·la' + (nulas.length === 1 ? '' : 's') +
+      resumen: 'En esglaonar queden ' + G.rango + (G.rango === 1 ? ' fila no nul·la' : ' files no nul·les') +
+        ' i ' + nulas.length +
+        (nulas.length === 1 ? ' fila nul·la' : ' files nul·les') +
         ', per tant $\\operatorname{rg}(A) = ' + G.rango + '$.'
     };
   }
@@ -2070,7 +2070,7 @@
     }
     function noExiste(cual, x) {
       return cual + ' (' + humano(x) + ') no existeix: aquesta matriu té ' + A.f +
-        ' fila' + (A.f === 1 ? '' : 's') + ', numerades d\'1 a ' + A.f + '.';
+        (A.f === 1 ? ' fila' : ' files') + ', numerades d\'1 a ' + A.f + '.';
     }
     if (['cambiar', 'multiplicar', 'sumar'].indexOf(tipo) < 0) {
       return malo('No conec l\'operació «' + op.tipo + '». Les operacions elementals de files són ' +
@@ -2117,7 +2117,7 @@
     return {
       M: A, valida: true, error: null,
       tex: 'F_{' + (i + 1) + '} \\to F_{' + (i + 1) + '}' + sgn + cuerpo + 'F_{' + (j + 1) + '}',
-      desc: 'A la fila ' + (i + 1) + ' li sumem ' + (cero(k) ? '0 veces' : '$' + fTex(k) + '$ veces') +
+      desc: 'A la fila ' + (i + 1) + ' li sumem ' + (cero(k) ? '0 vegades' : '$' + fTex(k) + '$ vegades') +
         ' la fila ' + (j + 1) + '. El rang no canvia.'
     };
   }
@@ -2160,7 +2160,7 @@
         } catch (e) {
           throw Error('No entenc l\'element «' + filas[i][j] + '» (fila ' + (i + 1) + ', columna ' +
             (j + 1) + '). Pot ser un número (3, -2, 1/2) o una expressió en ' + letra +
-            ' como ' + letra + ', ' + letra + '-1, 2' + letra + '+3 o ' + letra + '^2.');
+            ' com ' + letra + ', ' + letra + '-1, 2' + letra + '+3 o ' + letra + '^2.');
         }
       }
       A.push(fila);
@@ -2176,7 +2176,7 @@
       };
     }
     if (typeof P === 'string') return parseMatParam(P, 'k');
-    throw Error('Per a estudiar l\'interval amb un paràmetre de parpelleig la matriu llegida amb ' +
+    throw Error('Per a estudiar el rang amb un paràmetre passa\'m la matriu llegida amb ' +
       'S.parseMatParam("1 k; k 1", "k").');
   }
   function evalMatParam(P, valor) {
@@ -2483,7 +2483,7 @@
       inv = inversa(MA);
       if (!inv.existe) return no(inv.motivo);
       if (D.c !== MA.f) {
-        return no('Les dimensions no encaixen: el segon membre ' + dimTxt(D) + ' i $A$ és ' +
+        return no('Les dimensions no encaixen: el segon membre és ' + dimTxt(D) + ' i $A$ és ' +
           dimTxt(MA) + '. A $XA = B$ cal que $B$ tingui tantes columnes com files té $A$.');
       }
       nota('Ara $X$ està multiplicada per $A$ <strong>a la dreta</strong>, de manera que cal ' +
@@ -2501,10 +2501,10 @@
       if (!inv.existe) return no('No es pot aïllar: ' + inv.motivo);
       if (!invB.existe) return no('No es pot aïllar: la matriu $B$ tampoc no és invertible. ' + invB.motivo);
       if (MA.c !== MC.f || MB.f !== MC.c) {
-        return no('Les dimensions no encaixen per a $AXB = C$: amb $A$ de ' + dimTxt(MA) + ', $B$ ' +
+        return no('Les dimensions no encaixen per a $AXB = C$: amb $A$ de ' + dimTxt(MA) + ', $B$ de ' +
           dimTxt(MB) + ' i $C$ de ' + dimTxt(MC) + ' el producte $AXB$ no pot donar $C$.');
       }
-      nota('$X$ té un factor a cada costat, així que fan falta <strong>dos</strong> ' +
+      nota('$X$ té un factor a cada costat, així que calen <strong>dues</strong> ' +
         'multiplicacions: per $A^{-1}$ per l\'esquerra i per $B^{-1}$ per la dreta.',
         'A^{-1}(A X B)B^{-1} = A^{-1} C B^{-1}');
       nota('Els factors es van simplificant de dins cap a fora: $A^{-1}A = I$ i $BB^{-1} = I$.',
@@ -2521,7 +2521,7 @@
         'i traiem $X$ com a factor comú <strong>per la dreta</strong>, que és el costat pel qual ' +
         'està multiplicada.',
         'A X - X = B \\;\\Rightarrow\\; (A - I)X = B');
-      nota('L\'ull: el factor comú no és $A - 1$ sinó $A - I$; l\'«un» de les matrius és la ' +
+      nota('Ull: el factor comú no és $A - 1$ sinó $A - I$; l\'«u» de les matrius és la ' +
         'identitat, perquè $X = IX$.', 'A - I = ' + matTex(IA));
       inv = inversa(IA);
       if (!inv.existe) {
@@ -2580,14 +2580,14 @@
     var base = {
       'AX=B': [
         { enunciado: 'A $AX = B$ (amb $A$ regular), quin és el primer pas per a aïllar $X$?',
-          opciones: ['Divideix els dos membres entre $A$', 'Multiplica els dos membres per $A^{-1}$ per l\'esquerra',
-            'Multiplica els dos membres per $A^{-1}$ a la dreta', 'Restar $A$ en els dos membres'],
+          opciones: ['Dividir els dos membres entre $A$', 'Multiplicar els dos membres per $A^{-1}$ per l\'esquerra',
+            'Multiplicar els dos membres per $A^{-1}$ per la dreta', 'Restar $A$ als dos membres'],
           correcta: 1,
-          porque: NO_DIV + ' Com $A$ multiplica a $X$ per l\'esquerra, cal multiplicar per $A^{-1}$ per l\'esquerra: $A^{-1}AX = A^{-1}B$.' },
+          porque: NO_DIV + ' Com que $A$ multiplica $X$ per l\'esquerra, cal multiplicar per $A^{-1}$ per l\'esquerra: $A^{-1}AX = A^{-1}B$.' },
         { enunciado: 'A què es redueix $A^{-1}(AX)$?',
           opciones: ['$X$', '$A^{-1}X$', '$I$', 'No es pot simplificar'],
           correcta: 0,
-          porque: 'Per l\'asociatividad, $A^{-1}(AX) = (A^{-1}A)X = IX = X$.' },
+          porque: 'Per l\'associativitat, $A^{-1}(AX) = (A^{-1}A)X = IX = X$.' },
         { enunciado: 'Llavors la solució és...',
           opciones: ['$X = BA^{-1}$', '$X = A^{-1}B$', '$X = \\dfrac{B}{A}$', '$X = B - A$'],
           correcta: 1,
@@ -2597,45 +2597,45 @@
         { enunciado: 'A $XA = B$ (amb $A$ regular), per on es multiplica per $A^{-1}$?',
           opciones: ['Per l\'esquerra', 'Per la dreta', 'Tant és, el producte és commutatiu', 'Es divideix entre $A$'],
           correcta: 1,
-          porque: 'Ara $A$ està a la dreta de $X$, de manera que s\'ha de multiplicar per $A^{-1}$ a la dreta: $XAA^{-1} = BA^{-1}$. El producte de matrius no és commutatiu.' },
+          porque: 'Ara $A$ està a la dreta de $X$, de manera que s\'ha de multiplicar per $A^{-1}$ per la dreta: $XAA^{-1} = BA^{-1}$. El producte de matrius no és commutatiu.' },
         { enunciado: 'Què queda en simplificar $X(AA^{-1})$?',
           opciones: ['$X$', '$A^{-1}X$', '$XA$', '$I$'],
           correcta: 0,
-          porque: '$AA^{-1} = I$ y $XI = X$.' },
+          porque: '$AA^{-1} = I$ i $XI = X$.' },
         { enunciado: 'La solució és...',
           opciones: ['$X = A^{-1}B$', '$X = BA^{-1}$', '$X = B/A$', '$X = AB^{-1}$'],
           correcta: 1,
-          porque: 'Com s\'ha multiplicat per la dreta, $A^{-1}$ queda darrere de $B$: $X = BA^{-1}$.' }
+          porque: 'Com que s\'ha multiplicat per la dreta, $A^{-1}$ queda darrere de $B$: $X = BA^{-1}$.' }
       ],
       'AX+B=C': [
         { enunciado: 'En $AX + B = C$, què es fa primer?',
-          opciones: ['Multiplica per $A^{-1}$', 'Restar $B$ en els dos membres', 'Divideix entre $A$', 'Sumar $I$'],
+          opciones: ['Multiplicar per $A^{-1}$', 'Restar $B$ als dos membres', 'Dividir entre $A$', 'Sumar $I$'],
           correcta: 1,
           porque: 'La suma de matrius es comporta com la de nombres: es passa $B$ a l\'altre membre restant, i queda $AX = C - B$.' },
         { enunciado: 'Després, a $AX = C - B$, es multiplica per $A^{-1}$...',
           opciones: ['per l\'esquerra', 'per la dreta', 'pels dos costats alhora', 'no fa falta'],
           correcta: 0,
-          porque: '$A$ multiplica a $X$ per l\'esquerra, així que $A^{-1}$ ha d\'entrar per l\'esquerra: $X = A^{-1}(C-B)$.' },
+          porque: '$A$ multiplica $X$ per l\'esquerra, així que $A^{-1}$ ha d\'entrar per l\'esquerra: $X = A^{-1}(C-B)$.' },
         { enunciado: 'És correcte escriure $X = (C-B)A^{-1}$?',
-          opciones: ['Sí, és el mateix', 'Núm.: el producte no és commutatiu', 'Només si $A$ és simètrica', 'Només si $B = 0$'],
+          opciones: ['Sí, és el mateix', 'No: el producte no és commutatiu', 'Només si $A$ és simètrica', 'Només si $B = 0$'],
           correcta: 1,
           porque: 'En general $A^{-1}(C-B) \\ne (C-B)A^{-1}$. El costat pel qual es multiplica forma part de la resposta.' }
       ],
       'XA+B=C': [
         { enunciado: 'A $XA + B = C$, quina és la seqüència correcta?',
-          opciones: ['Restar $B$ i multiplicar per $A^{-1}$ a la dreta',
-            'Restar $B$ i multiplicar per $A^{-1}$ a l\'esquerra',
-            'Divideix entre $A$ i resta $B$', 'Multiplicar per $A^{-1}$ i després sumar $B$'],
+          opciones: ['Restar $B$ i multiplicar per $A^{-1}$ per la dreta',
+            'Restar $B$ i multiplicar per $A^{-1}$ per l\'esquerra',
+            'Dividir entre $A$ i restar $B$', 'Multiplicar per $A^{-1}$ i després sumar $B$'],
           correcta: 0,
-          porque: 'Primer $XA = C - B$; i com $A$ està a la dreta de $X$, es multiplica per $A^{-1}$ a la dreta: $X = (C-B)A^{-1}$.' },
+          porque: 'Primer $XA = C - B$; i com que $A$ està a la dreta de $X$, es multiplica per $A^{-1}$ per la dreta: $X = (C-B)A^{-1}$.' },
         { enunciado: 'Quin error es comet en escriure $X = A^{-1}(C-B)$?',
-          opciones: ['Cap', 'S\'ha multiplicat pel costat equivocat', 'S\'ha oblidat restar $B$', 'S\'ha dividit entre $A$'],
+          opciones: ['Cap', 'S\'ha multiplicat pel costat equivocat', 'S\'ha oblidat de restar $B$', 'S\'ha dividit entre $A$'],
           correcta: 1,
           porque: 'Multiplicar per l\'esquerra donaria $A^{-1}XA$, que no se simplifica. Cal multiplicar pel costat en el qual està $A$.' }
       ],
       'AXB=C': [
-        { enunciado: 'A $AXB = C$ (amb $A$ i $B$ regulars), quantes multiplicacions inverses calen?',
-          opciones: ['Una, per $A^{-1}$', 'Una, per $B^{-1}$', 'Dos: per $A^{-1}$ per l\'esquerra i per $B^{-1}$ a la dreta', 'Cap: es divideix entre $AB$'],
+        { enunciado: 'A $AXB = C$ (amb $A$ i $B$ regulars), quantes multiplicacions per inverses calen?',
+          opciones: ['Una, per $A^{-1}$', 'Una, per $B^{-1}$', 'Dues: per $A^{-1}$ per l\'esquerra i per $B^{-1}$ per la dreta', 'Cap: es divideix entre $AB$'],
           correcta: 2,
           porque: 'Cada factor s\'elimina per la seva banda: $A^{-1}(AXB)B^{-1} = A^{-1}CB^{-1}$, i queda $X = A^{-1}CB^{-1}$.' },
         { enunciado: 'La solució correcta és...',
@@ -2648,11 +2648,11 @@
           opciones: ['$AX - X = B$ i després $(A - I)X = B$', '$AX - X = B$ i després $(A - 1)X = B$',
             'Es passa $X$ multiplicant', 'No es pot agrupar'],
           correcta: 0,
-          porque: 'Es treu $X$ factor comú per la dreta usant $X = IX$: $AX - IX = (A - I)X = B$. El «un» de les matrius és la identitat $I$, no el número 1.' },
+          porque: 'Es treu $X$ factor comú per la dreta usant $X = IX$: $AX - IX = (A - I)X = B$. L\'«u» de les matrius és la identitat $I$, no el número 1.' },
         { enunciado: 'Si $A - I$ és regular, llavors...',
           opciones: ['$X = B(A-I)^{-1}$', '$X = (A-I)^{-1}B$', '$X = B - A + I$', 'No hi ha solució'],
           correcta: 1,
-          porque: 'La matriu $A - I$ multiplica a $X$ per l\'esquerra, de manera que la inversa entra a l\'esquerra: $X = (A-I)^{-1}B$.' }
+          porque: 'La matriu $A - I$ multiplica $X$ per l\'esquerra, de manera que la inversa entra per l\'esquerra: $X = (A-I)^{-1}B$.' }
       ]
     };
     return base[tipo];

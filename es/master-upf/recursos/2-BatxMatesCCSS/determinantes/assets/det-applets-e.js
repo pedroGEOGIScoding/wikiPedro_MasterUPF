@@ -138,8 +138,11 @@
   function FR(v) { return cap().fracDe(v); }
   function FT(f) { return cap().fracTex(f, true); }
   function cero(f) { return f.n === 0n; }
-  function igF(a, b) { return a.cmp(b) === 0; }
-  function numF(f) { return Number(f.n) / Number(f.d); }
+  function igF(a, b) {
+    if (a.irracional || b.irracional) return Math.abs(a.val() - b.val()) < 0.006;
+    return a.cmp(b) === 0;
+  }
+  function numF(f) { return f.irracional ? f.val() : Number(f.n) / Number(f.d); }
   /* Número exacto en TEXTO LLANO para los rótulos de los SVG. */
   function nTxt(f) { return cap().numTxtDet(f); }
 
@@ -1811,16 +1814,18 @@
             h1 += caja('Factorizado', '\\det(A) = ' + D.factorTex);
           }
           h1 += parrafo('El determinante de una matriz cuyas entradas son polinomios en ' + K(letra) +
-            ' es otro polinomio en ' + K(letra) + ', aquí de grado ' + K(String(D.grado)) + '. Sus raíces ' +
-            'son los únicos valores del parámetro que pueden hacer bajar el rango.');
+            ' es otro polinomio en ' + K(letra) + (D.siempreNulo ? '; aquí es el polinomio nulo.'
+              : D.grado === 0 ? '; aquí es una constante distinta de cero, así que no se anula nunca.'
+              : ', aquí de grado ' + K(String(D.grado)) + '. Sus raíces reales son los únicos valores del ' +
+                'parámetro que pueden hacer bajar el rango.'));
           h1 += titulo('Paso 2 · se resuelve det(A) = 0');
           h1 += caja('Ecuación', D.polTex + ' = 0');
           if (D.siempreNulo) {
             h1 += aviso('El determinante es <b>idénticamente nulo</b>: vale 0 para cualquier valor de ' +
               K(letra) + '. El rango nunca llega al máximo y hay que estudiarlo con menores de orden menor.');
           } else if (!D.raices.length) {
-            h1 += parrafo('La ecuación <b>no tiene soluciones racionales</b>: el determinante no se anula ' +
-              'para ningún valor (racional) de ' + K(letra) + ', así que el rango es siempre el máximo, ' +
+            h1 += parrafo('La ecuación <b>no tiene soluciones reales</b>: el determinante no se anula ' +
+              'para ningún valor de ' + K(letra) + ', así que el rango es siempre el máximo, ' +
               K('\\operatorname{rg}(A) = ' + E.generico) + ', y no hay casos que discutir.');
           } else {
             h1 += S.tabla(['Solución de det(A) = 0', 'Multiplicidad', 'Rango en ese valor'],
@@ -1859,7 +1864,8 @@
 
         h1 += titulo('Compruébalo sustituyendo ' + letra);
         h1 += parrafo('El deslizador va de ' + K('-4') + ' a ' + K('4') + ' de medio en medio, así que puede ' +
-          'caer justo en un valor crítico o entre dos. Ahora vale ' + K(letra + ' = ' + FT(kv)) + '.');
+          'caer justo en un valor crítico o entre dos. Ahora vale ' + K(letra + ' = ' + FT(kv)) + '.' +
+          (E.criticos.some(function (c) { return c.valor.irracional; }) ? ' Los valores críticos irracionales no se pueden alcanzar exactamente con el deslizador: su rango está en la tabla de arriba.' : ''));
         h1 += caja('Matriz para ' + letra + ' = ' + nTxt(kv), cap().matTex(Ak));
         h1 += S.resultado(K('\\operatorname{rg}(A) = ' + rk), 'rango para ' + letra + ' = ' + nTxt(kv));
         var esCritico = E.criticos.some(function (c) { return igF(c.valor, kv); });
@@ -1869,8 +1875,7 @@
             'vuelto combinación lineal de las otras. Mueve un poco el deslizador y el rango vuelve a subir.');
         } else if (rk === E.generico) {
           h1 += bien('Para ' + K(letra + ' = ' + FT(kv)) + ' estamos en el <b>caso general</b>: el rango ' +
-            'vale ' + K(String(E.generico)) + '. Prueba a poner el deslizador en un valor crítico para ver ' +
-            'el salto.');
+            'vale ' + K(String(E.generico)) + '.' + (E.criticos.some(function (c) { var x = c.valor.val(); return !c.valor.irracional && Math.abs(x) <= 4 && Math.abs(2 * x - Math.round(2 * x)) < 1e-9; }) ? ' Prueba a poner el deslizador en un valor crítico para ver el salto.' : ''));
         } else {
           h1 += aviso('Para ' + K(letra + ' = ' + FT(kv)) + ' el rango es ' + K(String(rk)) +
             ', distinto del genérico ' + K(String(E.generico)) + '.');
@@ -1921,7 +1926,8 @@
       'críticos</b> salen al resolver la ecuación, y <b>qué rango</b> queda en cada uno de ellos. Escribe tus ' +
       'respuestas y el applet valida o corrige cada una por separado. ' + EJ_PAR + ' Los valores críticos se ' +
       'escriben separados por espacios (<code>1 -1</code>, y si no hay ninguno, <code>ninguno</code>); los ' +
-      'rangos, en el mismo orden (<code>2 1</code>).',
+      'rangos, en el mismo orden (<code>2 1</code>). Si un valor crítico es irracional, escríbelo ' +
+      'aproximado con dos decimales (por ejemplo, <code>1,41</code>).',
       [
         {
           id: 'P', label: 'Matriz con parámetro (una fila por línea)', type: 'textarea', rows: 4,
@@ -1986,7 +1992,7 @@
         var rgenEl = S.entero(v.rgen, 0, 6, 'El rango en el caso general');
         var raicesEl = leeListaFrac(v.raices, 'los valores críticos');
         var rangosEl = leeListaEnt(v.rangos, 'los rangos de cada valor crítico', mx);
-        var aciertos = 0, deTotal = 4;
+        var aciertos = 0, deTotal = 4, ok4 = false;
 
         var h1 = caja('Matriz con parámetro, de dimensión ' + MP.f + '×' + MP.c, E.matTex);
         h1 += parrafo('Recuerda el plan de una discusión: <b>(1)</b> mirar el menor del orden más alto ' +
@@ -2022,6 +2028,13 @@
             K(String(mx)) + ' se elige quitando ' + (MP.c > MP.f ? 'columnas' : 'filas') + '.');
         }
 
+        if (E.generico < mx) {
+          h1 += aviso('<b>Ojo con esta matriz:</b> todos los menores de orden ' + mx + ' son cero para cualquier ' +
+            'valor de ' + letra + (E.generico === 0 ? ' (todos los elementos son cero).'
+              : ', así que el rango nunca llega a ' + mx + ' y los valores críticos salen de los menores de orden ' +
+                E.generico + '.'));
+        }
+
         /* --- decisión 2: rango genérico --- */
         h1 += titulo('Decisión 2 · el rango en el caso general');
         if (rgenEl === E.generico) {
@@ -2034,6 +2047,9 @@
               ? 'Además, el rango no puede pasar de mín(' + MP.f + ', ' + MP.c + ') = ' + mx + '.'
               : 'Sustituye un valor cualquiera que no sea crítico y compruébalo.'));
         }
+
+        var unMenor = MP.f === MP.c && E.generico === mx;
+        var ordC = E.generico > 0 ? E.generico : mx;
 
         /* --- decisión 3: valores críticos --- */
         h1 += titulo('Decisión 3 · los valores críticos');
@@ -2048,9 +2064,11 @@
           aciertos++;
           h1 += bien('<b>Correcto.</b> ' + (buenas.length
             ? 'Los valores críticos son ' + buenas.map(function (b) { return K(letra + ' = ' + FT(b)); }).join(' y ') +
-              ', y son exactamente los que anulan el menor de orden ' + mx + '.'
-            : 'No hay ningún valor crítico: el menor de orden ' + mx + ' no se anula para ningún valor de ' +
-              letra + ', así que el rango es siempre ' + E.generico + '.'));
+              ', y son exactamente los que ' + (unMenor ? 'anulan el menor de orden ' + mx : 'anulan a la vez todos los menores de orden ' + ordC) + '.'
+            : 'No hay ningún valor crítico: ' + (E.generico === 0 ? 'todos los elementos son cero, así que el rango es 0 para cualquier valor de ' + letra + '.'
+              : (unMenor ? 'el menor de orden ' + mx + ' no se anula para ningún valor de ' + letra
+                : 'para ningún valor de ' + letra + ' se anulan a la vez todos los menores de orden ' + ordC) +
+              ', así que el rango es siempre ' + E.generico + '.')));
         } else {
           var m3 = '<b>Todavía no.</b> ';
           if (faltan.length) {
@@ -2060,12 +2078,15 @@
           if (sobran.length) {
             m3 += 'En cambio, ' + sobran.map(function (r) { return K(letra + ' = ' + FT(r)); }).join(' y ') +
               ' ' + plural(sobran.length, 'no es un valor crítico', 'no son valores críticos') +
-              ': ahí el menor de orden ' + mx + ' no se anula. ';
+              ': ahí ' + (unMenor ? 'el menor de orden ' + mx + ' no se anula' : 'queda algún menor de orden ' + ordC + ' distinto de cero') + '. ';
           }
-          m3 += 'Los valores críticos son exactamente las soluciones de la ecuación que anula el menor de ' +
-            'mayor orden' + (buenas.length
+          m3 += 'Los valores críticos son exactamente los que ' + (unMenor ? 'anulan el menor de orden ' + mx : 'anulan a la vez todos los menores de orden ' + ordC) + (buenas.length
               ? ', y en esta matriz son ' + buenas.map(function (b) { return K(letra + ' = ' + FT(b)); }).join(' y ') + '.'
-              : ', y en esta matriz esa ecuación no tiene ninguna solución real.');
+              : ', y en esta matriz no hay ninguno.');
+          if (E.generico === 0) {
+            m3 = '<b>No.</b> Todos los elementos son cero, así que el rango es 0 para cualquier valor de ' + letra +
+              ': no hay valores críticos.';
+          }
           h1 += mal(m3);
         }
         if (E.criticos.length) {
@@ -2080,6 +2101,7 @@
         if (!buenas.length) {
           if (!rangosEl.length) {
             aciertos++;
+            ok4 = true;
             h1 += bien('<b>Correcto.</b> Como no hay valores críticos, no hay ningún rango que recalcular: ' +
               'la casilla se deja vacía.');
           } else {
@@ -2108,11 +2130,12 @@
           });
           if (!falladas.length) {
             aciertos++;
-            h1 += bien('<b>Correcto.</b> ' + E.criticos.map(function (c) {
+            ok4 = true;
+            h1 += bien('<b>Correcto:</b> ' + E.criticos.map(function (c) {
               return 'para ' + K(letra + ' = ' + FT(c.valor)) + ' el rango es ' + K(String(c.rango));
             }).join(', y ') + '.');
           } else {
-            h1 += mal('<b>Casi.</b> ' + falladas.map(function (x) {
+            h1 += mal('<b>Casi:</b> ' + falladas.map(function (x) {
               return 'para ' + K(letra + ' = ' + FT(x.val)) + ' has puesto ' + K(String(x.puesto)) +
                 ' y el rango es ' + K(String(x.bueno));
             }).join('; ') + '. Sustituye el valor en la matriz y vuelve a calcular el rango de esa matriz ' +
@@ -2127,7 +2150,7 @@
           'orden del menor: <b>' + (ordEl === mx ? 'bien' : 'revisar') + '</b>',
           'rango genérico: <b>' + (rgenEl === E.generico ? 'bien' : 'revisar') + '</b>',
           'valores críticos: <b>' + (!faltan.length && !sobran.length ? 'bien' : 'revisar') + '</b>',
-          'rango en cada uno: <b>' + (aciertos === deTotal || (aciertos === 3 && !(ordEl === mx && rgenEl === E.generico && !faltan.length && !sobran.length)) ? 'revisar' : 'bien') + '</b>'
+          'rango en cada uno: <b>' + (ok4 ? 'bien' : 'revisar') + '</b>'
         ]);
         h1 += (aciertos === deTotal
           ? bien('Discusión completa y correcta: ' + S.badge('4/4', 'ok') + ' Puedes copiarla tal cual en el examen.')
@@ -2143,7 +2166,13 @@
           red += '<p class="detc-txt"><b>1) Planteamiento.</b> La matriz es de ' + MP.f + '×' + MP.c +
             ', luego ' + K('\\operatorname{rg}(A) \\le \\min(' + MP.f + ', ' + MP.c + ') = ' + mx) +
             '. Estudiamos primero un menor de orden ' + mx + '.</p>';
-          if (MP.f === MP.c) {
+          if (E.generico < mx) {
+            red += '<p class="detc-txt"><b>2) Ecuación.</b> Todos los menores de orden ' + mx + ' son cero para cualquier ' +
+              'valor de ' + letra + (E.generico === 0 ? ': la matriz es nula y no hay nada que resolver.'
+                : ', así que estudiamos los de orden ' + E.generico + ': ' + (E.criticos.length
+                  ? 'solo se anulan todos a la vez si ' + E.criticos.map(function (c) { return K(letra + ' = ' + FT(c.valor)); }).join(' o ') + '.'
+                  : 'nunca se anulan todos a la vez.')) + '</p>';
+          } else if (MP.f === MP.c) {
             var D2 = cap().detParam(MP, letra);
             red += '<div class="detc-caja">' + KD('\\det(A) = ' + D2.polTex +
               (D2.factorTex && D2.factorTex !== D2.polTex ? ' = ' + D2.factorTex : '')) + '</div>';
@@ -2153,14 +2182,14 @@
                   E.criticos.map(function (c) { return K(letra + ' = ' + FT(c.valor)); }).join(' y ') + '.'
                 : ' no tiene solución, así que el determinante no se anula nunca.') + '</p>';
           } else {
-            red += '<p class="detc-txt"><b>2) Ecuación.</b> Como la matriz no es cuadrada, se anulan a la vez ' +
-              'todos los menores de orden ' + mx + ' precisamente cuando ' +
+            red += '<p class="detc-txt"><b>2) Ecuación.</b> Como la matriz no es cuadrada, buscamos los valores para los que se anulan a la vez ' +
+              'todos los menores de orden ' + mx + ': ' +
               (E.criticos.length
                 ? E.criticos.map(function (c) { return K(letra + ' = ' + FT(c.valor)); }).join(' o ') + '.'
-                : 'nunca: siempre queda alguno distinto de cero.') + '</p>';
+                : 'no hay ninguno, porque siempre queda alguno distinto de cero.') + '</p>';
           }
           red += '<p class="detc-txt"><b>3) Caso general.</b> Si ' + K(E.condicionGeneral || letra + ' \\in \\mathbb{R}') +
-            ', hay un menor de orden ' + mx + ' distinto de cero y por tanto ' +
+            ', ' + (E.generico ? 'hay un menor de orden ' + E.generico + ' distinto de cero' : 'todos los elementos son cero') + ' y por tanto ' +
             K('\\operatorname{rg}(A) = ' + E.generico) + '.</p>';
           if (E.criticos.length) {
             red += '<p class="detc-txt"><b>4) Casos particulares.</b></p>';
@@ -2175,7 +2204,8 @@
             return [K(t.condicion), K('\\operatorname{rg}(A) = ' + t.rango)];
           }));
           h1 += '<div class="detc-caja dete-redaccion">' + red + '</div>';
-          h1 += pista('Fíjate en el orden: primero el caso general y después los particulares. Nunca se ' +
+          h1 += !E.criticos.length ? pista('Aunque no haya casos que separar, no basta con escribir «el rango es ' + E.generico +
+            '»: indica para qué valores de ' + letra + ' lo es (aquí, para todos) y por qué.') : pista('Fíjate en el orden: primero el caso general y después los particulares. Nunca se ' +
             'escribe «el rango es ' + E.generico + '» a secas: siempre <b>por casos</b> y con la razón ' +
             'delante (qué menor no se anula).');
         }

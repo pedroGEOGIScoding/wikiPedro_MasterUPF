@@ -21,9 +21,9 @@ Un problema de transporte minimiza el coste de mover mercancías desde orígenes
 
 ### Ejemplo del libro
 
-Dos bosques, B1 y B2, producen 26 y 30 toneladas. Tres aserraderos necesitan 20, 22 y 14. Los costes por tonelada son 10, 30 y 10 desde B1, y 20, 10 y 10 desde B2.
+Dos bosques, B1 y B2, producen 26 y 30 toneladas de madera. Tres aserraderos, A1, A2 y A3, necesitan 20, 22 y 14 toneladas. El coste por tonelada (en €) hacia A1, A2 y A3 es 10, 30 y 10 desde B1, y 20, 10 y 10 desde B2.
 
-Tomando $x$ como toneladas B1→A1 e $y$ como B1→A2, las demás cantidades se deducen por oferta y demanda. El coste reducido es $10x+20y+760$ y las restricciones delimitan una región factible. El mínimo se obtiene con $x=20$, $y=0$: B1 lleva 20 t a A1 y 6 a A3; B2 lleva 22 a A2 y 8 a A3; coste 560 €.
+Sean $x$ las toneladas de B1 a A1 e $y$ las de B1 a A2. Las demás cantidades se deducen por oferta y demanda: B1→A3 envía $26-x-y$, B2→A1 envía $20-x$, B2→A2 envía $22-y$ y B2→A3 envía $x+y-12$. Ninguna puede ser negativa, y de ahí salen las restricciones. Al sumar los seis costes queda el coste total simplificado $f(x,y)=-10x+20y+760$. El mínimo se obtiene en $x=20$, $y=0$: B1 lleva 20 t a A1 y 6 t a A3; B2 lleva 22 t a A2 y 8 t a A3; coste total 560 €.
 
 ### Applet · Problema de transporte {.unnumbered}
 
@@ -64,7 +64,26 @@ Antes de cerrar programación lineal, comprueba que sabes:
 
 **1.** Transporta 1600 personas y 96 t de equipaje con aviones A y B. A lleva 200 personas y 6 t, cuesta 4000 €; B lleva 100 y 15, cuesta 1000 €; hay como máximo 11 A y 8 B. Minimiza coste.
 
-**2.** Dos almacenes tienen 10 y 15 t de fruta; tres mercados demandan 8, 8 y 9. Los costes son 10,15,20 y 15,10,10 €/t. Planifica el transporte mínimo.
+**2.** Dos almacenes tienen 10 y 15 t de fruta y tres mercados piden 8, 8 y 9 t. Los costes (en €/t) hacia los tres mercados son 10, 15 y 20 desde el primer almacén, y 15, 10 y 10 desde el segundo. Planifica el transporte de coste mínimo.
+
+:::: {.callout-note collapse="true"}
+## Soluciones
+
+**1.** Sean $x$ los aviones A e $y$ los aviones B. Hay que minimizar $f(x,y)=4000x+1000y$ con
+
+$$
+200x+100y\geq1600,\quad 6x+15y\geq96,\quad 0\leq x\leq11,\quad 0\leq y\leq8
+$$
+
+Los vértices son $(4,8)$, $(6,4)$, $(11,2)$ y $(11,8)$, con costes $24\,000$, $28\,000$, $46\,000$ y $52\,000$ €. El mínimo, $24\,000$ €, se obtiene con $4$ aviones A y $8$ aviones B.
+
+**2.** Sean $x$ las toneladas que van del primer almacén al primer mercado e $y$ las que van del primero al segundo. El resto se deduce: del primero al tercero $10-x-y$; del segundo, $8-x$, $8-y$ y $x+y-1$. El coste es $f(x,y)=390-15x-5y$, con $0\leq x\leq8$, $0\leq y\leq8$ y $1\leq x+y\leq10$. El mínimo está en $x=8$, $y=2$ y vale $260$ €:
+
+| | Mercado 1 | Mercado 2 | Mercado 3 |
+|---|---|---|---|
+| Almacén 1 | $8$ | $2$ | $0$ |
+| Almacén 2 | $0$ | $6$ | $9$ |
+::::
 
 ## Fin del tema 4
 

@@ -163,7 +163,7 @@
       try {
         var h = fn(v, ctl, out, api);
         return (h === undefined || h === null || h === '')
-          ? '<div class="mx-bad detc-err">No hi ha res a mostrar encara: revisa les dades que heu escrit.</div>'
+          ? '<div class="mx-bad detc-err">No hi ha res a mostrar encara: revisa les dades que has escrit.</div>'
           : h;
       } catch (e) {
         var m = (e && e.message) ? e.message : 'No he pogut calcular amb aquestes dades.';
@@ -179,7 +179,7 @@
      ------------------------------------------------------------------ */
   var EJEMPLO = 'Escriu la matriu per files, amb els elements separats per espais i files ' +
     'separades per «;» o per un salt de línia. Exemple copiable: <code>2 -1 3; 0 4 1; 5 2 -2</code>. ' +
-    'Val enters (<code>-2</code>), decimals amb coma (<code>0,5</code>) i fraccions (<code>1/2</code>).';
+    'Valen enters (<code>-2</code>), decimals amb coma (<code>0,5</code>) i fraccions (<code>1/2</code>).';
 
   function leeCuad(txtIn, minN, maxN) {
     var s = String(txtIn === undefined || txtIn === null ? '' : txtIn).trim();
@@ -194,8 +194,8 @@
         '2 -1 3; 0 4 1; 5 2 -2.');
     }
     if (A.f < minN) {
-      throw Error('Aquest applet necessita un ordre de ' + minN + ' com a mínim i has escrit una matriu de ' +
-        'orden ' + A.f + '. Afegeix files i columnes, per exemple 2 -1 3; 0 4 1; 5 2 -2.');
+      throw Error('Aquest applet necessita un ordre de ' + minN + ' com a mínim i has escrit una matriu d\'' +
+        'ordre ' + A.f + '. Afegeix files i columnes, per exemple 2 -1 3; 0 4 1; 5 2 -2.');
     }
     if (A.f > maxN) {
       throw Error('Aquest applet treballa fins a l\'ordre ' + maxN + ' i has escrit una matriu d\'ordre ' +
@@ -214,7 +214,7 @@
     if (k < 1 || k > n) {
       throw Error('La matriu és d\'ordre ' + n + ', així que la ' + nombre + ' ha d\'estar entre 1 i ' + n +
         ' (has demanat la ' + nombre + ' ' + k + '). Recorda que les files i les columnes es numeren ' +
-        'des de 1.');
+        'des d\'1.');
     }
     return k;
   }
@@ -380,11 +380,11 @@
     /* Se miden antes todos los rótulos que van a la derecha de la matriz
        o centrados debajo de una columna, para que el marco dé de sí. */
     var rotFila = (o.fila !== undefined && o.fila !== null)
-      ? 'fila ' + (o.fila + 1) + ' tachada' : null;
+      ? 'fila ' + (o.fila + 1) + ' ratllada' : null;
     var rotLinF = (o.lineaTipo === 'fila' && o.linea !== undefined && o.linea !== null)
       ? 'fila ' + (o.linea + 1) + ': el desenvolupament' : null;
     var rotCol = (o.col !== undefined && o.col !== null)
-      ? 'columna ' + (o.col + 1) + ' tachada' : null;
+      ? 'columna ' + (o.col + 1) + ' ratllada' : null;
     var rotLinC = (o.lineaTipo === 'columna' && o.linea !== undefined && o.linea !== null)
       ? 'columna ' + (o.linea + 1) + ': el desenvolupament' : null;
 
@@ -682,9 +682,9 @@
     var d = capa().det(A);
     var h = caja('Matriu de partida, d\'ordre ' + A.f, capa().matTex(A));
     h += M.kvs([
-      'orden: <b>' + A.f + '</b>',
-      'elementos: <b>' + (A.f * A.c) + '</b>',
-      'determinante: <b>' + M.esc(NT(d)) + '</b>'
+      'ordre: <b>' + A.f + '</b>',
+      'elements: <b>' + (A.f * A.c) + '</b>',
+      'determinant: <b>' + M.esc(NT(d)) + '</b>'
     ]);
     return h;
   }
@@ -695,10 +695,10 @@
   R.menorComp = function (node) {
     return M.shell(node, 'Menor complementari',
       'El <b>menor complementari</b> de l\'element ' + K('a_{ij}') + ', que s\'escriu ' + K('\\alpha_{ij}') +
-      ', és el determinant de la matriu que queda al <b>suprimir la fila ' + K('i') + ' sencera i la ' +
-      'columna ' + K('j') + ' entera</b>. ' + EJEMPLO + ' Després tria la posició: mou els controls lliscants ' +
+      ', és el determinant de la matriu que queda en <b>suprimir la fila ' + K('i') + ' sencera i la ' +
+      'columna ' + K('j') + ' sencera</b>. ' + EJEMPLO + ' Després tria la posició: mou els controls lliscants ' +
       'de <b>fila</b> i de <b>columna</b> o <b>prem directament una cel·la</b> de la figura. Les files i ' +
-      'les columnes es numeren <b>des de 1</b>: la cantonada de dalt a l\'esquerra és ' + K('a_{11}') + '.',
+      'les columnes es numeren <b>des d\'1</b>: la cantonada de dalt a l\'esquerra és ' + K('a_{11}') + '.',
       [
         {
           id: 'A', label: 'Matriu quadrada (una fila per línia)', type: 'textarea', rows: 4,
@@ -731,7 +731,7 @@
 
         var h = cabecera(A);
         h += titulo('Es ratlla la fila ' + i1 + ' i la columna ' + j1);
-        h += parrafo('L\'element triat és ' + K(aTex(i1, j1) + ' = ' + FT(elem)) + '. Per calcular la seva ' +
+        h += parrafo('L\'element triat és ' + K(aTex(i1, j1) + ' = ' + FT(elem)) + '. Per calcular el seu ' +
           'menor complementari s\'esborren <b>la fila ' + i1 + ' completa</b> i <b>la columna ' + j1 +
           ' completa</b>. El que queda, en el mateix ordre en què estava, és una matriu d\'ordre ' + (n - 1) +
           ': el seu determinant és ' + K(alfaTex(i1, j1)) + '.');
@@ -757,7 +757,7 @@
           cw: 100, ch: 68,
           titulo: 'La submatriu d\'ordre ' + (n - 1) + ', ja sola',
           notas: ['el seu determinant és', alfaTxt(i1, j1) + ' = ' + NT(men)],
-          pie: 'les files i les columnes es renumeran des d\'1 en la submatriu',
+          pie: 'les files i les columnes es renumeren des d\'1 en la submatriu',
           label: 'Submatriu del menor complementari',
           cap: 'Ull: dins de la submatriu els índexs tornen a començar en 1, però el nom del menor ' +
             'conserva la posició original ' + K(alfaTex(i1, j1)) + '.'
@@ -782,7 +782,7 @@
 
         if (v.todos) {
           h += titulo('Els ' + n + ' menors complementaris de la fila ' + i1);
-          h += parrafo('Fixant la fila ' + i1 + ' i movent la columna s\'obtenen els ' + n + ' menores ' +
+          h += parrafo('Fixant la fila ' + i1 + ' i movent la columna s\'obtenen els ' + n + ' menors ' +
             'que fan falta per a desenvolupar el determinant per aquesta fila. Tots són d\'ordre ' + (n - 1) + '.');
           var filasTbl = [];
           for (var q2 = 0; q2 < n; q2++) {
@@ -801,8 +801,8 @@
         }
 
         h += aviso('<b>Error típic.</b> El menor complementari ' + K(alfaTex(i1, j1)) + ' és només un ' +
-          'determinant: <b>encara no porta signe</b>. El signe ' + K('(-1)^{i+j}') + ' apareix en el ' +
-          '<b>adjunto</b> ' + K(ATex(i1, j1) + ' = (-1)^{' + i1 + '+' + j1 + '} \\cdot ' + alfaTex(i1, j1)) +
+          'determinant: <b>encara no porta signe</b>. El signe ' + K('(-1)^{i+j}') + ' apareix en l\'' +
+          '<b>adjunt</b> ' + K(ATex(i1, j1) + ' = (-1)^{' + i1 + '+' + j1 + '} \\cdot ' + alfaTex(i1, j1)) +
           ', que s\'estudia en l\'apartat següent.');
         return h;
       }));
@@ -814,9 +814,9 @@
   R.tablaMenores = function (node) {
     return M.shell(node, 'Taula de menors complementaris',
       'Cada element de la matriu té el seu propi menor complementari, així que una matriu d\'ordre ' +
-      K('n') + ' té ' + K('n^2') + ' menors complementaris. Aquí hi ha tots, col·locats <b>a la ' +
+      K('n') + ' té ' + K('n^2') + ' menors complementaris. Aquí hi són tots, col·locats <b>a la ' +
       'posició de l\'element al qual corresponen</b>. ' + EJEMPLO + ' <b>Fes clic a una casella</b> de la ' +
-      'reixeta (o mou els deslizadores) i a dalt es ressalta la submatriu de la qual sali aquest menor. ' +
+      'reixeta (o mou els controls lliscants) i a dalt es ressalta la submatriu de la qual surt aquest menor. ' +
       'Els índexs van <b>des d\'1</b>.',
       [
         {
@@ -851,7 +851,7 @@
         }
 
         var h = cabecera(A);
-        h += parrafo('Aquesta matriu d\'ordres ' + n + ' té <b>' + (n * n) + ' menors complementaris</b>, ' +
+        h += parrafo('Aquesta matriu d\'ordre ' + n + ' té <b>' + (n * n) + ' menors complementaris</b>, ' +
           'un per element, i tots són determinants d\'ordre ' + (n - 1) + '. Ara està destacada la ' +
           'posició fila ' + i1 + ', columna ' + j1 + '.');
         h += figMatriz(A, {
@@ -864,7 +864,7 @@
           ],
           pie: 'prem una casella de la reixeta de baix per a canviar de menor',
           label: 'Submatriu d\'origen del menor destacat',
-          cap: 'La submatriu verda és la que dóna ' + K(alfaTex(i1, j1)) + '.'
+          cap: 'La submatriu verda és la que dona ' + K(alfaTex(i1, j1)) + '.'
         });
 
         h += titulo('Els ' + (n * n) + ' menors complementaris, en el seu lloc');
@@ -874,7 +874,7 @@
             aTxt(p + 1, q + 1) + ' = ' + NT(A.a[p][q])];
           if (v.adj) {
             var sg = S.signoAdj(p, q);
-            lin.push('signo ' + signoTxt(sg) + '  \u2192  ' + ATxt(p + 1, q + 1) + ' = ' +
+            lin.push('signe ' + signoTxt(sg) + '  \u2192  ' + ATxt(p + 1, q + 1) + ' = ' +
               NT(S.adjunto(A, p, q)));
           }
           return {
@@ -887,11 +887,11 @@
           };
         }, {
           cw: v.adj ? 176 : 150, ch: v.adj ? 118 : 100,
-          titulo: 'Menor complementari de cada posició (índexs des de 1)',
+          titulo: 'Menor complementari de cada posició (índexs des d\'1)',
           pie: 'el menor de la posició (' + i1 + ', ' + j1 + ') està marcat en vermell',
           label: 'Graella dels menors complementaris',
           cap: 'Cada casella ocupa el lloc de l\'element: la casella de la fila ' + K('i') +
-            ' i la columna ' + K('j') + ' contiene ' + K('\\alpha_{ij}') + '. Fes clic una per a veure-la amunt.'
+            ' i la columna ' + K('j') + ' conté ' + K('\\alpha_{ij}') + '. Fes clic una per a veure-la amunt.'
         });
 
         h += titulo('Les mateixes dades en forma de taula');
@@ -923,7 +923,7 @@
           'menors nuls: <b>' + nulos + '</b>'
         ]);
         if (nulos) {
-          h += parrafo('Hi ha ' + nulos + ' menor(és) que valen ' + K('0') + ': això passa quan la submatriu ' +
+          h += parrafo((nulos === 1 ? 'Hi ha un menor que val ' : 'Hi ha ' + nulos + ' menors que valen ') + K('0') + ': això passa quan la submatriu ' +
             'que queda té files o columnes proporcionals. Un menor nul no diu res rar de l\'element; ' +
             'només que aquest determinant petit s\'anul·la.');
         }
@@ -945,10 +945,10 @@
       'L\'adjunt porta davant el factor ' + K('(-1)^{i+j}') + ', que només pot valer ' + K('+1') +
       ' o ' + K('-1') + ': depèn de si ' + K('i+j') + ' és parell o imparell. Col·locant aquests signes en la ' +
       'matriu surt el <b>tauler d\'escacs</b>, que comença sempre per ' + K('+') + ' a la cantonada de ' +
-      'a dalt a l\'esquerra (la posició ' + K('a_{11}') + ', ' + K('i+j = 2') + ', que és parell). ' +
-      'Trieu l\'ordre, <b>feu clic a una casella de selecció</b> (o mou els controls lliscants) i veureu el compte ' + K('i+j') +
-      '. Al final teniu un <b>ret</b>: endevineu el signe d\'una posició a l\'atzar. Exemple de lectura: ' +
-      'en la posició fila 2, columna 3 es té ' + K('i+j = 5') + ', senar, després el signe és ' + K('-') +
+      'dalt a l\'esquerra (la posició ' + K('a_{11}') + ', ' + K('i+j = 2') + ', que és parell). ' +
+      'Tria l\'ordre, <b>fes clic a una casella</b> (o mou els controls lliscants) i veuràs el compte ' + K('i+j') +
+      '. Al final tens un <b>repte</b>: endevina el signe d\'una posició a l\'atzar. Exemple de lectura: ' +
+      'en la posició fila 2, columna 3 es té ' + K('i+j = 5') + ', senar, per tant el signe és ' + K('-') +
       '. El tauler d\'ordre 3 es llegeix, fila a fila, així: <code>+ &#8722; + / &#8722; + &#8722; / + &#8722; +</code>.',
       [
         { id: 'n', label: 'Ordre del tauler', type: 'range', min: 2, max: 5, step: 1, value: 3, ancho: '12rem' },
@@ -956,7 +956,7 @@
         { id: 'j', label: 'Columna j', type: 'range', min: 1, max: 5, step: 1, value: 3, ancho: '12rem' },
         {
           id: 'resp', label: 'La meva resposta al repte', type: 'select', value: '+',
-          options: [{ value: '+', label: '+ (signo més)' }, { value: '-', label: '− (signo menys)' }]
+          options: [{ value: '+', label: '+ (signe més)' }, { value: '-', label: '− (signe menys)' }]
         },
         {
           id: 'nuevo', label: 'Nou repte', type: 'button',
@@ -978,11 +978,11 @@
         },
         chips([
           { txt: 'Ordre 2', tip: 'el tauler més petit', set: { n: 2, i: 1, j: 2 } },
-          { txt: 'Ordre 3 · cantonada a₁₁', tip: 'i+j = 2, par: signo +', set: { n: 3, i: 1, j: 1 } },
-          { txt: 'Ordre 3 · posició a₂₃', tip: 'i+j = 5, impar: signo −', set: { n: 3, i: 2, j: 3 } },
-          { txt: 'Ordre 4 · centre', tip: 'i+j = 5, impar', set: { n: 4, i: 2, j: 3 } },
-          { txt: 'Ordre 5 · última cantonada', tip: 'i+j = 10, par: signo +', set: { n: 5, i: 5, j: 5 } },
-          { txt: 'Diagonal principal', tip: 'en la diagonal i = j el signe és siempre +', set: { n: 4, i: 3, j: 3 } }
+          { txt: 'Ordre 3 · cantonada a₁₁', tip: 'i+j = 2, parell: signe +', set: { n: 3, i: 1, j: 1 } },
+          { txt: 'Ordre 3 · posició a₂₃', tip: 'i+j = 5, senar: signe −', set: { n: 3, i: 2, j: 3 } },
+          { txt: 'Ordre 4 · centre', tip: 'i+j = 5, senar', set: { n: 4, i: 2, j: 3 } },
+          { txt: 'Ordre 5 · última cantonada', tip: 'i+j = 10, parell: signe +', set: { n: 5, i: 5, j: 5 } },
+          { txt: 'Diagonal principal', tip: 'en la diagonal i = j el signe és sempre +', set: { n: 4, i: 3, j: 3 } }
         ])
       ],
       safe(function (v, ctl) {
@@ -1005,7 +1005,7 @@
         }
         if (st.reto && (st.reto.i > n || st.reto.j > n)) { st.reto = null; st.veredicto = null; }
 
-        var h = titulo('El tauler d\'ordres ' + n);
+        var h = titulo('El tauler d\'ordre ' + n);
         h += parrafo('Cada casella porta el signe de ' + K('(-1)^{i+j}') + ': ' + K('+') + ' si ' +
           K('i+j') + ' és <b>parell</b> i ' + K('-') + ' si és <b>imparell</b>. Els signes van alternant-se com ' +
           'les caselles d\'un tauler d\'escacs, i en la <b>diagonal principal</b> (' + K('i = j') + ') ' +
@@ -1024,7 +1024,7 @@
         }, {
           cw: 130, ch: 96, size1: 34, size2: 18,
           titulo: 'Tauler de signes (−1)^(i+j) d\'ordre ' + n,
-          pie: 'posició triada: fila ' + i1 + ', columna ' + j1 + '   \u00b7   signo ' + signoTxt(sg),
+          pie: 'posició triada: fila ' + i1 + ', columna ' + j1 + '   \u00b7   signe ' + signoTxt(sg),
           label: 'Tauler de signes de l\'adjunt',
           cap: 'Comença per ' + K('+') + ' a dalt a l\'esquerra i alterna en cada pas, tant en baixar una ' +
             'fila com en avançar una columna. La casella taronja, si n\'hi ha, és la del repte.'
@@ -1033,16 +1033,16 @@
         h += titulo('El compte de la posició triada');
         h += caja('Posició fila ' + i1 + ', columna ' + j1,
           '(-1)^{i+j} = (-1)^{' + i1 + '+' + j1 + '} = (-1)^{' + s + '} = ' + (sg === 1 ? '+1' : '-1'));
-        h += parrafo('Summem els índexs: ' + K('i + j = ' + i1 + ' + ' + j1 + ' = ' + s) + '. Com a ' +
-          s + ' es <b>' + (s % 2 === 0 ? 'par' : 'senar') + '</b>, la potència ' + K('(-1)^{' + s + '}') +
-          ' vale ' + K(sg === 1 ? '+1' : '-1') + ', i per això l\'adjunt ' + K(ATex(i1, j1)) +
-          ' és ' + (sg === 1 ? 'igual a ' + K(alfaTex(i1, j1)) : 'el <b>oposat</b> de ' + K(alfaTex(i1, j1))) + '.');
+        h += parrafo('Sumem els índexs: ' + K('i + j = ' + i1 + ' + ' + j1 + ' = ' + s) + '. Com que ' +
+          s + ' és <b>' + (s % 2 === 0 ? 'parell' : 'senar') + '</b>, la potència ' + K('(-1)^{' + s + '}') +
+          ' val ' + K(sg === 1 ? '+1' : '-1') + ', i per això l\'adjunt ' + K(ATex(i1, j1)) +
+          ' és ' + (sg === 1 ? 'igual a ' + K(alfaTex(i1, j1)) : 'l\'<b>oposat</b> de ' + K(alfaTex(i1, j1))) + '.');
         h += M.resultado(K('(-1)^{' + i1 + '+' + j1 + '} = ' + (sg === 1 ? '+1' : '-1')),
           'signe de la posició (' + i1 + ', ' + j1 + ')');
         h += M.kvs([
           'i + j = <b>' + s + '</b>',
-          'paridad: <b>' + (s % 2 === 0 ? 'par' : 'senar') + '</b>',
-          'signo: <b>' + M.esc(signoTxt(sg)) + '</b>',
+          'paritat: <b>' + (s % 2 === 0 ? 'parell' : 'senar') + '</b>',
+          'signe: <b>' + M.esc(signoTxt(sg)) + '</b>',
           i1 === j1 ? 'està en la <b>diagonal principal</b>' : 'no està en la diagonal principal'
         ]);
         h += pista('No cal calcular potències: només cal mirar si el nombre de passos des de la cantonada ' +
@@ -1050,8 +1050,8 @@
 
         h += titulo('Repte: endevina el signe');
         if (!st.reto) {
-          h += parrafo('Premeu <b>Nou repte</b>: l\'applet triarà una posició a l\'atzar del tauler de ' +
-            'orden ' + n + ', tu trieu el signe al desplegable i després feu clics ' +
+          h += parrafo('Prem <b>Nou repte</b>: l\'applet triarà una posició a l\'atzar del tauler d\'' +
+            'ordre ' + n + ', tu tries el signe al desplegable i després fes clic a ' +
             '<b>Comprova la meva resposta</b>.');
         } else {
           h += parrafo('Posició del repte: <b>fila ' + st.reto.i + ', columna ' + st.reto.j + '</b>. ' +
@@ -1060,19 +1060,19 @@
           if (st.veredicto && st.veredicto.sin) {
             h += aviso('Abans de comprovar cal demanar un repte amb el botó <b>Nou repte</b>.');
           } else if (st.veredicto && st.veredicto.ok) {
-            h += bien('Correcte En la posició (' + st.reto.i + ', ' + st.reto.j + ') es té ' +
+            h += bien('Correcte. En la posició (' + st.reto.i + ', ' + st.reto.j + ') es té ' +
               K('i+j = ' + (st.reto.i + st.reto.j)) + ', que és ' +
-              ((st.reto.i + st.reto.j) % 2 === 0 ? 'par' : 'senar') + ', després el signe és ' +
+              ((st.reto.i + st.reto.j) % 2 === 0 ? 'parell' : 'senar') + ', per tant el signe és ' +
               K(st.veredicto.signo === 1 ? '+' : '-') + '.');
           } else if (st.veredicto) {
             h += mal('No és aquest. En la posició (' + st.reto.i + ', ' + st.reto.j + ') es té ' +
               K('i+j = ' + (st.reto.i + st.reto.j)) + ', que és ' +
-              ((st.reto.i + st.reto.j) % 2 === 0 ? 'par' : 'senar') + ', així que el signe correcte és ' +
+              ((st.reto.i + st.reto.j) % 2 === 0 ? 'parell' : 'senar') + ', així que el signe correcte és ' +
               K(st.veredicto.signo === 1 ? '+' : '-') + '.');
           }
         }
-        h += M.kvs(['aciertos: <b>' + st.aciertos + '</b>', 'fallos: <b>' + st.fallos + '</b>']);
-        h += aviso('<b>Cura.</b> El signe del tauler multiplica al <b>menor complementari</b>, no al ' +
+        h += M.kvs(['encerts: <b>' + st.aciertos + '</b>', 'errors: <b>' + st.fallos + '</b>']);
+        h += aviso('<b>Cura.</b> El signe del tauler multiplica al <b>menor complementari</b>, no a l\'' +
           'element: ' + K('A_{ij} = (-1)^{i+j}\\alpha_{ij}') + '. L\'element ' + K('a_{ij}') +
           ' conserva el seu propi signe.');
         return h;
@@ -1084,11 +1084,11 @@
      ================================================================== */
   R.adjunto = function (node) {
     return M.shell(node, 'Adjunt d\'un element',
-      'El <b>adjunt</b> de l\'element ' + K('a_{ij}') + ' és el seu menor complementari amb el signe del ' +
-      'tablero: ' + K('A_{ij} = (-1)^{i+j} \\cdot \\alpha_{ij}') + '. ' + EJEMPLO + ' Tria la posició ' +
-      'amb els deslizadores o <b>prement una cel·la</b>. Fixa\'t a la cadena de sota: el signe multiplica ' +
+      'L\'<b>adjunt</b> de l\'element ' + K('a_{ij}') + ' és el seu menor complementari amb el signe del ' +
+      'tauler: ' + K('A_{ij} = (-1)^{i+j} \\cdot \\alpha_{ij}') + '. ' + EJEMPLO + ' Tria la posició ' +
+      'amb els controls lliscants o <b>prement una cel·la</b>. Fixa\'t a la cadena de sota: el signe multiplica ' +
       'al <b>menor</b> ' + K('\\alpha_{ij}') + ', <b>mai a l\'element</b> ' + K('a_{ij}') + '. Els índexs ' +
-      'es compten <b>des de 1</b>.',
+      'es compten <b>des d\'1</b>.',
       [
         {
           id: 'A', label: 'Matriu quadrada (una fila per línia)', type: 'textarea', rows: 4,
@@ -1098,9 +1098,9 @@
         { id: 'j', label: 'Columna j', type: 'range', min: 1, max: 5, step: 1, value: 1, ancho: '12rem' },
         { id: 'error', label: 'Mostra l\'error típic del signe', type: 'check', value: true },
         chips([
-          { txt: 'Signo + · posició a₁₁', tip: 'i+j = 2, parell: l\'adjunt és el menor', set: { A: multilinea(ESC.tres), i: 1, j: 1, error: true } },
-          { txt: 'Signo − · posició a₂₁', tip: 'i+j = 3, imparell: l\'adjunt és l\'oposat', set: { A: multilinea(ESC.tres), i: 2, j: 1, error: true } },
-          { txt: 'Element negatiu amb signo −', tip: 'l\'element negatiu no canvia el signe del tauler', set: { A: multilinea(ESC.tres), i: 1, j: 2, error: true } },
+          { txt: 'Signe + · posició a₁₁', tip: 'i+j = 2, parell: l\'adjunt és el menor', set: { A: multilinea(ESC.tres), i: 1, j: 1, error: true } },
+          { txt: 'Signe − · posició a₂₁', tip: 'i+j = 3, imparell: l\'adjunt és l\'oposat', set: { A: multilinea(ESC.tres), i: 2, j: 1, error: true } },
+          { txt: 'Element negatiu amb signe −', tip: 'l\'element negatiu no canvia el signe del tauler', set: { A: multilinea(ESC.tres), i: 1, j: 2, error: true } },
           { txt: 'Element nul', tip: 'a_ij = 0 però el seu adjunt no té per què ser 0', set: { A: multilinea(ESC.conCeros), i: 1, j: 2, error: true } },
           { txt: 'Ordre 4', tip: 'el menor és d\'ordre 3', set: { A: multilinea(ESC.cuatro), i: 3, j: 2, error: true } },
           { txt: 'Ordre 5', tip: 'el menor és d\'ordre 4', set: { A: multilinea(ESC.cinco), i: 4, j: 2, error: false } },
@@ -1129,7 +1129,7 @@
           notas: [
             aTxt(i1, j1) + ' = ' + NT(elem),
             alfaTxt(i1, j1) + ' = ' + NT(men),
-            'signo (\u22121)^(' + i1 + '+' + j1 + ') = ' + (sg === 1 ? '+1' : '\u22121'),
+            'signe (\u22121)^(' + i1 + '+' + j1 + ') = ' + (sg === 1 ? '+1' : '\u22121'),
             ATxt(i1, j1) + ' = ' + NT(adj)
           ],
           pie: 'l\'adjunt es calcula en dos passos: primer el menor, després el signe',
@@ -1142,7 +1142,7 @@
         h += caja('Factor de signe',
           '(-1)^{i+j} = (-1)^{' + i1 + '+' + j1 + '} = (-1)^{' + (i1 + j1) + '} = ' + (sg === 1 ? '+1' : '-1'));
         h += parrafo(K('i + j = ' + i1 + ' + ' + j1 + ' = ' + (i1 + j1)) + ', que és <b>' +
-          ((i1 + j1) % 2 === 0 ? 'par' : 'senar') + '</b>, després el factor val ' +
+          ((i1 + j1) % 2 === 0 ? 'parell' : 'senar') + '</b>, per tant el factor val ' +
           K(sg === 1 ? '+1' : '-1') + '.');
 
         h += titulo('Pas 3 · l\'adjunt');
@@ -1155,9 +1155,9 @@
             nota: 'no intervé en el menor'
           },
           {
-            rot: 'signo (\u22121)^(' + i1 + '+' + j1 + ')', valor: (sg === 1 ? '+1' : '\u22121'),
+            rot: 'signe (\u22121)^(' + i1 + '+' + j1 + ')', valor: (sg === 1 ? '+1' : '\u22121'),
             col: sg === 1 ? COL.verde : COL.rojo, fondo: sg === 1 ? '#eaf7ee' : '#fdecea',
-            nota: 'i+j = ' + (i1 + j1) + ', ' + ((i1 + j1) % 2 === 0 ? 'par' : 'senar')
+            nota: 'i+j = ' + (i1 + j1) + ', ' + ((i1 + j1) % 2 === 0 ? 'parell' : 'senar')
           },
           {
             rot: 'menor ' + alfaTxt(i1, j1), valor: NT(men), col: COL.morado, fondo: '#f6f2fb',
@@ -1165,7 +1165,7 @@
           }
         ], {
           titulo: 'El signe multiplica al menor, no a l\'element',
-          igual: 'signo \u00b7 menor = ' + (sg === 1 ? '+1' : '(\u22121)') + ' \u00b7 ' + PT(men) +
+          igual: 'signe \u00b7 menor = ' + (sg === 1 ? '+1' : '(\u22121)') + ' \u00b7 ' + PT(men) +
             ' = ' + ATxt(i1, j1) + ' = ' + NT(adj),
           pie: 'l\'element ' + aTxt(i1, j1) + ' = ' + NT(elem) +
             ' s\'usarà després, en multiplicar-ho pel seu adjunt en el desenvolupament',
@@ -1177,7 +1177,7 @@
         h += M.kvs([
           K(aTex(i1, j1)) + ' = <b>' + M.esc(NT(elem)) + '</b>',
           K(alfaTex(i1, j1)) + ' = <b>' + M.esc(NT(men)) + '</b>',
-          'signo = <b>' + M.esc(signoTxt(sg)) + '</b>',
+          'signe = <b>' + M.esc(signoTxt(sg)) + '</b>',
           K(ATex(i1, j1)) + ' = <b>' + M.esc(NT(adj)) + '</b>'
         ]);
 
@@ -1187,16 +1187,17 @@
             'És el cas en què l\'error del signe passa desapercebut.');
         } else {
           h += aviso('Aquí ' + K('i+j = ' + (i1 + j1)) + ' és imparell, així que ' +
-            K(ATex(i1, j1) + ' = -' + alfaTex(i1, j1)) + ': l\'adjunt és el <b>oposat</b> del menor. ' +
+            K(ATex(i1, j1) + ' = -' + alfaTex(i1, j1)) + ': l\'adjunt és l\'<b>oposat</b> del menor. ' +
             'Si t\'oblides del signe, el determinant sortirà malament.');
         }
 
         if (v.error) {
           var falso = sg === 1 ? elem : elem.opuesto();
-          h += titulo('L\'error típic, per a no tornar a cometre-ho');
-          h += mal('<b>Mal:</b> aplicar el signe a l\'element i escriure ' +
+          h += titulo('L\'error típic, per a no tornar a cometre\'l');
+          h += mal('<b>Malament:</b> aplicar el signe a l\'element i escriure ' +
             K('(-1)^{' + i1 + '+' + j1 + '} \\cdot ' + aTex(i1, j1) + ' = ' + FT(falso)) +
-            '. Això no és l\'adjunt: és l\'element amb el signe canviat.');
+            '. ' + (sg === 1 ? 'Això no és l\'adjunt: és el mateix element.' : 'Això no és l\'adjunt: és l\'element amb el signe canviat.') +
+            (FT(falso) === FT(adj) ? ' Aquí el valor coincideix per casualitat, però el procediment està malament.' : ''));
           h += bien('<b>Bé:</b> el signe va amb el menor, ' +
             K(ATex(i1, j1) + ' = (-1)^{' + i1 + '+' + j1 + '} \\cdot ' + alfaTex(i1, j1) + ' = ' + FT(adj)) +
             '. L\'element s\'usa a part, en el producte ' + K(aTex(i1, j1) + ATex(i1, j1)) +
@@ -1207,15 +1208,15 @@
             [K('(-1)^{' + i1 + '+' + j1 + '}'), 'signe del tauler', K(sg === 1 ? '+1' : '-1')],
             [K(ATex(i1, j1)), 'adjunt: signe per MENOR', K(FT(adj))],
             [K('(-1)^{' + i1 + '+' + j1 + '}' + aTex(i1, j1)), 'això NO és l\'adjunt', K(FT(falso))],
-            [K(aTex(i1, j1) + ' \\cdot ' + ATex(i1, j1)), 'sumant del desenvolupament per aquesta línia',
+            [K(aTex(i1, j1) + ' \\cdot ' + ATex(i1, j1)), 'sumand del desenvolupament per aquesta línia',
               K(FT(elem.por(adj)))]
           ]);
         }
         if (cero(elem) && !cero(adj)) {
           h += parrafo('Fixa\'t en un detall: ' + K(aTex(i1, j1) + ' = 0') + ' però ' +
-            K(ATex(i1, j1) + ' = ' + FT(adj) + ' \\ne 0') + '. L\'adjunt no depèn del valor del ' +
+            K(ATex(i1, j1) + ' = ' + FT(adj) + ' \\ne 0') + '. L\'adjunt no depèn del valor de l\'' +
             'element, sinó dels <b>altres</b> elements de la matriu. El que s\'anul·la és el producte ' +
-            K(aTex(i1, j1) + ATex(i1, j1) + ' = 0') + 'i per això convé desenvolupar per línies amb zeros.');
+            K(aTex(i1, j1) + ATex(i1, j1) + ' = 0') + ', i per això convé desenvolupar per línies amb zeros.');
         }
         return h;
       }));
@@ -1225,13 +1226,13 @@
      6 · Archivo 06 · menor complementario frente a adjunto
      ================================================================== */
   R.comparaMenorAdjunto = function (node) {
-    return M.shell(node, 'Menor complementari i adjunt, costat a banda',
-      'Aquest applet ataca de davant l\'error central del tema: <b>confondre el menor complementari amb el ' +
+    return M.shell(node, 'Menor complementari i adjunt, costat a costat',
+      'Aquest applet ataca de front l\'error central del tema: <b>confondre el menor complementari amb l\'' +
       'adjunt</b>. Els dos surten de la mateixa submatriu, però l\'adjunt porta a més el signe del tauler: ' +
       K('A_{ij} = (-1)^{i+j}\\alpha_{ij}') + '. Coincideixen quan ' + K('i+j') + ' és <b>parell</b> i són ' +
       'oposats quan és <b>imparell</b>. ' + EJEMPLO + ' Tria una posició amb els controls lliscants o ' +
       '<b>prement una cel·la</b>, i mira a baix la taula de les ' + K('n^2') + ' posicions. Índexs ' +
-      '<b>des de 1</b>.',
+      '<b>des d\'1</b>.',
       [
         {
           id: 'A', label: 'Matriu quadrada (una fila per línia)', type: 'textarea', rows: 4,
@@ -1241,8 +1242,8 @@
         { id: 'j', label: 'Columna j', type: 'range', min: 1, max: 5, step: 1, value: 2, ancho: '12rem' },
         { id: 'mapa', label: 'Mostra el mapa de coincidències', type: 'check', value: true },
         chips([
-          { txt: 'Posició amb signo − (a₁₂)', tip: 'aquí A_ij = −α_ij', set: { A: multilinea(ESC.tres), i: 1, j: 2, mapa: true } },
-          { txt: 'Posició amb signo + (a₂₂)', tip: 'aquí A_ij = α_ij', set: { A: multilinea(ESC.tres), i: 2, j: 2, mapa: true } },
+          { txt: 'Posició amb signe − (a₁₂)', tip: 'aquí A_ij = −α_ij', set: { A: multilinea(ESC.tres), i: 1, j: 2, mapa: true } },
+          { txt: 'Posició amb signe + (a₂₂)', tip: 'aquí A_ij = α_ij', set: { A: multilinea(ESC.tres), i: 2, j: 2, mapa: true } },
           { txt: 'Ordre 3 amb zeros', tip: 'compara les nou posicions', set: { A: multilinea(ESC.conCeros), i: 2, j: 1, mapa: true } },
           { txt: 'Ordre 4', tip: 'vuit posicions coincideixen i vuit s\'oposen', set: { A: multilinea(ESC.cuatro), i: 2, j: 3, mapa: true } },
           { txt: 'Matriu singular', tip: 'el determinant és 0, els adjunts no', set: { A: multilinea(ESC.singular), i: 3, j: 2, mapa: true } },
@@ -1264,10 +1265,10 @@
         var h = cabecera(A);
         h += figMatriz(A, {
           fila: i, col: j,
-          titulo: 'Misma submatriu per al menor i per a l\'adjunt de ' + aTxt(i1, j1),
+          titulo: 'Mateixa submatriu per al menor i per a l\'adjunt de ' + aTxt(i1, j1),
           notas: [
             alfaTxt(i1, j1) + ' = ' + NT(men),
-            'signo = ' + signoTxt(sg),
+            'signe = ' + signoTxt(sg),
             ATxt(i1, j1) + ' = ' + NT(adj)
           ],
           pie: 'la submatriu verda és la mateixa en els dos casos: l\'única cosa que canvia és el signe',
@@ -1285,13 +1286,13 @@
           KD(ATex(i1, j1) + ' = (-1)^{' + i1 + '+' + j1 + '} \\cdot ' + alfaTex(i1, j1) + ' = ' +
             (sg === 1 ? '' : '-') + M.parNegTex(FT(men)) + ' = ' + FT(adj)) +
           '<p class="detc-txt">És el menor <b>amb el signe del tauler</b>. Aquí ' +
-          K('i+j = ' + (i1 + j1)) + ' és ' + ((i1 + j1) % 2 === 0 ? 'par' : 'senar') + ', així que el signe ' +
+          K('i+j = ' + (i1 + j1)) + ' és ' + ((i1 + j1) % 2 === 0 ? 'parell' : 'senar') + ', així que el signe ' +
           'és ' + K(sg === 1 ? '+1' : '-1') + '.</p></div></div>';
 
         if (sg === 1) {
           h += bien('En aquesta posició <b>coincideixen</b>: ' +
             K(ATex(i1, j1) + ' = ' + alfaTex(i1, j1) + ' = ' + FT(men)) + '. Cura, perquè això passa en ' +
-            'la meitat de les posicions i fa creure que el signe «no importa».');
+            'més o menys la meitat de les posicions i fa creure que el signe «no importa».');
         } else {
           h += aviso('En aquesta posició <b>es diferencien en el signe</b>: ' +
             K(ATex(i1, j1) + ' = -' + alfaTex(i1, j1) + ' = ' + FT(adj)) + ', mentre que ' +
@@ -1363,7 +1364,7 @@
           });
         }
         h += aviso('<b>Regla per a no fallar.</b> Escriu sempre el signe abans de calcular: ' +
-          K('A_{ij} = (-1)^{i+j}\\alpha_{ij}') + '. I recorda que el signe <b>no</b> s\'aplica al ' +
+          K('A_{ij} = (-1)^{i+j}\\alpha_{ij}') + '. I recorda que el signe <b>no</b> s\'aplica a l\'' +
           'element ' + K('a_{ij}') + ', que entra en el desenvolupament amb el valor que té.');
         return h;
       }));
@@ -1377,9 +1378,9 @@
 
     return M.shell(node, 'Desenvolupament pels adjunts d\'una línia',
       'Un determinant és igual a la <b>suma dels productes dels elements d\'una línia pels seus ' +
-      'adjuntos</b>: ' + K('|A| = a_{i1}A_{i1} + a_{i2}A_{i2} + \\dots + a_{in}A_{in}') + ' (per la fila ' +
+      'adjunts</b>: ' + K('|A| = a_{i1}A_{i1} + a_{i2}A_{i2} + \\dots + a_{in}A_{in}') + ' (per la fila ' +
       K('i') + ') o ' + K('|A| = a_{1j}A_{1j} + \\dots + a_{nj}A_{nj}') + ' (per la columna ' + K('j') +
-      '). ' + EJEMPLO + ' Trieu si es desenvolupen per fila o per columna i quin, i utilitzeu el botó <b>Terme ' +
+      '). ' + EJEMPLO + ' Tria si desenvolupes per fila o per columna i per quina, i fes servir el botó <b>Terme ' +
       'següent:</b> per a anar sumant d\'un en un. Les línies es numeren <b>des d\'1</b>.',
       [
         {
@@ -1410,7 +1411,7 @@
           { txt: 'Columna amb dos zeros', tip: 'només queda un menor', set: { A: multilinea(ESC.conCeros), tipo: 'columna', k: 2 } },
           { txt: 'Ordre 4', tip: 'quatre menors d\'ordre 3', set: { A: multilinea(ESC.cuatro), tipo: 'fila', k: 2 } },
           { txt: 'Ordre 5 amb zeros', tip: 'convé triar bé la línia', set: { A: multilinea(ESC.cinco), tipo: 'columna', k: 1 } },
-          { txt: 'Matriu singular', tip: 'la suma dóna 0', set: { A: multilinea(ESC.singular), tipo: 'fila', k: 1 } },
+          { txt: 'Matriu singular', tip: 'la suma dona 0', set: { A: multilinea(ESC.singular), tipo: 'fila', k: 1 } },
           { txt: 'Triangular', tip: 'per la primera columna surt el producte de la diagonal', set: { A: multilinea(ESC.triangular), tipo: 'columna', k: 1 } }
         ])
       ],
@@ -1429,15 +1430,15 @@
         h += parrafo(M.esc(D.descripcion));
         h += figMatriz(A, {
           lineaTipo: tipo, linea: k1 - 1,
-          titulo: 'Es desenvolupa per la ' + tipo + ' ' + k1 + ' (naranja)',
+          titulo: 'Es desenvolupa per la ' + tipo + ' ' + k1 + ' (taronja)',
           notas: [
-            'orden ' + n + ': ' + n + ' sumandos',
+            'ordre ' + n + ': ' + n + ' sumands',
             'zeros en la línia: ' + D.ceros,
             'menors a calcular: ' + (n - D.ceros)
           ],
           pie: 'cada element de la línia taronja es multiplica pel seu adjunt',
           label: 'Línia triada per al desenvolupament',
-          cap: 'Els sumands amb l\'element val ' + K('0') + ' desapareixen sense calcular el seu menor.'
+          cap: 'Els sumands l\'element dels quals val ' + K('0') + ' desapareixen sense calcular el seu menor.'
         });
         h += caja('La fórmula, escrita amb aquesta línia',
           '|A| = ' + D.terminos.map(function (t, q) {
@@ -1446,7 +1447,7 @@
 
         h += titulo('Els ' + n + ' termes, un a un');
         if (st.mostrar !== null) {
-          h += pista('Vas pel terme <b>' + vistos + ' de ' + n + '</b>. Premeu <b>Terme següent</b> ' +
+          h += pista('Vas pel terme <b>' + vistos + ' de ' + n + '</b>. Prem <b>Terme següent</b> ' +
             'per a afegir el que ve, o <b>Veure tots els termes</b> per a acabar d\'una vegada.');
         }
         var suma = new M.Frac(0);
@@ -1474,7 +1475,7 @@
         });
 
         if (vistos < n) {
-          h += aviso('Falten ' + (n - vistos) + ' terme(s) per sumar: la suma parcial ' + K(FT(suma)) +
+          h += aviso((n - vistos === 1 ? 'Falta 1 terme' : 'Falten ' + (n - vistos) + ' termes') + ' per sumar: la suma parcial ' + K(FT(suma)) +
             ' <b>encara no és el determinant</b>.');
         } else {
           var cadena = D.terminos.map(function (t) {
@@ -1492,9 +1493,9 @@
               nota: '(' + NT(t.producto) + ')'
             };
           }), {
-            titulo: 'Mida de cada sumant (en verd els positius, en vermell els negatius)',
-            pie: 'suma de els ' + n + ' sumandos = ' + NT(D.total),
-            label: 'Sumants del desenvolupament',
+            titulo: 'Mida de cada sumand (en verd els positius, en vermell els negatius)',
+            pie: 'suma dels ' + n + ' sumands = ' + NT(D.total),
+            label: 'Sumands del desenvolupament',
             cap: 'La barra mesura el valor absolut del producte ' + K('a_{ij}A_{ij}') +
               '; el color diu el signe i el nombre entre parèntesis, el valor amb el seu signe.'
           });
@@ -1503,8 +1504,8 @@
               ', exactament el determinant de la matriu. I sortiria el mateix per qualsevol de les ' +
               (2 * n) + ' línies.');
           } else {
-            h += mal('Una mica no quadra: el desenvolupament dóna ' + K(FT(D.total)) + ' i el determinant calculat ' +
-              'aparte, ' + K(FT(det)) + '. Torna a carregar la pàgina.');
+            h += mal('Alguna cosa no quadra: el desenvolupament dona ' + K(FT(D.total)) + ' i el determinant calculat ' +
+              'a part, ' + K(FT(det)) + '. Torna a carregar la pàgina.');
           }
         }
 
@@ -1513,7 +1514,7 @@
           D.terminos.map(function (t, q) {
             return {
               celdas: [
-                'nº ' + (q + 1) + ' (fila ' + t.i1 + ', columna ' + t.j1 + ')',
+                'núm. ' + (q + 1) + ' (fila ' + t.i1 + ', columna ' + t.j1 + ')',
                 K(aTex(t.i1, t.j1) + ' = ' + FT(t.elem)),
                 K(t.signo === 1 ? '+1' : '-1'),
                 K(alfaTex(t.i1, t.j1) + ' = ' + FT(t.menor)),
@@ -1525,10 +1526,10 @@
           }));
         h += M.kvs([
           'línia triada: <b>' + tipo + ' ' + k1 + '</b>',
-          'sumandos: <b>' + n + '</b>',
-          'ceros: <b>' + D.ceros + '</b>',
+          'sumands: <b>' + n + '</b>',
+          'zeros: <b>' + D.ceros + '</b>',
           'menors realment necessaris: <b>' + (n - D.ceros) + '</b>',
-          'determinante: <b>' + M.esc(NT(D.total)) + '</b>'
+          'determinant: <b>' + M.esc(NT(D.total)) + '</b>'
         ]);
         return h;
       }));
@@ -1554,7 +1555,7 @@
           { txt: 'Ordre 3 sense zeros', tip: 'és igual la línia: tres menors sempre', set: { A: multilinea(ESC.tres), comprueba: true } },
           { txt: 'Ordre 3 amb zeros', tip: 'una columna amb dos zeros', set: { A: multilinea(ESC.conCeros), comprueba: true } },
           { txt: 'Ordre 4 amb molts zeros', tip: 'la millor línia estalvia tres menors', set: { A: multilinea(ESC.cuatroCeros), comprueba: true } },
-          { txt: 'Ordre 4 sense zeros', tip: 'quatre menors d\'ordre 3 sí o sí', set: { A: multilinea(ESC.cuatro), comprueba: true } },
+          { txt: 'Ordre 4 sense zeros', tip: 'quatre menors d\'ordre 3 obligatòriament', set: { A: multilinea(ESC.cuatro), comprueba: true } },
           { txt: 'Ordre 5', tip: 'aquí triar bé es nota molt', set: { A: multilinea(ESC.cinco), comprueba: true } },
           { txt: 'Triangular', tip: 'la primera columna té tot zeros menys un', set: { A: multilinea(ESC.triangular), comprueba: true } },
           { txt: 'Identitat', tip: 'cost mínim', set: { A: multilinea(ESC.identidad), comprueba: true } }
@@ -1568,7 +1569,7 @@
         var det = S.det(A);
 
         var h = cabecera(A);
-        h += titulo('Ceros i cost de cadascuna de les ' + (2 * n) + ' línies');
+        h += titulo('Zeros i cost de cadascuna de les ' + (2 * n) + ' línies');
         h += parrafo('Desenvolupar per una línia costa <b>un menor d\'ordre ' + (n - 1) + ' per cada ' +
           'element no nul</b>. Si la línia té ' + K('c') + ' zeros, cal calcular ' + K('n - c') +
           ' menors en lloc de ' + K('n') + '.');
@@ -1579,14 +1580,14 @@
               (L.tipo === 'fila' ? 'fila ' : 'columna ') + L.indice1,
               String(L.ceros),
               String(n - L.ceros),
-              (n - L.ceros) + ' menor(és) d\'ordre ' + (n - 1),
+              (n - L.ceros) + (n - L.ceros === 1 ? ' menor' : ' menors') + ' d\'ordre ' + (n - 1),
               esMejor ? M.badge('la més còmoda', 'si')
                 : (L.ceros === mejor.ceros ? M.badge('empata en zeros', 'info') : '')
             ],
             clase: esMejor ? 'detc-ok' : (L.ceros === 0 ? 'detc-ko' : '')
           };
         });
-        h += M.tabla(['Línia', 'Ceros', 'Productes a calcular', 'Treball', ''], filas);
+        h += M.tabla(['Línia', 'Zeros', 'Productes a calcular', 'Treball', ''], filas);
 
         h += figBarras(mejor.lineas.map(function (L) {
           var esMejor = (L.tipo === mejor.tipo && L.indice === mejor.indice);
@@ -1595,12 +1596,12 @@
               '  (' + L.ceros + ' zero' + (L.ceros === 1 ? '' : 's') + ')',
             valor: n - L.ceros,
             col: esMejor ? COL.verde : (L.ceros ? COL.azul : COL.gris),
-            nota: 'menor(és) d\'ordre ' + (n - 1)
+            nota: (n - L.ceros === 1 ? 'menor' : 'menors') + ' d\'ordre ' + (n - 1)
           };
         }), {
           titulo: 'Cost del desenvolupament per cada línia (menors que cal calcular)',
           pie: 'la barra més curta és la línia més còmoda: ' + (mejor.tipo === 'fila' ? 'fila ' : 'columna ') +
-            mejor.indice1 + ' amb ' + mejor.ceros + ' cero(s)',
+            mejor.indice1 + ' amb ' + mejor.ceros + (mejor.ceros === 1 ? ' zero' : ' zeros'),
           label: 'Cost per línia',
           cap: 'Totes les línies donen el mateix determinant; el que canvia és quants menors cal calcular.'
         });
@@ -1608,7 +1609,7 @@
         h += titulo('La línia recomanada');
         h += parrafo(M.esc(mejor.descripcion));
         h += M.resultado(K(mejor.tipo === 'fila' ? 'F_{' + mejor.indice1 + '}' : 'C_{' + mejor.indice1 + '}'),
-          'línia recomanada (' + mejor.ceros + ' zeros, ' + (n - mejor.ceros) + ' menores)');
+          'línia recomanada (' + mejor.ceros + (mejor.ceros === 1 ? ' zero, ' : ' zeros, ') + (n - mejor.ceros) + (n - mejor.ceros === 1 ? ' menor)' : ' menors)'));
         var Dm = S.desarrollo(A, mejor.tipo, mejor.indice);
         h += figMatriz(A, {
           lineaTipo: mejor.tipo, linea: mejor.indice,
@@ -1616,32 +1617,32 @@
           notas: [
             'zeros: ' + mejor.ceros,
             'menors a calcular: ' + (n - mejor.ceros),
-            'ahorro: ' + mejor.ceros + ' menor(es)'
+            'estalvi: ' + mejor.ceros + (mejor.ceros === 1 ? ' menor' : ' menors')
           ],
           pie: 'desenvolupant per ella el determinant surt ' + NT(Dm.total),
           label: 'Línia recomanada per al desenvolupament',
-          cap: 'Amb ' + K(String(mejor.ceros)) + ' zeros en la línia s\'estalvien ' +
-            K(String(mejor.ceros)) + ' determinants d\'ordre ' + K(String(n - 1)) + '.'
+          cap: 'Amb ' + K(String(mejor.ceros)) + (mejor.ceros === 1 ? ' zero en la línia s\'estalvia ' : ' zeros en la línia s\'estalvien ') +
+            K(String(mejor.ceros)) + (mejor.ceros === 1 ? ' determinant' : ' determinants') + ' d\'ordre ' + K(String(n - 1)) + '.'
         });
         if (mejor.ceros === 0) {
-          h += aviso('Aquesta matriu <b>no té cap zero</b> en cap línia, de manera que dóna igual per on ' +
+          h += aviso('Aquesta matriu <b>no té cap zero</b> en cap línia, de manera que és igual per on ' +
             'desenvolupis: sempre cal calcular ' + K(String(n)) + ' menors d\'ordre ' + K(String(n - 1)) +
             '. En aquest cas el que convé és <b>fer zeros primer</b> amb la propietat ' +
             K('F_i \\to F_i + kF_j') + ', que no canvia el determinant.');
         } else {
           h += bien('Desenvolupant per la ' + (mejor.tipo === 'fila' ? 'fila ' : 'columna ') + mejor.indice1 +
-            ' només cal calcular ' + K(String(n - mejor.ceros)) + ' menor(és) en lloc de ' +
+            ' només cal calcular ' + K(String(n - mejor.ceros)) + (n - mejor.ceros === 1 ? ' menor' : ' menors') + ' en lloc de ' +
             K(String(n)) + '.');
         }
         if (mejor.empates.length > 1) {
-          h += parrafo('Hi ha empat a ' + mejor.ceros + ' zeros entri ' +
+          h += parrafo('Hi ha empat a ' + mejor.ceros + (mejor.ceros === 1 ? ' zero' : ' zeros') + ' entre ' +
             mejor.empates.map(function (L) {
               return '<b>' + (L.tipo === 'fila' ? 'fila ' : 'columna ') + L.indice1 + '</b>';
             }).join(', ') + '. Qualsevol d\'elles serveix; l\'applet es queda amb la primera fila que empata.');
         }
 
         if (v.comprueba) {
-          h += titulo('Comprovació: ' + (2 * n) + ' línies donen el mateix número');
+          h += titulo('Comprovació: les ' + (2 * n) + ' línies donen el mateix número');
           var todas = [], bienTodas = true;
           mejor.lineas.forEach(function (L) {
             var D = S.desarrollo(A, L.tipo, L.indice);
@@ -1655,7 +1656,7 @@
                   return (q === 0 ? '' : ' + ') + aTex(t.i1, t.j1) + ATex(t.i1, t.j1);
                 }).join('')),
                 K(FT(D.total)),
-                ok ? M.badge('coincide', 'si') : M.badge('no coincideix', 'no')
+                ok ? M.badge('coincideix', 'si') : M.badge('no coincideix', 'no')
               ],
               clase: ok ? '' : 'detc-ko'
             });
@@ -1679,10 +1680,10 @@
      ================================================================== */
   R.filaAjena = function (node) {
     return M.shell(node, 'Elements d\'una línia pels adjunts d\'una altra',
-      'Si multipliqueu els elements d\'una línia per <b>els vostres propis</b> adjunts i sumes, sortiu-ne el ' +
-      'determinant. Però si les multipliques pels adjunts de <b>altra</b> línia, la suma val ' +
+      'Si multipliques els elements d\'una línia pels <b>seus propis</b> adjunts i els sumes, surt el ' +
+      'determinant. Però si els multipliques pels adjunts d\'una <b>altra</b> línia, la suma val ' +
       'sempre ' + K('0') + ': ' + K('a_{i1}A_{k1} + a_{i2}A_{k2} + \\dots + a_{in}A_{kn} = 0') +
-      ' quan ' + K('i \\ne k') + '. ' + EJEMPLO + ' Trieu les dues línies amb els controls lliscants i ' +
+      ' quan ' + K('i \\ne k') + '. ' + EJEMPLO + ' Tria les dues línies amb els controls lliscants i ' +
       'compara els dos casos. Línies numerades <b>des d\'1</b>.',
       [
         {
@@ -1691,7 +1692,7 @@
         },
         {
           id: 'tipo', label: 'Treballa amb', type: 'select', value: 'fila',
-          options: [{ value: 'fila', label: 'filas' }, { value: 'columna', label: 'columnas' }]
+          options: [{ value: 'fila', label: 'files' }, { value: 'columna', label: 'columnes' }]
         },
         { id: 'i', label: 'Línia i (els elements)', type: 'range', min: 1, max: 5, step: 1, value: 1, ancho: '12rem' },
         { id: 'k', label: 'Línia k (els adjunts)', type: 'range', min: 1, max: 5, step: 1, value: 2, ancho: '12rem' },
@@ -1732,7 +1733,7 @@
         }
 
         var h = cabecera(A);
-        h += titulo('El compte: elements del compte ' + nombre + ' ' + i1 + ' pels adjunts de la ' +
+        h += titulo('El compte: elements de la ' + nombre + ' ' + i1 + ' pels adjunts de la ' +
           nombre + ' ' + k1);
         h += figMatriz(A, {
           lineaTipo: tipo, linea: i,
@@ -1747,7 +1748,7 @@
             k1 + ' (d\'on surten els adjunts)',
           notas: [
             'elements: ' + nombre + ' ' + i1,
-            'adjuntos: ' + nombre + ' ' + k1,
+            'adjunts: ' + nombre + ' ' + k1,
             i1 === k1 ? 'és la mateixa línia' : 'són línies diferents'
           ],
           pie: i1 === k1 ? 'amb i = k la suma és el determinant'
@@ -1757,10 +1758,10 @@
             'posició dins de la línia verda.'
         });
 
-        h += M.tabla(['Sumant', 'Element', 'Adjunt', 'Signe', 'Menor', 'Producte'],
+        h += M.tabla(['Sumand', 'Element', 'Adjunt', 'Signe', 'Menor', 'Producte'],
           terminos.map(function (t, q2) {
             return [
-              'nº ' + (q2 + 1),
+              'núm. ' + (q2 + 1),
               K(aTex(t.ei, t.ej) + ' = ' + FT(t.elem)),
               K(ATex(t.ai, t.aj) + ' = ' + FT(t.adj)),
               K(t.signo === 1 ? '+1' : '-1'),
@@ -1783,7 +1784,7 @@
         }), {
           titulo: 'Els ' + n + ' sumands i el seu signe',
           pie: 'suma total = ' + NT(suma),
-          label: 'Sumants del producte per una línia aliena',
+          label: 'Sumands del producte per una línia aliena',
           cap: i1 === k1 ? 'Amb ' + K('i = k') + ' els sumands sumen el determinant.'
             : 'Amb ' + K('i \\ne k') + ' els positius i els negatius es cancel·len exactament.'
         });
@@ -1791,7 +1792,7 @@
         h += titulo('Què ha sortit');
         if (i1 === k1) {
           h += M.resultado(K(FT(suma)), 'suma amb i = k (és el determinant)');
-          h += bien('Heu triat la <b>misma</b> línia dues vegades (' + K('i = k = ' + i1) + '), així que això ' +
+          h += bien('Has triat la <b>mateixa</b> línia dues vegades (' + K('i = k = ' + i1) + '), així que això ' +
             'és el desenvolupament pels adjunts d\'aquesta línia: la suma val ' + K('|A| = ' + FT(det)) + '. ' +
             'Mou un dels controls lliscants per a veure què passa amb dues línies diferents.');
         } else {
@@ -1799,7 +1800,7 @@
           h += M.resultado(K(FT(suma)), 'suma amb ' + K('i \\neq k'));
           if (cero(suma)) {
             h += bien('Surt <b>' + K('0') + '</b>, com havia de ser: la suma dels elements d\'una línia ' +
-              'pels adjunts de <b>una altra</b> línia sempre s\'anul·la, encara que els sumands per separat no ' +
+              'pels adjunts d\'<b>una altra</b> línia sempre s\'anul·la, encara que els sumands per separat no ' +
               'siguin gens petits.');
           } else {
             h += mal('La suma hauria de ser 0. Torna a carregar la pàgina.');
@@ -1813,7 +1814,7 @@
           else B.a[q][k] = A.a[q][i];
         }
         var detB = S.det(B);
-        h += parrafo('Fixa\'t a la matriu ' + K('B') + ' que sali al <b>copiar la ' + nombre + ' ' + i1 +
+        h += parrafo('Fixa\'t a la matriu ' + K('B') + ' que surt en <b>copiar la ' + nombre + ' ' + i1 +
           ' damunt de la ' + nombre + ' ' + k1 + '</b>, deixant tota la resta igual. En canviar només la ' +
           nombre + ' ' + k1 + ', els adjunts d\'aquesta línia <b>no canvien</b>: Es calculen ratllant-la, així ' +
           'que no depenen del que hagi escrit en ella.');
@@ -1821,7 +1822,7 @@
           S.matTex(B));
         h += parrafo('Desenvolupant ' + K('|B|') + ' pel seu ' + nombre + ' ' + k1 + ' s\'obté ' +
           'exactament la suma de dalt, ' + K(FT(suma)) + '. Però ' + K('B') + ' té <b>dos ' +
-          (tipo === 'fila' ? 'files' : 'columnes') + ' iguales</b>' +
+          (tipo === 'fila' ? 'files' : 'columnes') + ' iguals</b>' +
           (i1 === k1 ? '' : ' (la ' + i1 + ' i la ' + k1 + ')') + ', i un determinant amb dues línies ' +
           'repetides val ' + K('0') + ' (propietat 4). Per tant la suma val ' + K('0') + '.');
         h += caja('Determinant de B', '|B| = ' + FT(detB));
@@ -1834,8 +1835,8 @@
             '|A| = <b>' + M.esc(NT(det)) + '</b>'
           ]);
           if (igual(DB.total, suma) && cero(detB)) {
-            h += bien('Les tres xifres quadran: la suma demanada, el desenvolupament de ' + K('|B|') + ' i el ' +
-              'propio ' + K('|B| = 0') + '. Això demostra la propietat.');
+            h += bien('Les tres xifres quadren: la suma demanada, el desenvolupament de ' + K('|B|') + ' i el ' +
+              'propi ' + K('|B| = 0') + '. Això demostra la propietat.');
           }
         }
         h += M.tabla(['Cas', 'Què se suma', 'Quant val'], [

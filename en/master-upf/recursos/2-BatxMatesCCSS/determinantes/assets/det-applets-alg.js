@@ -1,5 +1,5 @@
 /* =====================================================================
-   det-applets-alg.js · Tema 1 «Matrices»
+   det-applets-alg.js · Tema 1 “Matrices”
    2.º de Bachillerato · Matemáticas Aplicadas a las Ciencias Sociales
    Ruta: 2-BatxMatesCCSS/matrices/assets/det-applets-alg.js
 
@@ -21,7 +21,7 @@
      1 · fracciones exactas: F, cero, absF, igualF, fTex, coefVarTex…
      2 · la clase Mat y la matriz ampliada
      3 · método de Gauss, rango y determinantes (Sarrus y Laplace)
-     4 · geometría del plano que necesita el applet «transforma»:
+     4 · geometría del plano que necesita el applet “transforma”:
          rectaDe, corte, cumple y la figura S.plano
      5 · rótulos de figura en texto llano (textoPlano)
      6 · lectura y construcción de matrices
@@ -40,7 +40,7 @@
    LECTURA Y CONSTRUCCIÓN
      .parseMat(txt)              "1 2 3; 4 5 6" -> Mat 2x3. Separadores de
                                  columna: espacios, tabuladores o comas;
-                                 separadores de fila: «;» o salto de línea.
+                                 separadores de fila: “;” o salto de línea.
                                  Admite enteros, negativos, decimales con
                                  coma o con punto y fracciones (3/4).
      .Mat(filas) .matDe(nums)    matriz desde arrays de Frac o de números.
@@ -136,9 +136,9 @@
                                  la derecha y avisan de que la división de
                                  matrices no existe.
      .pasoDespeje(tipo)          [{enunciado, opciones, correcta, porque}]
-                                 para el applet-entrenador «despeja»
+                                 para el applet-entrenador “despeja”
 
-   GEOMETRÍA DEL PLANO (para el applet «transforma»)
+   GEOMETRÍA DEL PLANO (para el applet “transforma”)
      .plano(opts)                figura SVG completa con ejes, rejilla,
                                  rectas, regiones, puntos y segmentos
      .corte(r1, r2)              {tipo:'punto'|'paralelas'|'coincidentes',
@@ -153,8 +153,8 @@
    ---------------------------------------------------------------------
    Todos los Error que lanza esta capa están escritos en español y
    dirigidos al alumno: dicen qué se ha entendido mal y cómo se escribe
-   bien la entrada, con un ejemplo copiable («Escribe cada fila en una
-   línea o separada por ";", y los elementos con espacios: 1 2 3; 4 5 6»).
+   bien la entrada, con un ejemplo copiable (“Escribe cada fila en una
+   línea o separada por ";", y los elementos con espacios: 1 2 3; 4 5 6”).
    Ninguna entrada mala debe romper un applet: los módulos capturan el
    Error y muestran el mensaje.
 
@@ -167,7 +167,7 @@
   var S = window.DET;
   if (!S) {
     if (window.console && console.warn) {
-      console.warn('det-applets-lin.js needs det-applets.js loaded before.');
+      console.warn('det-applets-lin.js needs det-applets.js to be loaded first.');
     }
     return;
   }
@@ -186,7 +186,7 @@
 
   function esFrac(v) { return v instanceof Frac || (v && typeof v === 'object' && typeof v.n === 'bigint'); }
 
-  /* Convierte números, cadenas («3/4», «0,5», «-2») y Frac en Frac. */
+  /* Convierte números, cadenas (“3/4”, “0,5”, “-2”) y Frac en Frac. */
   function F(v) {
     if (v instanceof Frac) return v;
     if (esFrac(v)) return new Frac(v.n, v.d);
@@ -196,7 +196,7 @@
       return decimalAFrac(String(v));
     }
     if (typeof v === 'string') return numTxtAFrac(v);
-    throw Error('I don’t understand the number.”' + v + '». Write an integer (3), a decimal with a comma (0.5), or a fraction (3/4).');
+    throw Error('I don’t understand the number “' + v + '”. Write an integer (3), a decimal (0.5) or a fraction (3/4).');
   }
   function decimalAFrac(s) {
     var neg = s.charAt(0) === '-';
@@ -212,14 +212,14 @@
     var s = String(t).trim().replace(/\s+/g, '').replace(/[−–—]/g, '-').replace(',', '.');
     if (s === '') throw Error('A number is missing. Write for example 3, -2, 0.5 or 3/4.');
     var m = s.split('/');
-    if (m.length > 2) throw Error('«' + t + 'It has too many bars. A fraction is written with a single bar, for example 3/4.');
+    if (m.length > 2) throw Error('“' + t + '” has too many slashes. A fraction is written with a single slash, for example 3/4.');
     if (!/^-?\d+(\.\d+)?$/.test(m[0]) || (m[1] !== undefined && !/^-?\d+(\.\d+)?$/.test(m[1]))) {
-      throw Error('I don’t understand the number.”' + t + '». Write an integer (3), a decimal with a comma (0.5), or a fraction (3/4).');
+      throw Error('I don’t understand the number “' + t + '”. Write an integer (3), a decimal (0.5) or a fraction (3/4).');
     }
     var a = decimalAFrac(m[0]);
     if (m[1] === undefined) return a;
     var b = decimalAFrac(m[1]);
-    if (b.n === 0n) throw Error('The denominator of a fraction cannot be 0. Review «' + t + '».');
+    if (b.n === 0n) throw Error('The denominator of a fraction cannot be 0. Check “' + t + '”.');
     return a.entre(b);
   }
 
@@ -251,14 +251,14 @@
     if (!(this instanceof Mat)) return new Mat(filas);
     if (filas && filas.a && filas.f !== undefined) filas = filas.a;
     if (!filas || !filas.length) {
-      throw Error('A matrix needs at least one row. Pass it an array of arrays, for example S.matDe[[[1,2],[3,4]].');
+      throw Error('A matrix needs at least one row. Pass it an array of arrays, for example S.matDe([[1,2],[3,4]]).');
     }
     var c = filas[0].length, i, j;
     var a = [];
     for (i = 0; i < filas.length; i++) {
       if (filas[i].length !== c) {
         throw Error('All rows in the matrix must have the same number of elements: row 1 has ' +
-          c + ' and the row ' + (i + 1) + ' tiene ' + filas[i].length + '. ' +
+          c + ' and row ' + (i + 1) + ' has ' + filas[i].length + '. ' +
           'If an equation does not have an unknown, write a 0 instead.');
       }
       var fila = [];
@@ -341,7 +341,7 @@
   function matPorVector(M, v) {
     M = (M && M.a) ? M : Mat(M);
     if (v.length !== M.c) {
-      throw Error('The vector must have so many components (' + v.length + ') as columns the matrix (' + M.c + ').');
+      throw Error('The vector must have as many components (' + v.length + ') as the matrix has columns (' + M.c + ').');
     }
     var r = [], i, k;
     for (i = 0; i < M.f; i++) {
@@ -410,7 +410,7 @@
         pasos.push({
           M: A.copia(),
           op: 'F_{' + (r + 1) + '} \\leftrightarrow F_{' + (k + 1) + '}',
-          desc: 'Swap the rows ' + (r + 1) + ' and ' + (k + 1) + ' to have a non-zero pivot.'
+          desc: 'Swap rows ' + (r + 1) + ' and ' + (k + 1) + ' to have a non-zero pivot.'
         });
       }
       for (i = r + 1; i < A.f; i++) {
@@ -419,7 +419,7 @@
         for (var c2 = 0; c2 < A.c; c2++) A.a[i][c2] = A.a[i][c2].menos(f.por(A.a[r][c2]));
         pasos.push({
           M: A.copia(), op: opTex(i, r, f),
-          desc: 'We make the row element zero ' + (i + 1) + ', column ' + (j + 1) + '.'
+          desc: 'We make zero the element in row ' + (i + 1) + ', column ' + (j + 1) + '.'
         });
       }
       piv.push([r, j]);
@@ -435,7 +435,7 @@
           pasos.push({
             M: A.copia(),
             op: 'F_{' + (pr + 1) + '} \\to ' + fTex(inv) + 'F_{' + (pr + 1) + '}',
-            desc: 'Divide the row ' + (pr + 1) + ' between your pivot to be worth 1.'
+            desc: 'Divide row ' + (pr + 1) + ' by its pivot so that it equals 1.'
           });
         }
         for (i = pr - 1; i >= 0; i--) {
@@ -444,7 +444,7 @@
           for (var c3 = 0; c3 < A.c; c3++) A.a[i][c3] = A.a[i][c3].menos(f2.por(A.a[pr][c3]));
           pasos.push({
             M: A.copia(), op: opTex(i, pr, f2),
-            desc: 'We make the row element zero ' + (i + 1) + ' above the pivot.'
+            desc: 'We make zero the element in row ' + (i + 1) + ' above the pivot.'
           });
         }
       }
@@ -473,7 +473,7 @@
   function det(M) {
     M = (M && M.a) ? M : Mat(M);
     if (M.f !== M.c) {
-      throw Error('Only the square matrices have a determinant: this is ' + M.f + '×' + M.c +
+      throw Error('Only square matrices have a determinant: this one is ' + M.f + '×' + M.c +
         '. To discuss a system with different number of equations and unknowns use the rank.');
     }
     var n = M.f, a = M.a;
@@ -511,7 +511,7 @@
   function detPasos(M) {
     M = (M && M.a) ? M : Mat(M);
     if (M.f !== M.c) {
-      throw Error('Only the determinant of square matrices is calculated. This is from ' + M.f + '×' + M.c + '.');
+      throw Error('The determinant is only calculated for square matrices. This one is ' + M.f + '×' + M.c + '.');
     }
     var a = M.a, v = det(M), tex;
     if (M.f === 1) {
@@ -533,7 +533,7 @@
       var sumaP = vp[0].mas(vp[1]).mas(vp[2]);
       var sumaN = vn[0].mas(vn[1]).mas(vn[2]);
       /* Los sumandos negativos SIEMPRE van entre paréntesis: se escribe
-         «45 + 5 + (−40)», nunca «45 + 5 + −40». S.sumandosTex es el
+         “45 + 5 + (−40)”, nunca “45 + 5 + −40”. S.sumandosTex es el
          helper único del núcleo (det-applets.js) para esto, y
          S.parNegTex hace lo propio con un sumando aislado.          */
       var listaP = S.sumandosTex(vp.map(fTex));
@@ -562,7 +562,7 @@
     }).join(' \\cdot ');
   }
   /* ==================================================================
-     4 · geometría del plano: rectas y cortes (applet «transforma»)
+     4 · geometría del plano: rectas y cortes (applet “transforma”)
      ================================================================== */
   function rectaDe(a, b, c) {
     if (a && typeof a === 'object' && a.a !== undefined) { c = a.c; b = a.b; a = a.a; }
@@ -587,7 +587,7 @@
       return {
         tipo: 'punto', x: x, y: y, det: d,
         tex: puntoTex(x, y),
-        texto: 'The lines are drying: they are cut in a single point.'
+        texto: 'The lines intersect: they meet at a single point.'
       };
     }
     var e1 = A.a.por(B.c).menos(B.a.por(A.c));
@@ -595,7 +595,7 @@
     if (cero(e1) && cero(e2)) {
       return {
         tipo: 'coincidentes', x: null, y: null, det: d,
-        texto: 'The two equations represent the same line: there are infinite common points.'
+        texto: 'The two equations represent the same line: there are infinitely many common points.'
       };
     }
     return {
@@ -607,7 +607,7 @@
   function normInec(q) {
     if (typeof q === 'string') {
       throw Error('In this unit inequalities are described with objects {a, b, c, rel}, ' +
-        'for example {a:2, b:1, c:8, rel:"<="} for 2x + y <= 8. They are not written as text.');
+        'for example {a:2, b:1, c:8, rel:"<="} for 2x + y <= 8. They are not read from typed text.');
     }
     if (!q || q.a === undefined || q.b === undefined) {
       throw Error('An inequality is described as {a, b, c, rel}, for example {a:2, b:1, c:8, rel:"<="} ' +
@@ -616,11 +616,11 @@
     var rel = q.rel || '<=';
     rel = String(rel).replace('≤', '<=').replace('≥', '>=').replace('=<', '<=').replace('=>', '>=');
     if (['<=', '<', '>=', '>', '='].indexOf(rel) < 0) {
-      throw Error('The relationship «' + q.rel + '"It\'s not valid. Use "<=", "<", ">=", ">" or "=".');
+      throw Error('The relation “' + q.rel + '” is not valid. Use "<=", "<", ">=", ">" or "=".');
     }
     var a = F(q.a), b = F(q.b), c = F(q.c === undefined ? 0 : q.c);
     if (cero(a) && cero(b)) {
-      throw Error('In the inequity, the two unknowns have disappeared (a = b = 0). ' +
+      throw Error('In the inequality, both unknowns have disappeared (a = b = 0). ' +
         'Write something like x>=0, y>=0 or 2x+3y<=12.');
     }
     return { a: a, b: b, c: c, rel: rel, txt: q.txt };
@@ -734,14 +734,13 @@
     if (/[\\${}_^]/.test(t)) t = quitaTex(t);
     /* convenio español y signo menos tipográfico, también en los
        rótulos que ya venían en texto llano */
-    t = t.replace(/(\d)\.(\d)/g, '$1,$2');
     t = t.replace(/-(?=\s*[\d(a-zA-Z])/g, '−');
     t = t.replace(/\s{2,}/g, ' ').trim();
     return S.esc(t);
   }
   function quitaTex(t) {
     t = t.replace(/\$\$?/g, '');
-    t = t.replace(/\{,\}/g, ',');
+    t = t.replace(/\{,\}/g, '.');
     t = t.replace(/\\left\s*\\?([([|{])/g, '$1').replace(/\\right\s*\\?([)\]|}])/g, '$1');
     t = t.replace(/\\left\.?|\\right\.?/g, '');
     /* la fracción se escribe a/b, y solo lleva paréntesis si hace falta
@@ -800,7 +799,7 @@
     var mL = o.mL === undefined ? 64 : o.mL;
     var mR = o.mR === undefined ? 30 : o.mR;
     /* Con titulo hacen falta 60 px de margen superior, no 50: el nombre
-       del eje «y» se coloca en mT + 4 y con 50 rozaba por abajo la caja
+       del eje “y” se coloca en mT + 4 y con 50 rozaba por abajo la caja
        del titulo, que se pinta con cuerpo 20 en la linea de base 30. */
     var mT = o.mT === undefined ? (o.titulo ? 60 : 26) : o.mT;
     var mB = o.mB === undefined ? 52 : o.mB;
@@ -817,7 +816,7 @@
     var regiones = (o.regiones || []).map(function (g) {
       if (typeof g.inecs === 'string') {
         throw Error('In this topic the regions are described with objects: ' +
-          '{inecs:[{a:1, b:0, c:0, rel:">="}, ...]}. No se leen inecuaciones escritas en texto.');
+          '{inecs:[{a:1, b:0, c:0, rel:">="}, ...]}. Inequalities written as text are not read.');
       }
       var ins = (g.inecs || []).map(normInec);
       return {
@@ -843,7 +842,7 @@
     var curvas = (o.curvas || []).map(function (c) {
       var cu = c.curva || null;
       if (!cu || typeof cu.dibuja !== 'function') {
-        throw Error('In this topic “curves” only supports objects with their own draw() method: ' +
+        throw Error('In this topic “curves” only accepts objects with their own dibuja() method: ' +
           '{curva: miCurva}. To draw straight lines use “rectas” and for polygonal segments “segmentos”.');
       }
       return {
@@ -921,8 +920,8 @@
 
     /* ---------------------------------------------------------------
        Colocación de rótulos sin solapes.
-       Los rótulos «fijos» (números de los ejes, nombres de los ejes,
-       leyenda) reservan su caja; los «flotantes» (rectas, curvas,
+       Los rótulos “fijos” (números de los ejes, nombres de los ejes,
+       leyenda) reservan su caja; los “flotantes” (rectas, curvas,
        puntos, regiones) se dibujan al final y, si chocan con una caja
        ya ocupada, se desplazan verticalmente unos píxeles hasta
        encontrar hueco. Así ningún texto queda ilegible.
@@ -1032,7 +1031,7 @@
       b += S.poly([[r1(ejeX), mT - 6], [r1(ejeX) - 7, mT + 10], [r1(ejeX) + 7, mT + 10]], COL.eje, COL.eje);
       /* Nombres de los ejes. Reservan sitio: la marca numérica que
          caiga dentro de su caja no se numera, para que no se lea
-         «y7» ni «x6» pegados. */
+         “y7” ni “x6” pegados. */
       var etqX = { x: W - mR + 2, y: r1(ejeY) + 26, size: 19, anchor: 'end' };
       var etqY = { x: r1(ejeX) - 18, y: mT + 4, size: 19, anchor: 'end' };
       b += tHalo(etqX.x, etqX.y, 'x', { size: 19, fill: COL.eje, style: 'italic', anchor: 'end' });
@@ -1162,16 +1161,16 @@
   /* ==================================================================
      6 · lectura y construcción de matrices
      ================================================================== */
-  var AYUDA_MAT = 'Write each row in a line or separated by ";", and the elements ' +
-    'with spaces: <code>1 2 3; 4 5 6</code>. Integers (3), negative (-2), ' +
-    'decimals with comma or dot (0.5) and fractions (3/4).';
-  var AYUDA_TXT = 'Write each row on a line or separated by ";", and elements with ' +
-    'spaces: 1 2 3; 4 5 6. Integers (3), negatives (-2), decimals with comma are allowed ' +
-    'or with point (0.5) and fractions (3/4).';
+  var AYUDA_MAT = 'Write each row on a line, or separate rows with “;”, and separate the elements ' +
+    'with spaces: <code>1 2 3; 4 5 6</code>. Integers (3), negative numbers (-2), ' +
+    'decimals (0.5) and fractions (3/4) are allowed.';
+  var AYUDA_TXT = 'Write each row on a line, or separate rows with “;”, and separate elements with ' +
+    'spaces: 1 2 3; 4 5 6. Integers (3), negative numbers (-2), decimals ' +
+    '(0.5) and fractions (3/4) are allowed.';
 
   /* Acepta Mat, array de arrays o texto y devuelve siempre una Mat. */
   function mat(A, nombre) {
-    nombre = nombre || 'the Matrix';
+    nombre = nombre || 'the matrix';
     if (A instanceof Mat) return A;
     if (A && A.a && A.f !== undefined) return new Mat(A.a);
     if (typeof A === 'string') return parseMat(A);
@@ -1181,19 +1180,19 @@
   function exigeCuadrada(A, para) {
     A = mat(A);
     if (A.f !== A.c) {
-      throw Error('This operation (' + (para || 'the one you asked for') + ') only makes sense in ' +
-        'square matrices, and this is ' + A.f + '×' + A.c + '. A square matrix has the ' +
+      throw Error('This operation (' + (para || 'the one you asked for') + ') only makes sense for ' +
+        'square matrices, and this is ' + A.f + '×' + A.c + '. A square matrix has ' +
         'the same number of rows as columns: for example 1 2; 3 4.');
     }
     return A;
   }
 
   /* Corta el texto en filas y cada fila en elementos.
-     Separadores de fila: «;» o salto de línea.
+     Separadores de fila: “;” o salto de línea.
      Separadores de columna: espacios, tabuladores o comas.
      La coma también puede ser la coma decimal: si la fila usa espacios para
-     separar los elementos, «0,5» se lee como el decimal 0,5; si la fila no
-     tiene espacios («1,2,3»), la coma separa columnas. */
+     separar los elementos, “0,5” se lee como el decimal 0,5; si la fila no
+     tiene espacios (“1,2,3”), la coma separa columnas. */
   function troceaFilas(txt, ejemplo) {
     var bruto = String(txt === undefined || txt === null ? '' : txt)
       .replace(/[−–—]/g, '-')
@@ -1225,7 +1224,7 @@
     for (i = 1; i < filas.length; i++) {
       if (filas[i].length !== c) {
         throw Error('All rows must have the same number of elements: row 1 has ' +
-          c + ' and the row ' + (i + 1) + ' tiene ' + filas[i].length + '. ' +
+          c + ' and row ' + (i + 1) + ' has ' + filas[i].length + '. ' +
           'If there is nothing in a position, write a 0. ' + AYUDA_TXT);
       }
     }
@@ -1244,7 +1243,7 @@
         try {
           fila.push(numTxtAFrac(t));
         } catch (e) {
-          throw Error('I don’t understand the element.”' + filas[i][j] + '” (row ' + (i + 1) +
+          throw Error('I don’t understand the element “' + filas[i][j] + '” (row ' + (i + 1) +
             ', column ' + (j + 1) + '). ' + AYUDA_TXT);
         }
       }
@@ -1265,8 +1264,8 @@
     }
     if (!/^[0-9ij\+\-\*\^\(\)\.\/]*$/.test(s)) {
       var malo = s.split('').filter(function (c) { return !/[0-9ij\+\-\*\^\(\)\.\/]/.test(c); })[0];
-      throw Error('In the formula it cannot appear.”' + malo + '». Use only the letters i and j, ' +
-        'numbers and the signos + - */ ^ ( ). Examples: i+j, i*j, 2i-j, (-1)^(i+j).');
+      throw Error('The formula cannot contain “' + malo + '”. Use only the letters i and j, ' +
+        'numbers and the symbols + - * / ^ ( ). Examples: i+j, i*j, 2i-j, (-1)^(i+j).');
     }
     var p = 0;
     function fin() { return p >= s.length; }
@@ -1290,7 +1289,7 @@
         if (come('*')) acc = acc.por(factor());
         else if (come('/')) {
           var d = factor();
-          if (cero(d)) throw Error('The formula tries to divide by 0 in the position i=' + vi + ', j=' + vj + '.');
+          if (cero(d)) throw Error('The formula tries to divide by 0 at position i=' + vi + ', j=' + vj + '.');
           acc = acc.entre(d);
         } else if (/[0-9ij\(]/.test(ver())) acc = acc.por(factor());   /* producto implícito: 2i */
         else break;
@@ -1302,7 +1301,7 @@
       if (come('^')) {
         var e = base();
         if (!e.esEntero()) {
-          throw Error('The exponent of a power must be an integer. Write for example (-1)^(i+j).');
+          throw Error('The exponent of a power must be an integer. Write, for example, (-1)^(i+j).');
         }
         var n = Number(e.n), r = F1(), t;
         if (n < 0) {
@@ -1318,7 +1317,7 @@
     function base() {
       if (come('(')) {
         var v = expresion();
-        if (!come(')')) throw Error('A closing parenthesis is missing in the formula «' + expr + '».');
+        if (!come(')')) throw Error('A closing parenthesis is missing in the formula “' + expr + '”.');
         return v;
       }
       if (come('-')) return base().opuesto();
@@ -1329,14 +1328,14 @@
       while (!fin() && /[0-9.]/.test(ver())) p++;
       var t2 = s.slice(k, p);
       if (t2 === '') {
-        throw Error('I don\'t understand the formula."' + expr + '» close to position ' + (p + 1) +
+        throw Error('I don\'t understand the formula “' + expr + '” near position ' + (p + 1) +
           '. Correct examples: i+j, i*j, 2i-j, (-1)^(i+j).');
       }
       return numTxtAFrac(t2);
     }
     var res = expresion();
     if (!fin()) {
-      throw Error('There’s something at the end of the formula.”' + expr + '». Correct examples: ' +
+      throw Error('There is something extra at the end of the formula “' + expr + '”. Correct examples: ' +
         'i+j, i*j, 2i-j, (-1)^(i+j).');
     }
     return res;
@@ -1355,7 +1354,7 @@
   function orden(n, nombre) {
     var v = Number(n);
     if (!isFinite(v) || v !== Math.round(v) || v < 1 || v > 12) {
-      throw Error((nombre || 'The order') + ' must be a whole number between 1 and 12 (you have written “' + n + '»).');
+      throw Error((nombre || 'The order') + ' must be a whole number between 1 and 12 (you have written “' + n + '”).');
     }
     return v;
   }
@@ -1368,10 +1367,10 @@
     for (i = 0; i < f; i++) { a.push([]); for (j = 0; j < c; j++) a[i].push(F0()); }
     return new Mat(a);
   }
-  function matIdentidad(n) { return matIdent(orden(n, 'the Order of Identity')); }
+  function matIdentidad(n) { return matIdent(orden(n, 'the order of the identity')); }
   function matDiagonal(lista) {
     if (!lista || !lista.length) {
-      throw Error('To build a diagonal matrix you need to list the elements of ' +
+      throw Error('To build a diagonal matrix you need the list of elements on ' +
         'the diagonal, for example S.matDiagonal([2, -1, 5]).');
     }
     var n = lista.length, a = [], i, j;
@@ -1404,7 +1403,7 @@
     var tipo = opts.tipo || 'cualquiera';
     var CUAD = ['simetrica', 'antisimetrica', 'triangular', 'diagonal', 'regular', 'singular', 'escalar', 'identidad'];
     if (CUAD.indexOf(tipo) >= 0 && f !== c) {
-      throw Error('A matrix of type «' + tipo + '» is square: ask for the same number of rows ' +
+      throw Error('A matrix of type “' + tipo + '” is square: ask for the same number of rows ' +
         'and columns (you have requested ' + f + '×' + c + ').');
     }
     function num() {
@@ -1459,8 +1458,8 @@
       }
       return MS;
     } else {
-      throw Error('I don’t know the type of matrix.”' + tipo + '». The valid types are: ' +
-        'any, symmetrical, antisymmetric, triangular, diagonal, scalar, identity, regular and singular.');
+      throw Error('I don’t know the matrix type “' + tipo + '”. The valid types are: ' +
+        'cualquiera, simetrica, antisimetrica, triangular, diagonal, escalar, identidad, regular and singular.');
     }
     return new Mat(a);
   }
@@ -1475,15 +1474,15 @@
     }).join('; ');
   }
   function matIgual(A, B) {
-    A = mat(A, 'the First Matrix'); B = mat(B, 'the Second Matrix');
+    A = mat(A, 'the first matrix'); B = mat(B, 'the second matrix');
     return A.igual(B);
   }
   function difIguales(A, B) {
-    A = mat(A, 'the First Matrix'); B = mat(B, 'the Second Matrix');
+    A = mat(A, 'the first matrix'); B = mat(B, 'the second matrix');
     if (A.f !== B.f || A.c !== B.c) {
-      throw Error('To compare element to element the two matrices must have the same ' +
+      throw Error('To compare them element by element, both matrices must have the same ' +
         'dimension: the first is ' + dimTxt(A) + ' and the second ' + dimTxt(B) + '. ' +
-        'Two matrices of different dimensions are never the same.');
+        'Two matrices of different dimensions are never equal.');
     }
     var d = [], i, j;
     for (i = 0; i < A.f; i++) {
@@ -1547,7 +1546,7 @@
     return !cero(det(A));
   }
   function traza(A) {
-    A = exigeCuadrada(A, 'la Trace');
+    A = exigeCuadrada(A, 'the trace');
     var s = F0(), i;
     for (i = 0; i < A.f; i++) s = s.mas(A.a[i][i]);
     return s;
@@ -1595,54 +1594,54 @@
     r.traza = cuad ? traza(A) : null;
 
     var n = [];
-    if (r.fila) n.push('row Matrix');
-    if (r.columna && !(f === 1 && c === 1)) n.push('column Matrix');
+    if (r.fila) n.push('row matrix');
+    if (r.columna && !(f === 1 && c === 1)) n.push('column matrix');
     if (r.rectangular) n.push('rectangular');
-    if (cuad) n.push('square Order ' + f);
-    if (r.nula) n.push('null matrix');
-    if (r.triangularSup && !r.diagonal) n.push('triangular Top');
-    if (r.triangularInf && !r.diagonal) n.push('lower Triangular');
+    if (cuad) n.push('square of order ' + f);
+    if (r.nula) n.push('zero matrix');
+    if (r.triangularSup && !r.diagonal) n.push('upper triangular');
+    if (r.triangularInf && !r.diagonal) n.push('lower triangular');
     if (r.diagonal && !r.escalar) n.push('diagonal');
-    if (r.escalar && !r.identidad) n.push('escalar');
-    if (r.identidad) n.push('identity Matrix');
+    if (r.escalar && !r.identidad) n.push('scalar');
+    if (r.identidad) n.push('identity matrix');
     if (r.simetrica && !r.nula) n.push('symmetric');
     if (r.antisimetrica && !r.nula) n.push('antisymmetric');
-    if (r.regular) n.push('regular (has inverse)');
+    if (r.regular) n.push('regular (has an inverse)');
     if (r.singular) n.push('singular (has no inverse)');
     r.nombres = n;
 
     /* --- explicaciones: por qué sí y por qué no --- */
     var z = {};
     z.dimension = 'The matrix has ' + f + (f === 1 ? ' row' : ' rows') + ' and ' + c +
-      (c === 1 ? ' column' : ' columns') + ', then it\'s dimension $' + dimTex(A) +
-      '$ and has $' + f + '\\cdot' + c + ' = ' + (f * c) + '$ elementos.';
+      (c === 1 ? ' column' : ' columns') + ', so its dimension is $' + dimTex(A) +
+      '$ and has $' + f + '\\cdot' + c + ' = ' + (f * c) + '$ elements.';
     z.cuadrada = cuad
-      ? 'Yes: it has as many rows as columns ($' + f + ' = ' + c + '$), so it\'s square order $' + f + '$.'
-      : 'No: you have ' + f + ' rows and ' + c + ' columns, and $' + f + ' \\ne ' + c + '$.';
-    z.fila = r.fila ? 'Yes: it only has one row, it is a row matrix $1 \\times ' + c + '$.'
-      : 'No: you have ' + f + ' rows, and a row matrix has exactly one.';
-    z.columna = r.columna ? 'Yes: it only has one column, it is a column matrix $' + f + ' \\times 1$.'
-      : 'No: you have ' + c + ' columns, and a column matrix has exactly one.';
-    z.rectangular = r.rectangular ? 'Yes: the number of rows and columns do not match.'
-      : 'No: being square is not called rectangular (although every rectangle with equal sides is a square, here the names are reserved).';
-    z.nula = r.nula ? 'Yes: all its elements are worth $0$.'
+      ? 'Yes: it has as many rows as columns ($' + f + ' = ' + c + '$), so it is square of order $' + f + '$.'
+      : 'No: it has ' + f + ' rows and ' + c + ' columns, and $' + f + ' \\ne ' + c + '$.';
+    z.fila = r.fila ? 'Yes: it has only one row, so it is a row matrix $1 \\times ' + c + '$.'
+      : 'No: it has ' + f + ' rows, and a row matrix has exactly one.';
+    z.columna = r.columna ? 'Yes: it has only one column, so it is a column matrix $' + f + ' \\times 1$.'
+      : 'No: it has ' + c + ' columns, and a column matrix has exactly one.';
+    z.rectangular = r.rectangular ? 'Yes: the number of rows and the number of columns are different.'
+      : 'No: since it is square, it is not called rectangular (a square is also a rectangle in geometry, but here the two names are kept separate).';
+    z.nula = r.nula ? 'Yes: all its elements are $0$.'
       : (function () {
         var i, j;
         for (i = 0; i < f; i++) for (j = 0; j < c; j++) if (!cero(A.a[i][j])) {
-          return 'No: there are elements other than zero, for example $' + elemTex(A, i, j) + '$.';
+          return 'No: some elements are not zero, for example $' + elemTex(A, i, j) + '$.';
         }
         return 'No.';
       })();
     if (!cuad) {
       z.triangularSup = 'It does not make sense: the upper and lower triangles are defined with respect to the main diagonal, and for that the matrix must be square.';
       z.triangularInf = z.triangularSup;
-      z.diagonal = 'No: a diagonal matrix is square, and this is $' + dimTex(A) + '$.';
+      z.diagonal = 'No: a diagonal matrix is square, and this one is $' + dimTex(A) + '$.';
       z.escalar = 'No: a scalar matrix is diagonal, and therefore square.';
-      z.identidad = 'No: the identity $I_n$ is square, and this is from $' + dimTex(A) + '$.';
-      z.simetrica = 'No: to compare $a_{ij}$ with $a_{ji}$ the matrix must be square. Here $A^t$ is from $' + A.c + ' \\times ' + A.f + '$, other than $A$.';
+      z.identidad = 'No: the identity $I_n$ is square, and this one is $' + dimTex(A) + '$.';
+      z.simetrica = 'No: to compare $a_{ij}$ with $a_{ji}$ the matrix must be square. Here $A^t$ is $' + A.c + ' \\times ' + A.f + '$, not the same as $A$.';
       z.antisimetrica = z.simetrica;
       z.traspuestaIgual = z.simetrica;
-      z.regular = 'Not applicable: only square matrices can have inverse.';
+      z.regular = 'Not applicable: only square matrices can have an inverse.';
       z.singular = z.regular;
       z.traza = 'Not applicable: the trace is the sum of the main diagonal of a square matrix.';
     } else {
@@ -1651,7 +1650,7 @@
         : (function () {
           var i, j;
           for (i = 1; i < f; i++) for (j = 0; j < i; j++) if (!cero(A.a[i][j])) {
-            return 'No: below the diagonal appears $' + elemTex(A, i, j) + ' \\ne 0$.';
+            return 'No: below the diagonal we find $' + elemTex(A, i, j) + ' \\ne 0$.';
           }
           return 'No.';
         })();
@@ -1660,46 +1659,46 @@
         : (function () {
           var i, j;
           for (i = 0; i < f; i++) for (j = i + 1; j < c; j++) if (!cero(A.a[i][j])) {
-            return 'No: above the diagonal appears $' + elemTex(A, i, j) + ' \\ne 0$.';
+            return 'No: above the diagonal we find $' + elemTex(A, i, j) + ' \\ne 0$.';
           }
           return 'No.';
         })();
       z.diagonal = r.diagonal
-        ? 'Yes: it is both upper and lower triangular, that is, everything that is not on the main diagonal is worth $0$.'
-        : 'No: to be diagonal all elements outside the main diagonal must be nullified, and here it does not occur.';
+        ? 'Yes: it is both upper and lower triangular, that is, every element off the main diagonal is $0$.'
+        : 'No: to be diagonal, every element off the main diagonal must be zero, and that is not the case here.';
       z.escalar = r.escalar
-        ? 'Yes: it is diagonal and all elements of the diagonal are equal to $' + fTex(A.a[0][0]) + '$, i.e. $A = ' + fTex(A.a[0][0]) + ' I_{' + f + '}$.'
+        ? 'Yes: it is diagonal and all the diagonal elements are equal to $' + fTex(A.a[0][0]) + '$, i.e. $A = ' + fTex(A.a[0][0]) + ' I_{' + f + '}$.'
         : (r.diagonal
-          ? 'No: it is diagonal, but the diagonal elements are not all the same ($' + fTex(A.a[0][0]) + '$ y $' + fTex(A.a[1][1]) + '$).'
+          ? 'No: it is diagonal, but the diagonal elements are not all equal ($' + fTex(A.a[0][0]) + '$ and $' + fTex(A.a[1][1]) + '$).'
           : 'No: a scalar matrix is diagonal with all diagonal elements equal.');
       z.identidad = r.identidad
-        ? 'Yes: it is diagonal and all elements of the diagonal are valid $1$: is $I_{' + f + '}$.'
+        ? 'Yes: it is diagonal and all the diagonal elements are $1$: it is $I_{' + f + '}$.'
         : (r.escalar
-          ? 'No: it is scalar, but the diagonal elements are worth $' + fTex(A.a[0][0]) + '$ and no $1$.'
-          : 'No: identity has ones on the main diagonal and zeros on everything else.');
+          ? 'No: it is scalar, but the diagonal elements are $' + fTex(A.a[0][0]) + '$, not $1$.'
+          : 'No: the identity has ones on the main diagonal and zeros everywhere else.');
       var fs = falloSimetria(A, 1);
       z.simetrica = r.simetrica
-        ? 'Yes: $a_{ij} = a_{ji}$ in all positions, i.e. $A^t = A$.'
+        ? 'Yes: $a_{ij} = a_{ji}$ in every position, that is, $A^t = A$.'
         : 'No: $a_{' + (fs.i + 1) + (fs.j + 1) + '} = ' + fTex(A.a[fs.i][fs.j]) + '$ but $a_{' +
-          (fs.j + 1) + (fs.i + 1) + '} = ' + fTex(A.a[fs.j][fs.i]) + '$, and they should match.';
+          (fs.j + 1) + (fs.i + 1) + '} = ' + fTex(A.a[fs.j][fs.i]) + '$, and they should be equal.';
       z.traspuestaIgual = z.simetrica;
       var fa = falloSimetria(A, -1);
       z.antisimetrica = r.antisimetrica
-        ? 'Yes: $a_{ij} = -a_{ji}$ in all positions (and therefore the main diagonal is zeros): $A^t = -A$.'
+        ? 'Yes: $a_{ij} = -a_{ji}$ in every position (so the main diagonal is all zeros): $A^t = -A$.'
         : (fa.i === fa.j
-          ? 'No: in an antisymmetric matrix the diagonal is zeros, and here $' + elemTex(A, fa.i, fa.i) + ' \\ne 0$.'
-          : 'No: $a_{' + (fa.i + 1) + (fa.j + 1) + '} = ' + fTex(A.a[fa.i][fa.j]) + '$ y $a_{' +
+          ? 'No: in an antisymmetric matrix the diagonal is all zeros, but here $' + elemTex(A, fa.i, fa.i) + ' \\ne 0$.'
+          : 'No: $a_{' + (fa.i + 1) + (fa.j + 1) + '} = ' + fTex(A.a[fa.i][fa.j]) + '$ and $a_{' +
             (fa.j + 1) + (fa.i + 1) + '} = ' + fTex(A.a[fa.j][fa.i]) + '$, but it should be $a_{ij} = -a_{ji}$.');
       z.regular = r.regular
-        ? 'Yes: $\\det(A) = ' + fTex(r.det) + ' \\ne 0$ and $\\operatorname{rg}(A) = ' + f + '$, the order of the matrix, so there is $A^{-1}$.'
-        : 'No: $\\det(A) = 0$ and $\\operatorname{rg}(A) = ' + r.rango + ' < ' + f + '$, then does not exist $A^{-1}$.';
+        ? 'Yes: $\\det(A) = ' + fTex(r.det) + ' \\ne 0$ and $\\operatorname{rg}(A) = ' + f + '$, the order of the matrix, so $A^{-1}$ exists.'
+        : 'No: $\\det(A) = 0$ and $\\operatorname{rg}(A) = ' + r.rango + ' < ' + f + '$, so $A^{-1}$ does not exist.';
       z.singular = r.singular
         ? 'Yes, its determinant is $0$, so it has no inverse. Its rows are linearly dependent.'
-        : 'No, its determinant is $' + fTex(r.det) + ' \\ne 0$, then it is regular and has inverse.';
+        : 'No, its determinant is $' + fTex(r.det) + ' \\ne 0$, so it is regular and has an inverse.';
       z.traza = 'The trace is the sum of the main diagonal: $\\operatorname{tr}(A) = ' + fTex(r.traza) + '$.';
     }
-    z.rango = 'The rank is $\\operatorname{rg}(A) = ' + r.rango + '$: is the number of rows ' +
-      'linearly independent, and always follows $\\operatorname{rg}(A) \\le \\min(' + f + ',\\ ' + c + ') = ' +
+    z.rango = 'The rank is $\\operatorname{rg}(A) = ' + r.rango + '$: it is the number of ' +
+      'linearly independent rows, and it always satisfies $\\operatorname{rg}(A) \\le \\min(' + f + ',\\ ' + c + ') = ' +
       Math.min(f, c) + '$.';
     r.razones = z;
     return r;
@@ -1712,19 +1711,19 @@
 
   /* A = S + H con S simétrica y H antisimétrica (A cuadrada). */
   function descomponSim(A) {
-    A = exigeCuadrada(A, 'decomposition in symmetric part and antisymmetric part');
+    A = exigeCuadrada(A, 'decomposition into symmetric and antisymmetric parts');
     var T = matTrans(A);
     var med = new Frac(1, 2);
     var S1 = matEscalar(matSuma(A, T), med);
     var H1 = matEscalar(matResta(A, T), med);
     var pasos = [
-      { desc: 'Then we start with the matrix $A$ and calculate its transpose $A^t$.',
+      { desc: 'We start with the matrix $A$ and calculate its transpose $A^t$.',
         tex: 'A = ' + matTex(A) + ' \\qquad A^t = ' + matTex(T) },
-      { desc: 'The <strong>symmetric Part</strong> it is the semisum of $A$ and $A^t$.',
+      { desc: 'The <strong>symmetric part</strong> is the half-sum of $A$ and $A^t$.',
         tex: 'S = \\tfrac{1}{2}\\left(A + A^t\\right) = \\tfrac{1}{2}' + matTex(matSuma(A, T)) + ' = ' + matTex(S1) },
-      { desc: 'The <strong>antisymmetric Part</strong> this is the semi-difference.',
+      { desc: 'The <strong>antisymmetric part</strong> is the half-difference.',
         tex: 'H = \\tfrac{1}{2}\\left(A - A^t\\right) = \\tfrac{1}{2}' + matTex(matResta(A, T)) + ' = ' + matTex(H1) },
-      { desc: 'When you add them up, they recover $A$, because $\\tfrac{1}{2}(A+A^t) + \\tfrac{1}{2}(A-A^t) = A$.',
+      { desc: 'Adding them gives back $A$, because $\\tfrac{1}{2}(A+A^t) + \\tfrac{1}{2}(A-A^t) = A$.',
         tex: 'S + H = ' + matTex(matSuma(S1, H1)) + ' = A' }
     ];
     return {
@@ -1739,9 +1738,9 @@
      ================================================================== */
   function exigeMismaDim(A, B, op) {
     if (A.f !== B.f || A.c !== B.c) {
-      throw Error('You can\'t ' + (op || 'sumar') + 'The first matrix is ' + dimTxt(A) +
-        ' and the second of ' + dimTxt(B) + '. To ' + (op || 'sumar') + ' two matrices are needed ' +
-        'have the SAME dimension, because you operate element by element. ' +
+      throw Error('You can\'t ' + (op || 'add') + ': the first matrix is ' + dimTxt(A) +
+        ' and the second is ' + dimTxt(B) + '. To ' + (op || 'add') + ' two matrices, both must ' +
+        'have the SAME dimension, because the operation is done element by element. ' +
         'Write both with ' + A.f + ' rows and ' + A.c + ' columns, for example ' +
         matTxt(A) + ' and another just as big.');
     }
@@ -1755,13 +1754,13 @@
     return new Mat(a);
   }
   function matSuma(A, B) {
-    A = mat(A, 'the First Matrix'); B = mat(B, 'the Second Matrix');
-    exigeMismaDim(A, B, 'sumar');
+    A = mat(A, 'the first matrix'); B = mat(B, 'the second matrix');
+    exigeMismaDim(A, B, 'add');
     return porElementos(A, B, function (x, y) { return x.mas(y); });
   }
   function matResta(A, B) {
-    A = mat(A, 'the First Matrix'); B = mat(B, 'the Second Matrix');
-    exigeMismaDim(A, B, 'restar');
+    A = mat(A, 'the first matrix'); B = mat(B, 'the second matrix');
+    exigeMismaDim(A, B, 'subtract');
     return porElementos(A, B, function (x, y) { return x.menos(y); });
   }
   function matEscalar(A, k) {
@@ -1775,31 +1774,31 @@
   }
   function opuesta(A) { return matEscalar(A, new Frac(-1)); }
   function matCombina(al, A, be, B) {
-    A = mat(A, 'the First Matrix'); B = mat(B, 'the Second Matrix');
-    exigeMismaDim(A, B, 'combine Linearly');
+    A = mat(A, 'the first matrix'); B = mat(B, 'the second matrix');
+    exigeMismaDim(A, B, 'combine linearly');
     return matSuma(matEscalar(A, F(al === undefined ? 1 : al)), matEscalar(B, F(be === undefined ? 1 : be)));
   }
 
   /* Vector fila o columna a partir de arrays, texto o matrices 1xn / nx1 */
   function vectorDe(v, nombre) {
-    nombre = nombre || 'the Vector';
+    nombre = nombre || 'the vector';
     if (typeof v === 'string') v = parseMat(v);
     if (v && v.a && v.f !== undefined) {
       if (v.f === 1) return v.a[0].slice();
       if (v.c === 1) return v.col(0).slice();
       throw Error(nombre + ' must be a row matrix ($1 \\times n$) or a column matrix ' +
-        '$n \\times 1$ And the one you have written is ' + dimTxt(v) + '.');
+        '($n \\times 1$), and the one you wrote is ' + dimTxt(v) + '.');
     }
     if (v && v.length) return v.map(function (x) { return F(x); });
     throw Error('Missing ' + nombre + '. Write your elements separated by spaces: 1 2 3.');
   }
   /* Producto de una fila por una columna: el ladrillo del producto de matrices */
   function filaPorColumna(fila, col) {
-    var u = vectorDe(fila, 'the row'), v = vectorDe(col, 'the Column');
+    var u = vectorDe(fila, 'the row'), v = vectorDe(col, 'the column');
     if (u.length !== v.length) {
       throw Error('The row has ' + u.length + ' element' + (u.length === 1 ? '' : 's') +
-        ' and the column ' + v.length + ': Cannot be matched. The product of a row matrix ' +
-        '$1 \\times n$ by a matrix column $n \\times 1$ requires the SAME number $n$ in both. ' +
+        ' and column ' + v.length + ': they cannot be paired. The product of a row matrix ' +
+        '$1 \\times n$ by a column matrix $n \\times 1$ needs the SAME number $n$ in both. ' +
         'Add or remove items until the lengths match.');
     }
     var pasos = [], total = F0(), i;
@@ -1811,8 +1810,8 @@
     var sumandos = pasos.map(function (p) { return prodTex([p.a, p.b]); }).join(' + ');
     return {
       valor: total, pasos: pasos,
-      /* Los productos negativos van entre paréntesis: «8 + (−5)» y no
-         «8 + -5» (S.sumandosTex vive en el núcleo det-applets.js). */
+      /* Los productos negativos van entre paréntesis: “8 + (−5)” y no
+         “8 + -5” (S.sumandosTex vive en el núcleo det-applets.js). */
       tex: sumandos + ' = ' + S.sumandosTex(pasos.map(function (p) { return fTex(p.prod); })) + ' = ' + fTex(total),
       texCorto: sumandos + ' = ' + fTex(total),
       n: u.length, fila: u, columna: v
@@ -1820,23 +1819,23 @@
   }
 
   function matProd(A, B) {
-    A = mat(A, 'the First Matrix'); B = mat(B, 'the Second Matrix');
+    A = mat(A, 'the first matrix'); B = mat(B, 'the second matrix');
     if (A.c !== B.f) {
-      throw Error('It cannot be multiplied ' + dimTxt(A) + ' by ' + dimTxt(B) + ': number of ' +
-        'The first column (' + A.c + ') must match the number of rows in the second (' +
-        B.f + '). Remember $(m \\times n)\\cdot(n \\times p) = m \\times p$: try one ' +
-        'second matrix of ' + A.c + ' rows.');
+      throw Error('Cannot multiply ' + dimTxt(A) + ' by ' + dimTxt(B) + ': the number of ' +
+        'COLUMNS of the first (' + A.c + ') must match the number of rows in the second (' +
+        B.f + ') must match the number of ROWS of the second. Remember $(m \\times n)\\cdot(n \\times p) = m \\times p$: try a ' +
+        'second matrix with ' + A.c + ' rows.');
     }
     return matPor(A, B);
   }
   function matProdPasos(A, B) {
-    A = mat(A, 'the First Matrix'); B = mat(B, 'the Second Matrix');
+    A = mat(A, 'the first matrix'); B = mat(B, 'the second matrix');
     var dimT = '(' + A.f + '\\times' + A.c + ')\\cdot(' + B.f + '\\times' + B.c + ')';
     if (A.c !== B.f) {
       return {
         P: null, celdas: [], compatible: false,
         dimTex: dimT,
-        motivo: 'The matrices are not multiplicable in that order: the first has ' + A.c +
+        motivo: 'These matrices cannot be multiplied in that order: the first has ' + A.c +
           ' columns and the second ' + B.f + ' rows. They need to match.'
       };
     }
@@ -1864,10 +1863,10 @@
     var e = Number(n);
     if (!isFinite(e) || e !== Math.round(e) || e < 0) {
       throw Error('The exponent of a power of matrices must be a natural number ' +
-        '(0, 1, 2, 3, …). You have written »' + n + '». By definition $A^0 = I$ and $A^{k+1} = A^k \\cdot A$.');
+        '(0, 1, 2, 3, …). You have written ”' + n + '”. By definition $A^0 = I$ and $A^{k+1} = A^k \\cdot A$.');
     }
     if (e > 60) {
-      throw Error('The exponent ' + e + ' it\'s too big to calculate. ' +
+      throw Error('The exponent ' + e + ' is too large to calculate. ' +
         'Try an exponent less than 60 and look for the power pattern.');
     }
     var R2 = matIdent(A.f), i;
@@ -1879,7 +1878,7 @@
     A = exigeCuadrada(A, 'the powers of a matrix');
     var e = Number(n === undefined ? 4 : n);
     if (!isFinite(e) || e !== Math.round(e) || e < 1 || e > 20) {
-      throw Error('For the power table choose an integer exponent between 1 and 20 (you have written “' + n + '»).');
+      throw Error('For the power table choose an integer exponent between 1 and 20 (you have written “' + n + '”).');
     }
     var lim = Math.max(e, 2 * A.f + 2, 6);
     if (lim > 20) lim = 20;
@@ -1909,15 +1908,15 @@
       }
     }
     if (nilpotente) {
-      patron = 'The matrix is nilpotent:$A^{' + indice + '} = 0$, and from there all the ' +
-        'the following powers are the null matrix.';
+      patron = 'The matrix is nilpotent: $A^{' + indice + '} = 0$, and from then on all ' +
+        'the following powers are the zero matrix.';
     } else if (idempotente) {
-      patron = 'The matrix is idempotent: $A^2 = A$, so $A^n = A$ for everything $n \\ge 1$.';
+      patron = 'The matrix is idempotent: $A^2 = A$, so $A^n = A$ for every $n \\ge 1$.';
     } else if (periodo !== null && desde === 0) {
-      patron = 'Powers are periodic period ' + periodo + ': $A^{' + periodo + '} = I$, ' +
-        'then $A^{n}$ depends only on the rest of dividing $n$ between ' + periodo + '.';
+      patron = 'The powers are periodic with period ' + periodo + ': $A^{' + periodo + '} = I$, ' +
+        'so $A^{n}$ depends only on the remainder when $n$ is divided by ' + periodo + '.';
     } else if (periodo !== null) {
-      patron = 'Powers are repeated from $A^{' + desde + '}$ with period ' + periodo +
+      patron = 'The powers repeat from $A^{' + desde + '}$ with period ' + periodo +
         ': $A^{n+' + periodo + '} = A^{n}$ for $n \\ge ' + desde + '$.';
     }
     return {
@@ -1960,8 +1959,8 @@
     A = mat(A);
     var idx = Number(i);
     if (!isFinite(idx) || idx !== Math.round(idx) || idx < 0 || idx >= A.f) {
-      throw Error('The row you want to study must be indicated with its number counting from 0: ' +
-        'from 0 to ' + (A.f - 1) + ' (The matrix has ' + A.f + ' lines). You have written »' + i + '».');
+      throw Error('Indicate the row you want to study by its number, counting from 0: ' +
+        'from 0 to ' + (A.f - 1) + ' (The matrix has ' + A.f + ' rows). You have written “' + i + '”.');
     }
     var otras = [], k;
     for (k = 0; k < A.f; k++) if (k !== idx) otras.push(k);
@@ -1973,8 +1972,8 @@
         dependiente: nulaF, coef: coef,
         tex: nulaF ? 'F_{1} = 0' : '',
         explicacion: nulaF
-          ? 'The matrix has a single row y is the null row: it is the empty linear combination of all null coefficients.'
-          : 'The matrix has a single row y is not null: there are no other rows to combine it with, so it is independent.'
+          ? 'The matrix has a single row and it is the zero row: it is the empty linear combination, with all coefficients zero.'
+          : 'The matrix has a single row and it is not zero: there are no other rows to combine it with, so it is independent.'
       };
     }
     /* Sistema: sum_r x_r * F_r = F_idx (una ecuación por columna) */
@@ -1989,9 +1988,9 @@
     if (!res.compatible) {
       return {
         dependiente: false, coef: coef, tex: '',
-        explicacion: 'The Row $F_{' + (idx + 1) + '}$ <strong>no</strong> is a linear combination of the others: ' +
-          'the system it raises $x_1F_1 + \\dots = F_{' + (idx + 1) + '}$ it is incompatible, ' +
-          'there are no coefficients that work. That line provides new information.'
+        explicacion: 'Row $F_{' + (idx + 1) + '}$ is <strong>not</strong> a linear combination of the others: ' +
+          'the system it sets up, $x_1F_1 + \\dots = F_{' + (idx + 1) + '}$, is inconsistent, ' +
+          'so there are no coefficients that work. That row provides new information.'
       };
     }
     for (k = 0; k < otras.length; k++) coef[otras[k]] = res.sol[k];
@@ -1999,7 +1998,7 @@
     return {
       dependiente: true, coef: coef, tex: tx,
       explicacion: 'Yes: the row $F_{' + (idx + 1) + '}$ is a linear combination of the others, with ' +
-        '$' + tx + '$. By not providing new information, it can be deleted without changing the rank.'
+        '$' + tx + '$. Since it provides no new information, it can be removed without changing the rank.'
     };
   }
   /* Filas independientes (por orden) y dependencias de las demás */
@@ -2044,10 +2043,10 @@
       pasos: G.pasos, fin: G.fin, pivotes: G.pivotes, rango: G.rango,
       filasNulas: nulas,
       cota: Math.min(A.f, A.c),
-      resumen: 'They are in echelon form ' + G.rango + ' row' + (G.rango === 1 ? '' : 's') +
-        ' non-null' + (G.rango === 1 ? '' : 's') + ' and ' + nulas.length + ' row' +
-        (nulas.length === 1 ? '' : 's') + ' zero' + (nulas.length === 1 ? '' : 's') +
-        ', then $\\operatorname{rg}(A) = ' + G.rango + '$.'
+      resumen: 'Row reduction leaves ' + G.rango + ' non-zero row' + (G.rango === 1 ? '' : 's') +
+        ' and ' + nulas.length + ' zero row' +
+        (nulas.length === 1 ? '' : 's') +
+        ', so $\\operatorname{rg}(A) = ' + G.rango + '$.'
     };
   }
   /* Una operación elemental de filas, validada.
@@ -2070,43 +2069,43 @@
     }
     function noExiste(cual, x) {
       return cual + ' (' + humano(x) + ') does not exist: this matrix has ' + A.f +
-        ' row' + (A.f === 1 ? '' : 's') + 'Numbered from 1 to ' + A.f + '.';
+        ' row' + (A.f === 1 ? '' : 's') + ', numbered from 1 to ' + A.f + '.';
     }
     if (['cambiar', 'multiplicar', 'sumar'].indexOf(tipo) < 0) {
-      return malo('I don’t know the operation.”' + op.tipo + '». The elementary operations of rows are ' +
-        'three: "change" two rows of site, "multiply" one row by a number other than 0 and ' +
-        '"add" to one row a multiple of another.');
+      return malo('I don’t know the operation “' + op.tipo + '”. The elementary row operations are ' +
+        'three: "cambiar" (swap two rows), "multiplicar" (multiply a row by a non-zero number) and ' +
+        '"sumar" (add to a row a multiple of another).');
     }
     if (!existe(i)) {
-      return malo(noExiste('The Fi row chosen', op.i));
+      return malo(noExiste('The chosen row Fi', op.i));
     }
     var k, c2;
     if (tipo === 'cambiar') {
-      if (!existe(j)) return malo(noExiste('The second row Fj chosen', op.j));
-      if (i === j) return malo('To change two rows of site have to be two different rows.');
+      if (!existe(j)) return malo(noExiste('The chosen second row Fj', op.j));
+      if (i === j) return malo('To swap two rows, they must be two different rows.');
       var t = A.a[i]; A.a[i] = A.a[j]; A.a[j] = t;
       return {
         M: A, valida: true, error: null,
         tex: 'F_{' + (i + 1) + '} \\leftrightarrow F_{' + (j + 1) + '}',
-        desc: 'Swap the rows ' + (i + 1) + ' and ' + (j + 1) + '. The rank does not change.'
+        desc: 'Swap rows ' + (i + 1) + ' and ' + (j + 1) + '. The rank does not change.'
       };
     }
     if (tipo === 'multiplicar') {
       try { k = F(op.k); } catch (e) { return malo(e.message); }
       if (cero(k)) {
         return malo('Multiplying a row by 0 is NOT an elementary operation: the row becomes ' +
-          'the null row and the rank can go down. The number by which you multiply must be other than 0.');
+          'the zero row and the rank may decrease. The number you multiply by must not be 0.');
       }
       for (c2 = 0; c2 < A.c; c2++) A.a[i][c2] = A.a[i][c2].por(k);
       return {
         M: A, valida: true, error: null,
         tex: 'F_{' + (i + 1) + '} \\to ' + (igualF(k, F1()) ? '' : fTex(k)) + 'F_{' + (i + 1) + '}',
-        desc: 'Multiply the row ' + (i + 1) + ' by $' + fTex(k) + ' \\ne 0$. The rank does not change.'
+        desc: 'Multiply row ' + (i + 1) + ' by $' + fTex(k) + ' \\ne 0$. The rank does not change.'
       };
     }
-    if (!existe(j)) return malo(noExiste('The row Fj that is added', op.j));
+    if (!existe(j)) return malo(noExiste('The row Fj being added', op.j));
     if (i === j) {
-      return malo('You can\'t add to the line ' + (i + 1) + ' a multiple of itself: choose another row. ' +
+      return malo('You can\'t add to row ' + (i + 1) + ' a multiple of itself: choose another row. ' +
         'The valid operation is $F_i \\to F_i + kF_j$ with $i \\ne j$.');
     }
     try { k = F(op.k === undefined ? 1 : op.k); } catch (e) { return malo(e.message); }
@@ -2117,8 +2116,8 @@
     return {
       M: A, valida: true, error: null,
       tex: 'F_{' + (i + 1) + '} \\to F_{' + (i + 1) + '}' + sgn + cuerpo + 'F_{' + (j + 1) + '}',
-      desc: 'To the line ' + (i + 1) + ' we add ' + (cero(k) ? '0 times' : '$' + fTex(k) + '$ times') +
-        ' the row ' + (j + 1) + '. The rank does not change.'
+      desc: 'To row ' + (i + 1) + ' we add ' + (cero(k) ? '0 times' : '$' + fTex(k) + '$ times') +
+        ' row ' + (j + 1) + '. The rank does not change.'
     };
   }
 
@@ -2148,7 +2147,7 @@
     letra = String(letra || 'k').toLowerCase();
     var filas = troceaFilas(txt, 'Write each row in a line or separated by ‘;’: ' +
       '1 ' + letra + ' 0; ' + letra + ' 1 2. Elements can be numbers or expressions ' +
-      'en ' + letra + ' (for example ' + letra + '-1, 2' + letra + ', ' + letra + '^2).');
+      'in ' + letra + ' (for example ' + letra + '-1, 2' + letra + ', ' + letra + '^2).');
     var c = exigeRectangular(filas);
     var A = [], i, j;
     for (i = 0; i < filas.length; i++) {
@@ -2158,9 +2157,9 @@
         try {
           fila.push(S.pRecorta(S.parsePol(t, letra)));
         } catch (e) {
-          throw Error('I don’t understand the element.”' + filas[i][j] + '” (row ' + (i + 1) + ', column ' +
+          throw Error('I don’t understand the element “' + filas[i][j] + '” (row ' + (i + 1) + ', column ' +
             (j + 1) + '). It can be a number (3, -2, 1/2) or an expression in ' + letra +
-            ' como ' + letra + ', ' + letra + '-1, 2' + letra + '+3 o ' + letra + '^2.');
+            ' such as ' + letra + ', ' + letra + '-1, 2' + letra + '+3 or ' + letra + '^2.');
         }
       }
       A.push(fila);
@@ -2176,7 +2175,7 @@
       };
     }
     if (typeof P === 'string') return parseMatParam(P, 'k');
-    throw Error('To study the rank with a parameter pass me the matrix read with ' +
+    throw Error('To study the rank with a parameter, give me the matrix read with ' +
       'S.parseMatParam("1 k; k 1", "k").');
   }
   function evalMatParam(P, valor) {
@@ -2200,7 +2199,7 @@
     if (letra) Q.letra = String(letra).toLowerCase();
     var L = Q.letra;
     var maxr = Math.min(Q.f, Q.c);
-    /* 1 · rango genérico: se prueban valores «de prueba» y se toma el mayor */
+    /* 1 · rango genérico: se prueban valores “de prueba” y se toma el mayor */
     var prueba = [0, 1, -1, 2, -2, 3, 5, 7, 11, 13, 17], generico = 0, i;
     for (i = 0; i < prueba.length; i++) {
       var rg = rango(evalMatParam(Q, new Frac(prueba[i])));
@@ -2246,9 +2245,9 @@
         caso: '$' + cr.tex + '$',
         condicion: cr.tex,
         rango: cr.rango,
-        explicacion: 'When substituting $' + cr.tex + '$ all minor orders are cancelled ' + generico +
-          ', and remains $\\operatorname{rg}(A) = ' + cr.rango + '$: some row becomes combination ' +
-          'linear to the others.'
+        explicacion: 'Substituting $' + cr.tex + '$, the minors that vanish are all those of order ' + generico +
+          ', so $\\operatorname{rg}(A) = ' + cr.rango + '$: some row becomes a ' +
+          'linear combination of the others.'
       });
     });
     if (criticos.length) {
@@ -2260,7 +2259,7 @@
       caso: criticos.length ? '$' + cond + '$' : 'for any value of $' + L + '$',
       condicion: cond,
       rango: generico,
-      explicacion: 'In the general case there is a minor ' + generico + ' other than zero, ' +
+      explicacion: 'In the general case there is a minor of order ' + generico + ' other than zero, ' +
         'so the rank is the maximum possible here: $\\operatorname{rg}(A) = ' + generico + '$.'
     });
     var tex = criticos.length
@@ -2268,7 +2267,7 @@
         criticos.map(function (cr) {
           return '\\operatorname{rg}(A) = ' + cr.rango + ' \\text{ if } ' + cr.tex;
         }).join('; \\quad ')
-      : '\\operatorname{rg}(A) = ' + generico + ' \\text{ for everything } ' + L;
+      : '\\operatorname{rg}(A) = ' + generico + ' \\text{ for all } ' + L;
     return {
       criticos: criticos, generico: generico, tabla: tabla, tex: tex,
       letra: L, f: Q.f, c: Q.c, maximo: maxr,
@@ -2296,9 +2295,9 @@
     if (B.f !== B.c) {
       return {
         existe: false, inv: null, rango: rango(B), orden: null,
-        motivo: 'Only square matrices can have inverse, and this is ' + dimTxt(B) +
-          '. The inverse must comply $A\\cdot A^{-1} = A^{-1}\\cdot A = I$, and that requires the same ' +
-          'number of rows than columns.'
+        motivo: 'Only square matrices can have an inverse, and this one is ' + dimTxt(B) +
+          '. The inverse must satisfy $A\\cdot A^{-1} = A^{-1}\\cdot A = I$, and that requires the same ' +
+          'number of rows as columns.'
       };
     }
     var n = B.f, r = rango(B);
@@ -2319,7 +2318,7 @@
   function matPegada(A, B) {                        /* (A | B) por columnas */
     A = mat(A); B = mat(B);
     if (A.f !== B.f) {
-      throw Error('To write the extended matrix $(A\\mid B)$ the two matrices must have the ' +
+      throw Error('To write the augmented matrix $(A\\mid B)$ both matrices must have the ' +
         'same number of rows: $A$ has ' + A.f + ' and $B$ has ' + B.f + '.');
     }
     var a = [], i, j;
@@ -2351,7 +2350,7 @@
   }
   /* Gauss-Jordan sobre (A | I) con todos los pasos */
   function inversaPasos(A) {
-    var B = exigeCuadrada(A, 'the calculation of inverse');
+    var B = exigeCuadrada(A, 'the calculation of the inverse');
     var n = B.f;
     var amp = matPegada(B, matIdent(n));
     var G = gauss(amp, { aug: n, jordan: true });
@@ -2361,7 +2360,7 @@
       return {
         M: p.M, op: p.op,
         desc: idx === 0
-          ? 'We write the extended matrix $(A\\mid I)$: on the left $A$ and on the right the identity.'
+          ? 'We write the augmented matrix $(A\\mid I)$: $A$ on the left and the identity on the right.'
           : p.desc
       };
     });
@@ -2369,8 +2368,8 @@
       return {
         existe: false, inv: null, pasos: pasos, comprobacion: null,
         rango: rango(B), orden: n,
-        motivo: 'During the process a row of zeroes has appeared on the left side: it is ' +
-          'impossible to reach $(I\\mid A^{-1})$. The matrix is singular$\\det(A) = 0$ and has no inverse.'
+        motivo: 'A row of zeros has appeared on the left side during the process: it is ' +
+          'impossible to reach $(I\\mid A^{-1})$. The matrix is singular ($\\det(A) = 0$) and has no inverse.'
       };
     }
     var inv = bloqueDerecho(G.fin, n);
@@ -2384,7 +2383,7 @@
     var B = mat(A);
     if (B.f !== 2 || B.c !== 2) {
       throw Error('This quick formula is valid ONLY for matrices of order 2, and yours is ' +
-        dimTxt(B) + '. For larger orders use Gauss-Jordan (S.reversePasses).');
+        dimTxt(B) + '. For larger orders use Gauss-Jordan (S.inversaPasos).');
     }
     var a = B.a[0][0], b = B.a[0][1], c = B.a[1][0], d = B.a[1][1];
     var D = a.por(d).menos(b.por(c));
@@ -2392,7 +2391,7 @@
       return {
         existe: false, det: D, inv: null,
         tex: '\\det(A) = ' + prodTex([a, d]) + ' - ' + prodTex([b, c]) + ' = 0',
-        motivo: 'The Determinant $ad - bc$ okay $0$, and the formula asks to divide between it: ' +
+        motivo: 'The determinant $ad - bc$ equals $0$, and the formula asks you to divide by it: ' +
           'the matrix is singular and has no inverse.'
       };
     }
@@ -2409,19 +2408,19 @@
      13 · ecuaciones matriciales
      ================================================================== */
   var TIPOS_ECU = ['AX=B', 'XA=B', 'AX+B=C', 'XA+B=C', 'AXB=C', 'AX=B+X'];
-  var AVISO_DIVISION = 'Remember that <strong>the matrices are not divided</strong>: there is no ' +
-    '«$B/A$». The only thing you can do is multiply by the inverse $A^{-1}$, and as the ' +
-    'the product of matrices is not commutative, it must be done <em> on the same side</em> in both members.';
+  var AVISO_DIVISION = 'Remember that <strong>matrices cannot be divided</strong>: there is no ' +
+    '“$B/A$”. The only thing you can do is multiply by the inverse $A^{-1}$, and since the ' +
+    'matrix product is not commutative, you must do it <em>on the same side</em> of both members.';
 
   function ecuMatricial(tipo, A, B, C) {
     tipo = String(tipo || '').replace(/\s+/g, '').toUpperCase();
     if (TIPOS_ECU.indexOf(tipo) < 0) {
-      throw Error('I don’t know the equation.”' + tipo + '». The types available are: ' +
+      throw Error('I don’t know the equation “' + tipo + '”. The types available are: ' +
         TIPOS_ECU.join(', ') + '. Write it as it is, for example "AX+B=C".');
     }
-    var MA = mat(A, 'the A matrix');
-    var MB = B === undefined || B === null ? null : mat(B, 'the B matrix');
-    var MC = C === undefined || C === null ? null : mat(C, 'the C Matrix');
+    var MA = mat(A, 'matrix A');
+    var MB = B === undefined || B === null ? null : mat(B, 'matrix B');
+    var MC = C === undefined || C === null ? null : mat(C, 'matrix C');
     var pasos = [], lado = 'izquierda';
     function no(motivo) {
       return { ok: false, X: null, tipo: tipo, pasos: pasos, lado: lado, motivo: motivo, comprobacion: null };
@@ -2430,7 +2429,7 @@
 
     if (!MB) return no('The matrix $B$ of the equation is missing.');
     if ((tipo === 'AX+B=C' || tipo === 'XA+B=C' || tipo === 'AXB=C') && !MC) {
-      return no('This equation also needs the matrix $C$ of the second member.');
+      return no('This equation also needs the matrix $C$ on the right-hand side.');
     }
     var X, inv, invB, D, IA;
     nota('Write the equation with the data.', ecuTexto(tipo, MA, MB, MC));
@@ -2440,12 +2439,12 @@
       lado = 'izquierda';
       if (tipo === 'AX+B=C') {
         if (MB.f !== MC.f || MB.c !== MC.c) {
-          return no('To pass $B$ to the other member, $B$ and $C$ must have the same dimension: ' +
-            'are now ' + dimTxt(MB) + ' and ' + dimTxt(MC) + '.');
+          return no('To move $B$ to the other side, $B$ and $C$ must have the same dimension: ' +
+            'they are now ' + dimTxt(MB) + ' and ' + dimTxt(MC) + '.');
         }
         D = matResta(MC, MB);
-        nota('First we pass $B$ to the second member <em> subtracting it</em> on both sides: ' +
-          'the sum of matrices behaves like the sum of numbers.',
+        nota('First we move $B$ to the right-hand side by <em>subtracting it</em> from both sides: ' +
+          'matrix addition behaves like addition of numbers.',
           'A X = C - B = ' + matTex(D));
       } else {
         D = MB;
@@ -2453,29 +2452,29 @@
       inv = inversa(MA);
       if (!inv.existe) return no(inv.motivo);
       if (MA.c !== D.f) {
-        return no('The dimensions do not fit: $A$ is ' + dimTxt(MA) + ' and the second member ' +
-          dimTxt(D) + '. In $AX = B$ it is necessary that $A$ have as many columns as you have rows $X$, ' +
-          'and $B$ should have as many rows as $A$.');
+        return no('The dimensions don\'t fit: $A$ is ' + dimTxt(MA) + ' and the right-hand side is ' +
+          dimTxt(D) + '. In $AX = B$, $A$ must have as many columns as $X$ has rows, ' +
+          'and $B$ must have as many rows as $A$.');
       }
       nota('$X$ is multiplied by $A$ <strong>on the left</strong>, so we multiply ' +
-        'the two members for $A^{-1}$ <strong>on the left</strong>: if we did it for the ' +
-        'right, $A^{-1}$ i wouldn’t touch a $A$ and nothing would be simplified.',
+        'both sides by $A^{-1}$ <strong>on the left</strong>: if we did it on the ' +
+        'right, $A^{-1}$ would not be next to $A$ and nothing would simplify.',
         'A^{-1}\\,(A X) = A^{-1}\\,' + (tipo === 'AX=B' ? 'B' : '(C-B)'));
       nota('By associativity, $A^{-1}A = I$ and $IX = X$.',
         '(A^{-1}A)X = I X = X');
       nota('We calculate the inverse by Gauss-Jordan.', 'A^{-1} = ' + matTex(inv.inv));
       X = matPor(inv.inv, D);
-      nota('And we make the product, taking care of the order of the factors.',
+      nota('And we multiply, keeping the factors in the right order.',
         'X = A^{-1}\\,' + (tipo === 'AX=B' ? 'B' : '(C-B)') + ' = ' + matTex(inv.inv) + matTex(D) + ' = ' + matTex(X));
     } else if (tipo === 'XA=B' || tipo === 'XA+B=C') {
       lado = 'derecha';
       if (tipo === 'XA+B=C') {
         if (MB.f !== MC.f || MB.c !== MC.c) {
-          return no('To pass $B$ to the other member, $B$ and $C$ must have the same dimension: ' +
-            'are now ' + dimTxt(MB) + ' and ' + dimTxt(MC) + '.');
+          return no('To move $B$ to the other side, $B$ and $C$ must have the same dimension: ' +
+            'they are now ' + dimTxt(MB) + ' and ' + dimTxt(MC) + '.');
         }
         D = matResta(MC, MB);
-        nota('We pass $B$ the second member subtracting it on both sides.',
+        nota('We move $B$ to the right-hand side by subtracting it from both sides.',
           'X A = C - B = ' + matTex(D));
       } else {
         D = MB;
@@ -2483,59 +2482,59 @@
       inv = inversa(MA);
       if (!inv.existe) return no(inv.motivo);
       if (D.c !== MA.f) {
-        return no('The dimensions do not fit: the second member is ' + dimTxt(D) + ' $A$ is ' +
-          dimTxt(MA) + '. In $XA = B$ it is necessary that $B$ has as many columns as it has rows $A$.');
+        return no('The dimensions don\'t fit: the right-hand side is ' + dimTxt(D) + ' and $A$ is ' +
+          dimTxt(MA) + '. In $XA = B$, $B$ must have as many columns as $A$ has rows.');
       }
-      nota('Now $X$ is multiplied by $A$ <strong>from the right</strong>, so there you have it ' +
-        'then multiply the two parts by $A^{-1}$ <strong> by the right </strong>. Multiply by ' +
-        'the left would be a classic error: $A^{-1}XA$ it is not simplified.',
+      nota('Now $X$ is multiplied by $A$ <strong>on the right</strong>, so we have to ' +
+        'multiply both sides by $A^{-1}$ <strong>on the right</strong>. Multiplying on ' +
+        'the left would be a classic mistake: $A^{-1}XA$ does not simplify.',
         '(X A)\\,A^{-1} = ' + (tipo === 'XA=B' ? 'B' : '(C-B)') + '\\,A^{-1}');
       nota('By associativity, $AA^{-1} = I$ and $XI = X$.', 'X(AA^{-1}) = X I = X');
       nota('We calculate the inverse by Gauss-Jordan.', 'A^{-1} = ' + matTex(inv.inv));
       X = matPor(D, inv.inv);
-      nota('And we multiply, putting $A^{-1}$ to the right.',
+      nota('And we multiply, putting $A^{-1}$ on the right.',
         'X = ' + (tipo === 'XA=B' ? 'B' : '(C-B)') + '\\,A^{-1} = ' + matTex(D) + matTex(inv.inv) + ' = ' + matTex(X));
     } else if (tipo === 'AXB=C') {
       lado = 'ambos';
       inv = inversa(MA); invB = inversa(MB);
-      if (!inv.existe) return no('Cannot be cleared: ' + inv.motivo);
-      if (!invB.existe) return no('It cannot be cleared: the matrix $B$ is also not invertible. ' + invB.motivo);
+      if (!inv.existe) return no('We cannot solve for $X$: ' + inv.motivo);
+      if (!invB.existe) return no('We cannot solve for $X$: the matrix $B$ is not invertible either. ' + invB.motivo);
       if (MA.c !== MC.f || MB.f !== MC.c) {
-        return no('The dimensions do not fit for $AXB = C$: with $A$ of ' + dimTxt(MA) + ', $B$ ' +
-          dimTxt(MB) + ' and $C$ of ' + dimTxt(MC) + ' the product $AXB$ cannot give $C$.');
+        return no('The dimensions don\'t fit in $AXB = C$: with $A$ of size ' + dimTxt(MA) + ', $B$ ' +
+          dimTxt(MB) + ' and $C$ of size ' + dimTxt(MC) + ' the product $AXB$ cannot give $C$.');
       }
-      nota('$X$ has a factor on each side, so it takes <strong>two</strong> ' +
+      nota('$X$ has a factor on each side, so we need <strong>two</strong> ' +
         'multiplications: by $A^{-1}$ on the left and by $B^{-1}$ on the right.',
         'A^{-1}(A X B)B^{-1} = A^{-1} C B^{-1}');
       nota('The factors are simplified from the inside out: $A^{-1}A = I$ and $BB^{-1} = I$.',
         '(A^{-1}A)X(BB^{-1}) = I X I = X');
       nota('We calculate the two inverses.', 'A^{-1} = ' + matTex(inv.inv) + ' \\qquad B^{-1} = ' + matTex(invB.inv));
       X = matPor(matPor(inv.inv, MC), invB.inv);
-      nota('And we multiply in the right order: $A^{-1}$ front and $B^{-1}$ back.',
+      nota('And we multiply in the right order: $A^{-1}$ in front and $B^{-1}$ behind.',
         'X = A^{-1} C B^{-1} = ' + matTex(X));
     } else {                                        /* AX = B + X */
       lado = 'izquierda';
-      if (MA.f !== MA.c) return no('In $AX = B + X$ the matrix $A$ must be square, and is ' + dimTxt(MA) + '.');
+      if (MA.f !== MA.c) return no('In $AX = B + X$ the matrix $A$ must be square, but it is ' + dimTxt(MA) + '.');
       IA = matResta(MA, matIdent(MA.f));
-      nota('Here the unknown appears in the two members. Grouped: pass $X$ to the left ' +
-        'and we take out $X$ as a common factor <strong>from the right</strong>, which is the side by which ' +
+      nota('Here the unknown appears on both sides. Group the terms: move $X$ to the left ' +
+        'and take $X$ out as a common factor <strong>on the right</strong>, which is the side on which it ' +
         'is multiplied.',
         'A X - X = B \\;\\Rightarrow\\; (A - I)X = B');
-      nota('Note: the common factor is not $A - 1$ but $A - I$; the "one" of the matrices is the ' +
+      nota('Careful: the common factor is not $A - 1$ but $A - I$; the “one” for matrices is the ' +
         'identity, because $X = IX$.', 'A - I = ' + matTex(IA));
       inv = inversa(IA);
       if (!inv.existe) {
-        return no('The matrix $A - I$ is singular ($\\det(A-I) = 0$), so it cannot be solved for $X$ ' +
-          'multiplying by its inverse: the equation has no single solution.');
+        return no('The matrix $A - I$ is singular ($\\det(A-I) = 0$), so we cannot solve for $X$ ' +
+          'by multiplying by its inverse: the equation does not have a unique solution.');
       }
-      nota('We multiply by $(A-I)^{-1}$ to the left.', '(A-I)^{-1}(A-I)X = (A-I)^{-1}B');
+      nota('We multiply by $(A-I)^{-1}$ on the left.', '(A-I)^{-1}(A-I)X = (A-I)^{-1}B');
       nota('We calculate the inverse.', '(A-I)^{-1} = ' + matTex(inv.inv));
       X = matPor(inv.inv, MB);
       nota('And we get the solution.', 'X = (A-I)^{-1}B = ' + matTex(X));
     }
 
     var comp = compruebaEcu(tipo, MA, MB, MC, X);
-    nota('<strong>Check:</strong> we substitute the $X$ obtained in the starting equation.', comp.tex);
+    nota('<strong>Check:</strong> we substitute the $X$ we obtained into the original equation.', comp.tex);
     return {
       ok: true, X: X, tipo: tipo, pasos: pasos, lado: lado, motivo: null,
       comprobacion: comp
@@ -2566,7 +2565,7 @@
     return {
       tex: tx + (ok2 ? ' \\quad \\checkmark' : ''), correcta: ok2,
       izquierda: izq, derecha: der,
-      motivo: ok2 ? null : 'When substituting you do not get the second member: check the order of the products.'
+      motivo: ok2 ? null : 'Substituting does not give the right-hand side: check the order of the products.'
     };
   }
 
@@ -2574,85 +2573,85 @@
   function pasoDespeje(tipo) {
     tipo = String(tipo || '').replace(/\s+/g, '').toUpperCase();
     if (TIPOS_ECU.indexOf(tipo) < 0) {
-      throw Error('No questions for «' + tipo + '». Choose one of these types: ' + TIPOS_ECU.join(', ') + '.');
+      throw Error('There are no questions for “' + tipo + '”. Choose one of these types: ' + TIPOS_ECU.join(', ') + '.');
     }
-    var NO_DIV = 'Matrices are not divided: they do not exist $B/A$. It can only be multiplied by $A^{-1}$.';
+    var NO_DIV = 'Matrices cannot be divided: $B/A$ does not exist. You can only multiply by $A^{-1}$.';
     var base = {
       'AX=B': [
-        { enunciado: 'In $AX = B$ (with $A$ regular), what is the first step to solving for $X$?',
-          opciones: ['Divide the two members between $A$', 'Multiply the two members by $A^{-1}$ to the left',
-            'Multiply the two members by $A^{-1}$ to the right', 'Subtract $A$ in both members'],
+        { enunciado: 'In $AX = B$ (with $A$ regular), what is the first step to solve for $X$?',
+          opciones: ['Divide both sides by $A$', 'Multiply both sides by $A^{-1}$ on the left',
+            'Multiply both sides by $A^{-1}$ on the right', 'Subtract $A$ from both sides'],
           correcta: 1,
-          porque: NO_DIV + ' As $A$ multiply to $X$ on the left, you have to multiply by $A^{-1}$ from the left: $A^{-1}AX = A^{-1}B$.' },
-        { enunciado: 'What it comes down to $A^{-1}(AX)$?',
+          porque: NO_DIV + ' As $A$ multiplies $X$ on the left, we have to multiply by $A^{-1}$ on the left: $A^{-1}AX = A^{-1}B$.' },
+        { enunciado: 'What does $A^{-1}(AX)$ simplify to?',
           opciones: ['$X$', '$A^{-1}X$', '$I$', 'It cannot be simplified'],
           correcta: 0,
           porque: 'By associativity, $A^{-1}(AX) = (A^{-1}A)X = IX = X$.' },
         { enunciado: 'So the solution is...',
           opciones: ['$X = BA^{-1}$', '$X = A^{-1}B$', '$X = \\dfrac{B}{A}$', '$X = B - A$'],
           correcta: 1,
-          porque: 'The order matters: $A^{-1}$ is ahead of $B$, because we have multiplied by the left. In general $A^{-1}B \\ne BA^{-1}$.' }
+          porque: 'The order matters: $A^{-1}$ goes in front of $B$, because we multiplied on the left. In general $A^{-1}B \\ne BA^{-1}$.' }
       ],
       'XA=B': [
-        { enunciado: 'In $XA = B$ (with $A$ regular), where is it multiplied by $A^{-1}$?',
-          opciones: ['On the left', 'To the right', 'The product is commutative', 'It is divided between $A$'],
+        { enunciado: 'In $XA = B$ (with $A$ regular), on which side do we multiply by $A^{-1}$?',
+          opciones: ['On the left', 'On the right', 'The product is commutative', 'You divide by $A$'],
           correcta: 1,
-          porque: 'Now $A$ it is to the right of $X$, so we have to multiply by $A^{-1}$ from the right: $XAA^{-1} = BA^{-1}$. The product of matrices is NOT commutative.' },
-        { enunciado: 'What is left to simplify $X(AA^{-1})$?',
+          porque: 'Now $A$ is to the right of $X$, so we must multiply by $A^{-1}$ on the right: $XAA^{-1} = BA^{-1}$. The matrix product is NOT commutative.' },
+        { enunciado: 'What does $X(AA^{-1})$ simplify to?',
           opciones: ['$X$', '$A^{-1}X$', '$XA$', '$I$'],
           correcta: 0,
-          porque: '$AA^{-1} = I$ y $XI = X$.' },
+          porque: '$AA^{-1} = I$ and $XI = X$.' },
         { enunciado: 'The solution is...',
           opciones: ['$X = A^{-1}B$', '$X = BA^{-1}$', '$X = B/A$', '$X = AB^{-1}$'],
           correcta: 1,
-          porque: 'As it has been multiplied by the right, $A^{-1}$ it is behind $B$: $X = BA^{-1}$.' }
+          porque: 'Since we multiplied on the right, $A^{-1}$ goes after $B$: $X = BA^{-1}$.' }
       ],
       'AX+B=C': [
-        { enunciado: 'In $AX + B = C$, what is done first?',
-          opciones: ['Multiply by $A^{-1}$', 'Subtract $B$ in both members', 'Divide between $A$', 'Add $I$'],
+        { enunciado: 'In $AX + B = C$, what do we do first?',
+          opciones: ['Multiply by $A^{-1}$', 'Subtract $B$ from both sides', 'Divide by $A$', 'Add $I$'],
           correcta: 1,
-          porque: 'The sum of matrices behaves like the sum of numbers: $B$ is passed to the other member by subtracting, and remains $AX = C - B$.' },
-        { enunciado: 'Then, in $AX = C - B$, it is multiplied by $A^{-1}$...',
-          opciones: ['on the left', 'from the right', 'on both sides at the same time', 'no need'],
+          porque: 'Matrix addition behaves like addition of numbers: $B$ moves to the other side by subtracting, leaving $AX = C - B$.' },
+        { enunciado: 'Then, in $AX = C - B$, we multiply by $A^{-1}$…',
+          opciones: ['on the left', 'on the right', 'on both sides at the same time', 'there is no need'],
           correcta: 0,
-          porque: '$A$ then multiply $X$ by the left, so $A^{-1}$ you have to enter from the left: $X = A^{-1}(C-B)$.' },
+          porque: '$A$ multiplies $X$ on the left, so $A^{-1}$ must come in on the left: $X = A^{-1}(C-B)$.' },
         { enunciado: 'Is it right to write $X = (C-B)A^{-1}$?',
-          opciones: ['Yeah, it\'s the same', 'No: the product is not commutative', 'Only if $A$ is symmetric', 'Only if $B = 0$'],
+          opciones: ['Yes, it\'s the same', 'No: the product is not commutative', 'Only if $A$ is symmetric', 'Only if $B = 0$'],
           correcta: 1,
-          porque: 'In general $A^{-1}(C-B) \\ne (C-B)A^{-1}$. The side on which it is multiplied is part of the answer.' }
+          porque: 'In general $A^{-1}(C-B) \\ne (C-B)A^{-1}$. The side on which you multiply is part of the answer.' }
       ],
       'XA+B=C': [
         { enunciado: 'In $XA + B = C$, what is the correct sequence?',
-          opciones: ['Subtract $B$ and multiply by $A^{-1}$ from the right',
-            'Subtract $B$ and multiply by $A^{-1}$ to the left',
-            'Divide between $A$ and subtract $B$', 'Multiply by $A^{-1}$ and then add $B$'],
+          opciones: ['Subtract $B$ and multiply by $A^{-1}$ on the right',
+            'Subtract $B$ and multiply by $A^{-1}$ on the left',
+            'Divide by $A$ and subtract $B$', 'Multiply by $A^{-1}$ and then add $B$'],
           correcta: 0,
-          porque: 'First $XA = C - B$; and how $A$ it is to the right of $X$, is multiplied by $A^{-1}$ from the right: $X = (C-B)A^{-1}$.' },
-        { enunciado: 'What Mistakes Are Made When Writing $X = A^{-1}(C-B)$?',
-          opciones: ['None', 'Multiplying on the wrong side', 'He forgot to stay $B$', 'It is divided between $A$'],
+          porque: 'First $XA = C - B$; and since $A$ is to the right of $X$, we multiply by $A^{-1}$ on the right: $X = (C-B)A^{-1}$.' },
+        { enunciado: 'What is the mistake in writing $X = A^{-1}(C-B)$?',
+          opciones: ['None', 'Multiplying on the wrong side', 'Forgetting to subtract $B$', 'You divide by $A$'],
           correcta: 1,
-          porque: 'Multiplying by the left would give $A^{-1}XA$, which is not simplified. You have to multiply by the side you are on $A$.' }
+          porque: 'Multiplying on the left would give $A^{-1}XA$, which does not simplify. You must multiply on the side where $A$ is.' }
       ],
       'AXB=C': [
         { enunciado: 'In $AXB = C$ (with $A$ and $B$ regular), how many multiplications by inverses are needed?',
-          opciones: ['One, for $A^{-1}$', 'One, for $B^{-1}$', 'Two: by $A^{-1}$ to the left and by $B^{-1}$ to the right', 'None: it is divided between $AB$'],
+          opciones: ['One, by $A^{-1}$', 'One, by $B^{-1}$', 'Two: by $A^{-1}$ on the left and by $B^{-1}$ on the right', 'None: you divide by $AB$'],
           correcta: 2,
-          porque: 'Each factor is removed by its side: $A^{-1}(AXB)B^{-1} = A^{-1}CB^{-1}$, and remains $X = A^{-1}CB^{-1}$.' },
+          porque: 'Each factor is removed on its own side: $A^{-1}(AXB)B^{-1} = A^{-1}CB^{-1}$, leaving $X = A^{-1}CB^{-1}$.' },
         { enunciado: 'The correct solution is...',
           opciones: ['$X = A^{-1}CB^{-1}$', '$X = B^{-1}CA^{-1}$', '$X = C A^{-1}B^{-1}$', '$X = (AB)^{-1}C$'],
           correcta: 0,
-          porque: 'The order is obligatory: $A^{-1}$ in front (it came from the left) and $B^{-1}$ behind (it came from the right).' }
+          porque: 'The order is compulsory: $A^{-1}$ in front (it came from the left) and $B^{-1}$ behind (it came from the right).' }
       ],
       'AX=B+X': [
-        { enunciado: 'In $AX = B + X$, how is the unknown grouped?',
+        { enunciado: 'In $AX = B + X$, how do we group the unknown?',
           opciones: ['$AX - X = B$ and then $(A - I)X = B$', '$AX - X = B$ and then $(A - 1)X = B$',
-            'It is passed $X$ multiplying', 'Cannot group'],
+            '$X$ is moved across as a factor', 'It cannot be grouped'],
           correcta: 0,
-          porque: '$X$ Common factor on the right using $X = IX$: $AX - IX = (A - I)X = B$. The “one” of the matrices is identity $I$, not the number 1.' },
+          porque: 'Take $X$ out as a common factor on the right, using $X = IX$: $AX - IX = (A - I)X = B$. The “one” for matrices is the identity $I$, not the number 1.' },
         { enunciado: 'If $A - I$ is regular, then...',
           opciones: ['$X = B(A-I)^{-1}$', '$X = (A-I)^{-1}B$', '$X = B - A + I$', 'There is no solution'],
           correcta: 1,
-          porque: 'The Matrix $A - I$ multiply to $X$ on the left, so its inverse enters on the left: $X = (A-I)^{-1}B$.' }
+          porque: 'The matrix $A - I$ multiplies $X$ on the left, so its inverse goes on the left: $X = (A-I)^{-1}B$.' }
       ]
     };
     return base[tipo];
@@ -2742,7 +2741,7 @@
   S.pasoDespeje = pasoDespeje;
   S.TIPOS_ECU = TIPOS_ECU;
 
-  /* geometría del plano (applet «transforma») */
+  /* geometría del plano (applet “transforma”) */
   S.plano = plano;
   S.corte = corte;
   S.rectaDe = rectaDe;

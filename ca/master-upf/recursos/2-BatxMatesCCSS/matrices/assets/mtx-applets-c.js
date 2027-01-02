@@ -122,16 +122,26 @@
 
   function FR(v) { return alg().fracDe(v); }
   function FT(f) { return alg().fracTex(f, true); }
+  /* F_i -> F_i + k F_j:  « + 3 », « - \frac{1}{2} » o « + » si k = 1 */
+  function sumaCoef(s) {
+    var neg = s.charAt(0) === '-' || s.charAt(0) === '\u2212';
+    var abs = neg ? s.slice(1) : s;
+    return (neg ? ' - ' : ' + ') + (abs === '1' ? '' : abs);
+  }
   function F0() { return new Frac(0); }
   function F1() { return new Frac(1); }
   function cero(f) { return f.n === 0n; }
   function negF(f) { return (f.n < 0n) !== (f.d < 0n); }
-  function igF(a, b) { return a.cmp(b) === 0; }
-  function numF(f) { return Number(f.n) / Number(f.d); }
+  function igF(a, b) {
+    if (a.irracional || b.irracional) return Math.abs(a.val() - b.val()) < 0.006;
+    return a.cmp(b) === 0;
+  }
+  function numF(f) { return f.irracional ? f.val() : Number(f.n) / Number(f.d); }
 
   /* Fracción exacta en TEXTO LLANO, para los rótulos de los SVG:
      «8/5», «−3/5», «2». Signo menos tipográfico U+2212. */
   function fracTxt(f) {
+    if (f.irracional) return f.txt();
     var n = String(f.n), d = String(f.d), neg = false;
     if (n.charAt(0) === '-') { n = n.slice(1); neg = !neg; }
     if (d.charAt(0) === '-') { d = d.slice(1); neg = !neg; }
@@ -169,7 +179,7 @@
       try {
         var h = fn(v, ctl, out, api);
         return (h === undefined || h === null || h === '')
-          ? '<div class="mx-bad mtxc-err">No hi ha res a mostrar encara: revisa les dades que heu escrit.</div>'
+          ? '<div class="mx-bad mtxc-err">No hi ha res a mostrar encara: revisa les dades que has escrit.</div>'
           : h;
       } catch (e) {
         var m = (e && e.message) ? e.message : 'No he pogut calcular amb aquestes dades.';
@@ -445,13 +455,13 @@
         var pj = primerNoNulo(A.a[j]);
         if (pj === A.c) continue;
         if (pj < pi) {
-          return 'la fila ' + (j + 1) + ' comença abans que la fila ' + (i + 1) + ': càmbules de lloc amb ' +
+          return 'la fila ' + (j + 1) + ' comença abans que la fila ' + (i + 1) + ': canvia-les de lloc amb ' +
             K('F_{' + (i + 1) + '} \\leftrightarrow F_{' + (j + 1) + '}') + '.';
         }
         if (pj === pi) {
           var k = A.a[j][pj].entre(A.a[i][pi]);
           return 'fes zero l\'element de la fila ' + (j + 1) + ', columna ' + (pj + 1) + ' amb ' +
-            K('F_{' + (j + 1) + '} \\to F_{' + (j + 1) + '} - ' + FT(k) + 'F_{' + (i + 1) + '}') + '.';
+            K('F_{' + (j + 1) + '} \\to F_{' + (j + 1) + '}' + sumaCoef(FT(k.opuesto())) + 'F_{' + (i + 1) + '}') + '.';
         }
       }
     }
@@ -472,7 +482,7 @@
       if (desde && i < desde) return;
       var cuerpo = (p.op ? '<div class="mtxc-op">' + KD(p.op) + '</div>' : '') +
         '<div class="mtxc-caja">' + KD(alg().matTex(p.M)) + '</div>';
-      h += M.paso(i === 0 ? 'inicio' : String(i), '<p>' + p.desc + '</p>' + cuerpo,
+      h += M.paso(i === 0 ? 'inici' : String(i), '<p>' + p.desc + '</p>' + cuerpo,
         i === 0 ? 'mtxc-paso0' : '');
     });
     return h;
@@ -509,9 +519,9 @@
       K('aF_1 + bF_2') + '. ' + EJEMPLO + ' Aquí cada fila s\'escriu a part, amb els seus elements separats per ' +
       'espais (<code>1 2 3</code>); valen sencers (<code>-2</code>), decimals amb coma (<code>0,5</code>) i ' +
       'fraccions (<code>3/4</code>). Mou els controls lliscants de ' + K('a') + ' i de ' + K('b') +
-      ' per a veure néixer la fila resultant element a element. En el <b>sentit contrari</b>, escriviu una ' +
-      'tercera fila ' + K('F_3') + ' i la miniaplicació esbrina si és combinació lineal de les dues primeres i amb ' +
-      'quins coeficients exactes. En l\'applet amb paràmetre podeu utilitzar <code>k</code>: <code>1 2; k 4</code>.',
+      ' per a veure néixer la fila resultant element a element. En el <b>sentit contrari</b>, escriu una ' +
+      'tercera fila ' + K('F_3') + ' i l\'applet esbrina si és combinació lineal de les dues primeres i amb ' +
+      'quins coeficients exactes.',
       [
         { id: 'f1', label: 'Fila F₁', type: 'text', value: '1 2 3', ancho: '12rem' },
         { id: 'f2', label: 'Fila F₂', type: 'text', value: '2 -1 0', ancho: '12rem' },
@@ -536,7 +546,7 @@
             set: { f1: '1 2 3', f2: '2 -1 0', f3: '0 0 0', a: 0, b: 0 }
           },
           {
-            txt: 'Coeficients fraccionaris', tip: 'a = 0,5 y b = -1,5',
+            txt: 'Coeficients fraccionaris', tip: 'a = 0,5 i b = -1,5',
             set: { f1: '2 4 6', f2: '1 -1 3', f3: '1/2 7/2 -3/2', a: 0.5, b: -1.5 }
           },
           {
@@ -550,8 +560,8 @@
         var f2 = leeFila(v.f2, 'la fila F₂', 6);
         if (f1.length !== f2.length) {
           throw Error('Les dues files han de tenir el mateix nombre d\'elements per a poder combinar-les: ' +
-            'F₁ té ' + f1.length + ' i F₂ té ' + f2.length + '. Afegeix o suprimiu elements, per exemple ' +
-            'F₁ = 1 2 3 y F₂ = 2 -1 0.');
+            'F₁ té ' + f1.length + ' i F₂ té ' + f2.length + '. Afegeix o suprimeix elements, per exemple ' +
+            'F₁ = 1 2 3 i F₂ = 2 -1 0.');
         }
         var a = FR(String(v.a)), b = FR(String(v.b));
         var n = f1.length, j;
@@ -598,7 +608,7 @@
           titulo: 'La fila R és la combinació lineal de F1 i F2',
           pie: 'a = ' + fracTxt(a) + '   ·   b = ' + fracTxt(b),
           label: 'Combinació lineal de dues files',
-          cap: 'Cada casella de selecció ' + K('R') + ' s\'obté amb els elements que estan en la mateixa columna de ' +
+          cap: 'Cada casella ' + K('R') + ' s\'obté amb els elements que estan en la mateixa columna de ' +
             K('F_1') + ' i ' + K('F_2') + '.'
         });
 
@@ -607,7 +617,7 @@
             '<b>trivial</b>: la fila nul·la és sempre combinació lineal de qualssevol altres files, i per això ' +
             'una fila de zeros mai aporta res al rang.');
         } else if (cero(b)) {
-          h += parrafo('En ser ' + K('b = 0') + 'La combinació només és un <b>múltiple</b> de ' + K('F_1') +
+          h += parrafo('En ser ' + K('b = 0') + ', la combinació només és un <b>múltiple</b> de ' + K('F_1') +
             ': totes les files que s\'obtenen així són proporcionals entre si.');
         }
 
@@ -634,7 +644,7 @@
           ' i ' + K('F_2') + '?');
         if (s3 === '') {
           h += parrafo('Escriu una tercera fila al camp <b>Fila F₃</b> (p. ex. <code>4 3 6</code>) ' +
-            'i la miniaplicació planteja el sistema ' + K('xF_1 + yF_2 = F_3') + ' i ho resol.');
+            'i l\'applet planteja el sistema ' + K('xF_1 + yF_2 = F_3') + ' i ho resol.');
           return h;
         }
         var f3 = leeFila(s3, 'la fila F₃', 6);
@@ -660,8 +670,8 @@
           h += parrafo(M.texifica(C.explicacion));
         }
         h += M.kvs([
-          'rg de les dues primeres filas = <b>' + r12 + '</b>',
-          'rg de les tres filas = <b>' + r123 + '</b>',
+          'rg de les dues primeres files = <b>' + r12 + '</b>',
+          'rg de les tres files = <b>' + r123 + '</b>',
           C.dependiente ? 'el rang <b>no puja</b> en afegir F₃' : 'el rang <b>puja</b> en afegir F₃'
         ]);
         h += figFilas([
@@ -671,12 +681,12 @@
             etq: 'F3', vals: f3, col: C.dependiente ? COL.rojo : COL.verde,
             fondo: C.dependiente ? '#fdf3f3' : '#f2fbf4',
             nota: C.dependiente ? combTxt(C.coef.slice(0, 2), [0, 1]) === '0'
-              ? 'F3 = fila nula' : 'F3 = ' + combTxt(C.coef.slice(0, 2), [0, 1])
+              ? 'F3 = fila nul·la' : 'F3 = ' + combTxt(C.coef.slice(0, 2), [0, 1])
               : 'independent'
           }
         ], {
           titulo: 'Les tres files i la seva relació',
-          pie: 'rang de la matriz = ' + r123,
+          pie: 'rang de la matriu = ' + r123,
           label: 'Files dependents o independents',
           cap: C.dependiente
             ? 'La fila vermella es pot escriure amb les altres dues: es pot ratllar sense que canviï el rang.'
@@ -697,9 +707,8 @@
       EJEMPLO + ' Els elements poden ser sencers (<code>-2</code>), decimals amb coma (<code>0,5</code>) o ' +
       'fraccions (<code>3/4</code>). L\'applet diu <b>que files són independents</b> (aporten informació ' +
       'nova), <b>quines files depenen d\'altres</b> i escriu la relació en forma d\'igualtat, del tipus ' +
-      K('F_3 = 2F_1 - F_2') + '. Recorda: un conjunt de files és <b>dependent</b> quan alguna d\'elles s\'estigui ' +
-      'pot escriure com a combinació lineal de les altres. En l\'applet amb paràmetre podeu utilitzar ' +
-      '<code>k</code>: <code>1 2; k 4</code>.',
+      K('F_3 = 2F_1 - F_2') + '. Recorda: un conjunt de files és <b>dependent</b> quan alguna d\'elles es ' +
+      'pot escriure com a combinació lineal de les altres.',
       [
         {
           id: 'A', label: 'Matriu (una fila per línia)', type: 'textarea', rows: 4,
@@ -726,10 +735,10 @@
 
         var h = caja('Matriu de partida, de dimensió ' + alg().dimTxt(A), alg().matTex(A));
         h += M.kvs([
-          'filas: <b>' + A.f + '</b>',
-          'columnas: <b>' + A.c + '</b>',
+          'files: <b>' + A.f + '</b>',
+          'columnes: <b>' + A.c + '</b>',
           'files independents: <b>' + FI.rango + '</b>',
-          'rango: <b>' + FI.rango + '</b>'
+          'rang: <b>' + FI.rango + '</b>'
         ]);
 
         h += titulo('Quines files aporten informació nova');
@@ -739,7 +748,7 @@
             celdas: [
               K(fTex(idx)),
               K(alg().matTex(deFilas([fila]))),
-              esInd ? M.badge('independiente', 'si') : M.badge('dependiente', 'no'),
+              esInd ? M.badge('independent', 'si') : M.badge('dependent', 'no'),
               esInd
                 ? 'no es pot obtenir de les files anteriors'
                 : (depDe[idx] ? K(depDe[idx].tex) : 'és combinació lineal de les altres files')
@@ -760,7 +769,7 @@
           };
         }), {
           titulo: 'Files independents (blau) i dependents (vermell)',
-          pie: 'rango = ' + FI.rango + ' d\'un màxim possible de ' + Math.min(A.f, A.c),
+          pie: 'rang = ' + FI.rango + ' d\'un màxim possible de ' + Math.min(A.f, A.c),
           label: 'Files dependents i independents',
           cap: 'Les files vermelles es poden ratllar sense que el rang canviï: no diuen res que no diguin les blaves.'
         });
@@ -781,15 +790,18 @@
         if (FI.rango === 0) {
           h += aviso('Totes les files són nul·les: la matriu és la <b>matriu nul·la</b> i el seu rang és ' + K('0') +
             '. És l\'únic cas de rang zero.');
+        } else if (A.f === 1) {
+          h += bien('Només hi ha una fila i no és nul·la, així que ' + K('\\operatorname{rg}(A) = 1') + '.');
         } else if (FI.rango === A.f) {
           h += bien('Les ' + A.f + ' files són <b>linealment independents</b>: cap es pot escriure amb ' +
             'les altres, així que ' + K('\\operatorname{rg}(A) = ' + FI.rango) + ' és el major possible amb ' +
             A.f + ' files.');
         } else {
-          h += parrafo('Hi ha ' + (A.f - FI.rango) + ' fila(s) que <b>sobren</b>: són combinació lineal de les ' +
-            'd\'altres. Queden ' + FI.rango + ' files independents, després ' +
+          h += parrafo((A.f - FI.rango === 1 ? 'Hi ha una fila que <b>sobra</b>: és combinació lineal de les ' :
+            'Hi ha ' + (A.f - FI.rango) + ' files que <b>sobren</b>: són combinació lineal de les ') +
+            'altres. ' + (FI.rango === 1 ? 'Queda 1 fila independent' : 'Queden ' + FI.rango + ' files independents') + ', per tant ' +
             K('\\operatorname{rg}(A) = ' + FI.rango) + '.');
-          h += parrafo('Les files que formen la «base» triada pel applet són ' +
+          h += parrafo('Les files que formen la «base» triada per l\'applet són ' +
             FI.indices.map(function (k) { return K(fTex(k)); }).join(', ') + '. Podrien triar-se unes altres: el que ' +
             'no canvia mai és <b>quantes</b> files independents hi ha, i aquest número és el rang.');
         }
@@ -803,22 +815,22 @@
   R.rango = function (node) {
     return M.shell(node, 'Rang d\'una matriu',
       'El <b>rang</b> d\'una matriu és el nombre de files linealment independents que té, i coincideix amb ' +
-      'el nombre de files no nul·les que queden en escalonar-la. ' + EJEMPLO + ' Val enters, decimals amb coma ' +
-      '(<code>0,5</code>) i fraccions (<code>3/4</code>). L\'applet escalona, assenyala les files que aporten ' +
+      'el nombre de files no nul·les que queden en esglaonar-la. ' + EJEMPLO + ' Valen enters, decimals amb coma ' +
+      '(<code>0,5</code>) i fraccions (<code>3/4</code>). L\'applet esglaona, assenyala les files que aporten ' +
       'informació nova i les que no, i comprova la cota ' + K('\\operatorname{rg}(A) \\le \\min(m, n)') +
-      '. En l\'applet amb paràmetre podeu utilitzar <code>k</code>: <code>1 2; k 4</code>.',
+      '. Si la matriu té un paràmetre, usa l\'applet «Rang d\'una matriu amb un paràmetre» de l\'apartat 1.13.',
       [
         {
           id: 'A', label: 'Matriu (una fila per línia)', type: 'textarea', rows: 4,
           value: '1 2 3\n2 4 6\n1 1 1', ancho: '17rem'
         },
-        { id: 'pasos', label: 'Visualitza l\'escalonat pas a pas', type: 'check', value: true },
+        { id: 'pasos', label: 'Visualitza l\'esglaonat pas a pas', type: 'check', value: true },
         chips([
           { txt: 'Rang màxim', tip: 'rang 3 en una 3×3', set: { A: ESC.maximo.replace(/; /g, '\n'), pasos: true } },
           { txt: 'Rang deficient', tip: 'rang 2 en una 3×3', set: { A: ESC.deficiente.replace(/; /g, '\n'), pasos: true } },
-          { txt: 'Files proporcionals', tip: 'rango 1', set: { A: ESC.proporcionales.replace(/; /g, '\n'), pasos: true } },
-          { txt: 'Una fila combinació de dues altres', tip: 'rango 2', set: { A: ESC.combinacion.replace(/; /g, '\n'), pasos: true } },
-          { txt: 'Matriu nul·la', tip: 'rango 0', set: { A: ESC.nula.replace(/; /g, '\n'), pasos: true } },
+          { txt: 'Files proporcionals', tip: 'rang 1', set: { A: ESC.proporcionales.replace(/; /g, '\n'), pasos: true } },
+          { txt: 'Una fila combinació de dues altres', tip: 'rang 2', set: { A: ESC.combinacion.replace(/; /g, '\n'), pasos: true } },
+          { txt: 'Matriu nul·la', tip: 'rang 0', set: { A: ESC.nula.replace(/; /g, '\n'), pasos: true } },
           { txt: 'Matriu 4×4', tip: 'la cota és 4', set: { A: ESC.cuatro.replace(/; /g, '\n'), pasos: true } },
           { txt: 'Rectangular 2×4', tip: 'el rang no pot passar de 2', set: { A: '1 2 3 4\n0 1 2 3', pasos: true } }
         ])
@@ -833,13 +845,13 @@
         h += M.resultado(K('\\operatorname{rg}(A) = ' + P.rango), 'rang de la matriu');
 
         if (v.pasos) {
-          h += titulo('Escalonat pel mètode de Gauss');
-          h += parrafo('Només s\'utilitzen <b>operacions elementals de files</b>, que no canvien l\'interval: canviar ' +
+          h += titulo('Esglaonat pel mètode de Gauss');
+          h += parrafo('Només s\'utilitzen <b>operacions elementals de files</b>, que no canvien el rang: canviar ' +
             'dues files de lloc, multiplicar una fila per un número diferent de zero i sumar a una fila un ' +
             'múltiple d\'una altra (' + K('F_i \\to F_i - kF_j') + ').');
           h += pasosGauss(P.pasos ? { pasos: P.pasos } : { pasos: [] }, 0);
         }
-        h += caja('Forma escalonada, amb els pivots marcats',
+        h += caja('Forma esglaonada, amb els pivots marcats',
           alg().matTex(P.fin, { marca: P.pivotes }));
         h += parrafo(M.texifica(P.resumen));
 
@@ -862,10 +874,10 @@
             };
           }));
 
-        h += titulo('L\'interval davant del nombre de files i columnes');
+        h += titulo('El rang davant del nombre de files i columnes');
         h += figBarras([
           { etq: 'files: m = ' + A.f, valor: A.f, col: COL.azul },
-          { etq: 'columnas: n = ' + A.c, valor: A.c, col: COL.teal },
+          { etq: 'columnes: n = ' + A.c, valor: A.c, col: COL.teal },
           { etq: 'cota mín(m, n)', valor: cota, col: COL.naranja },
           { etq: 'rang de A', valor: P.rango, col: COL.verde }
         ], {
@@ -877,30 +889,30 @@
         });
         h += M.kvs([
           'files m = <b>' + A.f + '</b>',
-          'columnas n = <b>' + A.c + '</b>',
+          'columnes n = <b>' + A.c + '</b>',
           'mín(m, n) = <b>' + cota + '</b>',
           'rg(A) = <b>' + P.rango + '</b>',
-          'files nul·les en escalonar = <b>' + P.filasNulas.length + '</b>'
+          'files nul·les en esglaonar = <b>' + P.filasNulas.length + '</b>'
         ]);
         if (P.rango === cota) {
-          h += bien('L\'interval és el <b>màxim possible</b> per a aquesta dimensió: ' +
+          h += bien('El rang és el <b>màxim possible</b> per a aquesta dimensió: ' +
             K('\\operatorname{rg}(A) = \\min(' + A.f + ', ' + A.c + ') = ' + cota) +
             '. Es diu que la matriu té <b>rang màxim</b> o rang complet.');
         } else {
-          h += aviso('L\'interval és <b>menor</b> que la cota: ' +
+          h += aviso('El rang és <b>menor</b> que la cota: ' +
             K('\\operatorname{rg}(A) = ' + P.rango + ' < \\min(' + A.f + ', ' + A.c + ') = ' + cota) +
-            '. Això significa que ' + (A.f - P.rango) + ' fila(s) depenen de les altres.');
+            '. Això significa que ' + (A.f - P.rango === 1 ? '1 fila depèn' : (A.f - P.rango) + ' files depenen') + ' de les altres.');
         }
         if (A.f === A.c) {
           var d = alg().det(A);
           h += parrafo('En ser quadrada d\'ordre ' + A.f + ' es pot mirar també el determinant: ' +
             K('|A| = ' + FT(d)) + '. ' + (cero(d)
-              ? 'Com a ' + K('|A| = 0') + ', la matriu és <b>singular</b> i el seu rang és menor que l\'ordre.'
-              : 'Com a ' + K('|A| \\ne 0') + ', la matriu és <b>regular</b> i el seu rang és l\'ordre complet, ' +
+              ? 'Com que ' + K('|A| = 0') + ', la matriu és <b>singular</b> i el seu rang és menor que l\'ordre.'
+              : 'Com que ' + K('|A| \\ne 0') + ', la matriu és <b>regular</b> i el seu rang és l\'ordre complet, ' +
               K(String(A.f)) + '.'));
         }
         h += parrafo('<b>Idea clau.</b> El rang mesura la <b>informació realment diferent</b> que hi ha a la ' +
-          'matriu. Tant és per quin camí s\'escaloni: el nombre de files no nul·les que queden és sempre el ' +
+          'matriu. És igual per quin camí s\'esglaoni: el nombre de files no nul·les que queden és sempre el ' +
           'mateix. En el tema següent veuràs que també coincideix amb l\'ordre del major menor no nul.');
         return h;
       }));
@@ -920,9 +932,8 @@
       'rang. Hi ha una quarta operació, <b>prohibida</b>: Multiplica una fila per ' + K('0') +
       '. Aquesta sí que pot baixar-ho, i per això no val. ' + EJEMPLO + ' Les files es numeren des d\'1; el multiplicador ' +
       K('k') + ' admet sencers (<code>3</code>), decimals amb coma (<code>0,5</code>), fraccions ' +
-      '(<code>3/4</code>) i negatius (<code>-2</code>). Trieu l\'operació i premeu <b>Aplica l\'operació</b>; ' +
-      'pots <b>Desfer</b> o <b>Reiniciar</b>. En l\'applet amb paràmetre podeu utilitzar <code>k</code>: ' +
-      '<code>1 2; k 4</code>.',
+      '(<code>3/4</code>) i negatius (<code>-2</code>). Tria l\'operació i prem <b>Aplica l\'operació</b>; ' +
+      'pots <b>Desfer</b> o <b>Reiniciar</b>. Si la matriu té un paràmetre, usa l\'applet «Rang d\'una matriu amb un paràmetre» de l\'apartat 1.13.',
       [
         {
           id: 'A', label: 'Matriu (una fila per línia)', type: 'textarea', rows: 3,
@@ -963,7 +974,7 @@
             set: { A: ESC.deficiente.replace(/; /g, '\n'), tipo: 'sumar', i: 2, j: 1, k: '-2' }, extra: op1
           },
           {
-            txt: 'Files proporcionals', tip: 'rango 1',
+            txt: 'Files proporcionals', tip: 'rang 1',
             set: { A: ESC.proporcionales.replace(/; /g, '\n'), tipo: 'sumar', i: 2, j: 1, k: '-3' }, extra: op1
           },
           {
@@ -1000,7 +1011,7 @@
         h += M.resultado(K('\\operatorname{rg} = ' + r0), 'rang de partida');
         h += titulo('Operacions aplicades');
         h += parrafo('Cada pas mostra l\'operació en notació matemàtica, la matriu que queda i el seu rang. ' +
-          'Fixa\'t a l\'última columna: mentre useu les tres operacions permeses, l\'interval <b>no es mourà </b>.');
+          'Fixa\'t a l\'última columna: mentre facis servir les tres operacions permeses, el rang <b>no es mourà </b>.');
 
         var actual = A0.copia();
         var lista = '', avisos = [], huboProhibida = false, filasTbl = [], nOk = 0;
@@ -1016,7 +1027,7 @@
         hist.forEach(function (o, idx) {
           var i = o.i, j = o.j;
           if (!isFinite(i) || i < 0 || i >= actual.f) {
-            anota(idx, 'La fila Fi que heu triat (' + (i + 1) + ') no existeix: aquesta matriu té ' +
+            anota(idx, 'La fila Fi que has triat (' + (i + 1) + ') no existeix: aquesta matriu té ' +
               actual.f + ' files, numerades d\'1 a ' + actual.f + '.');
             return;
           }
@@ -1043,7 +1054,7 @@
             '<div class="mtxc-caja">' + KD(alg().matTex(actual)) + '</div>' +
             '<p>' + (despues === antes
               ? 'Rang abans i després: ' + K(String(antes)) + ' i ' + K(String(despues)) + '. <b>No ha canviat.</b>'
-              : 'Atenció El rang ha passat de ' + K(String(antes)) + ' a ' + K(String(despues)) +
+              : 'Atenció: el rang ha passat de ' + K(String(antes)) + ' a ' + K(String(despues)) +
               '. Això només pot ocórrer amb una operació que no és elemental.') + '</p>',
             prohibida ? 'mtxc-paso-mal' : (despues === antes ? 'mtxc-paso-ind' : 'mtxc-paso-mal'));
           filasTbl.push({
@@ -1061,16 +1072,16 @@
           h += '<ul class="mtxc-avisos"><li>' + avisos.map(function (a) { return M.esc(a); }).join('</li><li>') +
             '</li></ul>';
         }
-        h += lista || parrafo('Encara no heu aplicat cap operació: trieu una al desplegable, ' +
+        h += lista || parrafo('Encara no has aplicat cap operació: tria una al desplegable, ' +
           'ajusta les files i el multiplicador, i prem <b>Aplicar operació</b>.');
 
         h += caja('Matriu actual', alg().matTex(actual));
         var rF = alg().rango(actual);
         h += M.kvs([
           'rang de partida = <b>' + r0 + '</b>',
-          'rango actual = <b>' + rF + '</b>',
+          'rang actual = <b>' + rF + '</b>',
           'operacions vàlides aplicades = <b>' + nOk + '</b>',
-          'files nul·les ahora = <b>' + filasNulas(actual).length + '</b>'
+          'files nul·les ara = <b>' + filasNulas(actual).length + '</b>'
         ]);
 
         if (filasTbl.length) {
@@ -1104,7 +1115,7 @@
         ]);
 
         if (huboProhibida) {
-          h += aviso('Heu usat l\'operació <b>prohibida</b>. Fixa\'t en el que ha passat: en multiplicar una ' +
+          h += aviso('Has usat l\'operació <b>prohibida</b>. Fixa\'t en el que ha passat: en multiplicar una ' +
             'fila per ' + K('0') + ' aquesta fila es converteix en la fila nul·la, i ' +
             (rF < r0
               ? 'el rang ha baixat de ' + K(String(r0)) + ' a ' + K(String(rF)) + '.'
@@ -1113,13 +1124,13 @@
             'definició s\'exigeix ' + K('k \\ne 0') + '.');
         }
         if (rF === r0) {
-          h += bien('El rang segueix sent ' + K(String(r0)) + ': totes les matrius que heu anat obtenint són ' +
+          h += bien('El rang segueix sent ' + K(String(r0)) + ': totes les matrius que has anat obtenint són ' +
             '<b>equivalents per files</b> a la de partida.');
         } else {
           h += aviso('El rang ha canviat (de ' + K(String(r0)) + ' a ' + K(String(rF)) + '): això delata que ' +
             'alguna de les operacions aplicades <b>no era elemental</b>.');
         }
-        h += parrafo('<b>Idea clau.</b> Com les tres operacions permeses no canvien el rang, es poden ' +
+        h += parrafo('<b>Idea clau.</b> Com que les tres operacions permeses no canvien el rang, es poden ' +
           'usar lliurement per a simplificar la matriu. Aquest és tot el secret del mètode de Gauss: transformar ' +
           'la matriu en una altra molt més fàcil, però amb el <b>mateix rang</b>.');
         return h;
@@ -1133,14 +1144,13 @@
     var hist = [];
     function limpia() { hist.length = 0; }
 
-    return M.shell(node, 'Mètode de Gauss per a l\'interval',
-      'Escalonar una matriu és aconseguir que cada fila comenci amb més zeros que l\'anterior. El nombre de ' +
-      'files no nul·les que queden és el <b>rang</b>. ' + EJEMPLO + ' Val enters, decimals amb coma ' +
-      '(<code>0,5</code>) i fraccions (<code>3/4</code>). Al <b>mode automàtic</b> veureu tots els passos ' +
+    return M.shell(node, 'Mètode de Gauss per al rang',
+      'Esglaonar una matriu és aconseguir que cada fila comenci amb més zeros que l\'anterior. El nombre de ' +
+      'files no nul·les que queden és el <b>rang</b>. ' + EJEMPLO + ' Valen enters, decimals amb coma ' +
+      '(<code>0,5</code>) i fraccions (<code>3/4</code>). Al <b>mode automàtic</b> veuràs tots els passos ' +
       'amb la notació ' + K('F_i \\to F_i - kF_j') + ' i els pivots marcats. En el <b>mode manual</b> tries ' +
-      'tu l\'operació (tipus, files i multiplicador ' + K('k') + '): la miniaplicació la valguda, l\'aplica i t\'avisa ' +
-      'si no t\'acosta a la forma escalonada. Les files es numeren des de 1. En l\'applet amb paràmetre pots ' +
-      'usar <code>k</code>: <code>1 2; k 4</code>.',
+      'tu l\'operació (tipus, files i multiplicador ' + K('k') + '): l\'applet la valida, l\'aplica i t\'avisa ' +
+      'si no t\'acosta a la forma esglaonada. Les files es numeren des d\'1. Si la matriu té un paràmetre, usa l\'applet següent.',
       [
         {
           id: 'A', label: 'Matriu (una fila per línia)', type: 'textarea', rows: 4,
@@ -1151,7 +1161,7 @@
           options: [{ value: 'auto', label: 'automàtic' }, { value: 'manual', label: 'manual' }]
         },
         {
-          id: 'tipo', label: 'Operació (manera manual)', type: 'select', value: 'sumar', ancho: '18rem',
+          id: 'tipo', label: 'Operació (mode manual)', type: 'select', value: 'sumar', ancho: '18rem',
           options: [
             { value: 'sumar', label: 'Fi → Fi + k·Fj' },
             { value: 'cambiar', label: 'Fi ↔ Fj' },
@@ -1184,7 +1194,7 @@
             set: { A: '1 2 3\n2 5 8\n3 7 11', modo: 'auto' }, extra: limpia
           },
           {
-            txt: 'Files proporcionals', tip: 'rango 1',
+            txt: 'Files proporcionals', tip: 'rang 1',
             set: { A: '1 2 3\n2 4 6\n3 6 9', modo: 'auto' }, extra: limpia
           },
           {
@@ -1196,15 +1206,15 @@
             set: { A: '0 2 1\n1 1 1\n2 -1 3', modo: 'auto' }, extra: limpia
           },
           {
-            txt: 'Matriu nul·la', tip: 'rango 0',
+            txt: 'Matriu nul·la', tip: 'rang 0',
             set: { A: ESC.nula.replace(/; /g, '\n'), modo: 'auto' }, extra: limpia
           },
           {
-            txt: 'Matriu 4×4', tip: 'escalonat més llarg',
+            txt: 'Matriu 4×4', tip: 'esglaonat més llarg',
             set: { A: ESC.cuatro.replace(/; /g, '\n'), modo: 'auto' }, extra: limpia
           },
           {
-            txt: 'Practica en manual', tip: 'comença tu l\'escalonat',
+            txt: 'Practica en manual', tip: 'comença tu l\'esglaonat',
             set: { A: '1 2 3\n2 5 8\n3 7 11', modo: 'manual', tipo: 'sumar', i: 2, j: 1, k: '-2' },
             extra: limpia
           }
@@ -1217,38 +1227,38 @@
         if (v.modo === 'auto') {
           var G = alg().gauss(A, { aug: 0 });
           var nulas = filasNulas(G.fin);
-          h += titulo('Escalonat automàtic');
+          h += titulo('Esglaonat automàtic');
           h += parrafo('En cada pas es fa zero un element per sota d\'un pivot amb l\'operació ' +
             K('F_i \\to F_i - kF_j') + ', o s\'intercanvien dues files quan el pivot surt nul. Cap d\'aquestes ' +
             'operacions canvia el rang.');
           h += pasosGauss(G, 0);
-          h += caja('Forma escalonada, amb els pivots marcats',
+          h += caja('Forma esglaonada, amb els pivots marcats',
             alg().matTex(G.fin, { marca: G.pivotes }));
 
           h += titulo('Els pivots');
           h += G.pivotes.length
-            ? M.tabla(['Pivote', 'Fila', 'Columna', 'Valor'], G.pivotes.map(function (p) {
+            ? M.tabla(['Pivot', 'Fila', 'Columna', 'Valor'], G.pivotes.map(function (p) {
               return [K('a_{' + (p[0] + 1) + (p[1] + 1) + '}'), 'fila ' + (p[0] + 1),
                 'columna ' + (p[1] + 1), K(FT(G.fin.a[p[0]][p[1]]))];
             }))
             : parrafo('No hi ha cap pivot: tots els elements són nuls, així que el rang és ' + K('0') + '.');
-          h += parrafo('Un <b>pivot</b> és el primer element no nul de cada fila de la matriu escalonada. ' +
-            'El <b>nombre de pivots</b> és l\'interval.');
+          h += parrafo('Un <b>pivot</b> és el primer element no nul de cada fila de la matriu esglaonada. ' +
+            'El <b>nombre de pivots</b> és el rang.');
 
           h += M.kvs([
-            'filas = <b>' + A.f + '</b>',
-            'columnas = <b>' + A.c + '</b>',
+            'files = <b>' + A.f + '</b>',
+            'columnes = <b>' + A.c + '</b>',
             'pivotes = <b>' + G.pivotes.length + '</b>',
-            'files nulas = <b>' + nulas.length + '</b>',
+            'files nul·les = <b>' + nulas.length + '</b>',
             'rg(A) = <b>' + G.rango + '</b>'
           ]);
           h += M.resultado(K('\\operatorname{rg}(A) = ' + G.rango), 'rang de la matriu');
           if (nulas.length) {
-            h += parrafo('Han quedat ' + nulas.length + ' fila(s) nul·la(s) (la fila ' +
-              nulas.map(function (i) { return i + 1; }).join(', la fila ') + ' de la matriu escalonada). ' +
+            h += parrafo((nulas.length === 1 ? 'Ha quedat 1 fila nul·la' : 'Han quedat ' + nulas.length + ' files nul·les') + ' (la fila ' +
+              nulas.map(function (i) { return i + 1; }).join(', la fila ') + ' de la matriu esglaonada). ' +
               'Cada fila de zeros delata una fila que era <b>combinació lineal</b> de les altres: no aportava res.');
           } else {
-            h += bien('No heu quedat cap fila nul·la: les files ' + A.f + ' files eren independents i el rang és ' +
+            h += bien('No ha quedat cap fila nul·la: les files ' + A.f + ' files eren independents i el rang és ' +
               K(String(G.rango)) + '.');
           }
           h += figFilas(G.fin.a.map(function (fila, idx) {
@@ -1261,19 +1271,19 @@
             };
           }), {
             titulo: 'La matriu esglaonada, fila a fila',
-            pie: 'rango = número de files no nulas = ' + G.rango,
-            label: 'Files de la matriu escalonada',
+            pie: 'rang = nombre de files no nul·les = ' + G.rango,
+            label: 'Files de la matriu esglaonada',
             cap: 'El rang és el nombre de files verdes: les que tenen pivot.'
           });
           return h;
         }
 
         /* -------------------- modo manual -------------------- */
-        h += titulo('Mode manual: tu trieu l\'operació');
-        h += parrafo('Trieu el tipus d\'operació, files i multiplicador, i premeu <b>Aplica l\'operació</b>. ' +
+        h += titulo('Mode manual: tu tries l\'operació');
+        h += parrafo('Tria el tipus d\'operació, files i multiplicador, i prem <b>Aplica l\'operació</b>. ' +
           'L\'applet comprova que l\'operació és legal (per exemple, no deixa multiplicar per ' + K('0') +
           ' ni sumar a una fila un múltiple d\'ella mateixa), l\'aplica i et diu si t\'has acostat a la forma ' +
-          'escalonada. Amb <b>Desfés</b> suprimiu l\'últim moviment i amb <b>Reinicia</b> torneu al començament.');
+          'esglaonada. Amb <b>Desfés</b> suprimeixes l\'últim moviment i amb <b>Reinicia</b> tornes al començament.');
 
         var actual = A.copia(), avisos = [], lista = '', nOk = 0;
         var dAnt = desorden(actual);
@@ -1298,12 +1308,12 @@
           nOk++;
           var juicio;
           if (esEscalonada(actual)) {
-            juicio = '<span class="mtxc-bien">Amb aquesta operació la matriu ja queda <b>escalonada</b>.</span>';
+            juicio = '<span class="mtxc-bien">Amb aquesta operació la matriu ja queda <b>esglaonada</b>.</span>';
           } else if (dNue < dPrev) {
-            juicio = '<span class="mtxc-bien">Bon moviment: t\'has acostat a la forma escalonada.</span>';
+            juicio = '<span class="mtxc-bien">Bon moviment: t\'has acostat a la forma esglaonada.</span>';
           } else {
             juicio = '<span class="mtxc-mal">Ull: aquesta operació és legal, però <b>no t\'acosta</b> a la forma ' +
-              'escalonada (continua havent-hi ' + dNue + ' parella(s) de files mal ordenades). Cerca un zero un ' +
+              'esglaonada (continua havent-hi ' + (dNue === 1 ? '1 parella' : dNue + ' parelles') + ' de files mal ordenades). Intenta fer zero un ' +
               'element que estigui <b>sota</b> d\'un pivot.</span>';
           }
           lista += M.paso(String(nOk),
@@ -1311,7 +1321,7 @@
             '<div class="mtxc-op">' + KD(res.tex) + '</div>' +
             '<div class="mtxc-caja">' + KD(alg().matTex(actual)) + '</div>' +
             '<p>Rang: ' + K(String(rPrev)) + ' → ' + K(String(rNue)) + ' (les operacions elementals no ho ' +
-            'cambian). ' + juicio + '</p>',
+            'canvien). ' + juicio + '</p>',
             dNue < dPrev || esEscalonada(actual) ? 'mtxc-paso-ind' : 'mtxc-paso-mal');
         });
 
@@ -1326,21 +1336,21 @@
         var Gm = alg().gauss(actual, { aug: 0 });
         var nulasM = filasNulas(actual);
         h += M.kvs([
-          'operaciones aplicadas = <b>' + nOk + '</b>',
+          'operacions aplicades = <b>' + nOk + '</b>',
           'rg actual = <b>' + alg().rango(actual) + '</b>',
           'rg de partida = <b>' + alg().rango(A) + '</b>',
-          'files nul·les ahora = <b>' + nulasM.length + '</b>',
+          'files nul·les ara = <b>' + nulasM.length + '</b>',
           'parelles de files mal ordenades = <b>' + desorden(actual) + '</b>'
         ]);
         if (esEscalonada(actual)) {
-          h += bien('La matriu ja està <b>escalonada</b> Cada fila no nul·la comença més a la dreta que la ' +
-            'anterior. Compte les files no nul·les: ' + K('\\operatorname{rg}(A) = ' + alg().rango(actual)) + '.');
+          h += bien('La matriu ja està <b>esglaonada</b>. Cada fila no nul·la comença més a la dreta que l\'' +
+            'anterior. Compta les files no nul·les: ' + K('\\operatorname{rg}(A) = ' + alg().rango(actual)) + '.');
         } else {
           var s = sugerencia(actual);
           h += s ? pista(s) : pista('continua fent zeros per sota dels pivots amb ' +
             K('F_i \\to F_i - kF_j') + '.');
         }
-        h += parrafo('Compara amb el resultat de la manera automàtica: passades per on passades, en esglaonar et ' +
+        h += parrafo('Compara amb el resultat del mode automàtic: passis per on passis, en esglaonar et ' +
           'queden sempre ' + K(String(Gm.rango)) + ' files no nul·les. El rang <b>no depèn del camí</b>.');
         h += M.resultado(K('\\operatorname{rg}(A) = ' + alg().rango(A)), 'rang de la matriu de partida');
         return h;
@@ -1357,7 +1367,7 @@
       'Cada element pot ser un nombre (<code>3</code>, <code>-2</code>, <code>0,5</code>, <code>3/4</code>) ' +
       'o una expressió en ' + K('k') + ' (<code>k</code>, <code>k-1</code>, <code>2k+3</code>, <code>k^2</code>). ' +
       'L\'applet calcula els <b>valors crítics exactes</b> del paràmetre, mostra la <b>taula de casos</b> amb ' +
-      'el rang de cadascun i, amb el deslizador, et deixa moure ' + K('k') + ' per a veure <b>el salt del rang</b>.',
+      'el rang de cadascun i, amb el control lliscant, et deixa moure ' + K('k') + ' per a veure <b>el salt del rang</b>.',
       [
         {
           id: 'A', label: 'Matriu amb paràmetre k (una fila per línia)', type: 'textarea', rows: 3,
@@ -1365,7 +1375,7 @@
         },
         { id: 'kv', label: 'Valor de k', type: 'range', min: -4, max: 4, step: 0.5, value: 1, ancho: '15rem' },
         chips([
-          { txt: 'Dos valors crítics', tip: '1 k; k 1 → k = 1 y k = -1', set: { A: '1 k\nk 1', kv: 1 } },
+          { txt: 'Dos valors crítics', tip: '1 k; k 1 → k = 1 i k = -1', set: { A: '1 k\nk 1', kv: 1 } },
           { txt: 'Rang màxim excepte un valor', tip: 'k 1 1; 1 k 1; 1 1 k', set: { A: 'k 1 1\n1 k 1\n1 1 k', kv: 1 } },
           { txt: 'Un únic valor crític', tip: '1 1 1; 1 k 1; 1 1 k', set: { A: '1 1 1\n1 k 1\n1 1 k', kv: 1 } },
           { txt: 'Sense valors crítics', tip: 'el rang no depèn de k', set: { A: '1 0 k\n0 1 0', kv: 2 } },
@@ -1377,7 +1387,7 @@
       safe(function (v) {
         var s = String(v.A === undefined ? '' : v.A).trim();
         if (s === '') {
-          throw Error('Escriu la matriu amb paràmetre per files, per exemple 1 2; k 4, o k 1 1; 1 k 1; 1 k. ' +
+          throw Error('Escriu la matriu amb paràmetre per files, per exemple 1 2; k 4, o k 1 1; 1 k 1; 1 1 k. ' +
             'Els elements poden ser nombres o expressions en k com k-1, 2k+3 o k^2.');
         }
         var P = alg().parseMatParam(s, 'k');
@@ -1393,16 +1403,16 @@
         var cota = Math.min(P.f, P.c);
 
         var h = caja('Matriu amb paràmetre, de dimensió ' + P.f + ' × ' + P.c, alg().matParamTex(P));
-        h += parrafo('La matriu depèn de ' + K('k') + 'i el seu rang també pot dependre de ' + K('k') +
-          '. L\'estratègia sempre és la mateixa: es calcula el rang en el <b>cas general</b> i després es calcula ' +
-          'estudien a part els <b>valors crítics</b>, aquells en els quals s\'anul·len tots els menors del ' +
-          'ordre aconseguit i el rang baixa.');
+        h += parrafo('La matriu depèn de ' + K('k') + ' i el seu rang també pot dependre de ' + K('k') +
+          '. L\'estratègia sempre és la mateixa: es calcula el rang en el <b>cas general</b> i després s\'' +
+          'estudien a part els <b>valors crítics</b>, aquells en els quals s\'anul·len tots els menors de l\'' +
+          'ordre assolit i el rang baixa.');
 
         h += titulo('Cas general i valors crítics');
         h += M.kvs([
-          'rang genérico = <b>' + Q.generico + '</b>',
+          'rang genèric = <b>' + Q.generico + '</b>',
           'cota mín(m, n) = <b>' + cota + '</b>',
-          'valors críticos = <b>' + Q.criticos.length + '</b>'
+          'valors crítics = <b>' + Q.criticos.length + '</b>'
         ]);
         if (Q.criticos.length) {
           h += caja('Valors crítics del paràmetre',
@@ -1410,7 +1420,7 @@
         } else {
           h += bien('Aquesta matriu <b>no té valors crítics</b>: el seu rang és ' +
             K('\\operatorname{rg}(A) = ' + Q.generico) + ' per a <b>qualsevol</b> valor de ' + K('k') +
-            '. No sempre hi ha casos que separar: cal comprovar-ho, no suposar-ho.');
+            '. No sempre hi ha casos per separar: cal comprovar-ho, no suposar-ho.');
         }
 
         h += titulo('Taula de casos');
@@ -1427,20 +1437,20 @@
         }));
         h += caja('Resum de la discussió', Q.tex);
 
-        h += titulo('Mou el k i mira el salt del rang');
-        h += parrafo('El control lliscant pren valors de ' + K('-4') + ' a ' + K('4') + ' de mitjà al mig, així que ' +
+        h += titulo('Mou la k i mira el salt del rang');
+        h += parrafo('El control lliscant pren valors de ' + K('-4') + ' a ' + K('4') + ' de mig en mig, així que ' +
           'pot caure exactament sobre un valor crític o quedar-se entre dos. Ara val ' +
-          K('k = ' + FT(kv)) + '.');
-        h += caja('Matriu per a k = ' + FT(kv), alg().matTex(Ak));
+          K('k = ' + FT(kv)) + '.' + (Q.criticos.some(function (c) { return c.valor.irracional; }) ? ' Els valors crítics irracionals no es poden assolir exactament amb el control lliscant: el seu rang és a la taula de més amunt.' : ''));
+        h += caja('Matriu per a k = ' + kv.txt(), alg().matTex(Ak));
         h += M.resultado(K('\\operatorname{rg}(A) = ' + rk), 'rang per a k = ' + M.nc(numF(kv), 3));
         var esCritico = Q.criticos.some(function (c) { return igF(c.valor, kv); });
         if (esCritico) {
-          h += aviso('Esteu just en un <b>valor crític</b> Per a ' + K('k = ' + FT(kv)) + ' el rang baixa de ' +
+          h += aviso('Estàs just en un <b>valor crític</b>. Per a ' + K('k = ' + FT(kv)) + ' el rang baixa de ' +
             K(String(Q.generico)) + ' a ' + K(String(rk)) + ': alguna fila s\'ha tornat una combinació lineal de ' +
-            'les altres. Mou una mica el lliscador i veureu que el rang torna a pujar.');
+            'les altres. Mou una mica el control lliscant i veuràs que el rang torna a pujar.');
         } else if (rk === Q.generico) {
           h += bien('Per a ' + K('k = ' + FT(kv)) + ' estem en el <b>cas general</b>: el rang val ' +
-            K(String(Q.generico)) + '. Prova a posar el lliscador en un valor crític per veure el salt.');
+            K(String(Q.generico)) + '.' + (Q.criticos.some(function (c) { var x = c.valor.val(); return !c.valor.irracional && Math.abs(x) <= 4 && Math.abs(2 * x - Math.round(2 * x)) < 1e-9; }) ? ' Prova de posar el control lliscant en un valor crític per veure el salt.' : ''));
         } else {
           h += aviso('Per a ' + K('k = ' + FT(kv)) + ' el rang és ' + K(String(rk)) +
             ', diferent del genèric ' + K(String(Q.generico)) + '.');
@@ -1463,16 +1473,16 @@
           };
         }), {
           titulo: 'La matriu per a k = ' + fracTxt(kv),
-          pie: 'rango = ' + rk,
+          pie: 'rang = ' + rk,
           label: 'Matriu amb el paràmetre substituït',
           cap: 'En substituir ' + K('k') + ' per un número concret la matriu és una matriu corrent, i el seu rang ' +
-            'es calcula com sempre, escalonant.'
+            'es calcula com sempre, esglaonant.'
         });
 
         h += parrafo('<b>Com s\'escriu això en un examen.</b> Primer es calcula el rang en el cas general ' +
           '(buscant un menor no nul). Després es resol l\'equació que anul·la aquest menor: les seves solucions són ' +
           'els valors crítics. I finalment se substitueix cada valor crític i es recalcula el rang. La ' +
-          'resposta es dóna sempre per casos, com la taula de dalt, i cal <b>justificar-la</b>.');
+          'resposta es dona sempre per casos, com la taula de dalt, i cal <b>justificar-la</b>.');
         return h;
       }));
   };

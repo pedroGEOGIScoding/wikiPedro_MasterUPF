@@ -140,7 +140,7 @@
       }
       var top = Math.max(D.f(D.a), D.f(D.b));
       return tabla([t('n', 'n', 'n'), t('Por defecto (azul)', 'Per defecte (blau)', 'Lower (blue)'), t('Área exacta', 'Àrea exacta', 'Exact area'), t('Por exceso (azul + naranja)', 'Per excés (blau + taronja)', 'Upper (blue + orange)')],
-        [[String(n), nu(inf, 4), K(D.ex + '\\approx ' + k(D.I, 4)), nu(sup, 4)]]) +
+        [[String(n), nu(inf, 4), K(D.ex === k(D.I, 4) ? D.ex : D.ex + '\\approx ' + k(D.I, 4)), nu(sup, 4)]]) +
         KD('\\text{' + t('Diferencia', 'Diferència', 'Difference') + '}=' + k(sup - inf, 4)) +
         grafica({ x0: D.a - 0.3, x1: D.b + 0.3, y0: -top * 0.1, y1: top * 1.12, rects: rects, segs: [{ f: D.f, a: D.a, b: D.b }],
           pie: K('f(x)=' + D.tex) });
@@ -188,7 +188,7 @@
       if (neg_ && pos) h += aviso(t('Ojo: $f$ cambia de signo, así que este número <b>no es el área</b>: las partes negativas restan.', 'Compte: $f$ canvia de signe, així que aquest nombre <b>no és l’àrea</b>: les parts negatives resten.', 'Careful: $f$ changes sign, so this number is <b>not the area</b>: negative parts subtract.'));
       else if (neg_) h += nota(t('La integral es negativa porque la gráfica está debajo del eje $X$. El área es su valor absoluto.', 'La integral és negativa perquè la gràfica és sota l’eix $X$. L’àrea és el seu valor absolut.', 'The integral is negative because the graph is below the $X$ axis. The area is its absolute value.'));
       return h + grafica({ x0: a.v - m, x1: b.v + m, y0: Y[0], y1: Y[1], segs: [{ f: fun(p) }], areas: [{ f: fun(p), a: a.v, b: b.v, signo: true }],
-        pie: t('Azul: suma. Rojo: resta.', 'Blau: suma. Vermell: resta.', 'Blue: adds. Red: subtracts.') });
+        pie: pos && neg_ ? t('Azul: suma. Rojo: resta.', 'Blau: suma. Vermell: resta.', 'Blue: adds. Red: subtracts.') : neg_ ? t('Rojo: la parte bajo el eje, que resta.', 'Vermell: la part sota l’eix, que resta.', 'Red: the part below the axis, which subtracts.') : t('Azul: la parte sobre el eje, que suma.', 'Blau: la part sobre l’eix, que suma.', 'Blue: the part above the axis, which adds.') });
     });
   };
 

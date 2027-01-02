@@ -145,6 +145,25 @@
 
   function FR(v) { return alg().fracDe(v); }
   function FT(f) { return alg().fracTex(f, true); }
+  /* F_i -> F_i + k F_j:  « + 3 », « - \frac{1}{2} » o « + » si k = 1 */
+  function sumaCoef(s) {
+    var neg = s.charAt(0) === '-' || s.charAt(0) === '\u2212';
+    var abs = neg ? s.slice(1) : s;
+    return (neg ? ' - ' : ' + ') + (abs === '1' ? '' : abs);
+  }
+  /* p·u + q·w sin unos ni ceros sobrantes: « 2x + z », « -y », « 0 » */
+  function comb2(p, u, q, w) {
+    function termino(f, v, primero) {
+      if (cero(f)) return '';
+      var neg = f.n < 0n, ab = neg ? f.opuesto() : f;
+      var cuerpo = (ab.n === 1n && ab.d === 1n) ? v : FT(ab) + v;
+      if (primero) return (neg ? '-' : '') + cuerpo;
+      return (neg ? ' - ' : ' + ') + cuerpo;
+    }
+    var s = termino(p, u, true);
+    s += termino(q, w, s === '');
+    return s || '0';
+  }
   function F0() { return new Frac(0); }
   function F1() { return new Frac(1); }
   function cero(f) { return f.n === 0n; }
@@ -311,7 +330,7 @@
     var cajas = [
       {
         x: 60, tit: 'MATRIZ REGULAR', activa: regular, col: COL.verde,
-        l1: 'det distinto de 0', l2: 'rango = orden', l3: 'SI tiene inversa'
+        l1: 'det distinto de 0', l2: 'rango = orden', l3: 'SÍ tiene inversa'
       },
       {
         x: 480, tit: 'MATRIZ SINGULAR', activa: !regular, col: COL.rojo,
@@ -454,7 +473,7 @@
 
         h += titulo('Paso 2 · el rango');
         var RP = alg().rangoPasos(A);
-        h += parrafo('Escalonando por Gauss quedan ' + K(String(RP.rango)) + ' fila(s) no nula(s), ' +
+        h += parrafo('Escalonando por Gauss ' + (RP.rango === 1 ? 'queda ' : 'quedan ') + K(String(RP.rango)) + (RP.rango === 1 ? ' fila no nula, ' : ' filas no nulas, ') +
           'así que ' + K('\\operatorname{rg}(A) = ' + r) + '. El rango de una matriz de orden ' + n +
           ' nunca puede pasar de ' + K(String(n)) + '.');
         h += caja('Forma escalonada, con los pivotes marcados',
@@ -587,8 +606,8 @@
         h += titulo('Paso 2 · hacemos el producto y comparamos elemento a elemento');
         h += caja('El producto, sin calcular todavía',
           'A\\cdot X = \\left(\\begin{array}{cc} ' +
-          FT(a) + 'x + ' + FT(b) + 'z & ' + FT(a) + 'y + ' + FT(b) + 't \\\\ ' +
-          FT(c) + 'x + ' + FT(d) + 'z & ' + FT(c) + 'y + ' + FT(d) + 't \\end{array}\\right)');
+          comb2(a, 'x', b, 'z') + ' & ' + comb2(a, 'y', b, 't') + ' \\\\ ' +
+          comb2(c, 'x', d, 'z') + ' & ' + comb2(c, 'y', d, 't') + ' \\end{array}\\right)');
         h += parrafo('Dos matrices son iguales cuando lo son elemento a elemento. Las cuatro igualdades ' +
           'se separan solas en <b>dos sistemas independientes</b>: uno con las incógnitas de la primera ' +
           'columna de ' + K('X') + ' y otro con las de la segunda. Y no es casualidad: cada columna de ' +
@@ -597,13 +616,13 @@
         var sist = [
           {
             nom: 'Primer sistema (primera columna de X)', inc: ['x', 'z'], ind: [1, 0],
-            tex: '\\begin{cases} ' + FT(a) + 'x + ' + FT(b) + 'z = 1 \\\\ ' +
-              FT(c) + 'x + ' + FT(d) + 'z = 0 \\end{cases}'
+            tex: '\\begin{cases} ' + comb2(a, 'x', b, 'z') + ' = 1 \\\\ ' +
+              comb2(c, 'x', d, 'z') + ' = 0 \\end{cases}'
           },
           {
             nom: 'Segundo sistema (segunda columna de X)', inc: ['y', 't'], ind: [0, 1],
-            tex: '\\begin{cases} ' + FT(a) + 'y + ' + FT(b) + 't = 0 \\\\ ' +
-              FT(c) + 'y + ' + FT(d) + 't = 1 \\end{cases}'
+            tex: '\\begin{cases} ' + comb2(a, 'y', b, 't') + ' = 0 \\\\ ' +
+              comb2(c, 'y', d, 't') + ' = 1 \\end{cases}'
           }
         ];
 
@@ -981,7 +1000,7 @@
           } else if (dNue === 0) {
             juicio = '<span class="mtxd-bien">¡Ya está! A la izquierda tienes la identidad.</span>';
           } else if (dNue < dPrev) {
-            juicio = '<span class="mtxd-bien">Buen movimiento: quedan ' + dNue + ' elemento(s) por ' +
+            juicio = '<span class="mtxd-bien">Buen movimiento: ' + (dNue === 1 ? 'queda 1 elemento' : 'quedan ' + dNue + ' elementos') + ' por ' +
               'colocar en el bloque izquierdo (antes había ' + dPrev + ').</span>';
           } else if (dNue > dPrev) {
             /* Movimiento que EMPEORA: hay que decirlo expresamente, igual
@@ -992,7 +1011,7 @@
               'pivote, después unos en la diagonal y por último ceros encima.</span>';
           } else {
             juicio = '<span class="mtxd-mal">Operación legal, pero <b>no te acerca</b> a la identidad: ' +
-              'siguen faltando ' + dNue + ' elemento(s), los mismos que antes. Recuerda el orden: primero ' +
+              (dNue === 1 ? 'sigue faltando 1 elemento, el mismo que antes' : 'siguen faltando ' + dNue + ' elementos, los mismos que antes') + '. Recuerda el orden: primero ' +
               'se hacen ceros debajo de cada pivote, después unos en la diagonal y por último ceros ' +
               'encima.</span>';
           }
@@ -1063,7 +1082,7 @@
         if (i !== j && !cero(Mt.a[i][j])) {
           var k = Mt.a[i][j].entre(Mt.a[j][j]).opuesto();
           return 'haz un cero en la posición (' + (i + 1) + ', ' + (j + 1) + ') con ' +
-            K('F_{' + (i + 1) + '} \\to F_{' + (i + 1) + '} + (' + FT(k) + ')F_{' + (j + 1) + '}') + '.';
+            K('F_{' + (i + 1) + '} \\to F_{' + (i + 1) + '}' + sumaCoef(FT(k)) + 'F_{' + (j + 1) + '}') + '.';
         }
       }
       if (!igF(Mt.a[j][j], F1())) {
@@ -1268,7 +1287,7 @@
   function errorTipico(Q, elegida) {
     var txtE = String(Q.opciones[elegida] || '');
     var txtC = String(Q.opciones[Q.correcta] || '');
-    if (/[Dd]ividir|dfrac\{B\}\{A\}|B\/A|entre \$A\$/.test(txtE)) {
+    if (/[Dd]ividir|dfrac\{B\}\{A\}|B\/A|entre \$AB?\$/.test(txtE)) {
       return {
         rotulo: 'Has intentado DIVIDIR matrices',
         texto: 'La división de matrices <b>no existe</b>. No hay ningún símbolo ' + K('\\dfrac{B}{A}') +

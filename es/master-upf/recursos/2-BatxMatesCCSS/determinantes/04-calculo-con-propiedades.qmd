@@ -94,7 +94,7 @@ Este ejemplo enseña dos cosas. La primera, que una relación puede estar oculta
 
 ### Applet · Atajos y detectores {.unnumbered}
 
-Este applet es un entrenador de vista. Introduce una matriz cuadrada y, antes de pulsar nada, decide tú si su determinante vale cero y por qué; después pide el análisis y el panel te dirá qué propiedades ha detectado —línea de ceros, líneas iguales, proporcionales, combinación lineal, estructura triangular, factores comunes— y cuál es el camino más corto hasta el resultado. Usa los escenarios preparados para entrenar los casos difíciles, especialmente los que esconden la relación en las columnas y no en las filas. Un buen ejercicio: carga un escenario, tapa la pantalla con la mano, apuesta por un valor y compruébalo después. Repítelo hasta acertar diez seguidos.
+Este applet es un entrenador de vista. Introduce una matriz cuadrada y, antes de mirar el resultado, decide tú si su determinante vale cero y por qué; después contrasta con el análisis, que se actualiza solo: el panel te dice qué propiedades ha detectado —línea de ceros, líneas iguales, proporcionales, combinación lineal, estructura triangular, factores comunes— y cuál es el camino más corto hasta el resultado. Usa los escenarios preparados para entrenar los casos difíciles, especialmente los que esconden la relación en las columnas y no en las filas. Un buen ejercicio: carga un escenario, tapa la pantalla con la mano, apuesta por un valor y compruébalo después. Repítelo hasta acertar diez seguidos.
 
 ::: {#panel-atajos .applet-panel data-applet-det="atajos"}
 :::
@@ -179,7 +179,7 @@ La técnica más potente del apartado consiste en usar $F_i \rightarrow F_i + k\
 ## El método, paso a paso
 
 1. **Consigue un $1$ o un $-1$ en la esquina superior izquierda.** Si no lo hay, intercambia dos líneas para llevarlo allí, recordando que cada intercambio cambia el signo; o saca un factor común de alguna línea para fabricarlo.
-2. **Haz ceros en el resto de la primera columna** con transformaciones del tipo $F_i \rightarrow F_i - a_{i1}F_1$. Ninguna de ellas altera el determinante.
+2. **Haz ceros en el resto de la primera columna** con transformaciones del tipo $F_i \rightarrow F_i - a_{i1}F_1$ si el pivote es $1$, o $F_i \rightarrow F_i + a_{i1}F_1$ si es $-1$. Ninguna de ellas altera el determinante.
 3. **Repite el proceso** con el elemento de la posición $(2,2)$ para la segunda columna, después con el $(3,3)$, y así sucesivamente.
 4. **Multiplica la diagonal principal** de la matriz triangular obtenida y no olvides los signos de los intercambios ni los factores que hayas sacado.
 :::
@@ -279,7 +279,7 @@ Todo el ejercicio ha costado siete transformaciones y una multiplicación final.
 
 La calidad de un pivote se mide por dos criterios. El primero es su **valor**: un $1$ o un $-1$ evita fracciones, porque los coeficientes $k$ de las transformaciones salen enteros. El segundo es su **posición**: interesa que en su fila y en su columna haya ya muchos ceros, porque entonces hay menos trabajo que hacer.
 
-Si no hay ningún $1$ en la matriz, tienes tres recursos. Sacar un factor común de alguna línea puede fabricarlo: de la fila $(4,\,6,\,10)$ sale un $2$ y queda $(2,\,3,\,5)$. Restar dos líneas parecidas también: si $F_1$ empieza por $7$ y $F_2$ por $6$, la transformación $F_1 \rightarrow F_1 - F_2$ deja un $1$ en la primera posición sin alterar el determinante. Y siempre puedes trabajar por columnas si allí encuentras un pivote mejor.
+Si no hay ningún $1$ en la matriz, tienes tres recursos. Sacar un factor común de alguna línea puede fabricarlo: de la fila $(4,\,2,\,10)$ sale un $2$ y queda $(2,\,1,\,5)$. Restar dos líneas parecidas también: si $F_1$ empieza por $7$ y $F_2$ por $6$, la transformación $F_1 \rightarrow F_1 - F_2$ deja un $1$ en la primera posición sin alterar el determinante. Y siempre puedes trabajar por columnas si allí encuentras un pivote mejor.
 :::
 
 ::: {.callout-tip}
@@ -296,7 +296,7 @@ $$
 \begin{vmatrix} a+1 & a & a \\ a & a+1 & a \\ a & a & a+1 \end{vmatrix}
 $$
 
-Cada fila suma lo mismo, $3a+1$. Aprovechémoslo con $C_1 \rightarrow C_1 + C_2 + C_3$, que es una combinación lineal de las otras columnas y por tanto no altera el determinante:
+Cada fila suma lo mismo, $3a+1$. Aprovechémoslo con $C_1 \rightarrow C_1 + C_2 + C_3$, que consiste en sumar a la primera columna las otras dos y, por tanto, no altera el determinante:
 
 $$
 = \begin{vmatrix} 3a+1 & a & a \\ 3a+1 & a+1 & a \\ 3a+1 & a & a+1 \end{vmatrix}
@@ -313,7 +313,7 @@ El resultado es un polinomio de primer grado en $a$, obtenido sin desarrollar. D
 
 ### Applet · Reto de propiedades {.unnumbered}
 
-Es el momento de comprobar si has interiorizado la estrategia. Este applet te propone determinantes de dificultad creciente y te pide que **elijas la transformación** en cada paso, en lugar de darte el resultado hecho: sacar un factor, intercambiar dos líneas, sumar a una línea un múltiplo de otra o declarar que el determinante es cero por una propiedad concreta. El panel aplica tu elección, actualiza la matriz y lleva la cuenta del factor acumulado, avisándote si olvidas un signo o un factor. Intenta resolver cada reto en el mínimo número de pasos y compara tu marca con la solución óptima que muestra el applet al final. Fíjate especialmente en los retos en los que la propiedad decisiva está en las columnas.
+Es el momento de comprobar si has interiorizado la estrategia. El applet propone determinantes que se resuelven **con propiedades**, sin desarrollarlos ni aplicar Sarrus: mira bien la matriz, decide qué propiedad la resuelve y escribe su valor en **Tu respuesta**, que se corrige sola. Puedes elegir el tipo de reto (líneas de ceros, líneas iguales o proporcionales, combinaciones lineales, triangulares, factor común…) y pulsar **Ver la solución** para seguir la cadena de propiedades; el marcador cuenta tus aciertos. Fíjate especialmente en los retos en los que la propiedad decisiva está en las columnas.
 
 ::: {#panel-retoPropiedades .applet-panel data-applet-det="retoPropiedades"}
 :::
@@ -327,7 +327,7 @@ Es el momento de comprobar si has interiorizado la estrategia. Este applet te pr
 
 **Modificar la fila equivocada.** En $F_2 \rightarrow F_2 - 3F_1$ la fila que cambia es la segunda; la primera se queda exactamente como estaba. Reescribirla también es un error frecuente cuando se hacen varias transformaciones seguidas.
 
-**Encadenar transformaciones que se pisan.** Si en el mismo paso haces $F_2 \rightarrow F_2 - F_1$ y $F_1 \rightarrow F_1 - F_2$, la segunda usa una $F_2$ que ya ha cambiado y el resultado es incorrecto. Usa siempre como referencia filas **que no se modifiquen en ese paso**.
+**Encadenar transformaciones que se pisan.** No hagas a la vez $F_2 \rightarrow F_2 - F_1$ y $F_1 \rightarrow F_1 - F_2$ usando en las dos las filas originales: las dos filas nuevas serían opuestas (una es la otra cambiada de signo) y el determinante saldría $0$ aunque no lo sea. Si una fila sirve de referencia en un paso, **no la modifiques en ese mismo paso**: haz las transformaciones de una en una, escribiendo la matriz después de cada una.
 
 **Triangular a medias y aplicar la propiedad 11.** El producto de la diagonal solo vale si **todos** los elementos por debajo de ella (o todos los de encima) son cero. Con un solo elemento superviviente, la propiedad no se puede usar.
 

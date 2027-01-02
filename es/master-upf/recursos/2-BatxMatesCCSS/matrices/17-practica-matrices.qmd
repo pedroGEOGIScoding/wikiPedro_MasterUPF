@@ -67,7 +67,7 @@ Si tienes clara esta lectura, dejarás de memorizar reglas sueltas: casi todo el
 | Cuadrada | mismo número de filas que de columnas | $\begin{pmatrix} 1 & 2 \\ 3 & 4\end{pmatrix}$ |
 | Nula | todos los elementos valen $0$ | $\begin{pmatrix} 0 & 0 \\ 0 & 0\end{pmatrix}$ |
 | Diagonal | cuadrada y $a_{ij}=0$ si $i\neq j$ | $\begin{pmatrix} 2 & 0 \\ 0 & 5\end{pmatrix}$ |
-| Escalar | diagonal con todos los elementos iguales | $\begin{pmatrix} 3 & 0 \\ 0 & 3\end{pmatrix}$ |
+| Escalar | diagonal con todos los elementos de la diagonal iguales | $\begin{pmatrix} 3 & 0 \\ 0 & 3\end{pmatrix}$ |
 | Identidad | escalar con unos en la diagonal | $\begin{pmatrix} 1 & 0 \\ 0 & 1\end{pmatrix}$ |
 | Triangular superior | ceros por debajo de la diagonal | $\begin{pmatrix} 1 & 4 \\ 0 & 2\end{pmatrix}$ |
 | Triangular inferior | ceros por encima de la diagonal | $\begin{pmatrix} 1 & 0 \\ 7 & 2\end{pmatrix}$ |
@@ -286,16 +286,16 @@ y de forma análoga $(B^{-1}A^{-1})\cdot(A\cdot B) = I$. Como la inversa es úni
 
 ## Bloque 5 · Ecuaciones matriciales
 
-**13 (básico).** Resuelve $A\cdot X = B$ con $A = \begin{pmatrix} 2 & 1 \\ 3 & 2\end{pmatrix}$ y $B = \begin{pmatrix} 1 & 0 \\ 1 & 1\end{pmatrix}$.
+**13 (básico).** Resuelve $A\cdot X = B$ con $A = \begin{pmatrix} 3 & 2 \\ 4 & 3\end{pmatrix}$ y $B = \begin{pmatrix} 1 & 2 \\ 3 & 0\end{pmatrix}$.
 
 ::: {.callout-note collapse="true"}
 ## Solución
 
-$ad-bc = 1$, luego $A^{-1} = \begin{pmatrix} 2 & -1 \\ -3 & 2\end{pmatrix}$ y, multiplicando **por la izquierda**,
+$ad-bc = 9-8 = 1$, luego $A^{-1} = \begin{pmatrix} 3 & -2 \\ -4 & 3\end{pmatrix}$ y, multiplicando **por la izquierda**,
 $$
-X = A^{-1}B = \begin{pmatrix} 2 & -1 \\ -3 & 2\end{pmatrix}\begin{pmatrix} 1 & 0 \\ 1 & 1\end{pmatrix} = \begin{pmatrix} 1 & -1 \\ -1 & 2\end{pmatrix}.
+X = A^{-1}B = \begin{pmatrix} 3 & -2 \\ -4 & 3\end{pmatrix}\begin{pmatrix} 1 & 2 \\ 3 & 0\end{pmatrix} = \begin{pmatrix} -3 & 6 \\ 5 & -8\end{pmatrix}.
 $$
-Comprobación: $A\cdot X = \begin{pmatrix} 1 & 0 \\ 1 & 1\end{pmatrix} = B$.
+Comprobación: $A\cdot X = \begin{pmatrix} -9+10 & 18-16 \\ -12+15 & 24-24\end{pmatrix} = B$.
 :::
 
 **14 (medio).** Con las mismas matrices, resuelve $X\cdot A = B$ y explica por qué el resultado es distinto.
@@ -305,35 +305,35 @@ Comprobación: $A\cdot X = \begin{pmatrix} 1 & 0 \\ 1 & 1\end{pmatrix} = B$.
 
 Ahora hay que multiplicar **por la derecha**:
 $$
-X = B\cdot A^{-1} = \begin{pmatrix} 1 & 0 \\ 1 & 1\end{pmatrix}\begin{pmatrix} 2 & -1 \\ -3 & 2\end{pmatrix} = \begin{pmatrix} 2 & -1 \\ -1 & 1\end{pmatrix}.
+X = B\cdot A^{-1} = \begin{pmatrix} 1 & 2 \\ 3 & 0\end{pmatrix}\begin{pmatrix} 3 & -2 \\ -4 & 3\end{pmatrix} = \begin{pmatrix} -5 & 4 \\ 9 & -6\end{pmatrix}.
 $$
-Es distinto del ejercicio anterior porque el producto de matrices no es conmutativo: $A^{-1}B$ y $BA^{-1}$ son matrices diferentes, y cada ecuación exige la suya. Comprobación: $X\cdot A = \begin{pmatrix} 4-3 & 2-2 \\ -2+3 & -1+2\end{pmatrix} = B$.
+Es distinto del ejercicio anterior porque el producto de matrices no es conmutativo: $A^{-1}B$ y $BA^{-1}$ son matrices diferentes, y cada ecuación exige la suya. Comprobación: $X\cdot A = \begin{pmatrix} -15+16 & -10+12 \\ 27-24 & 18-18\end{pmatrix} = B$.
 :::
 
-**15 (medio).** Resuelve $A\cdot X + B = C$ con $A = \begin{pmatrix} 1 & 2 \\ 1 & 3\end{pmatrix}$, $B = I_2$ y $C = \begin{pmatrix} 3 & 2 \\ 4 & 5\end{pmatrix}$.
+**15 (medio).** Resuelve $A\cdot X + B = C$ con $A = \begin{pmatrix} 1 & 1 \\ 2 & 3\end{pmatrix}$, $B = \begin{pmatrix} 1 & -1 \\ 0 & 2\end{pmatrix}$ y $C = \begin{pmatrix} 4 & 1 \\ 3 & 7\end{pmatrix}$.
 
 ::: {.callout-note collapse="true"}
 ## Solución
 
-Primero se aísla: $A\cdot X = C - B = \begin{pmatrix} 2 & 2 \\ 4 & 4\end{pmatrix}$. Como $ad-bc = 1$, $A^{-1} = \begin{pmatrix} 3 & -2 \\ -1 & 1\end{pmatrix}$ y
+Primero se aísla: $A\cdot X = C - B = \begin{pmatrix} 3 & 2 \\ 3 & 5\end{pmatrix}$. Como $ad-bc = 1$, $A^{-1} = \begin{pmatrix} 3 & -1 \\ -2 & 1\end{pmatrix}$ y
 $$
-X = A^{-1}(C-B) = \begin{pmatrix} 6-8 & 6-8 \\ -2+4 & -2+4\end{pmatrix} = \begin{pmatrix} -2 & -2 \\ 2 & 2\end{pmatrix}.
+X = A^{-1}(C-B) = \begin{pmatrix} 9-3 & 6-5 \\ -6+3 & -4+5\end{pmatrix} = \begin{pmatrix} 6 & 1 \\ -3 & 1\end{pmatrix}.
 $$
-Comprobación en la ecuación original: $A\cdot X + B = \begin{pmatrix} 2 & 2 \\ 4 & 4\end{pmatrix} + I = C$.
+Comprobación en la ecuación original: $A\cdot X + B = \begin{pmatrix} 3 & 2 \\ 3 & 5\end{pmatrix} + B = C$.
 :::
 
-**16 (avanzado).** Resuelve $A\cdot X = X + B$ con $A = \begin{pmatrix} 2 & 1 \\ 1 & 3\end{pmatrix}$ y $B = I_2$.
+**16 (avanzado).** Resuelve $A\cdot X = X + B$ con $A = \begin{pmatrix} 3 & 1 \\ 5 & 4\end{pmatrix}$ y $B = \begin{pmatrix} 1 & 0 \\ 2 & 1\end{pmatrix}$.
 
 ::: {.callout-note collapse="true"}
 ## Solución
 
 Se agrupa la incógnita usando $X = I\cdot X$, nunca un $1$ suelto:
 $$
-A\cdot X - I\cdot X = B \implies (A-I)\cdot X = B, \qquad A - I = \begin{pmatrix} 1 & 1 \\ 1 & 2\end{pmatrix}.
+A\cdot X - I\cdot X = B \implies (A-I)\cdot X = B, \qquad A - I = \begin{pmatrix} 2 & 1 \\ 5 & 3\end{pmatrix}.
 $$
-Como $ad-bc = 1$, se tiene $(A-I)^{-1} = \begin{pmatrix} 2 & -1 \\ -1 & 1\end{pmatrix}$ y, al ser $B=I$, resulta $X = \begin{pmatrix} 2 & -1 \\ -1 & 1\end{pmatrix}$.
+Como $ad-bc = 6-5 = 1$, se tiene $(A-I)^{-1} = \begin{pmatrix} 3 & -1 \\ -5 & 2\end{pmatrix}$ y, multiplicando por la izquierda, $X = (A-I)^{-1}\cdot B = \begin{pmatrix} 1 & -1 \\ -1 & 2\end{pmatrix}$.
 
-Comprobación: $A\cdot X = \begin{pmatrix} 3 & -1 \\ -1 & 2\end{pmatrix}$ y $X + B = \begin{pmatrix} 3 & -1 \\ -1 & 2\end{pmatrix}$. Coinciden.
+Comprobación: $A\cdot X = \begin{pmatrix} 2 & -1 \\ 1 & 3\end{pmatrix}$ y $X + B = \begin{pmatrix} 2 & -1 \\ 1 & 3\end{pmatrix}$. Coinciden.
 :::
 
 ## Bloque 6 · Problemas contextualizados
@@ -389,10 +389,12 @@ Si has fallado T1 o T2, repasa las operaciones y sus propiedades; si has fallado
 
 ### Applet · Autoevaluación del tema {.unnumbered}
 
-Elige el bloque que quieras entrenar —tipos y transposición, operaciones y potencias, rango, inversa o ecuaciones matriciales— y el número de preguntas; el panel genera enunciados nuevos cada vez, con coeficientes elegidos para que las soluciones sean manejables. Introduce las matrices en el formato que indica cada pregunta, escribe las fracciones como `7/2` y responde `no existe` cuando una matriz sea singular. Al corregir verás, en cada fallo, el paso concreto en el que tu desarrollo se separa del correcto, y el resumen final te dice qué apartado conviene repasar.
+Genera cuestiones al azar sobre **todo el tema**: dimensiones, tipos de matriz, transpuesta, suma, producto, potencias, rango, inversa y ecuaciones matriciales. Elige el **tema de las cuestiones** (o deja el modo aleatorio), escribe la respuesta en **Tu respuesta** y se corrige al momento: un número (vale una fracción como `3/4`), una matriz por filas (`2 1; 1 1`), una dimensión (`3x2`) o `sí`/`no`. Si te atascas, **Ver la solución** la explica paso a paso; con **Siguiente cuestión** avanzas y el marcador guarda tus aciertos. La **semilla** fija la tanda: con la misma semilla salen las mismas cuestiones, así que puedes repetirla o compartirla.
 
 ::: {#panel-autoevaluacion .applet-panel data-applet-mtx="autoevaluacion"}
 :::
+
+:::: {.content-hidden when-format="html"}
 
 ### Applet · Diagnóstico del motor {.unnumbered}
 
@@ -400,6 +402,8 @@ Este panel no plantea ejercicios: comprueba que los applets de la página funcio
 
 ::: {#panel-diagnostico .applet-panel data-applet-mtx="diagnostico"}
 :::
+
+::::
 
 ## Qué debes saber hacer
 
@@ -433,7 +437,7 @@ Con la inversa se resuelven las **ecuaciones matriciales**, sustituyendo la divi
 
 ## Ejercicios propuestos
 
-**19.** Halla $x$ para que la matriz $\begin{pmatrix} x & 4 \\ 1 & x\end{pmatrix}$ sea singular.
+**19 (básico).** Halla $x$ para que la matriz $\begin{pmatrix} x & 4 \\ 1 & x\end{pmatrix}$ sea singular.
 
 ::: {.callout-note collapse="true"}
 ## Solución
@@ -441,7 +445,7 @@ Con la inversa se resuelven las **ecuaciones matriciales**, sustituyendo la divi
 Es singular cuando $ad-bc = x^2 - 4 = 0$, es decir $x = 2$ o $x = -2$. Para cualquier otro valor la matriz es regular y tiene inversa.
 :::
 
-**20.** Calcula el rango de $\begin{pmatrix} 1 & -1 & 2 & 0 \\ 2 & -2 & 4 & 1 \\ 0 & 1 & 1 & 1\end{pmatrix}$.
+**20 (medio).** Calcula el rango de $\begin{pmatrix} 1 & -1 & 2 & 0 \\ 2 & -2 & 4 & 1 \\ 0 & 1 & 1 & 1\end{pmatrix}$.
 
 ::: {.callout-note collapse="true"}
 ## Solución
@@ -449,7 +453,7 @@ Es singular cuando $ad-bc = x^2 - 4 = 0$, es decir $x = 2$ o $x = -2$. Para cual
 Con $F_2 \to F_2 - 2F_1$ queda la fila $\begin{pmatrix} 0 & 0 & 0 & 1\end{pmatrix}$; intercambiándola con la tercera, la matriz está escalonada y tiene tres filas no nulas, así que el rango es $3$, el máximo posible con tres filas.
 :::
 
-**21.** Explica por qué de $A\cdot B = A\cdot C$ no se puede deducir $B = C$, y di qué hipótesis habría que añadir.
+**21 (medio).** Explica por qué de $A\cdot B = A\cdot C$ no se puede deducir $B = C$, y di qué hipótesis habría que añadir.
 
 ::: {.callout-note collapse="true"}
 ## Solución
@@ -459,7 +463,7 @@ La igualdad equivale a $A\cdot(B-C) = 0$, y como existen divisores de cero, eso 
 La hipótesis que falta es que $A$ sea **regular**: en ese caso se multiplica por $A^{-1}$ por la izquierda y sí se concluye $B = C$.
 :::
 
-**22.** Demuestra que si $A$ es regular y $A\cdot B = A$, entonces $B = I$.
+**22 (medio).** Demuestra que si $A$ es regular y $A\cdot B = A$, entonces $B = I$.
 
 ::: {.callout-note collapse="true"}
 ## Solución

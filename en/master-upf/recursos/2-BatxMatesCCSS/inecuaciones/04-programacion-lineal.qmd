@@ -1,12 +1,12 @@
 ---
-title: "Topic 4.4 Linear Programming"
-subtitle: "Mathematics Applied to CCSS · 2nd Baccalaureate   Inequalities and Linear Programming (Part 4 of 9)"
+title: "Topic 4.4 Linear programming"
+subtitle: "Mathematics applied to the Social Sciences · Year 2 Baccalaureate — Inequalities and linear programming (Part 4 of 9)"
 filename: 04-programacion-lineal
 author: "Pedro Martínez Durán"
 date-modified: last-modified
 date-format: full
-description: "Approach linear programming problems with variables, objective function, constraints, feasible region and optimal solution."
-categories: [Linear Programming, objective function, restrictions, Feasible Region, 2 Batx, CCSS Mathematics]
+description: "Setting up linear programming problems: variables, objective function, constraints, feasible region and optimal solution."
+categories: [linear programming, objective function, constraints, feasible region, 2 Batx, CCSS Mathematics]
 toc: true
 number-sections: true
 format:
@@ -15,41 +15,53 @@ format:
     html-math-method: katex
 ---
 
-## Optimize Resources
+## Making the most of limited resources
 
-Linear programming optimizes   or minimizes   a linear function subject to linear constraints. He was born during World War II to manage limited resources and then moved on to industry, logistics and economics.
+Linear programming optimises (maximises or minimises) a linear function subject to linear constraints. It was developed around the Second World War to manage limited resources and was later applied to industry, logistics and economics.
 
 A problem has four parts:
 
-1. Variables: what does it represent $x$ and what does it represent $y$.
-2. Restrictions: what can not be exceeded or what must be guaranteed.
-3. Feasible region: points that meet all restrictions.
-4. Objective function: $f(x,y)=px+qy$, to be maximized or minimized.
+1. Variables: what $x$ represents and what $y$ represents.
+2. Constraints: what cannot be exceeded or what must be guaranteed.
+3. Feasible region: the points that satisfy all the constraints.
+4. Objective function: $f(x,y)=px+qy$, to be maximised or minimised.
 
 ### Example: lamps
 
-A lamp A uses 2 h of mounting and 1 h of painting; B uses 1 and 2. There is a maximum of 80 hours of assembly and 100 hours of painting. The profit is 75 € for A and 80 € for B.
+A lamp of type A needs 2 h of assembly and 1 h of painting; type B needs 1 and 2. There are at most 80 h of assembly and 100 h of painting. The profit is €75 per A lamp and €80 per B lamp.
 
 $$
-\text{Maximize }f(x,y)=75x+80y
+\text{Maximise }f(x,y)=75x+80y
 \quad\text{subject to}\quad
 2x+y\leq80,\;x+2y\leq100,\;x\geq0,\;y\geq0
 $$
 
-### Applet · Introduction to Linear Programming {.unnumbered}
+### Applet · Setting up a linear program {.unnumbered}
 
 <div data-applet-ine="programa"></div>
 
 ## Fundamental theorem
 
-If a bounded feasible region has a unique optimal solution, it is at a **vertex**, never on the inside. That is why vertices are calculated and the function in them is evaluated.
+If the feasible region is bounded (and not empty), the objective function reaches a maximum and a minimum, and both are reached at some **vertex**. If two vertices give the same optimal value, so do all the points of the side joining them. If the region is unbounded, there may be no maximum or no minimum; when one exists (with $x,y\geq0$, as in almost every problem), it is also reached at a vertex. That is why we find the vertices and evaluate the function at them.
 
 ::: {.callout-important}
-## Objective function does not create the region
+## The objective function does not create the region
 
-Constraints limit what is possible. The objective function only decides which possible point to choose. Mixing both is a very common misconception.
+The constraints delimit what is possible. The objective function only decides which possible point to choose. Mixing up the two is a very common misconception.
 :::
 
 ## Activity
 
-It raises the problem of airplanes from the book: A costs 30 million and gives 4 profit; B costs 20 and gives 3; there are 1.8 billion and you can not make more than 80 airplanes.
+Set up the aircraft problem from the textbook: a plane of type A costs 30 million and gives a profit of 4 million; type B costs 20 million and gives 3 million; there are 1800 million available and no more than 80 planes can be built.
+
+:::: {.callout-note collapse="true"}
+## Solutions
+
+Let $x$ be the number of A planes and $y$ the number of B planes. We have to maximise the profit $f(x,y)=4x+3y$ (in millions) subject to
+
+$$
+30x+20y\leq1800,\quad x+y\leq80,\quad x\geq0,\;y\geq0
+$$
+
+The vertices of the region are $(0,0)$, $(60,0)$, $(20,60)$ and $(0,80)$, where $f$ equals $0$, $240$, $260$ and $240$. The maximum profit, $260$ million, is obtained by building $20$ A planes and $60$ B planes.
+::::

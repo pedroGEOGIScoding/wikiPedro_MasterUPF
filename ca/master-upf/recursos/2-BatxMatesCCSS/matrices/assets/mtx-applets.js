@@ -148,7 +148,7 @@
     if (s === '' || !Number.isFinite(x) || !Number.isInteger(x))
       throw Error((nombre || 'El valor') + ' ha de ser un nombre enter. Exemple: 12');
     if (min !== undefined && x < min) throw Error((nombre || 'El valor') + ' ha de ser almenys ' + min + '.');
-    if (max !== undefined && x > max) throw Error((nombre || 'El valor') + ' no pot passar de ' + max + ' en aquesta miniaplicació.');
+    if (max !== undefined && x > max) throw Error((nombre || 'El valor') + ' no pot passar de ' + max + ' en aquest applet.');
     return x;
   }
   function real(v, min, max, nombre) {
@@ -567,7 +567,7 @@
       '<div class="mx-instr">' + texifica(instr) + '</div>' +
       '<div class="mx-inputs"></div>' +
       '<div class="ap-chips"></div>' +
-      '<div class="mx-out ap-out"></div>';
+      '<div class="mx-out ap-out" aria-live="polite"></div>';
     tex(node);
     var inp = node.querySelector('.mx-inputs');
     var chips = node.querySelector('.ap-chips');
@@ -872,7 +872,7 @@
     if (!permitido.test(s)) {
       var malo = s.split('').filter(function (c) { return !permitido.test(c); })[0];
       throw Error('No entenc el símbol «' + malo + '». Usa només números, la lletra ' + v +
-        ', els signos + -  ^ ( ) i la barra / per a dividir entre un nombre. Exemple: 2x^3-x/2+5');
+        ', els signes + - * ^ ( ) i la barra / per a dividir entre un nombre. Exemple: 2x^3-x/2+5');
     }
     var i = 0;
     function fin() { return i >= s.length; }
@@ -895,7 +895,7 @@
       var j = i;
       while (!fin() && /[0-9]/.test(ver())) i++;
       var t = s.slice(j, i);
-      if (!/^\d+$/.test(t)) throw Error('Després de ^ té que anar un exponent natural. Exemple: x^3');
+      if (!/^\d+$/.test(t)) throw Error('Després de ^ ha d\'anar un exponent natural. Exemple: x^3');
       var n = Number(t);
       if (n > 12) throw Error('En aquest applet els exponents arriben fins a 12.');
       return n;
@@ -982,6 +982,7 @@
   /* Divisores enteros de un entero (positivos y negativos) */
   function divisores(n) {
     n = Math.abs(Math.trunc(n));
+    if (!(n <= 1e12)) throw new Error('Els nombres són massa grans per a buscar les arrels: fes servir coeficients més petits.');
     var d = [];
     if (n === 0) return [1];
     for (var i = 1; i * i <= n; i++) {
@@ -1290,10 +1291,10 @@
         (p[i].n === 1n && p[i].d === 1n ? '' : (p[i].n === -1n && p[i].d === 1n ? '-' : p[i].tex(true))) +
         v + (i > 1 ? '^{' + i + '}' : '');
       h += '<span class="' + cl + '"><span class="pol-term-x">' + K(t) + '</span>' +
-        '<span class="pol-term-g">' + (i === 0 ? 'independent' : 'grado ' + i) + '</span></span>';
+        '<span class="pol-term-g">' + (i === 0 ? 'independent' : 'grau ' + i) + '</span></span>';
     }
     if (!hay) h += '<span class="pol-term"><span class="pol-term-x">' + K('0') + '</span>' +
-      '<span class="pol-term-g">nulo</span></span>';
+      '<span class="pol-term-g">nul</span></span>';
     return h + '</div>';
   }
 
@@ -1364,6 +1365,7 @@
   function simplRaiz(n) {                      /* n entero >= 0 */
     n = Number(n);
     if (n < 0) return null;
+    if (!(n <= 1e14)) throw new Error('Els nombres són massa grans per a buscar les arrels: fes servir coeficients més petits.');
     if (n === 0) return { fuera: 0, dentro: 1 };
     var fuera = 1, dentro = n, p = 2;
     while (p * p <= dentro) {
@@ -1558,7 +1560,7 @@
       var a = D[1], b = D[0];
       pasos.push({ t: 'Agrupo la incògnita i els números', tex: a.tex(true) + 'x = ' + b.opuesto().tex(true) });
       var S = solLineal(a, b);
-      pasos.push({ t: 'Desplaçament', tex: S.tex });
+      pasos.push({ t: 'Aïllament', tex: S.tex });
       return { grado: 1, pasos: pasos, sol: S, poli: D };
     }
     return { grado: g, pasos: pasos, poli: D };
@@ -1918,7 +1920,7 @@
     cab.forEach(function (c, i) { h += (i ? '<th>' : '<th class="eq-th-lab">') + c + '</th>'; });
     h += '</tr></thead><tbody><tr><th>Signe de ' + K(etiqueta || 'f(x)') + '</th>';
     fila1.forEach(function (c) { h += '<td>' + c + '</td>'; });
-    h += '</tr><tr><th>Cumple ' + K(RELS[T.rel].tex + ' 0') + '?</th>';
+    h += '</tr><tr><th>Compleix ' + K(RELS[T.rel].tex + ' 0') + '?</th>';
     fila2.forEach(function (c) { h += '<td>' + c + '</td>'; });
     return h + '</tr></tbody></table>';
   }
@@ -2047,7 +2049,7 @@
       h += '<tr><th>' + f[0] + '</th><td>' + badge(f[1] ? 'correcte' : 'falla', f[1] ? 'si' : 'no') + '</td></tr>';
     });
     h += '</tbody></table>' +
-      '<p class="ap-note">Comprovacions essencials: <strong>' + buenas + ' correctas</strong>, ' +
+      '<p class="ap-note">Comprovacions essencials: <strong>' + buenas + ' correctes</strong>, ' +
       (filas.length - buenas) + ' amb fallada.</p>';
     if (vacios.length) {
       h += '<p class="ap-warn">Hi ha ' + vacios.length + ' panell(és) sense muntar (queden buits): ' +
@@ -2142,7 +2144,7 @@
         f(nd);
       } catch (e) {
         window.MTX.log.push({ applet: clave, error: String(e && e.message || e) });
-        nd.innerHTML = '<p class="ap-warn">Aquest applet no ha pogut muntar (' +
+        nd.innerHTML = '<p class="ap-warn">Aquest applet no ha pogut muntar-se (' +
           esc(String(e && e.message || e)) + ').</p>';
       }
     });

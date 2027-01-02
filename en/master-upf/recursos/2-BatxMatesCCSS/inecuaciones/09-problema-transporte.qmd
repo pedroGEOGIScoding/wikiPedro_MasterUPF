@@ -1,12 +1,12 @@
 ---
-title: "Topic 4.9 Transport problem"
-subtitle: "Mathematics Applied to CCSS · 2nd Baccalaureate   Inequalities and Linear Programming (Part 9 of 9)"
+title: "Topic 4.9 The transport problem"
+subtitle: "Mathematics applied to the Social Sciences · Year 2 Baccalaureate — Inequalities and linear programming (Part 9 of 9)"
 filename: 09-problema-transporte
 author: "Pedro Martínez Durán"
 date-modified: last-modified
 date-format: full
-description: "Transportation planning with supply, demand and minimum cost. Close the topic with modeling strategy, applet and self-assessment."
-categories: [Linear Programming, transport, Logistics, Offer, demand, minimum cost, 2 Batx, CCSS Mathematics]
+description: "Planning transport with given supply and demand at minimum cost. The topic closes with a modelling strategy, an applet and a self-assessment."
+categories: [linear programming, transport, logistics, supply, demand, minimum cost, 2 Batx, CCSS Mathematics]
 toc: true
 number-sections: true
 format:
@@ -17,55 +17,74 @@ format:
 
 ## The transport model
 
-A transportation problem minimizes the cost of moving goods from supply to demand. The difficulty is not usually in optimizing, but in choosing variables and correctly expressing the remaining quantities.
+A transport problem minimises the cost of moving goods from sources with a given supply to destinations with a given demand. The difficulty is usually not in optimising, but in choosing the variables and expressing the remaining quantities correctly.
 
-### Example of the book
+### Example from the textbook
 
-Two forests, B1 and B2, produce 26 and 30 tons. Three sawmills need 20, 22 and 14. The costs per tonne are 10, 30 and 10 from B1, and 20, 10 and 10 from B2.
+Two forests, B1 and B2, produce 26 and 30 tonnes of timber. Three sawmills, A1, A2 and A3, need 20, 22 and 14 tonnes. The cost per tonne (in €) to A1, A2 and A3 is 10, 30 and 10 from B1, and 20, 10 and 10 from B2.
 
-Taking $x$ as B1→A1 and $y$ tonnes as B1→A2, the other quantities are deducted by supply and demand. The reduced cost is $10x+20y+760$ and the constraints delimit a feasible region. The minimum is obtained with $x=20$, $y=0$: B1 takes 20 t to A1 and 6 to A3; B2 takes 22 to A2 and 8 to A3; cost 560 €.
+Let $x$ be the tonnes sent from B1 to A1 and $y$ the tonnes sent from B1 to A2. The other amounts follow from supply and demand: B1→A3 sends $26-x-y$, B2→A1 sends $20-x$, B2→A2 sends $22-y$ and B2→A3 sends $x+y-12$. None of them can be negative, and that gives the constraints. Adding the six costs gives the simplified total cost $f(x,y)=-10x+20y+760$. The minimum is at $x=20$, $y=0$: B1 sends 20 t to A1 and 6 t to A3; B2 sends 22 t to A2 and 8 t to A3; total cost €560.
 
 ### Applet · Transport problem {.unnumbered}
 
 <div data-applet-ine="transporte"></div>
 
-## Approach protocol
+## How to set it up
 
-1. Write table of supply, demand and cost.
+1. Write the table of supply, demand and cost.
 2. Choose only two independent variables.
-3. Express all others with balances of rows and columns.
-4. It requires that any amount transported be non-negative.
-5. Add the costs to form the objective function.
+3. Express all the other amounts using the row and column balances.
+4. Require every transported amount to be non-negative.
+5. Add up the costs to form the objective function.
 
 ::: {.callout-important}
-## Balance is a hidden equation
+## The balance is a hidden equation
 
-Each origin must send exactly what it offers and each destination receive exactly what it needs. If in rebuilding the plan surplus or missing merchandise, the approach is not valid even if the graph seems correct.
+Each source must send exactly what it supplies and each destination must receive exactly what it needs. If, when you rebuild the plan, there are goods left over or missing, the model is not valid even if the graph looks right.
 :::
 
-## Self-assessment of the topic
+## Topic self-assessment
 
-Before you close linear programming, check that you know:
+Before finishing linear programming, check that you can:
 
-- Reverse the sign by dividing an inequality by a negative.
-- Decide whether a border is open or closed.
+- Reverse the inequality when you divide by a negative number.
+- Decide whether a boundary is open or closed.
 - Represent the feasible region as an intersection.
-- Calculate and check all vertices.
-- Distinguish single, multiple, unbounded and not feasible solution.
-- Set target function and constraints from a table.
+- Calculate and check all the vertices.
+- Distinguish unique, multiple, unbounded and infeasible cases.
+- Write the objective function and the constraints from a table.
 - Solve a problem by vertices and by level lines.
-- Translate balances of supply and demand in a transport.
+- Translate the supply and demand balances of a transport problem.
 
-### Applet · Linear Programming Coach {.unnumbered}
+### Applet · Linear programming trainer {.unnumbered}
 
 <div data-applet-ine="entrenador"></div>
 
 ## Final activities
 
-**1.** It carries 1600 people and 96 tons of luggage with A and B planes. A carries 200 people and 6 t, costs 4000 €; B carries 100 and 15, costs 1000 €; there are maximum 11 A and 8 B. Minimize cost.
+**1.** 1600 people and 96 t of luggage must be carried with planes of types A and B. A carries 200 people and 6 t and costs €4000; B carries 100 people and 15 t and costs €1000; at most 11 A planes and 8 B planes are available. Minimise the cost.
 
-**2.** Two warehouses have 10 and 15 tons of fruit; three markets demand 8, 8 and 9. The costs are 10.15,20 and 15.10,10 €/t. Plan for minimal transportation.
+**2.** Two warehouses hold 10 and 15 t of fruit, and three markets ask for 8, 8 and 9 t. The costs (in €/t) to the three markets are 10, 15 and 20 from the first warehouse, and 15, 10 and 10 from the second. Find the minimum-cost transport plan.
+
+:::: {.callout-note collapse="true"}
+## Solutions
+
+**1.** Let $x$ be the A planes and $y$ the B planes. Minimise $f(x,y)=4000x+1000y$ subject to
+
+$$
+200x+100y\geq1600,\quad 6x+15y\geq96,\quad 0\leq x\leq11,\quad 0\leq y\leq8
+$$
+
+The vertices are $(4,8)$, $(6,4)$, $(11,2)$ and $(11,8)$, with costs €24,000, €28,000, €46,000 and €52,000. The minimum, €24,000, is obtained with $4$ A planes and $8$ B planes.
+
+**2.** Let $x$ be the tonnes from warehouse 1 to market 1 and $y$ from warehouse 1 to market 2. The rest follows: from 1 to market 3, $10-x-y$; from warehouse 2, $8-x$, $8-y$ and $x+y-1$. The cost is $f(x,y)=390-15x-5y$, with $0\leq x\leq8$, $0\leq y\leq8$ and $1\leq x+y\leq10$. The minimum is at $x=8$, $y=2$, and equals €260:
+
+| | Market 1 | Market 2 | Market 3 |
+|---|---|---|---|
+| Warehouse 1 | $8$ | $2$ | $0$ |
+| Warehouse 2 | $0$ | $6$ | $9$ |
+::::
 
 ## End of topic 4
 
-This theme connects inequalities, analytical geometry and decision making: it seeks not only a possible solution, but the best among all possible ones. It’s the math of optimizing limited resources.
+This topic links inequalities, analytic geometry and decision-making: it looks not just for a possible solution, but for the best of all possible ones. It is the mathematics of optimising limited resources.

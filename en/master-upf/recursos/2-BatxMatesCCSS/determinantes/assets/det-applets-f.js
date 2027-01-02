@@ -1,5 +1,5 @@
 /* =====================================================================
-   det-applets-f.js · Módulo F del Tema 2 «Determinantes»
+   det-applets-f.js · Módulo F del Tema 2 “Determinantes”
    2.º de Bachillerato · Matemáticas Aplicadas a las Ciencias Sociales
    Ruta: 2-BatxMatesCCSS/determinantes/assets/det-applets-f.js
 
@@ -26,7 +26,7 @@
                       elemento a elemento: en la diagonal, desarrollo por
                       los adjuntos de la PROPIA línea (da |A|); fuera de
                       la diagonal, desarrollo con los adjuntos de una
-                      línea AJENA (da 0, como en el applet «filaAjena»
+                      línea AJENA (da 0, como en el applet “filaAjena”
                       del apartado 2.7). De ahí sale la fórmula de la
                       inversa.
      inversaDet       Inversa por determinantes paso a paso, con
@@ -87,7 +87,7 @@
    ---------------------------------------------------------------------
    CRITERIOS DE PRESENTACIÓN (sección 6 de la especificación)
    ---------------------------------------------------------------------
-   1. Título «Applet · Nombre», sin numeración (lo pone DET.shell).
+   1. Título “Applet · Nombre”, sin numeración (lo pone DET.shell).
    2. Instrucciones con ejemplo copiable, incluido el formato de las
       matrices con parámetro.
    3. Escenarios con nombre en botones.
@@ -96,8 +96,8 @@
       dejando 22 px de margen inferior.
    5. Dentro de un <text> de SVG, nunca LaTeX: solo Unicode (a₁₂, A₂₃,
       ·, ×, −, ≠, ⁻¹). El LaTeX vive fuera, en KaTeX.
-   6. Índices siempre en base 1; coma decimal; nunca «+ −3», sino
-      «+ (−3)»; fracciones exactas (1/3, jamás 0,3333).
+   6. Índices siempre en base 1; coma decimal; nunca “+ −3”, sino
+      “+ (−3)”; fracciones exactas (1/3, jamás 0,3333).
    7. Todo el cómputo va dentro de safe(): ninguna entrada mala rompe la
       página y los avisos no se acumulan porque la salida se rehace
       entera en cada recálculo.
@@ -128,12 +128,12 @@
   /* Acceso perezoso a las dos capas: si falta alguna, el aviso es claro. */
   function alg() {
     if (!S.parseMat || !S.matProd || !S.det) {
-      throw Error('The matrix algebra layer (det-apples-alg.js) has not been loaded. ' +
-        'Reload the page; if the notice continues, notify the teacher.');
+      throw Error('The matrix algebra layer (det-applets-alg.js) has not been loaded. ' +
+        'Reload the page; if the message keeps appearing, tell your teacher.');
     }
     if (!S.matAdjuntos || !S.inversaDet || !S.detParam) {
       throw Error('The determinant layer (det-applets-det.js) has not been loaded. ' +
-        'Reload the page; if the notice continues, notify the teacher.');
+        'Reload the page; if the message keeps appearing, tell your teacher.');
     }
     return S;
   }
@@ -146,12 +146,12 @@
   function igF(a, b) { return a.cmp(b) === 0; }
 
   /* Número exacto en TEXTO LLANO para los rótulos de los SVG:
-     «8/5», «−3/5», «2», «0,5». Coma decimal y menos U+2212. */
+     “8/5”, “−3/5”, “2”, “0,5”. Coma decimal y menos U+2212. */
   function numTxt(f) { return alg().numTxtDet(f); }
-  /* Igual, pero entre paréntesis si es negativo: para «+ (−3)». */
+  /* Igual, pero entre paréntesis si es negativo: para “+ (−3)”. */
   function parTxt(f) { return alg().parTxtDet(f); }
 
-  /* Subíndices Unicode: 12 -> «₁₂». Para los rótulos de los SVG. */
+  /* Subíndices Unicode: 12 -> “₁₂”. Para los rótulos de los SVG. */
   var SUB = ['\u2080', '\u2081', '\u2082', '\u2083', '\u2084',
     '\u2085', '\u2086', '\u2087', '\u2088', '\u2089'];
   function sub(n) {
@@ -190,10 +190,10 @@
   }
 
   var EJEMPLO = 'Write the matrix by rows: <code>2 1; 1 1</code> (or one row per line). ' +
-    'Integers (<code>-2</code>), decimals with comma (<code>0.5</code>) and fractions ' +
+    'Integers (<code>-2</code>), decimals (<code>0.5</code>) and fractions ' +
     '(<code>1/2</code>).';
-  var EJEMPLO_K = 'With parameter it is written the same, putting the letter where it is needed: ' +
-    '<code>1 1; 1 k 1; 1 k 1</code>. They are also valid <code>k-1</code>, <code>2k+3</code> and ' +
+  var EJEMPLO_K = 'With a parameter you write it the same way, putting the letter where needed: ' +
+    '<code>1 1 1; 1 k 1; 1 1 k</code>. <code>k-1</code>, <code>2k+3</code> and ' +
     '<code>k^2</code>.';
 
   /* Envoltorio: cualquier error se convierte en un aviso amable dentro
@@ -204,11 +204,11 @@
       try {
         var h = fn(v, ctl, out, api);
         return (h === undefined || h === null || h === '')
-          ? '<div class="mx-bad detf-err detd-err">There’s nothing to show yet: check them ' +
-            'data you have written. ' + (ayuda || EJEMPLO) + '</div>'
+          ? '<div class="mx-bad detf-err detd-err">There is nothing to show yet: check the ' +
+            'data you have typed. ' + (ayuda || EJEMPLO) + '</div>'
           : h;
       } catch (e) {
-        var m = (e && e.message) ? e.message : 'I could not calculate with this data.';
+        var m = (e && e.message) ? e.message : 'I could not do the calculation with this data.';
         return '<div class="mx-bad detf-err detd-err">' + S.esc(m) +
           (ayuda ? '<br>' + ayuda : '') + '</div>';
       }
@@ -232,21 +232,21 @@
      Lectura de matrices, con límites de tamaño y avisos didácticos.
      ------------------------------------------------------------------ */
   function leeM(txtIn, etiqueta, maxF, maxC) {
-    etiqueta = etiqueta || 'the Matrix';
+    etiqueta = etiqueta || 'the matrix';
     var s = String(txtIn === undefined || txtIn === null ? '' : txtIn).trim();
     if (s === '') {
-      throw Error('Write ' + etiqueta + ' in rows, separating the elements with spaces and ' +
-        'rows with ";" or with a line break. For example: 2 1; 1 1. They are also worth ' +
-        'fractions (1/2) and decimals with comma (0,5).');
+      throw Error('Write ' + etiqueta + ' by rows, separating the elements with spaces and the ' +
+        'rows with ";" or with a line break. For example: 2 1; 1 1. You can also use ' +
+        'fractions (1/2) and decimals (0.5).');
     }
     var A = alg().parseMat(s);
     if (maxF && A.f > maxF) {
-      throw Error('This app works with a maximum of ' + maxF + ' lines and you\'ve written ' + A.f +
-        '. Remove any row: so the matrix looks large y readable on the screen.');
+      throw Error('This applet works with a maximum of ' + maxF + ' rows and you have written ' + A.f +
+        '. Remove a row so that the matrix looks large and readable on screen.');
     }
     if (maxC && A.c > maxC) {
-      throw Error('This app works with a maximum of ' + maxC + ' columns and you have written ' +
-        A.c + '. Remove any columns to make the matrix look good.');
+      throw Error('This applet works with a maximum of ' + maxC + ' columns and you have written ' +
+        A.c + '. Remove a column so that the matrix looks good.');
     }
     return A;
   }
@@ -255,13 +255,13 @@
   function leeCuadrada(txtIn, etiqueta, maxN) {
     var A = leeM(txtIn, etiqueta, maxN || 4, maxN || 4);
     if (A.f !== A.c) {
-      throw Error('Only the CUADRED matrices have determinants, cofactors, and inverses, and ' +
-        etiqueta + '   s ' + A.f + '×' + A.c + '. Write as many rows as columns, so ' +
-        'ejemplo 2 1; 1 1.');
+      throw Error('Only SQUARE matrices have a determinant, cofactors and an inverse, and ' +
+        etiqueta + ' is ' + A.f + '×' + A.c + '. Type as many rows as columns, for ' +
+        'example 2 1; 1 1.');
     }
     if (A.f < 2) {
-      throw Error('Write ' + etiqueta + ' order 2, 3 or 4: with a matrix of order 1 there is no ' +
-        'complementary children to look at. For example: 2 1; 1 1.');
+      throw Error('Write ' + etiqueta + ' of order 2, 3 or 4: with a matrix of order 1 there are no ' +
+        'complementary minors to look at. For example: 2 1; 1 1.');
     }
     return A;
   }
@@ -270,8 +270,8 @@
   function leeOrden(txtIn, etiqueta, n) {
     var A = leeCuadrada(txtIn, etiqueta, 4);
     if (A.f !== n) {
-      throw Error('This applet needs ' + etiqueta + ' of order ' + n + ' and you have written one of ' +
-        'orden ' + A.f + '. Write ' + n + ' rows with ' + n + ' elements each, for example ' +
+      throw Error('This applet needs ' + etiqueta + ' of order ' + n + ' and you have written one with ' +
+        'order ' + A.f + '. Write ' + n + ' rows with ' + n + ' elements each, for example ' +
         (n === 2 ? '2 1; 1 1' : '1 2 3; 0 1 4; 5 6 0') + '.');
     }
     return A;
@@ -311,7 +311,7 @@
   }
 
   /* Ancho aproximado de un rótulo, en unidades del viewBox. Sirve para
-     centrar sin recortar y para separar el glifo «≠» del carácter que
+     centrar sin recortar y para separar el glifo “≠” del carácter que
      le sigue. Los factores son los de la pila sans-serif del tema,
      medidos sobre el cuerpo de la letra.                            */
   function anchoTxt(s, size, bold) {
@@ -330,11 +330,11 @@
     return Math.round(w * k * size);
   }
 
-  /* El glifo «≠» de la pila de fuentes que usa el SVG se monta sobre el
-     carácter siguiente (auditoría: existeInversa D1, «|A| ≠0»). Aquí se
+  /* El glifo “≠” de la pila de fuentes que usa el SVG se monta sobre el
+     carácter siguiente (auditoría: existeInversa D1, “|A| ≠0”). Aquí se
      dibuja en su PROPIO <text>, con la posición medida y un hueco a
      cada lado, así que nunca toca a su vecino. Si la cadena no lleva
-     «≠» se delega tal cual en S.txt. En HTML/KaTeX el mismo carácter
+     “≠” se delega tal cual en S.txt. En HTML/KaTeX el mismo carácter
      se compone bien y no se toca nada.                              */
   var NEQ = '\u2260';
   function txtNe(x, y, s, o) {
@@ -352,10 +352,10 @@
       return Math.max(anchoTxt(t, size, bold),
         t === '' ? 0 : Math.max(12, Math.round(String(t).length * size * 0.56)));
     }
-    /* El glifo «≠» de la tipografía del tema se compone mal dentro de un
+    /* El glifo “≠” de la tipografía del tema se compone mal dentro de un
        <text> de SVG: la barra inclinada se dibuja desplazada y se lee
-       «=/». Así que el símbolo NO se escribe como carácter: se pone un
-       «=» (que sí se compone bien) y se le cruza una barra medida.  */
+       “=/”. Así que el símbolo NO se escribe como carácter: se pone un
+       “=” (que sí se compone bien) y se le cruza una barra medida.  */
     function noIgual(xa, cuerpo) {
       var wIg = ancho('='), cx = xa + wIg / 2;
       var gr = Math.max(1.6, cuerpo * 0.085);
@@ -418,7 +418,7 @@
   }
 
   /* Rótulos de fila y de columna, BASE 1 y con la notación del tema:
-     F₁, F₂… y C₁, C₂…, no «f 1» ni «col 1» (auditoría: matAdjuntos D2). */
+     F₁, F₂… y C₁, C₂…, no “f 1” ni “col 1” (auditoría: matAdjuntos D2). */
   function rotulos(x0, y0, cw, ch, f, c) {
     var b = '', i, j;
     for (j = 0; j < c; j++) {
@@ -462,21 +462,21 @@
     b += S.line(x0 + j * cw + cw / 2, y0 - 4, x0 + j * cw + cw / 2, y0 + n * ch + 4, COL.rojo, 2.6, '7 5');
 
     var yb = y0 + n * ch + 46;
-    b += S.txt(x0, yb, 'the row is crossed out ' + (i + 1) + ' and the column ' + (j + 1) +
-      ': there is the minor (in green)',
+    b += S.txt(x0, yb, 'cross out row ' + (i + 1) + ' and column ' + (j + 1) +
+      ': the minor is left (in green)',
       { size: 18, weight: '700', fill: COL.texto, anchor: 'start' });
     yb += 36;
     b += S.txt(x0, yb, 'minor α' + sub(i + 1) + sub(j + 1) + ' = ' + numTxt(men),
       { size: 20, weight: '700', fill: COL.verde, anchor: 'start' });
     yb += 34;
-    b += S.txt(x0, yb, 'sign board (−1) raised to ' + (i + 1) + '+' + (j + 1) + ' = ' +
+    b += S.txt(x0, yb, 'sign chart: (−1) raised to ' + (i + 1) + '+' + (j + 1) + ' = ' +
       (sg > 0 ? '+' : '\u2212') + '1', { size: 20, weight: '700', fill: COL.morado, anchor: 'start' });
     yb += 34;
-    b += S.txt(x0, yb, 'adjunto ' + nomAdj(i, j) + ' = ' + (sg > 0 ? '+' : '\u2212') + '1 \u00B7 ' +
+    b += S.txt(x0, yb, 'cofactor ' + nomAdj(i, j) + ' = ' + (sg > 0 ? '+' : '\u2212') + '1 \u00B7 ' +
       parTxt(men) + ' = ' + numTxt(adj), { size: 21, weight: '700', fill: COL.azulOsc, anchor: 'start' });
-    return fig(b, 'Minor complementary and cofactor row element ' + (i + 1) +
-      ' and the column ' + (j + 1),
-      'The sign is applied to <b>minor</b>, never to the element: ' +
+    return fig(b, 'Minor and cofactor of the element in row ' + (i + 1) +
+      ' and column ' + (j + 1),
+      'The sign applies to the <b>minor</b>, never to the element: ' +
       K(texAdj(i, j) + ' = (-1)^{' + (i + 1) + '+' + (j + 1) + '}\\cdot' + texMen(i, j)) + '.');
   }
 
@@ -492,14 +492,14 @@
       T.push([]);
       for (j = 0; j < n; j++) {
         orden = i * n + j;
-        /* La casilla por rellenar lleva un «?» legible: el «·» de antes
+        /* La casilla por rellenar lleva un “?” legible: el “·” de antes
            parecía suciedad más que hueco (auditoría: matAdjuntos D1). */
         T[i].push(orden < llenas ? numTxt(adj.a[i][j]) : '?');
       }
     }
-    b += S.txt(W / 2, 44, 'Matrix of Cofactors: ' + llenas + ' of ' + (n * n) + ' boxes',
+    b += S.txt(W / 2, 44, 'Cofactor matrix: ' + llenas + ' of ' + (n * n) + ' cells',
       { size: 24, weight: '700', fill: COL.azulOsc });
-    b += S.txt(W / 2, 76, 'in the box (row i, column j) goes the cofactor of the element that occupies that place',
+    b += S.txt(W / 2, 76, 'cell (row i, column j) holds the cofactor of the element in that position',
       { size: 18, weight: '600', fill: COL.gris });
     b += rotulos(x0, y0, cw, ch, n, n);
     b += malla(x0, y0, cw, ch, T, {
@@ -521,12 +521,12 @@
       { size: 17, weight: '700', fill: COL.gris, anchor: 'start' });
     if (sel) {
       yb += 34;
-      b += S.txt(x0, yb, 'box under study: row ' + (sel[0] + 1) + ', column ' + (sel[1] + 1) +
+      b += S.txt(x0, yb, 'cell under study: row ' + (sel[0] + 1) + ', column ' + (sel[1] + 1) +
         '   \u2192   ' + nomAdj(sel[0], sel[1]) + ' = ' + numTxt(adj.a[sel[0]][sel[1]]),
         { size: 20, weight: '700', fill: COL.naranja, anchor: 'start' });
     }
-    return fig(b, 'Grid of matrix cofactors',
-      'Each box is a determinant of order ' + (n - 1) + ' with your sign: ' +
+    return fig(b, 'Grid of cofactors',
+      'Each cell is a determinant of order ' + (n - 1) + ' with its sign: ' +
       K('\\operatorname{Adj}(A)_{ij} = A_{ij}') + '.');
   }
 
@@ -538,7 +538,7 @@
     var x0 = 150, y0 = 110, b = '', i, j;
     b += S.txt(W / 2, 44, 'A \u00B7 Adj(A)\u1D57 = |A| \u00B7 I',
       { size: 26, weight: '700', fill: COL.azulOsc });
-    b += S.txt(W / 2, 78, 'the product comes out scalar: the determinant on the diagonal and zeros out',
+    b += S.txt(W / 2, 78, 'the product is a scalar matrix: the determinant on the diagonal and zeros elsewhere',
       { size: 18, weight: '600', fill: COL.gris });
     b += rotulos(x0, y0, cw, ch, n, n);
     b += malla(x0, y0, cw, ch, txtsDe(P), {
@@ -554,24 +554,24 @@
       color: function (p, q) { return p === q ? COL.verde : COL.gris; }
     });
     var yb = y0 + n * ch + 46;
-    b += S.txt(x0, yb, 'on the diagonal: ' + numTxt(d) + ' = |A|   (expansion by the cofactors of the row itself)',
+    b += S.txt(x0, yb, 'on the diagonal: ' + numTxt(d) + ' = |A|   (expansion using the row\'s own cofactors)',
       { size: 19, weight: '700', fill: COL.verde, anchor: 'start' });
     yb += 34;
-    b += S.txt(x0, yb, 'out of Diagonal: 0 (items in a row by cofactors in ANOTHER row)',
+    b += S.txt(x0, yb, 'off the diagonal: 0   (entries of one row times the cofactors of ANOTHER row)',
       { size: 19, weight: '700', fill: COL.rojo, anchor: 'start' });
     yb += 34;
     /* Aquí la condición se dice con palabras: en un rótulo largo el
-       glifo «≠» necesitaría un hueco tan ancho que rompe la frase, y
-       «que |A| no valga 0» se lee igual de bien (auditoría:
+       glifo “≠” necesitaría un hueco tan ancho que rompe la frase, y
+       “que |A| no valga 0” se lee igual de bien (auditoría:
        identidadAdj / existeInversa D1). En KaTeX sí va el ≠.       */
-    b += S.txt(x0, yb, 'here\'s the inverse: A⁻¹ = (1/|A|) · Adj(A)ᵗ',
+    b += S.txt(x0, yb, 'this gives the inverse: A⁻¹ = (1/|A|) · Adj(A)ᵗ',
       { size: 20, weight: '700', fill: COL.azulOsc, anchor: 'start' });
     yb += 30;
     b += S.txt(x0, yb, 'and that is why |A| must not be 0',
       { size: 20, weight: '700', fill: COL.azulOsc, anchor: 'start' });
-    return fig(b, 'Identity A by transposing the cofactor matrix',
-      'Equality ' + K('A\\cdot\\operatorname{Adj}(A)^{t} = |A|\\cdot I') +
-      ' it justifies the formula of the inverse.');
+    return fig(b, 'Identity: A times the transpose of the cofactor matrix',
+      'The equality ' + K('A\\cdot\\operatorname{Adj}(A)^{t} = |A|\\cdot I') +
+      ' is what justifies the formula for the inverse.');
   }
 
   /* ------------------------------------------------------------------
@@ -582,8 +582,8 @@
     var a = A.a[0][0], b2 = A.a[0][1], c = A.a[1][0], d = A.a[1][1];
     var cw = 96, ch = 76, b = '';
     var x0 = 120, y0 = 164, x1 = 560;
-    b += S.txt(W / 2, 44, 'The recipe of order 2', { size: 26, weight: '700', fill: COL.azulOsc });
-    b += S.txt(W / 2, 76, 'the main diagonal is exchanged and the secondary one changes sign',
+    b += S.txt(W / 2, 44, 'The quick rule for order 2', { size: 26, weight: '700', fill: COL.azulOsc });
+    b += S.txt(W / 2, 76, 'swap the entries of the main diagonal and change the sign of the other two',
       { size: 18, weight: '600', fill: COL.gris });
 
     b += S.txt(x0 + cw, y0 - 16, 'matrix A', { size: 18, weight: '700', fill: COL.gris });
@@ -593,7 +593,7 @@
       color: function (p, q) { return p === q ? COL.verde : COL.rojo; }
     });
 
-    b += S.txt(x1 + cw, y0 - 16, 'recipe matrix', { size: 18, weight: '700', fill: COL.gris });
+    b += S.txt(x1 + cw, y0 - 16, 'matrix of the rule', { size: 18, weight: '700', fill: COL.gris });
     b += malla(x1, y0, cw, ch, [[numTxt(d), numTxt(b2.opuesto())], [numTxt(c.opuesto()), numTxt(a)]], {
       size: 24,
       fondo: function (p, q) { return p === q ? '#eef8ef' : '#fdecea'; },
@@ -607,7 +607,7 @@
       COL.verde, 3);
     b += S.poly([[x1 + cw + cw / 2, yB - 30], [x1 + cw + cw / 2 - 9, yB - 48],
       [x1 + cw + cw / 2 + 9, yB - 48]], COL.verde, COL.verde);
-    b += S.txt((x0 + x1) / 2 + 40, yA - 82, 'a₁₁ and a₂₂ are exchanged',
+    b += S.txt((x0 + x1) / 2 + 40, yA - 82, 'a₁₁ and a₂₂ are swapped',
       { size: 19, weight: '700', fill: COL.verde });
 
     b += S.path('M ' + (x0 + cw + cw / 2) + ' ' + (yB + 34) + ' C ' + (x0 + 300) + ' ' + (yB + 96) +
@@ -618,15 +618,15 @@
 
     /* flechas: cambio de signo en la diagonal secundaria */
     var ys = y0 + 2 * ch + 150;
-    b += S.txt(x0, ys, 'a\u2081\u2082 = ' + numTxt(b2) + '   change of sign   →   ' + numTxt(b2.opuesto()),
+    b += S.txt(x0, ys, 'a\u2081\u2082 = ' + numTxt(b2) + '   sign change   →   ' + numTxt(b2.opuesto()),
       { size: 20, weight: '700', fill: COL.rojo, anchor: 'start' });
-    b += S.txt(x0, ys + 34, 'a\u2082\u2081 = ' + numTxt(c) + '   change of sign   →   ' + numTxt(c.opuesto()),
+    b += S.txt(x0, ys + 34, 'a\u2082\u2081 = ' + numTxt(c) + '   sign change   →   ' + numTxt(c.opuesto()),
       { size: 20, weight: '700', fill: COL.rojo, anchor: 'start' });
-    b += S.txt(x0, ys + 74, 'and at the end everything is divided by the determinant: |A| = ' + numTxt(D),
+    b += S.txt(x0, ys + 74, 'and finally divide everything by the determinant: |A| = ' + numTxt(D),
       { size: 21, weight: '700', fill: COL.azulOsc, anchor: 'start' });
-    return fig(b, 'Visual recipe of the inverse of order 2',
+    return fig(b, 'Visual rule for the inverse of order 2',
       'In symbols: ' + K('A^{-1} = \\dfrac{1}{ad-bc}\\left(\\begin{array}{cc} d & -b \\\\ -c & a \\end{array}\\right)') +
-      ', valid <b>only</b> in the order 2.');
+      ', valid <b>only</b> for order 2.');
   }
 
   /* ------------------------------------------------------------------
@@ -635,16 +635,16 @@
   function figVeredicto(info) {
     var b = '';
     var regular = !!info.regular;
-    b += S.txt(W / 2, 44, 'Criterion of existence of the inverse',
+    b += S.txt(W / 2, 44, 'Criterion for the existence of the inverse',
       { size: 25, weight: '700', fill: COL.azulOsc });
     var cajas = [
       {
         x: 60, tit: 'REGULAR MATRIX', activa: regular, col: COL.verde,
-        l1: '|A| \u2260 0', l2: 'rank = order', l3: 'independent Rows', l4: 'YES has inverse'
+        l1: '|A| \u2260 0', l2: 'rank = order', l3: 'independent rows', l4: 'it HAS an inverse'
       },
       {
         x: 470, tit: 'SINGULAR MATRIX', activa: !regular, col: COL.rojo,
-        l1: '|A| = 0', l2: 'lower than the order', l3: 'some lines depend on the others',
+        l1: '|A| = 0', l2: 'less than the order', l3: 'some lines depend on the others',
         l4: 'It has no inverse'
       }
     ];
@@ -657,23 +657,23 @@
       b += S.txt(c.x + 185, 226, c.l3, { size: 18, weight: '600', fill: COL.texto });
       b += S.txt(c.x + 185, 272, c.l4, { size: 21, weight: '700', fill: c.activa ? c.col : COL.gris });
     });
-    b += S.txt(W / 2, 344, info.ordenTxt || ('your matrix is square in order ' + info.orden),
+    b += S.txt(W / 2, 344, info.ordenTxt || ('your matrix is square of order ' + info.orden),
       { size: 20, weight: '700', fill: COL.azulOsc });
-    b += S.txt(W / 2, 382, '|A| = ' + info.detTxt + '   y   rg(A) = ' + info.rango,
+    b += S.txt(W / 2, 382, '|A| = ' + info.detTxt + '   and   rg(A) = ' + info.rango,
       { size: 22, weight: '700', fill: regular ? COL.verde : COL.rojo });
-    b += S.txt(W / 2, 418, regular ? 'conclusion: It is regular and has inverse'
-      : 'conclusion: It is singular and has no inverse',
+    b += S.txt(W / 2, 418, regular ? 'conclusion: it is regular and has an inverse'
+      : 'conclusion: it is singular and has no inverse',
       { size: 20, weight: '700', fill: regular ? COL.verde : COL.rojo });
     return fig(b, 'Verdict: regular or singular matrix',
-      'The criterion is only one: ' +
-      K('|A| \\ne 0 \\iff \\operatorname{rg}(A) = n \\iff \\text{there } A^{-1}') + '.');
+      'There is a single criterion: ' +
+      K('|A| \\ne 0 \\iff \\operatorname{rg}(A) = n \\iff A^{-1} \\text{ exists}') + '.');
   }
 
   /* ------------------------------------------------------------------
      Figura: marcador de aciertos, fallos y racha.
      ------------------------------------------------------------------ */
   /* Marcador de aciertos y fallos. Cada barra se dibuja DENTRO de un
-     carril (el «total») que ocupa todo el alto y todo el ancho útil de
+     carril (el “total”) que ocupa todo el alto y todo el ancho útil de
      la figura: así, con el marcador a 0, la mitad superior no es un
      hueco en blanco sino el carril vacío, y no quedan márgenes
      laterales muertos (auditoría: entrenador D2).                   */
@@ -683,8 +683,8 @@
     var wCar = 300, hueco = 60, alto = 140;
     var x0 = Math.round((W - (2 * wCar + hueco)) / 2);
     var yTop = 96, base = yTop + alto;
-    b += S.txt(W / 2, 44, titulo2 || 'Bookmark', { size: 24, weight: '700', fill: COL.azulOsc });
-    b += S.txt(W / 2, 74, 'each lane is the total of responses; the color part, its',
+    b += S.txt(W / 2, 44, titulo2 || 'Score', { size: 24, weight: '700', fill: COL.azulOsc });
+    b += S.txt(W / 2, 74, 'each bar is the total number of answers; the colored part is its share',
       { size: 17, weight: '600', fill: COL.gris });
     var barras = [
       { x: x0, v: aciertos, col: COL.verde, fondo: '#e8f5e9', et: 'aciertos' },
@@ -704,12 +704,12 @@
         Math.round(100 * br.v / total) + ' % of total', { size: 17, weight: '600', fill: COL.gris });
     });
     b += S.line(x0, base, x0 + 2 * wCar + hueco, base, COL.eje, 2.4);
-    b += S.txt(W / 2, base + 98, 'contestadas: ' + (aciertos + fallos) +
+    b += S.txt(W / 2, base + 98, 'answered: ' + (aciertos + fallos) +
       '   \u00B7   correct: ' + Math.round(100 * aciertos / total) + ' %' +
       (racha === undefined ? '' : '   ·   current streak: ' + racha),
       { size: 20, weight: '700', fill: COL.gris });
-    return fig(b, 'Marker of successes and failures',
-      'The marker saves only one answer per question: if you correct it, it stays the last one.');
+    return fig(b, 'Score of right and wrong answers',
+      'The score keeps only one answer per question: if you change it, the last one counts.');
   }
 
   /* ------------------------------------------------------------------
@@ -721,7 +721,7 @@
     var x0 = 80, y0 = 110, alto = 120;
     var ac = 0;
     for (i = 0; i < n; i++) if (res[i] === true) ac++;
-    b += S.txt(W / 2, 44, 'Score of self-assessment: ' + ac + ' of ' + n,
+    b += S.txt(W / 2, 44, 'Self-assessment score: ' + ac + ' of ' + n,
       { size: 25, weight: '700', fill: COL.azulOsc });
     b += S.txt(W / 2, 78, 'one box per question, in the order of the sections of the topic',
       { size: 18, weight: '600', fill: COL.gris });
@@ -736,37 +736,37 @@
         { size: 17, weight: '700', fill: col });
     }
     var yb = y0 + alto + 46;
-    b += S.txt(W / 2, yb, 'note about 10: ' + S.etq(Math.round(1000 * ac / n) / 100, 2),
+    b += S.txt(W / 2, yb, 'grade out of 10: ' + S.etq(Math.round(1000 * ac / n) / 100, 2),
       { size: 22, weight: '700', fill: ac * 2 >= n ? COL.verde : COL.rojo });
     b += S.txt(W / 2, yb + 34, 'gray boxes are unanswered questions',
       { size: 17, weight: '600', fill: COL.gris });
-    return fig(b, 'Score for self-assessment issues',
-      'Each issue corresponds to a section of the topic: failures tell you what to review.');
+    return fig(b, 'Score by self-assessment question',
+      'Each question corresponds to a section of the topic: your mistakes show what to review.');
   }
 
   /* ==================================================================
      2 · Tema 2.14 · construcción de la matriz de los adjuntos
      ================================================================== */
   R.matAdjuntos = function (node) {
-    return S.shell(node, 'Construction of the cofactor matrix',
-      'Write a matrix <b>square</b> of order 2, 3 or 4 by rows: <code>1 2 3; 0 1 4; 5 6 0</code> ' +
-      '(or one row per line). Integers (<code>-2</code>), decimals with comma (<code>0.5</code>) and ' +
-      'fractions (<code>1/2</code>). The applet fills the grid of ' + K('n^2') +
-      ' cofactors <b>one at a time</b>: usa <b>Fill in one more box</b> or <b>Fill in all</b>. ' +
-      'Choose a row and column (counting from <b>1</b>) to see where that cofactor comes from: ' +
-      'which minor is complementary when crossing out its row y its column and what sign is applied to it. ' +
-      'When the grid is complete they appear ' + K('\\operatorname{Adj}(A)') + ' and its transpose ' +
+    return S.shell(node, 'Building the cofactor matrix',
+      'Type a <b>square</b> matrix of order 2, 3 or 4 by rows: <code>1 2 3; 0 1 4; 5 6 0</code> ' +
+      '(or one row per line). Integers (<code>-2</code>), decimals (<code>0.5</code>) and ' +
+      'fractions (<code>1/2</code>) are accepted. The applet fills in the grid of ' + K('n^2') +
+      ' cofactors <b>one at a time</b>: use <b>Fill in one more cell</b> or <b>Fill in all</b>. ' +
+      'Choose a row and a column (counting from <b>1</b>) to see where that cofactor comes from: ' +
+      'which minor remains after crossing out its row and column, and which sign it gets. ' +
+      'When the grid is complete you will see ' + K('\\operatorname{Adj}(A)') + ' and its transpose ' +
       'side by side.',
       [
         {
           id: 'A', label: 'Matrix A (one row per line)', type: 'textarea', rows: 4,
           value: '1 2 3\n0 1 4\n5 6 0', ancho: '17rem'
         },
-        { id: 'llenas', label: 'Stuffed boxes', type: 'number', min: 0, max: 16, value: 0, ancho: '9rem' },
-        { id: 'fi', label: 'Row of the box (from 1)', type: 'number', min: 1, max: 4, value: 1, ancho: '11rem' },
-        { id: 'cj', label: 'Box column (from 1)', type: 'number', min: 1, max: 4, value: 1, ancho: '11rem' },
+        { id: 'llenas', label: 'Cells filled in', type: 'number', min: 0, max: 16, value: 0, ancho: '9rem' },
+        { id: 'fi', label: 'Cell row (from 1)', type: 'number', min: 1, max: 4, value: 1, ancho: '11rem' },
+        { id: 'cj', label: 'Cell column (from 1)', type: 'number', min: 1, max: 4, value: 1, ancho: '11rem' },
         {
-          id: 'unaMas', label: 'Fill in one more box', type: 'button',
+          id: 'unaMas', label: 'Fill in one more cell', type: 'button',
           click: function (c) {
             var nn = 4;
             try { nn = alg().parseMat(String(c.A.value)).f; } catch (e) { nn = 4; }
@@ -787,15 +787,15 @@
         },
         chips([
           {
-            txt: 'Order 3 Classic', tip: 'the matrix of the examples in the section',
+            txt: 'Classic of order 3', tip: 'the matrix from the examples in this section',
             set: { A: '1 2 3\n0 1 4\n5 6 0', llenas: 0, fi: 1, cj: 1 }
           },
           {
-            txt: 'Order 2 · four cofactors', tip: 'cofactors are loose numbers',
+            txt: 'Order 2 · four cofactors', tip: 'the cofactors are single numbers',
             set: { A: '2 1\n1 1', llenas: 4, fi: 1, cj: 2 }
           },
           {
-            txt: 'Order 3 complete', tip: 'the nine filled squares',
+            txt: 'Full order 3', tip: 'all nine cells filled in',
             set: { A: '2 0 1\n1 3 2\n1 1 1', llenas: 9, fi: 2, cj: 3 }
           },
           {
@@ -807,7 +807,7 @@
             set: { A: '3 0 0\n0 2 0\n0 0 5', llenas: 9, fi: 1, cj: 1 }
           },
           {
-            txt: 'Unique · det = 0', tip: 'the matrix of cofactors exists the same',
+            txt: 'Singular · det = 0', tip: 'the cofactor matrix still exists',
             set: { A: '1 2 3\n2 4 6\n1 0 1', llenas: 9, fi: 1, cj: 1 }
           },
           {
@@ -815,17 +815,17 @@
             set: { A: '1/2 1\n3 -2', llenas: 4, fi: 2, cj: 1 }
           },
           {
-            txt: 'With negatives', tip: 'eye to the board sign',
+            txt: 'With negative numbers', tip: 'watch the sign chart',
             set: { A: '-1 2 0\n3 -4 1\n2 1 -2', llenas: 9, fi: 2, cj: 2 }
           },
           {
-            txt: 'Triangular order 3', tip: 'many cofactors come out zero',
+            txt: 'Triangular, order 3', tip: 'many cofactors turn out to be zero',
             set: { A: '2 5 1\n0 3 4\n0 0 1', llenas: 9, fi: 3, cj: 1 }
           }
         ])
       ],
       safe(function (v) {
-        var A = leeCuadrada(v.A, 'the A matrix', 4);
+        var A = leeCuadrada(v.A, 'matrix A', 4);
         var n = A.f;
         var llenas = ent(v.llenas, 0, n * n, 0);
         var i = ent(v.fi, 1, n, 1) - 1;
@@ -834,25 +834,25 @@
         var adjT = alg().matTrans(adj);
         var D = alg().det(A);
 
-        var h = caja('Matrix A, square of order ' + n, alg().matTex(A));
-        h += parrafo('The <b>matrix of cofactors</b> ' + K('\\operatorname{Adj}(A)') +
-          ' it is in the place (row) ' + K('i') + ', column ' + K('j') + ') the Attaché ' +
-          K('A_{ij}') + ' of the element that occupies the same place. As this matrix is of order ' +
-          n + ', we have to calculate ' + K(n + '^2 = ' + (n * n)) + ' and each one is a ' +
-          'determinant of order ' + (n - 1) + ' with his sign.');
+        var h = caja('Matrix A, square, of order ' + n, alg().matTex(A));
+        h += parrafo('The <b>cofactor matrix</b> ' + K('\\operatorname{Adj}(A)') +
+          ' has, in position (row ' + K('i') + ', column ' + K('j') + '), the cofactor ' +
+          K('A_{ij}') + ' of the element in that same position. Since this matrix has order ' +
+          n + ', we have to compute ' + K(n + '^2 = ' + (n * n)) + ' cofactors, and each one is a ' +
+          'determinant of order ' + (n - 1) + ' with its sign.');
 
         h += figRejilla(A, adj, llenas, [i, j]);
 
         if (llenas === 0) {
-          h += aviso('There is no box filled in yet. Click <b>Fill in a box ' +
-            'more</b> to see the cofactors one by one, in the order ' +
-            K(texAdj(0, 0) + ',\\; ' + texAdj(0, 1) + ',\\; \\ldots') + 'or <b>Fill all </b> ' +
+          h += aviso('No cell has been filled in yet. Press <b>Fill in one more ' +
+            'cell</b> to see the cofactors one by one, in the order ' +
+            K(texAdj(0, 0) + ',\\; ' + texAdj(0, 1) + ',\\; \\ldots') + ', or <b>Fill in all</b> ' +
             'if you want to see them all at once.');
         }
 
         /* Tabla de las casillas ya rellenadas, con su menor y su signo. */
         if (llenas > 0) {
-          h += titulo('The boxes filled, one by one');
+          h += titulo('The cells filled in, one by one');
           var filas = [], p, q, k;
           for (k = 0; k < llenas; k++) {
             p = Math.floor(k / n); q = k % n;
@@ -866,58 +866,58 @@
               K(texAdj(p, q) + ' = ' + FT(alg().adjunto(A, p, q)))
             ]);
           }
-          h += S.tabla(['Cofactor', 'Place (base 1)', 'minor', 'Sign of the Board', 'Value'], filas);
+          h += S.tabla(['Cofactor', 'Position (from 1)', 'Minor', 'Checkerboard sign', 'Value'], filas);
         }
 
-        h += titulo('Where does the chosen box come from?');
-        h += parrafo('You have chosen the box of the <b> row ' + (i + 1) + '</b> and the <b> column ' +
-          (j + 1) + '</b>, i.e. the element cofactor ' + K(texA(i, j) + ' = ' + FT(A.a[i][j])) +
-          '. His row is crossed out y and the lower part of it is the lower part ' +
-          'complementario ' + K(texMen(i, j)) + ') and the sign of the board is applied to it.');
+        h += titulo('Where does the chosen cell come from?');
+        h += parrafo('You have chosen the cell in <b>row ' + (i + 1) + '</b> and <b>column ' +
+          (j + 1) + '</b>, that is, the cofactor of the element ' + K(texA(i, j) + ' = ' + FT(A.a[i][j])) +
+          '. Cross out its row and column and compute the determinant of what is left (the minor ' +
+          K(texMen(i, j)) + ') and apply the sign from the sign chart.');
         h += figMenor(A, i, j);
-        h += caja('minor of the place (' + (i + 1) + ', ' + (j + 1) + ')',
+        h += caja('minor of position (' + (i + 1) + ', ' + (j + 1) + ')',
           texMen(i, j) + ' = ' + (n > 2 ? alg().detTex(alg().subMat(A, i, j)) : FT(alg().menorComp(A, i, j))) +
           (n > 2 ? ' = ' + FT(alg().menorComp(A, i, j)) : ''));
         h += caja('Cofactor',
           texAdj(i, j) + ' = (-1)^{' + (i + 1) + '+' + (j + 1) + '}\\cdot' + texMen(i, j) + ' = ' +
           (alg().signoAdj(i, j) > 0 ? '' : '-') + '\\left(' + FT(alg().menorComp(A, i, j)) + '\\right) = ' +
           FT(alg().adjunto(A, i, j)));
-        h += parrafo('<b>Typical mistake.</b> The sign applies to <b>minor</b>, not to the element ' +
-          K(texA(i, j)) + ': the cofactor is not calculated from the element itself, but from everything else ' +
-          'what is left when you cross it out.');
+        h += parrafo('<b>Common mistake.</b> The sign applies to the <b>minor</b>, not to the element ' +
+          K(texA(i, j)) + ': the cofactor is not computed from the element itself, but from everything ' +
+          'that is left after crossing it out.');
 
         if (llenas >= n * n) {
           h += titulo('The cofactor matrix and its transpose, side by side');
-          h += caja('Full Grid',
+          h += caja('Full grid',
             '\\operatorname{Adj}(A) = ' + alg().matTex(adj) + ' \\qquad ' +
             '\\operatorname{Adj}(A)^{t} = ' + alg().matTex(adjT));
-          h += parrafo('The transpose is obtained by changing rows by columns: ' +
-            'the Cofactor ' + K(texAdj(0, 1)) + ' of ' + K('\\operatorname{Adj}(A)') + ' go to the place ' +
+          h += parrafo('The transpose is obtained by swapping rows and columns: ' +
+            'the cofactor ' + K(texAdj(0, 1)) + ' of ' + K('\\operatorname{Adj}(A)') + ' goes to position ' +
             '(2, 1) of ' + K('\\operatorname{Adj}(A)^{t}') + '. This is the one that appears in the ' +
-            'formula of the inverse, ' + K('A^{-1} = \\dfrac{1}{|A|}\\operatorname{Adj}(A)^{t}') + '.');
-          h += aviso('<b>Two agreements in circulation.</b> Some books call ' +
-            K('\\operatorname{Adj}(A)') + ' directly to the <b>transpose</b> of the matrix of ' +
-            'cofactor, and then they write ' + K('A^{-1} = \\dfrac{1}{|A|}\\operatorname{Adj}(A)') +
-            ' without the t. Here is used the convention of the statement: ' + K('\\operatorname{Adj}(A)') +
-            ' is the matrix that in place (i, j) carries ' + K('A_{ij}') + 'and in the formula of the ' +
-            'the reverse is transposed. Always look at what convention the statement uses.');
+            'formula for the inverse, ' + K('A^{-1} = \\dfrac{1}{|A|}\\operatorname{Adj}(A)^{t}') + '.');
+          h += aviso('<b>Two conventions are in use.</b> Some books call ' +
+            K('\\operatorname{Adj}(A)') + ' the <b>transpose</b> of the matrix of ' +
+            'cofactors, and then they write ' + K('A^{-1} = \\dfrac{1}{|A|}\\operatorname{Adj}(A)') +
+            ' without the t. Here we use the convention from the text: ' + K('\\operatorname{Adj}(A)') +
+            ' is the matrix that has, in position (i, j), ' + K('A_{ij}') + ', and in the formula for the ' +
+            'inverse it appears transposed. Always check which convention the question uses.');
         } else {
-          h += aviso('Missing <b>' + (n * n - llenas) + '</b> boxes to fill. When the grid ' +
-            'this full will appear ' + K('\\operatorname{Adj}(A)') + ' and its transpose.');
+          h += aviso('There are <b>' + (n * n - llenas) + '</b> cells left to fill in. When the grid ' +
+            'is full you will see ' + K('\\operatorname{Adj}(A)') + ' and its transpose.');
         }
 
         h += S.kvs([
-          'orden = <b>' + n + '</b>',
-          'cofactors that must calcular = <b>' + (n * n) + '</b>',
-          'casillas rellenas = <b>' + llenas + '</b>',
+          'order = <b>' + n + '</b>',
+          'cofactors to compute = <b>' + (n * n) + '</b>',
+          'cells filled = <b>' + llenas + '</b>',
           '|A| = <b>' + numTxt(D) + '</b>',
           nomAdj(i, j) + ' = <b>' + numTxt(alg().adjunto(A, i, j)) + '</b>'
         ]);
-        h += parrafo('<b>For the exam.</b> Always write the cofactors on your site and with the sign ' +
-          'if you leave the signs for the end, it is almost certain that you will lose some. ' +
-          'And remember that the determinant goes free: ' +
+        h += parrafo('<b>For the exam.</b> Always write each cofactor in its place with its sign ' +
+          'already applied; if you leave the signs until the end, you will almost certainly miss one. ' +
+          'And remember that you get the determinant for free: ' +
           K('|A| = ' + texA(0, 0) + texAdj(0, 0) + ' + ' + texA(0, 1) + texAdj(0, 1) + ' + \\ldots') +
-          ' is the development by the first row, which with this grid is already calculated.');
+          ' is the expansion along the first row, which this grid already gives you.');
         return h;
       }, EJEMPLO));
   };
@@ -927,12 +927,12 @@
      ================================================================== */
   R.identidadAdj = function (node) {
     return S.shell(node, 'Identity A·Adj(A)ᵗ = |A|·I',
-      'Write a matrix <b>square</b> of order 2, 3 or 4 by rows: <code>1 2 3; 0 1 4; 5 6 0</code> ' +
-      '(or one row per line; fractions are worth like <code>1/2</code>). The applet does <b>really</b> ' +
-      'the Product ' + K('A\\cdot\\operatorname{Adj}(A)^{t}') + ' and check that the matrix ' +
-      'scalar which has the determinant on the whole diagonal and zeros outside. Choose a row and one ' +
-      '<b> result column</b> (counting from <b>1</b>) to see why that element is worth ' +
-      K('|A|') + ' or worth ' + K('0') + '.',
+      'Type a <b>square</b> matrix of order 2, 3 or 4 by rows: <code>1 2 3; 0 1 4; 5 6 0</code> ' +
+      '(or one row per line; fractions such as <code>1/2</code> are accepted). The applet <b>actually</b> computes ' +
+      'the product ' + K('A\\cdot\\operatorname{Adj}(A)^{t}') + ' and checks that you get the ' +
+      'scalar matrix with the determinant all along the diagonal and zeros elsewhere. Choose a row and a ' +
+      'column of the <b>result</b> (counting from <b>1</b>) to see why that entry equals ' +
+      K('|A|') + ' or ' + K('0') + '.',
       [
         {
           id: 'A', label: 'Matrix A (one row per line)', type: 'textarea', rows: 4,
@@ -940,44 +940,44 @@
         },
         { id: 'fi', label: 'Result row (from 1)', type: 'number', min: 1, max: 4, value: 1, ancho: '11rem' },
         { id: 'cj', label: 'Result column (from 1)', type: 'number', min: 1, max: 4, value: 2, ancho: '11rem' },
-        { id: 'ver', label: 'See the development of the chosen element', type: 'check', value: true, ancho: '15rem' },
+        { id: 'ver', label: 'Show the expansion for the chosen element', type: 'check', value: true, ancho: '15rem' },
         chips([
           {
-            txt: 'Order 3 · element from outside', tip: 'one zero: row by cofactors of another row',
+            txt: 'Order 3 · off-diagonal element', tip: 'a zero: one row times the cofactors of another',
             set: { A: '1 2 3\n0 1 4\n5 6 0', fi: 1, cj: 2, ver: true }
           },
           {
-            txt: 'Order 3 · diagonal element', tip: 'the Determinant Comes',
+            txt: 'Order 3 · diagonal element', tip: 'the determinant appears',
             set: { A: '1 2 3\n0 1 4\n5 6 0', fi: 2, cj: 2, ver: true }
           },
           {
-            txt: 'Order 2', tip: 'identity is seen at a glance',
+            txt: 'Order 2', tip: 'the identity is visible at a glance',
             set: { A: '4 6\n1 2', fi: 1, cj: 1, ver: true }
           },
           {
-            txt: 'Order 4', tip: 'with 16 cofactors identity is still being fulfilled',
+            txt: 'Order 4', tip: 'with 16 cofactors the identity still holds',
             set: { A: '1 0 2 1\n0 1 1 0\n2 1 0 1\n1 1 1 2', fi: 3, cj: 1, ver: true }
           },
           {
-            txt: 'Unique · det = 0', tip: 'the product exits the null matrix',
+            txt: 'Singular · det = 0', tip: 'the product is the zero matrix',
             set: { A: '1 2 3\n2 4 6\n1 0 1', fi: 1, cj: 1, ver: true }
           },
           {
-            txt: 'Order 3 identity', tip: 'is its own cofactor matrix',
+            txt: 'Identity of order 3', tip: 'is its own cofactor matrix',
             set: { A: '1 0 0\n0 1 0\n0 0 1', fi: 1, cj: 1, ver: true }
           },
           {
-            txt: 'With fractions', tip: 'identity does not depend on the type of numbers',
+            txt: 'With fractions', tip: 'the identity does not depend on the type of numbers',
             set: { A: '1/2 1\n3 -2', fi: 2, cj: 1, ver: true }
           },
           {
-            txt: 'Without development', tip: 'only the product and the conclusion',
+            txt: 'Without the expansion', tip: 'only the product and the conclusion',
             set: { A: '2 0 1\n1 3 2\n1 1 1', fi: 1, cj: 1, ver: false }
           }
         ])
       ],
       safe(function (v) {
-        var A = leeCuadrada(v.A, 'the A matrix', 4);
+        var A = leeCuadrada(v.A, 'matrix A', 4);
         var n = A.f;
         var i = ent(v.fi, 1, n, 1) - 1;
         var j = ent(v.cj, 1, n, 1) - 1;
@@ -990,49 +990,49 @@
 
         var h = caja('Matrix A and its cofactor matrix',
           'A = ' + alg().matTex(A) + ' \\qquad \\operatorname{Adj}(A) = ' + alg().matTex(adj));
-        h += caja('The transpose of the matrix of cofactors',
+        h += caja('The transpose of the cofactor matrix',
           '\\operatorname{Adj}(A)^{t} = ' + alg().matTex(adjT));
 
-        h += titulo('The product, actually');
+        h += titulo('The product, computed');
         h += caja('Product A·Adj(A)ᵗ',
           'A\\cdot\\operatorname{Adj}(A)^{t} = ' + alg().matTex(A) + alg().matTex(adjT) + ' = ' +
           alg().matTex(P));
-        h += caja('Y la matriz escalar |A|\u00B7I',
+        h += caja('And the scalar matrix |A|\u00B7I',
           '|A|\\cdot I = ' + FT(D) + '\\cdot' + alg().matTex(alg().matIdentidad(n)) + ' = ' +
           alg().matTex(escalar));
         if (coincide) {
           h += bien('<b>The two matrices match element by element:</b> ' +
-            K('A\\cdot\\operatorname{Adj}(A)^{t} = |A|\\cdot I') + 'with ' + K('|A| = ' + FT(D)) + '.');
+            K('A\\cdot\\operatorname{Adj}(A)^{t} = |A|\\cdot I') + ', with ' + K('|A| = ' + FT(D)) + '.');
         } else {
-          h += mal('Something doesn\'t add up in the check. Check the matrix you have written.');
+          h += mal('Something does not add up. Check the matrix you typed.');
         }
         h += figIdentidad(A, P, D, [i, j]);
 
-        h += titulo('Why does it come out: reading element by element');
-        h += parrafo('The element of the row ' + K('i') + ' and the column ' + K('j') +
-          ' of the product is the row ' + K('i') + ' of ' + K('A') + ' multiplied by the column ' +
-          K('j') + ' of ' + K('\\operatorname{Adj}(A)^{t}') + '. But the column ' + K('j') + ' of ' +
-          'the transpose is the <b>row</b> ' + K('j') + ' of ' + K('\\operatorname{Adj}(A)') + ', is ' +
-          'say the row cofactors ' + K('j') + ' of ' + K('A') + '. So that element is ' +
-          '<b>row i of A multiplied by the cofactors of row j</b>:');
+        h += titulo('Why this happens: reading it entry by entry');
+        h += parrafo('The element in row ' + K('i') + ' and column ' + K('j') +
+          ' of the product is row ' + K('i') + ' of ' + K('A') + ' times column ' +
+          K('j') + ' of ' + K('\\operatorname{Adj}(A)^{t}') + '. But column ' + K('j') + ' of ' +
+          'the transpose is <b>row</b> ' + K('j') + ' of ' + K('\\operatorname{Adj}(A)') + ', that ' +
+          'is, the cofactors of row ' + K('j') + ' of ' + K('A') + '. So that entry is ' +
+          '<b>row i of A times the cofactors of row j</b>:');
         h += op('\\left(A\\cdot\\operatorname{Adj}(A)^{t}\\right)_{ij} = ' +
           'a_{i1}A_{j1} + a_{i2}A_{j2} + \\cdots + a_{in}A_{jn}');
-        h += S.tabla(['Case', 'What is Adding', 'How much it\'s worth', 'Subparagraph'], [
-          [K('i = j') + ' (diagonal)', 'elements of a row by <b>their own</b> cofactors: ' +
-            'is the development of the determinant by that row', K('|A| = ' + FT(D)),
-            'development by cofactors (2.7)'],
-          [K('i \\ne j') + ' (fuera)', 'elements of a row by cofactors of <b>another</b> row',
-            K('0'), 'the foreign row (2.7, applet <b>filaAjena</b>)']
+        h += S.tabla(['Case', 'What is being added', 'How much it is', 'Part'], [
+          [K('i = j') + ' (diagonal)', 'the elements of a row times <b>their own</b> cofactors: ' +
+            'that is the expansion of the determinant along that row', K('|A| = ' + FT(D)),
+            'cofactor expansion (2.7)'],
+          [K('i \\ne j') + ' (off the diagonal)', 'the elements of a row times the cofactors of <b>another</b> row',
+            K('0'), 'a different row (2.7, “Cofactors of a different line” applet)']
         ]);
         h += parrafo('The off-diagonal case is exactly what you see in the applet ' +
-          '<b>filaAjena</b> paragraph 2.7: multiply the elements of a line by ' +
-          'cofactors <b>other</b> line always gives zero, because it is equivalent to developing the ' +
-          'of a matrix that has <b>two equal rows</b>.');
+          '<b>“Cofactors of a different line”</b> in section 2.7: multiplying the elements of a line by ' +
+          'the cofactors of <b>another</b> line always gives zero, because it amounts to expanding the ' +
+          'determinant of a matrix with <b>two equal rows</b>.');
 
         if (v.ver) {
           var esDiag = (i === j);
-          h += titulo('The chosen item: row ' + (i + 1) + ', column ' + (j + 1) +
-            (esDiag ? ' (It\'s on the diagonal)' : ' (It\'s off the diagonal)'));
+          h += titulo('The chosen entry: row ' + (i + 1) + ', column ' + (j + 1) +
+            (esDiag ? ' (it is on the diagonal)' : ' (it is off the diagonal)'));
           var sumTex = [], sumTxt = [], q, tot = F0();
           for (q = 0; q < n; q++) {
             var a1 = A.a[i][q], aj = adj.a[j][q];
@@ -1040,59 +1040,59 @@
             sumTxt.push(numTxt(a1) + ' \u00B7 ' + parTxt(aj));
             tot = tot.mas(a1.por(aj));
           }
-          h += caja('Development of the element (' + (i + 1) + ', ' + (j + 1) + ')',
+          h += caja('Expansion of the entry (' + (i + 1) + ', ' + (j + 1) + ')',
             '\\left(A\\cdot\\operatorname{Adj}(A)^{t}\\right)_{' + (i + 1) + (j + 1) + '} = ' +
             S.sumandosTex(sumTex) + ' = ' + FT(tot));
           h += parrafo('In plain text: ' + S.sumandosTxt(sumTxt) + ' = <b>' + numTxt(tot) + '</b>. ' +
-            'Note that the negative summands are in parentheses: you never write ' +
-            '«+ \u22123», sino «+ (\u22123)».');
+            'Note that negative terms go in parentheses: you never write ' +
+            '“+ \u22123”, but “+ (\u22123)”.');
           if (esDiag) {
-            h += bien('Being on the diagonal, the cofactors of the <b>own</b> row ' +
-              (i + 1) + ': is the <b>development of the determinant by row ' + (i + 1) + '</b>, and by ' +
-              'that comes out ' + K('|A| = ' + FT(D)) + '.');
+            h += bien('Since it is on the diagonal, the cofactors of its <b>own</b> row ' +
+              (i + 1) + ' have been used: this is the <b>expansion of the determinant along row ' + (i + 1) + '</b>, which is why ' +
+              'you get ' + K('|A| = ' + FT(D)) + '.');
             var dev = alg().desarrollo(A, 'fila', i);
-            h += caja('The same development, seen as determinant', dev.tex);
+            h += caja('The same expansion, seen as a determinant', dev.tex);
           } else {
-            h += bien('When off the diagonal, the cofactors of the row have been used ' + (j + 1) +
-              ' (a row <b>away</b>) with the elements of the row ' + (i + 1) + ': the result is ' +
-              K('0') + '. It is the development of the determinant of the matrix that is obtained by putting the ' +
-              'row ' + (i + 1) + ' of ' + K('A') + ' also in the place of the row ' + (j + 1) +
-              ', i would have <b>two equal rows</b> hence, a null determinant.');
+            h += bien('Since it is off the diagonal, we used the cofactors of row ' + (j + 1) +
+              ' (a <b>different</b> row) with the elements of row ' + (i + 1) + ': the result is ' +
+              K('0') + '. It is the expansion of the determinant of the matrix obtained by also placing ' +
+              'row ' + (i + 1) + ' of ' + K('A') + ' in the position of row ' + (j + 1) +
+              ', which would have <b>two equal rows</b> and therefore zero determinant.');
           }
         } else {
-          h += aviso('Check the box <b>See the development of the chosen item</b> to see the sum ' +
-            'it is the product that produces that element of the product.');
+          h += aviso('Tick <b>Show the expansion for the chosen element</b> to see the complete sum ' +
+            'that produces that entry of the product.');
         }
 
-        h += titulo('And here comes the formula of the inverse');
-        h += S.paso(1, 'We just checked that ' +
+        h += titulo('And here comes the formula for the inverse');
+        h += S.paso(1, 'We have just checked that ' +
           KD('A\\cdot\\operatorname{Adj}(A)^{t} = |A|\\cdot I'));
         if (!cero(D)) {
-          h += S.paso(2, 'As ' + K('|A| = ' + FT(D) + ' \\ne 0') + ', we can divide the two ' +
-            'members among this number:' +
+          h += S.paso(2, 'Since ' + K('|A| = ' + FT(D) + ' \\ne 0') + ', we can divide both ' +
+            'sides by this number:' +
             KD('A\\cdot\\left(\\dfrac{1}{|A|}\\operatorname{Adj}(A)^{t}\\right) = I'));
-          h += S.paso(3, 'And that\'s just the definition of inverse: the matrix that multiplied ' +
-            'by ' + K('A') + ' give the identity.' +
+          h += S.paso(3, 'And that is exactly the definition of the inverse: the matrix that, multiplied ' +
+            'by ' + K('A') + ' gives the identity.' +
             KD('A^{-1} = \\dfrac{1}{|A|}\\operatorname{Adj}(A)^{t} = ' + alg().matTex(alg().matEscalar(adjT, F1().entre(D)))),
             'ap-paso-clave');
           h += caja('Product check',
             'A\\cdot A^{-1} = ' + alg().matTex(alg().matProd(A, alg().matEscalar(adjT, F1().entre(D)))) +
             ' = I \\quad \\checkmark');
         } else {
-          h += S.paso(2, 'But here ' + K('|A| = 0') + 'So the product comes out ' +
-            '<b>null matrix</b> it cannot be divided between ' + K('|A|') + 'The matrix is ' +
-            '<b>single</b> and has no inverse.', 'ap-paso-clave');
-          h += mal('With ' + K('|A| = 0') + ' the identity is still true (' +
-            K('A\\cdot\\operatorname{Adj}(A)^{t} = 0\\cdot I = 0') + '), but it no longer serves ' +
-            'to solve the inverse: divide by zero is forbidden.');
+          h += S.paso(2, 'But here ' + K('|A| = 0') + ', so the product is the ' +
+            '<b>zero matrix</b> and you cannot divide by ' + K('|A|') + ': the matrix is ' +
+            '<b>singular</b> and has no inverse.', 'ap-paso-clave');
+          h += mal('With ' + K('|A| = 0') + ' the identity still holds (' +
+            K('A\\cdot\\operatorname{Adj}(A)^{t} = 0\\cdot I = 0') + '), but it can no longer be used ' +
+            'to solve for the inverse: dividing by zero is not allowed.');
         }
 
         h += S.kvs([
-          'orden = <b>' + n + '</b>',
+          'order = <b>' + n + '</b>',
           '|A| = <b>' + numTxt(D) + '</b>',
-          'producto = <b>' + (coincide ? 'scalar matrix' : 'revisar') + '</b>',
-          'elemento (' + (i + 1) + ', ' + (j + 1) + ') = <b>' + numTxt(P.a[i][j]) + '</b>',
-          'tipo = <b>' + (cero(D) ? 'singular' : 'regular') + '</b>'
+          'product = <b>' + (coincide ? 'scalar matrix' : 'check') + '</b>',
+          'element (' + (i + 1) + ', ' + (j + 1) + ') = <b>' + numTxt(P.a[i][j]) + '</b>',
+          'type = <b>' + (cero(D) ? 'singular' : 'regular') + '</b>'
         ]);
         return h;
       }, EJEMPLO));
@@ -1113,24 +1113,24 @@
   R.inversaDet = function (node) {
     return S.shell(node, 'Inverse by determinants, step by step',
       'The formula is ' + K('A^{-1} = \\dfrac{1}{|A|}\\operatorname{Adj}(A)^{t}') + ' and it runs ' +
-      'always in the same order: determinant, check that it is not zero, matrix of cofactors, ' +
-      'transpose, divide. Type the matrix in rows: <code>1 2 3; 0 1 4; 5 6 0</code> (or a row ' +
-      'per line; fractions such as <code>1/2</code> and decimals with commas such as <code>0.5</code> are valid. ' +
-      'Use <b>Next</b> to advance one at a time, or <b>See all steps</b> to see them ' +
-      'with a bang. In the end, the check ' + K('A\\cdot A^{-1} = I') + ' it is truly done, ' +
+      'always in the same order: determinant, check that it is not zero, cofactor matrix, ' +
+      'transpose, divide. Type the matrix by rows: <code>1 2 3; 0 1 4; 5 6 0</code> (or one row ' +
+      'per line; fractions such as <code>1/2</code> and decimals such as <code>0.5</code> are accepted). ' +
+      'Use <b>Next step</b> to advance one at a time, or <b>See all steps</b> to see them ' +
+      'all at once. At the end, the check ' + K('A\\cdot A^{-1} = I') + ' is actually carried out, ' +
       'multiplying the two matrices.',
       [
         {
           id: 'A', label: 'Matrix A (one row per line)', type: 'textarea', rows: 4,
           value: '1 2 3\n0 1 4\n5 6 0', ancho: '17rem'
         },
-        { id: 'paso', label: 'Steps seen', type: 'number', min: 1, max: 6, value: 1, ancho: '9rem' },
+        { id: 'paso', label: 'Steps shown', type: 'number', min: 1, max: 6, value: 1, ancho: '9rem' },
         {
           id: 'sig', label: 'Next step', type: 'button',
           click: function (c) { c.paso.value = String(Math.min(6, ent(c.paso.value, 1, 6, 1) + 1)); }
         },
         {
-          id: 'ant', label: 'Previous Step', type: 'button',
+          id: 'ant', label: 'Previous step', type: 'button',
           click: function (c) { c.paso.value = String(Math.max(1, ent(c.paso.value, 1, 6, 1) - 1)); }
         },
         {
@@ -1138,20 +1138,20 @@
           click: function (c) { c.paso.value = '6'; }
         },
         {
-          id: 'reinicia', label: 'Back to top', type: 'button',
+          id: 'reinicia', label: 'Back to the first step', type: 'button',
           click: function (c) { c.paso.value = '1'; }
         },
         chips([
           {
-            txt: 'Order 3 · inverse integer', tip: 'determinant 1: No fractions appear',
+            txt: 'Order 3 · integer inverse', tip: 'determinant 1: no fractions appear',
             set: { A: '1 0 0\n2 1 0\n3 4 1', paso: 6 }
           },
           {
-            txt: 'Order 3 Classic', tip: 'the inverse has fractions',
+            txt: 'Classic of order 3', tip: 'the inverse has fractions',
             set: { A: '1 2 3\n0 1 4\n5 6 0', paso: 6 }
           },
           {
-            txt: 'Order 2', tip: 'the Shortest Case',
+            txt: 'Order 2', tip: 'the shortest case',
             set: { A: '4 6\n1 2', paso: 6 }
           },
           {
@@ -1159,46 +1159,46 @@
             set: { A: '1 0 2 1\n0 1 1 0\n2 1 0 1\n1 1 1 2', paso: 6 }
           },
           {
-            txt: 'Step by step from the beginning', tip: 'only the Determinant',
+            txt: 'Step by step from the beginning', tip: 'only the determinant',
             set: { A: '2 0 1\n1 3 2\n1 1 1', paso: 1 }
           },
           {
-            txt: 'Singular · there is no inverse', tip: 'the process stops in step 2',
+            txt: 'Singular · there is no inverse', tip: 'the process stops at step 2',
             set: { A: '1 2 3\n2 4 6\n1 0 1', paso: 6 }
           },
           {
-            txt: 'With starting fractions', tip: 'exact arithmetic',
+            txt: 'With fractions from the start', tip: 'exact arithmetic',
             set: { A: '1/2 1\n3 -2', paso: 6 }
           },
           {
-            txt: 'With comma decimals', tip: '0.5 is read as 1/2',
-            set: { A: '0,5 1\n2 3', paso: 6 }
+            txt: 'With decimals', tip: '0.5 is read as 1/2',
+            set: { A: '0.5 1\n2 3', paso: 6 }
           },
           {
-            txt: 'Non-square (notice)', tip: 'without inverse per dimension',
+            txt: 'Non-square (warning)', tip: 'no inverse because of its size',
             set: { A: '1 2 3\n4 5 6', paso: 6 }
           }
         ])
       ],
       safe(function (v) {
-        var A = leeM(v.A, 'the A matrix', 4, 4);
+        var A = leeM(v.A, 'matrix A', 4, 4);
         var paso = ent(v.paso, 1, 6, 1);
         var res = alg().inversaDet(A);
-        var h = caja('Matrix A, of dimension ' + alg().dimTxt(A), alg().matTex(A));
+        var h = caja('Matrix A, of size ' + alg().dimTxt(A), alg().matTex(A));
 
         if (A.f !== A.c) {
-          h += mal('<b>This matrix cannot have inverse: it is not square.</b> ' + S.esc(res.motivo));
-          h += parrafo('The inverse must comply ' + K('A\\cdot A^{-1} = A^{-1}\\cdot A = I') +
-            ', and for the two products to exist and give the same identity it takes so many ' +
-            'rows as columns. In addition, without being square it has neither determinant nor cofactors.');
+          h += mal('<b>This matrix cannot have an inverse: it is not square.</b> ' + S.esc(res.motivo));
+          h += parrafo('The inverse must satisfy ' + K('A\\cdot A^{-1} = A^{-1}\\cdot A = I') +
+            ', and for both products to exist and give the same identity you need as many ' +
+            'rows as columns. Besides, if it is not square it has no determinant or cofactors.');
           h += pista('Remove a column or add a row, for example <code>1 2; 3 4</code>.');
           return h;
         }
 
         var n = A.f, D = res.det;
         h += parrafo('The path is always the same: <b>' + PASOS_INV.join('</b> \u2192 <b>') +
-          '</b>. Now you\'re watching ' + (paso >= 6 ? 'all the steps' : 'the ' + paso +
-          ' first steps') + ' of ' + (cero(D) ? '2 (the process stops before)' : '6') + '.');
+          '</b>. Now showing ' + (paso >= 6 ? 'all the steps' : 'the ' + paso +
+          ' first steps') + ' of ' + (cero(D) ? '2 (the process stops earlier)' : '6') + '.');
 
         /* Paso 1 · determinante */
         h += titulo(PASOS_INV[0]);
@@ -1208,7 +1208,7 @@
         h += S.resultado(K('|A| = ' + FT(D)), 'determinant of the matrix');
 
         if (paso < 2) {
-          h += aviso('Press <b>Next</b> to check if that determinant is non-zero.');
+          h += aviso('Press <b>Next step</b> to check whether that determinant is non-zero.');
           return h;
         }
 
@@ -1216,29 +1216,29 @@
         h += titulo(PASOS_INV[1]);
         if (cero(D)) {
           h += mal('<b>' + K('|A| = 0') + ': the matrix is singular and has no inverse.</b> ' +
-            'The process stops here, because the last step would ask to divide between ' +
-            K('|A|') + ' it cannot be divided by zero.');
+            'The process stops here, because the last step would require dividing by ' +
+            K('|A|') + ', and you cannot divide by zero.');
           h += parrafo(S.esc(res.motivo));
-          h += parrafo('That the matrix is singular is not an account failure: it means that its ' +
+          h += parrafo('A singular matrix does not mean the calculation went wrong: it means that its ' +
             'rows are linearly dependent, ' + K('\\operatorname{rg}(A) = ' + alg().rango(A) +
-            ' < ' + n) + ', and a matrix that "loses information" cannot be undone ' +
-            'multiplying by another.');
+            ' < ' + n) + ', and a matrix that “loses information” cannot be undone ' +
+            'by multiplying by another.');
           h += figVeredicto({
             regular: false, orden: n, rango: alg().rango(A), detTxt: numTxt(D)
           });
           h += S.kvs([
-            'orden = <b>' + n + '</b>',
+            'order = <b>' + n + '</b>',
             '|A| = <b>' + numTxt(D) + '</b>',
             'rg(A) = <b>' + alg().rango(A) + '</b>',
-            'tipo = <b>singular</b>',
-            'inversa = <b>does not exist</b>'
+            'type = <b>singular</b>',
+            'inverse = <b>does not exist</b>'
           ]);
           return h;
         }
         h += bien('<b>' + K('|A| = ' + FT(D) + ' \\ne 0') + '</b>: the matrix is <b>regular</b> and the ' +
           'inverse exists (and is unique). We can go on.');
         if (paso < 3) {
-          h += aviso('Press <b>Next</b> to build the cofactor matrix.');
+          h += aviso('Press <b>Next step</b> to build the cofactor matrix.');
           return h;
         }
 
@@ -1257,9 +1257,9 @@
             ]);
           }
         }
-        h += S.tabla(['Cofactor', 'Place (base 1)', 'Sign', 'minor', 'Value'], filasAdj);
+        h += S.tabla(['Cofactor', 'Position (from 1)', 'Sign', 'Minor', 'Value'], filasAdj);
         if (paso < 4) {
-          h += aviso('Press <b>Next</b> to transpose the cofactor matrix.');
+          h += aviso('Press <b>Next step</b> to transpose the cofactor matrix.');
           return h;
         }
 
@@ -1269,23 +1269,23 @@
         h += caja('Both, side by side',
           '\\operatorname{Adj}(A) = ' + alg().matTex(res.adj) + ' \\qquad ' +
           '\\operatorname{Adj}(A)^{t} = ' + alg().matTex(res.adjT));
-        h += parrafo('<b>Typical mistake.</b> Forget the transposition. In order 2 almost no ' +
-          'is noted (only two elements are exchanged), but in order 3 gives a distinct matrix ' +
+        h += parrafo('<b>Common mistake.</b> Forgetting to transpose. For order 2 you hardly ' +
+          'notice (only two entries are swapped), but for order 3 it gives a different matrix ' +
           'and the final check fails.');
         if (paso < 5) {
-          h += aviso('Press <b>Next</b> to divide between the determinant.');
+          h += aviso('Press <b>Next step</b> to divide by the determinant.');
           return h;
         }
 
         /* Paso 5 · dividir entre el determinante */
         h += titulo(PASOS_INV[4]);
         h += S.paso(5, S.esc(res.pasos[3].descripcion) + KD(res.pasos[3].tex), 'ap-paso-clave');
-        h += S.resultado(K('A^{-1} = ' + alg().matTex(res.inv)), 'inverse Matrix');
-        h += parrafo('Fractions are left <b>exact</b>: ' +
-          K(alg().matTex(res.inv)) + ' it does not become a decimal. A third is written with ' +
-          'rounded decimals would no longer meet ' + K('A\\cdot A^{-1} = I') + '.');
+        h += S.resultado(K('A^{-1} = ' + alg().matTex(res.inv)), 'Inverse matrix');
+        h += parrafo('Fractions are kept <b>exact</b>: ' +
+          K(alg().matTex(res.inv)) + ' is not turned into decimals. One third written with ' +
+          'rounded decimals would no longer satisfy ' + K('A\\cdot A^{-1} = I') + '.');
         if (paso < 6) {
-          h += aviso('Press <b>Next</b> to do the check ' +
+          h += aviso('Press <b>Next step</b> to check ' +
             K('A\\cdot A^{-1} = I') + '.');
           return h;
         }
@@ -1296,25 +1296,25 @@
         var IP = alg().matProd(res.inv, A);
         h += caja('On the left',
           'A\\cdot A^{-1} = ' + alg().matTex(A) + alg().matTex(res.inv) + ' = ' + alg().matTex(PI));
-        h += caja('To the right',
+        h += caja('On the right',
           'A^{-1}\\cdot A = ' + alg().matTex(res.inv) + alg().matTex(A) + ' = ' + alg().matTex(IP));
         if (alg().esIdentidad(PI) && alg().esIdentidad(IP)) {
           h += bien('<b>The two products give the identity</b> ' + K('I_{' + n + '}') +
-            'The inverse is well calculated. ' + K('\\checkmark'));
+            ': the inverse is correct. ' + K('\\checkmark'));
         } else {
-          h += mal('The check has not gone out: check the matrix you have written.');
+          h += mal('The check failed: review the matrix you typed.');
         }
-        h += parrafo('Comparison with Gauss-Jordan: the method of determinants forces ' +
-          'calcular ' + K(n + '^2 = ' + (n * n)) + ' determinants of Order ' + (n - 1) +
-          ' more about Order ' + n + '. For order 2 and order 3 is comfortable; for orders ' +
-          'the older ones usually leave faster Gauss-Jordan, although the two methods give ' +
+        h += parrafo('Comparison with Gauss-Jordan: the determinant method forces you to ' +
+          'compute ' + K(n + '^2 = ' + (n * n)) + ' determinants of order ' + (n - 1) +
+          ' plus one of order ' + n + '. For orders 2 and 3 it is convenient; for ' +
+          'larger orders Gauss-Jordan is usually faster, although both methods give ' +
           'exactly the same matrix.');
         h += S.kvs([
-          'orden = <b>' + n + '</b>',
+          'order = <b>' + n + '</b>',
           '|A| = <b>' + numTxt(D) + '</b>',
-          'adjuntos calculados = <b>' + (n * n) + '</b>',
-          'tipo = <b>regular</b>',
-          'verification = <b>' + (alg().esIdentidad(PI) ? 'correct' : 'revisar') + '</b>'
+          'cofactors computed = <b>' + (n * n) + '</b>',
+          'type = <b>regular</b>',
+          'check = <b>' + (alg().esIdentidad(PI) ? 'correct' : 'check') + '</b>'
         ]);
         return h;
       }, EJEMPLO));
@@ -1324,13 +1324,13 @@
      5 · Tema 2.15 · la regla rápida del orden 2
      ================================================================== */
   R.inversa2x2Det = function (node) {
-    return S.shell(node, 'The fast rule of order 2',
-      'For the order 2, and <b> only</b> for the order 2, the general formula becomes a ' +
-      'a recipe that you learn by heart: <b>interchange</b> elements of the diagonal ' +
-      'the main, if <b>change the sign</b> high school and it\'s all divided between the ' +
-      'determinant. Write the matrix in rows: <code>4 6; 1 2</code> (or one row per line; they are worth ' +
-      'fractions like <code>1/2</code> and decimals with comma like <code>0.5</code>). The applet draws ' +
-      'the recipe with arrows and check that it gives the same thing as the general formula ' +
+    return S.shell(node, 'The quick rule for order 2',
+      'For order 2, and <b>only</b> for order 2, the general formula becomes a ' +
+      'rule you can learn by heart: <b>swap</b> the entries of the ' +
+      'main diagonal, <b>change the sign</b> of the other two and divide everything by the ' +
+      'determinant. Type the matrix by rows: <code>4 6; 1 2</code> (or one row per line; ' +
+      'fractions such as <code>1/2</code> and decimals such as <code>0.5</code> are accepted). The applet draws ' +
+      'the rule with arrows and checks that it gives the same result as the general formula ' +
       K('A^{-1} = \\dfrac{1}{|A|}\\operatorname{Adj}(A)^{t}') + '.',
       [
         {
@@ -1339,33 +1339,33 @@
         },
         { id: 'ver', label: 'Compare with the general formula', type: 'check', value: true, ancho: '15rem' },
         chips([
-          { txt: 'det = 2 · with fractions', tip: 'appear 1/2 y −3/2', set: { A: '4 6\n1 2', ver: true } },
-          { txt: 'det = 1 · inversa entera', tip: 'not to be divided', set: { A: '2 1\n1 1', ver: true } },
-          { txt: 'det = −1', tip: 'look at the signs', set: { A: '1 2\n3 5', ver: true } },
-          { txt: 'With a zero', tip: 'triangular order 2', set: { A: '3 0\n2 1', ver: true } },
-          { txt: 'With negatives', tip: 'sign changes look better', set: { A: '-1 2\n3 -4', ver: true } },
-          { txt: 'With starting fractions', tip: '1/2 in the matrix', set: { A: '1/2 1\n3 -2', ver: true } },
-          { txt: 'Decimals with coma', tip: '0.5 is read as 1/2', set: { A: '0,5 1\n2 3', ver: true } },
-          { txt: 'Unique · det = 0', tip: 'proportional rows, there is no inverse', set: { A: '1 2\n2 4', ver: true } },
+          { txt: 'det = 2 · with fractions', tip: '1/2 and −3/2 appear', set: { A: '4 6\n1 2', ver: true } },
+          { txt: 'det = 1 · integer inverse', tip: 'no division needed', set: { A: '2 1\n1 1', ver: true } },
+          { txt: 'det = −1', tip: 'watch the signs', set: { A: '1 2\n3 5', ver: true } },
+          { txt: 'With a zero', tip: 'triangular, order 2', set: { A: '3 0\n2 1', ver: true } },
+          { txt: 'With negative numbers', tip: 'the sign changes are easier to see', set: { A: '-1 2\n3 -4', ver: true } },
+          { txt: 'With fractions from the start', tip: '1/2 in the matrix', set: { A: '1/2 1\n3 -2', ver: true } },
+          { txt: 'With decimals', tip: '0.5 is read as 1/2', set: { A: '0.5 1\n2 3', ver: true } },
+          { txt: 'Singular · det = 0', tip: 'proportional rows, there is no inverse', set: { A: '1 2\n2 4', ver: true } },
           { txt: 'Identity', tip: 'it is its own inverse', set: { A: '1 0\n0 1', ver: true } },
-          { txt: 'Order 3 (notice)', tip: 'the recipe is not valid for order 3', set: { A: '1 2 3\n0 1 4\n5 6 0', ver: true } }
+          { txt: 'Order 3 (warning)', tip: 'the rule is not valid for order 3', set: { A: '1 2 3\n0 1 4\n5 6 0', ver: true } }
         ])
       ],
       safe(function (v) {
-        var A0 = leeCuadrada(v.A, 'the A matrix', 4);
+        var A0 = leeCuadrada(v.A, 'matrix A', 4);
         if (A0.f !== 2) {
           var h0 = caja('Matrix A, of order ' + A0.f, alg().matTex(A0));
-          h0 += aviso('<b>This recipe is only valid for order 2.</b> Your matrix is of order ' + A0.f +
-            ', and there is no short recipe: you have to calculate the ' + (A0.f * A0.f) +
-            ' cofactors, transpose and divide. Use the applet <b>Inverse by determinants, step to ' +
+          h0 += aviso('<b>This rule only works for order 2.</b> Your matrix has order ' + A0.f +
+            ', and there is no shortcut there: you have to compute the ' + (A0.f * A0.f) +
+            ' cofactors, transpose and divide. Use the applet <b>Inverse by determinants, step by ' +
             'step</b> for that case.');
           var rr = alg().inversaDet(A0);
           if (rr.existe) {
-            h0 += caja('Its inverse by the general formula', 'A^{-1} = ' + alg().matTex(rr.inv));
+            h0 += caja('Its inverse using the general formula', 'A^{-1} = ' + alg().matTex(rr.inv));
           } else {
             h0 += mal('In addition, this matrix is singular: ' + S.esc(rr.motivo));
           }
-          h0 += pista('Write a matrix of order 2, for example <code>4 6; 1 2 </code>.');
+          h0 += pista('Write a matrix of order 2, for example <code>4 6; 1 2</code>.');
           return h0;
         }
         var A = A0;
@@ -1374,73 +1374,73 @@
         var h = caja('Matrix A, of order 2', alg().matTex(A));
 
         h += titulo('Step 1 · the determinant');
-        h += caja('In order 2 the determinant is the difference of the two crossed products',
+        h += caja('For order 2 the determinant is the difference of the two diagonal products',
           '|A| = a_{11}a_{22} - a_{12}a_{21} = ' + FT(a) + '\\cdot' + S.parNegTex(FT(d)) + ' - ' +
           FT(b) + '\\cdot' + S.parNegTex(FT(c)) + ' = ' + FT(D));
         if (cero(D)) {
-          h += mal('<b>' + K('|A| = 0') + '</b>: the matrix is <b>single</b> and has no inverse. The ' +
-            'the recipe is half-measured because the last step is to divide by the determinant.');
-          h += parrafo('Check that the two rows are proportional or that there is a row of zeros: ' +
-            'in order 2, ' + K('|A| = 0') + ' means exactly that a row is multiple ' +
+          h += mal('<b>' + K('|A| = 0') + '</b>: the matrix is <b>singular</b> and has no inverse. The ' +
+            'rule stops halfway, because the last step is dividing by the determinant.');
+          h += parrafo('Notice that the two rows are proportional or that there is a zero row: ' +
+            'for order 2, ' + K('|A| = 0') + ' means exactly that one row is a multiple ' +
             'of the other.');
           h += figVeredicto({ regular: false, orden: 2, rango: alg().rango(A), detTxt: numTxt(D) });
           return h;
         }
-        h += bien(K('|A| = ' + FT(D) + ' \\ne 0') + 'The inverse exists.');
+        h += bien(K('|A| = ' + FT(D) + ' \\ne 0') + ': the inverse exists.');
 
-        h += titulo('Step 2 · the visual recipe');
+        h += titulo('Step 2 · the visual rule');
         h += figReceta(A, D);
-        h += S.tabla(['Place (base 1)', 'In A', 'In the recipe', 'What has been done'], [
-          ['row 1, column 1', K(FT(a)), K(FT(d)), 'llega ' + K(texA(1, 1)) + ': exchange of the main diagonal'],
+        h += S.tabla(['Position (from 1)', 'In A', 'In the rule', 'What was done'], [
+          ['row 1, column 1', K(FT(a)), K(FT(d)), K(texA(1, 1)) + ' moves here: swap on the main diagonal'],
           ['row 1, column 2', K(FT(b)), K(FT(b.opuesto())), 'sign change (secondary diagonal)'],
           ['row 2, column 1', K(FT(c)), K(FT(c.opuesto())), 'sign change (secondary diagonal)'],
-          ['row 2, column 2', K(FT(d)), K(FT(a)), 'llega ' + K(texA(0, 0)) + ': exchange of the main diagonal']
+          ['row 2, column 2', K(FT(d)), K(FT(a)), K(texA(0, 0)) + ' moves here: swap on the main diagonal']
         ]);
         var receta = alg().matDe([[d, b.opuesto()], [c.opuesto(), a]]);
         var inv = alg().matEscalar(receta, F1().entre(D));
-        h += caja('Step 3 · divide between the determinant',
+        h += caja('Step 3 · divide by the determinant',
           'A^{-1} = \\dfrac{1}{|A|}' + alg().matTex(receta) + ' = \\dfrac{1}{' + FT(D) + '}' +
           alg().matTex(receta) + ' = ' + alg().matTex(inv));
-        h += S.resultado(K('A^{-1} = ' + alg().matTex(inv)), 'inverse of the fast rule');
+        h += S.resultado(K('A^{-1} = ' + alg().matTex(inv)), 'inverse from the quick rule');
 
         if (v.ver) {
           h += titulo('Does it match the general formula?');
           var res = alg().inversaDet(A);
-          h += caja('Matrix of cofactors and their transpose',
+          h += caja('Cofactor matrix and its transpose',
             '\\operatorname{Adj}(A) = ' + alg().matTex(res.adj) + ' \\qquad ' +
             '\\operatorname{Adj}(A)^{t} = ' + alg().matTex(res.adjT));
-          h += parrafo('In order 2 the four cofactors are loose numbers: ' +
+          h += parrafo('For order 2 the four cofactors are single numbers: ' +
             K(texAdj(0, 0) + ' = ' + FT(res.adj.a[0][0])) + ', ' +
             K(texAdj(0, 1) + ' = ' + FT(res.adj.a[0][1])) + ', ' +
             K(texAdj(1, 0) + ' = ' + FT(res.adj.a[1][0])) + ' and ' +
             K(texAdj(1, 1) + ' = ' + FT(res.adj.a[1][1])) +
-            ', because the least complementary of each element is the only number that remains ' +
-            'when you cross out your row y your column. When transposing, the recipe matrix appears alone.');
-          h += caja('By the general formula', 'A^{-1} = \\dfrac{1}{|A|}\\operatorname{Adj}(A)^{t} = ' +
+            ', because the minor of each element is the only number left ' +
+            'after crossing out its row and column. When you transpose, the matrix of the rule appears on its own.');
+          h += caja('Using the general formula', 'A^{-1} = \\dfrac{1}{|A|}\\operatorname{Adj}(A)^{t} = ' +
             alg().matTex(res.inv));
           if (alg().matIgual(inv, res.inv)) {
-            h += bien('<b>The two matrices coincide element by element.</b> The recipe is no other ' +
-              'formula: is the general formula written for order 2.');
+            h += bien('<b>The two matrices agree entry by entry.</b> The rule is not a different ' +
+              'formula: it is the general formula written for order 2.');
           } else {
-            h += mal('Do not match: check the matrix you have written.');
+            h += mal('They do not match: check the matrix you typed.');
           }
           h += caja('Product check',
             'A\\cdot A^{-1} = ' + alg().matTex(alg().matProd(A, inv)) + ' = I \\quad \\checkmark');
         } else {
-          h += aviso('Check the box <b>Compare with the general formula</b> to see that the ' +
-            'the recipe is exactly ' + K('\\dfrac{1}{|A|}\\operatorname{Adj}(A)^{t}') + ' in order 2.');
+          h += aviso('Tick <b>Compare with the general formula</b> to see that the ' +
+            'rule is exactly ' + K('\\dfrac{1}{|A|}\\operatorname{Adj}(A)^{t}') + ' for order 2.');
         }
 
         h += S.kvs([
           '|A| = <b>' + numTxt(D) + '</b>',
-          'inversa (1,1) = <b>' + numTxt(inv.a[0][0]) + '</b>',
-          'inversa (1,2) = <b>' + numTxt(inv.a[0][1]) + '</b>',
-          'inversa (2,1) = <b>' + numTxt(inv.a[1][0]) + '</b>',
-          'inversa (2,2) = <b>' + numTxt(inv.a[1][1]) + '</b>'
+          'inverse (1,1) = <b>' + numTxt(inv.a[0][0]) + '</b>',
+          'inverse (1,2) = <b>' + numTxt(inv.a[0][1]) + '</b>',
+          'inverse (2,1) = <b>' + numTxt(inv.a[1][0]) + '</b>',
+          'inverse (2,2) = <b>' + numTxt(inv.a[1][1]) + '</b>'
         ]);
-        h += parrafo('<b>Warning.</b> This recipe <b>no</b> is generalized: in order 3 it is not enough to ' +
-          'exchange and change signs. There you have to calculate the nine cofactors, transpose and ' +
-          'divide between the determinant.');
+        h += parrafo('<b>Warning.</b> This rule does <b>not</b> generalize: for order 3 it is not enough to ' +
+          'swap and change signs. There you have to compute the nine cofactors, transpose and ' +
+          'divide by the determinant.');
         return h;
       }, EJEMPLO));
   };
@@ -1499,22 +1499,22 @@
      6 · Tema 2.15 · ¿regular o singular?
      ================================================================== */
   R.existeInversa = function (node) {
-    return S.shell(node, 'Regular or singular? The Determinant Criterion',
-      'A square matrix has an inverse <b> if and only if</b> its determinant is not zero. Write one ' +
-      'square matrix per row: <code>2 1; 1 1</code> (or one row per line; fractions are worth as ' +
-      '<code>1/2</code>) and the applet classifies it. Below is one <b>battery</b> of matrices already ' +
-      'classified and an <b>quick decision game</b>: look at the matrix, decide if you have ' +
-      'inversely, type <code>if</code> or <code>no</code> and tap <b>Check</b>. The accountant takes ' +
-      'the right ones.',
+    return S.shell(node, 'Regular or singular? The determinant test',
+      'A square matrix has an inverse <b>if and only if</b> its determinant is not zero. Type a ' +
+      'square matrix by rows: <code>2 1; 1 1</code> (or one row per line; fractions such as ' +
+      '<code>1/2</code> are accepted) and the applet classifies it. Below there is a <b>set</b> of matrices already ' +
+      'classified and a <b>quick decision game</b>: look at the matrix, decide whether it has ' +
+      'an inverse, type <code>yes</code> or <code>no</code> and press <b>Check</b>. The counter records ' +
+      'your correct answers.',
       [
         {
           id: 'A', label: 'Matrix A (one row per line)', type: 'textarea', rows: 4,
           value: '1 2 3\n0 1 4\n5 6 0', ancho: '17rem'
         },
-        { id: 'semilla', label: 'Seed of the game', type: 'number', min: 1, max: 999, value: 7, ancho: '9rem' },
-        { id: 'n', label: 'Game Matrix No', type: 'number', min: 1, max: 99, value: 1, ancho: '10rem' },
+        { id: 'semilla', label: 'Game seed', type: 'number', min: 1, max: 999, value: 7, ancho: '9rem' },
+        { id: 'n', label: 'Game matrix no.', type: 'number', min: 1, max: 99, value: 1, ancho: '10rem' },
         {
-          id: 'resp', label: 'Does it have reverse? (yes/no)', type: 'text',
+          id: 'resp', label: 'Does it have an inverse? (yes/no)', type: 'text',
           value: '', ancho: '11rem', place: 'yes or no'
         },
         {
@@ -1522,38 +1522,38 @@
           click: function (c, api) { c._verJuego = true; if (api && api.run) api.run(); }
         },
         {
-          id: 'otra', label: 'Another matrix of the game', type: 'button',
+          id: 'otra', label: 'Another game matrix', type: 'button',
           click: function (c) {
             c.n.value = String(Math.min(99, ent(c.n.value, 1, 99, 1) + 1));
             c.resp.value = '';
           }
         },
         {
-          id: 'reinicia', label: 'Restart the bookmark', type: 'button',
+          id: 'reinicia', label: 'Reset the score', type: 'button',
           click: function (c) { c.n.value = '1'; c.resp.value = ''; }
         },
         chips([
-          { txt: 'Regular order 3', tip: 'non-zero determinant', set: { A: '1 2 3\n0 1 4\n5 6 0' } },
+          { txt: 'Regular, order 3', tip: 'non-zero determinant', set: { A: '1 2 3\n0 1 4\n5 6 0' } },
           { txt: 'Singular · proportional row', tip: 'the second row is twice the first', set: { A: '1 2 3\n2 4 6\n1 0 1' } },
-          { txt: 'Single · row of zeros', tip: 'a null row is sufficient', set: { A: '1 2 3\n0 0 0\n5 6 0' } },
-          { txt: 'Singular · row sum of the others', tip: 'less obvious dependence', set: { A: '1 2 3\n2 1 0\n3 3 3' } },
+          { txt: 'Singular · zero row', tip: 'a zero row is enough', set: { A: '1 2 3\n0 0 0\n5 6 0' } },
+          { txt: 'Singular · a row is the sum of the others', tip: 'a less obvious dependence', set: { A: '1 2 3\n2 1 0\n3 3 3' } },
           { txt: 'Identity', tip: 'the most regular case of all', set: { A: '1 0 0\n0 1 0\n0 0 1' } },
           { txt: 'Triangular with zeros on the diagonal', tip: 'the determinant is the product of the diagonal', set: { A: '2 5 1\n0 0 3\n0 0 4' } },
-          { txt: 'Regular Order 2', tip: 'the Shortest Case', set: { A: '4 6\n1 2' } },
-          { txt: 'Order 4 Regular', tip: 'the criterion is the same', set: { A: '1 0 2 1\n0 1 1 0\n2 1 0 1\n1 1 1 2' } },
+          { txt: 'Regular, order 2', tip: 'the shortest case', set: { A: '4 6\n1 2' } },
+          { txt: 'Regular, order 4', tip: 'the criterion is the same', set: { A: '1 0 2 1\n0 1 1 0\n2 1 0 1\n1 1 1 2' } },
           { txt: 'With fractions', tip: 'exact arithmetic', set: { A: '1/2 1\n3 -2' } },
-          { txt: 'Non-square (notice)', tip: 'without determinant, without inverse', set: { A: '1 2 3\n4 5 6' } }
+          { txt: 'Non-square (warning)', tip: 'no determinant, no inverse', set: { A: '1 2 3\n4 5 6' } }
         ])
       ],
       safe(function (v, ctl) {
         var h = '';
-        var A = leeM(v.A, 'the A matrix', 4, 4);
-        h += caja('Matrix A, of dimension ' + alg().dimTxt(A), alg().matTex(A));
+        var A = leeM(v.A, 'matrix A', 4, 4);
+        h += caja('Matrix A, of size ' + alg().dimTxt(A), alg().matTex(A));
 
         if (A.f !== A.c) {
-          h += mal('<b>It is not square</b>, so it doesn\'t even have a determinant: the question ' +
-            '“regular or singular” is only made to square matrices, and a matrix does not ' +
-            'the square never has an inverse.');
+          h += mal('<b>It is not square</b>, so it does not even have a determinant: the question ' +
+            '“regular or singular” is only asked about square matrices, and a ' +
+            'non-square matrix never has an inverse.');
           h += pista('Write as many rows as columns, for example <code>2 1; 1 1</code>.');
           return h;
         }
@@ -1562,44 +1562,44 @@
         h += titulo('The verdict');
         h += caja('Determinant', '|A| = ' + alg().detTex(A) + ' = ' + FT(D));
         if (regular) {
-          h += bien('<b>REGULAR Matrix</b> (it is also said <b>inversible</b> or <b>no ' +
+          h += bien('<b>REGULAR matrix</b> (also called <b>invertible</b> or <b>non- ' +
             'singular</b>): ' + K('|A| = ' + FT(D) + ' \\ne 0') + ', so that ' + K('A^{-1}') +
-            ' it exists and is unique.');
+            ' exists and is unique.');
         } else {
-          h += mal('<b>SINGULAR Matrix</b>: ' + K('|A| = 0') + ', so <b>no</b> it has inverse.');
+          h += mal('<b>SINGULAR matrix</b>: ' + K('|A| = 0') + ', so it has <b>no</b> inverse.');
         }
         h += figVeredicto({ regular: regular, orden: n, rango: rg, detTxt: numTxt(D) });
 
         h += titulo('Three ways to say the same thing');
-        h += S.tabla(['It\'s called like that...', 'Regular Matrix', 'Singular matrix'], [
+        h += S.tabla(['How you say it…', 'Regular matrix', 'Singular matrix'], [
           ['with the determinant', K('|A| \\ne 0'), K('|A| = 0')],
           ['with the rank', K('\\operatorname{rg}(A) = n') + ' (maximum rank)', K('\\operatorname{rg}(A) < n')],
           ['with the rows', 'the ' + K('n') + ' rows are <b>linearly independent</b>',
             'some row is a linear combination of the others'],
           ['with the inverse', 'exists ' + K('A^{-1}') + ' and is unique', 'there is no inverse']
         ]);
-        h += parrafo('The four rows of the table are <b>itself</b> property seen from four ' +
-          'sites. If one row depends on the others, when making zeros by Gauss a null row appears, ' +
-          'the Determinant Leaves ' + K('0') + ' and the low rank: everything fits. In your matrix, ' +
+        h += parrafo('The four rows of the table are the <b>same</b> property seen from four ' +
+          'angles. If one row depends on the others, when you make zeros by Gaussian elimination a zero row appears, ' +
+          'the determinant is ' + K('0') + ' and the rank drops: it all fits together. In your matrix, ' +
           K('\\operatorname{rg}(A) = ' + rg) + ' and the order is ' + K(String(n)) + ', ' +
-          (regular ? 'which match: maximum rank.' : 'that don\'t match: Lack of rank.'));
+          (regular ? 'which match: maximum rank.' : 'that do not match: the rank falls short.'));
         if (regular) {
           var res = alg().inversaDet(A);
-          h += caja('And this is your inverse', 'A^{-1} = ' + alg().matTex(res.inv));
+          h += caja('And here is your inverse', 'A^{-1} = ' + alg().matTex(res.inv));
         } else {
-          h += parrafo('Being singular there is nothing to calculate: there is no matrix ' + K('B') +
-            ' with ' + K('A\\cdot B = I') + '. If there were, taking determinants would come out ' +
-            K('|A|\\cdot|B| = |I| = 1') + 'impossible with ' + K('|A| = 0') + '.');
+          h += parrafo('Since it is singular there is nothing to compute: there is no matrix ' + K('B') +
+            ' with ' + K('A\\cdot B = I') + '. If there were one, taking determinants would give ' +
+            K('|A|\\cdot|B| = |I| = 1') + ', which is impossible with ' + K('|A| = 0') + '.');
         }
 
-        h += titulo('Matrix battery for sorting');
-        h += parrafo('Five matrices with trick: in all it is enough <b>to look</b> before calculating. ' +
-          'Zeros, repeated rows and proportional rows give away singular ones.');
+        h += titulo('A set of matrices to classify');
+        h += parrafo('Five tricky matrices: for each of them it is enough to <b>look</b> before calculating. ' +
+          'Zeros, repeated rows and proportional rows give singular matrices away.');
         var bat = [
           { t: '2 1; 4 2', p: 'the second row is twice the first' },
           { t: '3 0 0; 0 2 0; 0 0 5', p: 'diagonal with all non-zero elements' },
           { t: '1 2 3; 4 5 6; 7 8 9', p: 'the third row is twice the second minus the first' },
-          { t: '1 1 0; 0 1 1; 1 0 1', p: 'no row jumps in sight: you have to calculate' },
+          { t: '1 1 0; 0 1 1; 1 0 1', p: 'no row gives it away: you have to calculate' },
           { t: '5 7 2; 0 0 0; 1 2 3', p: 'a row of zeros' }
         ];
         var filasBat = bat.map(function (b) {
@@ -1609,11 +1609,11 @@
             K(alg().matTex(M)),
             K('|A| = ' + FT(d)),
             cero(d) ? '<b class="ap-ko">singular</b>' : '<b class="ap-ok">regular</b>',
-            cero(d) ? 'has no inverse' : 'has inverse',
+            cero(d) ? 'has no inverse' : 'has an inverse',
             b.p
           ];
         });
-        h += S.tabla(['Matrix', 'Determinant', 'Type', 'Reverse?', 'Where you see it'], filasBat);
+        h += S.tabla(['Matrix', 'Determinant', 'Type', 'Inverse?', 'How you can tell'], filasBat);
 
         /* ---- juego de decisión rápida ---- */
         h += titulo('Quick decision game');
@@ -1625,25 +1625,25 @@
         var M = quiero ? matRegular(rnd, orden, -4, 4) : matSingular(rnd, orden, -4, 4);
         var dM = alg().det(M);
         var esRegular = !cero(dM);
-        h += parrafo('Matrix No <b>' + idx + '</b> of the series with seed <b>' + semilla +
-          '</b>. Decide <b>head-on</b> if it has an inverse, write <code>if</code> or <code>no</code> ' +
-          'in the box y press <b>Check</b>.');
-        h += caja('Game Matrix', alg().matTex(M));
+        h += parrafo('Matrix no. <b>' + idx + '</b> of the series with seed <b>' + semilla +
+          '</b>. Decide <b>in your head</b> whether it has an inverse, type <code>yes</code> or <code>no</code> ' +
+          'in the box and press <b>Check</b>.');
+        h += caja('Game matrix', alg().matTex(M));
 
         var marc = ctl && ctl._marcadorEI;
         if (!marc) { marc = { hechas: {}, aciertos: 0, fallos: 0, racha: 0 }; if (ctl) ctl._marcadorEI = marc; }
 
         var resp = String(v.resp === undefined || v.resp === null ? '' : v.resp).trim().toLowerCase()
           .replace(/\u00ED/g, 'i').replace(/[.,;!?]/g, '');
-        var dijoSi = (resp === 'si' || resp === 's' || resp === 'sí' || resp === 'yes' || resp === 'regular');
+        var dijoSi = (resp === 'si' || resp === 's' || resp === 'sí' || resp === 'yes' || resp === 'y' || resp === 'regular');
         var dijoNo = (resp === 'no' || resp === 'n' || resp === 'singular');
 
         if (resp === '') {
-          h += aviso('Type <code>if</code> or <code>no</code> in the box ' +
-            '<b>Is it reverse?</b> and press <b>Check</b>.');
+          h += aviso('Type <code>yes</code> or <code>no</code> in the box ' +
+            '<b>Does it have an inverse?</b> and press <b>Check</b>.');
         } else if (!dijoSi && !dijoNo) {
-          h += aviso('I don’t understand the answer.”' + S.esc(resp) + '». Write exactly ' +
-            '<code>if</code> or <code>no</code>.');
+          h += aviso('I do not understand the answer “' + S.esc(resp) + '”. Write exactly ' +
+            '<code>yes</code> or <code>no</code>.');
         } else {
           var acierta = (dijoSi === esRegular);
           var clave = 'm' + semilla + '-' + idx;
@@ -1656,30 +1656,30 @@
             marc.hechas[clave] = acierta;
           }
           if (acierta) {
-            h += bien('<b>Right!</b> ' + K('|A| = ' + FT(dM)) + 'So the matrix is ' +
-              (esRegular ? '<b>regular</b> and yes, it has inverse.' : '<b>single</b> and has no inverse.'));
+            h += bien('<b>Correct.</b> ' + K('|A| = ' + FT(dM)) + ', so the matrix is ' +
+              (esRegular ? '<b>regular</b>, so it does have an inverse.' : '<b>singular</b> and has no inverse.'));
           } else {
-            h += mal('<b>No.</b> ' + K('|A| = ' + FT(dM)) + 'So the matrix is ' +
-              (esRegular ? '<b>regular</b>: it has inverse.' : '<b>single</b>: it has no inverse.'));
+            h += mal('<b>No.</b> ' + K('|A| = ' + FT(dM)) + ', so the matrix is ' +
+              (esRegular ? '<b>regular</b>: it has an inverse.' : '<b>singular</b>: it has no inverse.'));
             h += parrafo('<b>Why:</b> ' + (esRegular
-              ? 'sus ' + orden + ' the rows are linearly independent, the rank is ' + orden +
-                ' (the maximum) and the determinant is not nullified.'
+              ? 'its ' + orden + ' rows are linearly independent, the rank is ' + orden +
+                ' (the maximum) and the determinant is not zero.'
               : 'one row is a multiple of another, so the rank is less than ' + orden +
-                ' and the determinant is nullified. Always look for proportional rows before calculating.'));
+                ' and the determinant is zero. Always look for proportional rows before calculating.'));
           }
-          h += caja('The Determinant, to See', '|A| = ' + alg().detTex(M) + ' = ' + FT(dM));
+          h += caja('The determinant, so you can see it', '|A| = ' + alg().detTex(M) + ' = ' + FT(dM));
         }
-        h += figMarcador(marc.aciertos, marc.fallos, marc.racha, 'Quick Decision Game Marker');
+        h += figMarcador(marc.aciertos, marc.fallos, marc.racha, 'Quick decision game score');
         h += S.kvs([
           '|A| = <b>' + numTxt(D) + '</b>',
           'rg(A) = <b>' + rg + '</b>',
-          'tipo = <b>' + (regular ? 'regular' : 'singular') + '</b>',
-          'the success of the juego = <b>' + marc.aciertos + '</b>',
-          'racha = <b>' + marc.racha + '</b>'
+          'type = <b>' + (regular ? 'regular' : 'singular') + '</b>',
+          'correct in the game = <b>' + marc.aciertos + '</b>',
+          'streak = <b>' + marc.racha + '</b>'
         ]);
-        h += parrafo('<b>Exam trick.</b> Before you start calculating the determinant, see if ' +
-          'there is a row (or column) of zeros, two equal lines or two proportional: in those ' +
-          'three cases are decisive ' + K('0') + ' without making an account, and the matrix is ' +
+        h += parrafo('<b>Exam tip.</b> Before you rush to calculate the determinant, check whether ' +
+          'there is a row (or column) of zeros, two equal lines or two proportional ones: in those ' +
+          'three cases the determinant is ' + K('0') + ' with no calculation at all, and the matrix is ' +
           'singular.');
         return h;
       }, EJEMPLO));
@@ -1689,61 +1689,61 @@
      7 · Tema 2.15 · inversa de una matriz con parámetro
      ================================================================== */
   R.inversaParam = function (node) {
-    return S.shell(node, 'Inverse of a matrix with parameter',
-      'Write the matrix by putting the letter of the parameter where it is needed: ' +
-      '<code>1 1; 1 k 1; 1 k 1</code> (one row per line or separated by ‘;’). The elements can ' +
-      'be numbers (<code>3</code>, <code>-2</code>, <code>1/2</code>) or expressions in the letter: ' +
-      '<code>k</code>, <code>k-1</code>, <code>2k+3</code>, <code>k^2</code>. The applet calculates ' +
-      K('|A|') + ' as <b> polynomial</b> in the parameter, solves ' + K('|A| = 0') + ', dice ' +
-      'for which values <b> not </b> the inverse exists and for which yes, it marks them on a real line ' +
-      'and, if you want, calculate the inverse at a specific value.',
+    return S.shell(node, 'Inverse of a matrix with a parameter',
+      'Type the matrix, putting the parameter letter where needed: ' +
+      '<code>1 1 1; 1 k 1; 1 1 k</code> (one row per line or separated by “;”). The entries can ' +
+      'be numbers (<code>3</code>, <code>-2</code>, <code>1/2</code>) or expressions in that letter: ' +
+      '<code>k</code>, <code>k-1</code>, <code>2k+3</code>, <code>k^2</code>. The applet computes ' +
+      K('|A|') + ' as a <b>polynomial</b> in the parameter, solves ' + K('|A| = 0') + ', dice ' +
+      'for which values the inverse does <b>not</b> exist and for which it does, marks them on a number line ' +
+      'and, if you like, computes the inverse for a particular value.',
       [
         {
           id: 'A', label: 'Matrix with parameter (one row per line)', type: 'textarea', rows: 4,
           value: '1 1 1\n1 k 1\n1 1 k', ancho: '17rem'
         },
-        { id: 'letra', label: 'Letra of the parameter', type: 'text', value: 'k', ancho: '7rem' },
-        { id: 'k0', label: 'Evaluate the inverse in value', type: 'text', value: '2', ancho: '11rem' },
+        { id: 'letra', label: 'Parameter letter', type: 'text', value: 'k', ancho: '7rem' },
+        { id: 'k0', label: 'Evaluate the inverse at', type: 'text', value: '2', ancho: '11rem' },
         { id: 'evalua', label: 'Calculate the inverse at that value', type: 'check', value: true, ancho: '15rem' },
         chips([
           {
-            txt: 'Two prohibited values', tip: 'the determinant is annulled in two places',
+            txt: 'Two excluded values', tip: 'the determinant vanishes at two points',
             set: { A: '1 1 1\n1 k 1\n1 1 k', letra: 'k', k0: '2', evalua: true }
           },
           {
-            txt: 'A single prohibited value', tip: 'double Root',
+            txt: 'A single excluded value', tip: 'double root',
             set: { A: 'k 1\n1 k', letra: 'k', k0: '3', evalua: true }
           },
           {
-            txt: 'Order 2 simple', tip: 'determinant of first degree',
+            txt: 'Simple order 2', tip: 'first-degree determinant',
             set: { A: 'k 2\n1 3', letra: 'k', k0: '1', evalua: true }
           },
           {
-            txt: 'Always Inversible', tip: 'the determinant never cancels',
+            txt: 'Always invertible', tip: 'the determinant never vanishes',
             set: { A: 'k 1\n-1 k', letra: 'k', k0: '0', evalua: true }
           },
           {
-            txt: 'Never Inversible', tip: 'the determinant is identically zero',
+            txt: 'Never invertible', tip: 'the determinant is identically zero',
             set: { A: '1 k\n2 2k', letra: 'k', k0: '5', evalua: true }
           },
           {
-            txt: 'With K-1 and 2K', tip: 'longer expressions',
+            txt: 'With k−1 and 2k', tip: 'longer expressions',
             set: { A: 'k-1 2\n3 2k', letra: 'k', k0: '2', evalua: true }
           },
           {
-            txt: 'Other letter: m', tip: 'the parameter does not have to be called k',
+            txt: 'Another letter: m', tip: 'the parameter does not have to be called k',
             set: { A: 'm 1 0\n0 m 1\n1 0 m', letra: 'm', k0: '2', evalua: true }
           },
           {
-            txt: 'With k squared', tip: 'k^2 in an element',
+            txt: 'With k squared', tip: 'k^2 in one entry',
             set: { A: 'k^2 1\n1 1', letra: 'k', k0: '3', evalua: true }
           },
           {
-            txt: 'Only the studio', tip: 'not evaluated in any value',
+            txt: 'Study only', tip: 'not evaluated at any value',
             set: { A: '1 1 1\n1 k 1\n1 1 k', letra: 'k', k0: '2', evalua: false }
           },
           {
-            txt: 'Prohibited value (notice)', tip: 'evaluating where there is no inverse',
+            txt: 'Excluded value (warning)', tip: 'evaluating where there is no inverse',
             set: { A: '1 1 1\n1 k 1\n1 1 k', letra: 'k', k0: '1', evalua: true }
           }
         ])
@@ -1755,13 +1755,13 @@
         }
         var Q = alg().parseMatParam(String(v.A || ''), letra);
         if (Q.f !== Q.c) {
-          throw Error('Only the quadratic matrices have determinant and inverse, and this is of ' +
-            Q.f + '\u00D7' + Q.c + '. Write as many rows as columns, for example 1 1 1; 1 ' +
+          throw Error('Only SQUARE matrices have a determinant and an inverse, and this one is ' +
+            Q.f + '\u00D7' + Q.c + '. Type as many rows as columns, for example 1 1 1; 1 ' +
             letra + ' 1; 1 1 ' + letra + '.');
         }
         if (Q.f < 2 || Q.f > 4) {
           throw Error('This applet works with orders 2, 3 and 4, and you have typed order ' + Q.f +
-            '. Write for example 1 1 1; 1 ' + letra + ' 1; 1 1 ' + letra + '.');
+            '. Type for example 1 1 1; 1 ' + letra + ' 1; 1 1 ' + letra + '.');
         }
         var n = Q.f;
         var est = alg().detParam(Q, letra);
@@ -1771,28 +1771,28 @@
         h += caja('Determinant', est.tex);
         h += S.resultado(K('|A| = ' + est.polTex), 'the determinant depends on ' + letra);
 
-        h += titulo('Step 2 · resolver |A| = 0');
+        h += titulo('Step 2 · solve |A| = 0');
         var raices = est.raices || [];
         if (est.siempreNulo) {
-          h += mal('The determinant is worth ' + K('0') + ' <b>for any value</b> of ' + K(letra) +
-            ': this matrix is always singular and <b>never</b> has inverse.');
-          h += parrafo('Look at the rows: some is a linear combination of the others whatever it is ' +
-            'the value of the parameter, so the rank never becomes ' + K(String(n)) + '.');
+          h += mal('The determinant is ' + K('0') + ' <b>for any value</b> of ' + K(letra) +
+            ': this matrix is always singular and <b>never</b> has an inverse.');
+          h += parrafo('Look at the rows: one of them is a linear combination of the others whatever ' +
+            'the value of the parameter, so the rank never reaches ' + K(String(n)) + '.');
           h += S.kvs([
-            'orden = <b>' + n + '</b>',
+            'order = <b>' + n + '</b>',
             'parameter = <b>' + letra + '</b>',
-            'determinante = <b>0 siempre</b>',
-            'values with inversa = <b> none</b>',
-            'values without inversa = <b>all</b>'
+            'determinant = <b>always 0</b>',
+            'values with an inverse = <b>none</b>',
+            'values without an inverse = <b>all</b>'
           ]);
           return h;
         }
         if (est.factorTex) {
-          h += caja('Factoring', '|A| = ' + est.factorTex);
+          h += caja('Factorized', '|A| = ' + est.factorTex);
         }
         if (raices.length === 0) {
-          h += bien('The equation ' + K('|A| = 0') + ' <b>there are no real solutions</b>: the ' +
-            'the determinant is never annulled, so the matrix is regular and has inverse ' +
+          h += bien('The equation ' + K('|A| = 0') + ' <b>has no real solutions</b>: the ' +
+            'determinant is never zero, so the matrix is regular and has an inverse ' +
             '<b>for every value</b> of ' + K(letra) + '.');
         } else {
           h += caja('Equation to solve', est.polTex + ' = 0');
@@ -1804,17 +1804,17 @@
               '<b class="ap-ko">has no inverse</b>'
             ];
           });
-          h += S.tabla(['Value of ' + letra, 'Determinant', 'Rank', 'Reverse?'], filasR);
+          h += S.tabla(['Value of ' + letra, 'Determinant', 'Rank', 'Inverse?'], filasR);
         }
 
-        h += titulo('Step 3 · for which values there is inverse');
+        h += titulo('Step 3 · for which values there is an inverse');
         var excl = raices.map(function (r) { return numTxt(r.valor); });
         if (raices.length === 0) {
-          h += parrafo('<b>There is reverse for everything ' + letra + '.</b> There is no value ' +
-            'prohibited: Whatever it is ' + K(letra) + 'The determinant is non-zero.');
+          h += parrafo('<b>There is an inverse for every ' + letra + '.</b> There is no excluded ' +
+            'value: whatever ' + K(letra) + ', the determinant is not zero.');
         } else {
-          h += parrafo('<b>There is no reverse</b> exactly when ' + K(letra) + ' toma ' +
-            (raices.length === 1 ? 'the Value ' : 'one of the values ') +
+          h += parrafo('<b>There is no inverse</b> exactly when ' + K(letra) + ' takes ' +
+            (raices.length === 1 ? 'the value ' : 'one of the values ') +
             K(raices.map(function (r) { return r.tex; }).join(',\\quad ')) +
             '. <b>For any other value there is an inverse</b>, because then ' +
             K('|A| \\ne 0') + '.');
@@ -1839,15 +1839,15 @@
           puntos: raices.map(function (r) {
             return { x: Number(r.valor.val()), tex: r.tex, col: COL.rojo, hueco: true };
           }),
-          label: 'Real line with excluded values',
-          cap: 'The green band is the values with inverse; the circles <b>gaps</b> red ' +
-            'mark the Values <b>excluded</b>, where ' + K('|A| = 0') + ' and the matrix is singular.'
+          label: 'Number line with the excluded values',
+          cap: 'The green band shows the values with an inverse; the red <b>hollow</b> circles ' +
+            'mark the <b>excluded</b> values, where ' + K('|A| = 0') + ' and the matrix is singular.'
         });
 
         /* casos, tal como los da el motor */
         if (est.tabla && est.tabla.length) {
-          h += titulo('Summary by case');
-          h += S.tabla(['Case', 'Determinant', 'Rank', 'Reverse?', 'Explanation'],
+          h += titulo('Summary case by case');
+          h += S.tabla(['Case', 'Determinant', 'Rank', 'Inverse?', 'Explanation'],
             est.tabla.map(function (t) {
               var hay = (t.detTxt !== '0');
               return [
@@ -1864,50 +1864,50 @@
           h += titulo('Step 4 · the inverse at a specific value of ' + letra);
           var k0;
           try { k0 = FR(String(v.k0)); } catch (e) {
-            throw Error('I don’t understand the value.”' + String(v.k0) + '» for ' + letra +
-              '. Write an integer (3), a decimal with a comma (0.5), or a fraction (3/4).');
+            throw Error('I do not understand the value “' + String(v.k0) + '” for ' + letra +
+              '. Type an integer (3), a decimal (0.5) or a fraction (3/4).');
           }
           var Ak = alg().evalMatParam(Q, k0);
-          h += caja('Matrix for ' + letra + ' = ' + FT(k0),
+          h += caja('Matrix for ' + letra + ' = ' + k0.txt(),
             'A(' + FT(k0) + ') = ' + alg().matTex(Ak));
           var dk = alg().det(Ak);
           h += caja('Its determinant', '|A(' + FT(k0) + ')| = ' + FT(dk));
           if (cero(dk)) {
-            h += mal('To ' + K(letra + ' = ' + FT(k0)) + ' the determinant is nullified: that value is ' +
-              'just one of them <b>banned</b> and the matrix <b>has no inverse</b>. ' +
+            h += mal('For ' + K(letra + ' = ' + FT(k0)) + ' the determinant is zero: that value is ' +
+              'precisely one of the <b>excluded</b> ones and the matrix <b>has no inverse</b>. ' +
               'Try another value.');
-            h += parrafo('It is also seen in the royal line: ' + K(letra + ' = ' + FT(k0)) +
+            h += parrafo('You can also see it on the number line: ' + K(letra + ' = ' + FT(k0)) +
               ' it is one of the hollow circles.');
           } else {
             var resK = alg().inversaDet(Ak);
-            h += bien('To ' + K(letra + ' = ' + FT(k0)) + ' sale ' + K('|A| = ' + FT(dk) + ' \\ne 0') +
-              ': the matrix is regular and yes has inverse.');
-            h += caja('Matrix of cofactors and their transpose',
+            h += bien('For ' + K(letra + ' = ' + FT(k0)) + ' we get ' + K('|A| = ' + FT(dk) + ' \\ne 0') +
+              ': the matrix is regular and does have an inverse.');
+            h += caja('Cofactor matrix and its transpose',
               '\\operatorname{Adj}(A) = ' + alg().matTex(resK.adj) + ' \\qquad ' +
               '\\operatorname{Adj}(A)^{t} = ' + alg().matTex(resK.adjT));
-            h += caja('Reverse', 'A^{-1} = \\dfrac{1}{' + FT(dk) + '}' + alg().matTex(resK.adjT) +
+            h += caja('Inverse', 'A^{-1} = \\dfrac{1}{' + FT(dk) + '}' + alg().matTex(resK.adjT) +
               ' = ' + alg().matTex(resK.inv));
             h += caja('Check',
               'A\\cdot A^{-1} = ' + alg().matTex(alg().matProd(Ak, resK.inv)) + ' = I \\quad \\checkmark');
           }
         } else {
-          h += aviso('Check the box <b>Calculate the inverse at that value</b> to see the inverse ' +
-            'specific that comes out when substituting ' + K(letra) + ' by a number.');
+          h += aviso('Tick <b>Calculate the inverse at that value</b> to see the particular inverse ' +
+            'you get when you substitute ' + K(letra) + ' with a number.');
         }
 
         h += S.kvs([
-          'orden = <b>' + n + '</b>',
+          'order = <b>' + n + '</b>',
           'parameter = <b>' + letra + '</b>',
           'degree of |A| = <b>' + Math.max(0, est.pol.length - 1) + '</b>',
-          'values without inversa = <b>' + (excl.length ? excl.join(', ') : 'none') + '</b>',
+          'values without an inverse = <b>' + (excl.length ? excl.join(', ') : 'none') + '</b>',
           'number of excluded values = <b>' + excl.length + '</b>'
         ]);
-        h += parrafo('<b>How it is written on the exam.</b> First ' + K('|A|') + ' depending on the ' +
-          K(letra) + ', then "resolve ' + K('|A| = 0') + '», and the conclusion in ' +
-          'two lines: <i>yes ' + K(letra) +
-          (raices.length ? ' it is different from the values found' : ' is any number') +
-          'The matrix is regular and exists ' + K('A^{-1}') + 'otherwise it is singular and not ' +
-          'there</i>. Never leave the answer alone with the polynomial.');
+        h += parrafo('<b>How to write it in an exam.</b> First ' + K('|A|') + ' as a function of ' +
+          K(letra) + ', then “we solve ' + K('|A| = 0') + '”, and the conclusion in ' +
+          'two lines: <i>if ' + K(letra) +
+          (raices.length ? ' is different from the values found' : ' is any number') +
+          ', the matrix is regular and there exists ' + K('A^{-1}') + '; otherwise it is singular and it does not ' +
+          'exist</i>. Never leave your answer as just the polynomial.');
         return h;
       }, EJEMPLO_K + ' ' + EJEMPLO));
   };
@@ -1917,17 +1917,17 @@
      ==================================================================
      generaEjercicio(tipo, dif, semilla, n) devuelve SIEMPRE el mismo
      ejercicio para los mismos datos. Cada ejercicio lleva un objeto
-     «chk» con lo necesario para que cualquiera (incluidos los tests)
+     “chk” con lo necesario para que cualquiera (incluidos los tests)
      recalcule la respuesta con el motor y compruebe que la solución
      declarada es la correcta.
      ================================================================== */
   var TIPOS = [
     { id: 'det2', txt: 'Determinant of order 2', ap: '2.2' },
-    { id: 'det3', txt: 'Determinant of order 3 by Sarrus', ap: '2.3' },
-    { id: 'det4', txt: 'Determinant of order 4 making zeros', ap: '2.9' },
+    { id: 'det3', txt: 'Determinant of order 3 with Sarrus', ap: '2.3' },
+    { id: 'det4', txt: 'Determinant of order 4 by making zeros', ap: '2.9' },
     { id: 'rango', txt: 'Rank of a matrix', ap: '2.12' },
     { id: 'adjunto', txt: 'Cofactor of an element', ap: '2.6' },
-    { id: 'inversa', txt: 'Inversely Determined', ap: '2.15' }
+    { id: 'inversa', txt: 'Inverse by determinants', ap: '2.15' }
   ];
   function tipoTxt(id) {
     var i;
@@ -1954,15 +1954,15 @@
       e.A = A;
       e.enunciado = 'Calculate the determinant of this matrix of order 2.';
       e.tex = alg().detTex(A);
-      e.pide = 'a Number';
+      e.pide = 'a number';
       e.sol = alg().det(A);
       e.chk = { clase: 'det', A: A };
     } else if (tipo === 'det3') {
       A = matNums(rnd, 3, 3, lim[0], lim[1]);
       e.A = A;
-      e.enunciado = 'Calculate the determinant of this 3rd order matrix (you can use Sarrus\'s rule).';
+      e.enunciado = 'Calculate the determinant of this matrix of order 3 (you can use Sarrus’ rule).';
       e.tex = alg().detTex(A);
-      e.pide = 'a Number';
+      e.pide = 'a number';
       e.sol = alg().det(A);
       e.chk = { clase: 'det', A: A };
     } else if (tipo === 'det4') {
@@ -1972,10 +1972,10 @@
       A.a[dado(rnd, 1, 3)][0] = F0();
       A.a[0][0] = new Frac(dadoNoCero(rnd, 1, 3));
       e.A = A;
-      e.enunciado = 'Calculate this determinant of order 4. The most comfortable is <b>make zeros</b> ' +
-        'in a line and develop by it.';
+      e.enunciado = 'Calculate this determinant of order 4. The easiest way is to <b>make zeros</b> ' +
+        'in a line and expand along it.';
       e.tex = alg().detTex(A);
-      e.pide = 'a Number';
+      e.pide = 'a number';
       e.sol = alg().det(A);
       e.chk = { clase: 'det', A: A };
     } else if (tipo === 'rango') {
@@ -1997,11 +1997,11 @@
       A = matNums(rnd, orden, orden, lim[0], lim[1]);
       i = dado(rnd, 0, orden - 1); j = dado(rnd, 0, orden - 1);
       e.A = A; e.i = i; e.j = j;
-      e.enunciado = 'Calculate the Cofactor ' + K(texAdj(i, j)) + ', i.e. the cofactor of the element ' +
-        'which is in the <b> row ' + (i + 1) + '</b> and the <b> column ' + (j + 1) + '</b>. ' +
-        'Don\'t forget the sign.';
+      e.enunciado = 'Calculate the cofactor ' + K(texAdj(i, j)) + ', i.e. the cofactor of the element ' +
+        'in <b>row ' + (i + 1) + '</b> and <b>column ' + (j + 1) + '</b>. ' +
+        'Do not forget the sign.';
       e.tex = 'A = ' + alg().matTex(A, { marca: [[i, j]] });
-      e.pide = 'a Number';
+      e.pide = 'a number';
       e.sol = alg().adjunto(A, i, j);
       e.chk = { clase: 'adjunto', A: A, i: i, j: j };
     } else {                                     /* inversa */
@@ -2009,9 +2009,9 @@
       A = matRegular(rnd, o2, dif === 'facil' ? -3 : lim[0], dif === 'facil' ? 3 : lim[1]);
       i = dado(rnd, 0, o2 - 1); j = dado(rnd, 0, o2 - 1);
       e.A = A; e.i = i; e.j = j;
-      e.enunciado = 'Calculate the inverse by determinants and write the element that occupies the ' +
-        '<b>row ' + (i + 1) + '</b> and the <b> column ' + (j + 1) + '</b> of ' + K('A^{-1}') + '. ' +
-        'Gives the answer as <b> exact fraction</b> (e.g. <code>-1/3</code>), never ' +
+      e.enunciado = 'Calculate the inverse by determinants and write the entry in ' +
+        '<b>row ' + (i + 1) + '</b> and <b>column ' + (j + 1) + '</b> of ' + K('A^{-1}') + '. ' +
+        'Give the answer as an <b>exact fraction</b> (e.g. <code>-1/3</code>), never ' +
         'as an approximate decimal.';
       e.tex = 'A = ' + alg().matTex(A);
       e.pide = 'a number or a fraction';
@@ -2033,7 +2033,7 @@
     if (chk.clase === 'adjM') return alg().matAdjuntos(chk.A).a[chk.i][chk.j];
     if (chk.clase === 'cuenta') return new Frac(alg().cuentaMenores(chk.f, chk.c, chk.h));
     if (chk.clase === 'raiz') return new Frac(-chk.b, chk.a);
-    throw Error('I don’t know how to check a class response.”' + chk.clase + '».');
+    throw Error('I cannot check an answer of type “' + chk.clase + '”.');
   }
 
   /* Resolución completa, paso a paso, de un ejercicio del entrenador. */
@@ -2041,17 +2041,17 @@
     var h = '', A = e.A;
     if (e.tipo === 'det2') {
       /* nada que preparar */
-      h += S.paso(1, 'In order 2 the determinant is the product of the main diagonal minus ' +
-        'high school.' + KD('|A| = a_{11}a_{22} - a_{12}a_{21}'));
-      h += S.paso(2, 'Substitute:' + KD('|A| = ' + FT(A.a[0][0]) + '\\cdot' + S.parNegTex(FT(A.a[1][1])) +
+      h += S.paso(1, 'For order 2 the determinant is the product of the main diagonal minus ' +
+        'the product of the other diagonal.' + KD('|A| = a_{11}a_{22} - a_{12}a_{21}'));
+      h += S.paso(2, 'We substitute:' + KD('|A| = ' + FT(A.a[0][0]) + '\\cdot' + S.parNegTex(FT(A.a[1][1])) +
         ' - ' + FT(A.a[0][1]) + '\\cdot' + S.parNegTex(FT(A.a[1][0])) + ' = ' + FT(e.sol)), 'ap-paso-clave');
     } else if (e.tipo === 'det3') {
       var sr = alg().sarrus(A);
-      h += S.paso(1, 'Sarrus rule: three products with plus sign (main diagonal and their ' +
-        'three with a minus sign (secondary diagonal and its parallels).' + KD(sarrusTex(sr)));
+      h += S.paso(1, 'Sarrus’ rule: three products with a plus sign (the main diagonal and its ' +
+        'parallels) and three with a minus sign (the other diagonal and its parallels).' + KD(sarrusTex(sr)));
       h += S.paso(2, S.esc(sr.descripcion), 'ap-paso-clave');
       var dv = alg().desarrollo(A, 'fila', alg().mejorLinea(A).indice);
-      h += S.paso(3, 'Testing by developing a line:' + KD(dv.tex));
+      h += S.paso(3, 'Check by expanding along a line:' + KD(dv.tex));
     } else if (e.tipo === 'det4') {
       var hc = alg().hacerCeros(A, {});
       hc.pasos.forEach(function (p, idx) {
@@ -2059,7 +2059,7 @@
           p.tipo === 'final' ? 'ap-paso-clave' : '');
       });
       if (hc.nulo) {
-        h += parrafo('A line of zeros has appeared, so the determinant is worth ' + K('0') + '.');
+        h += parrafo('A line of zeros has appeared, so the determinant is ' + K('0') + '.');
       }
     } else if (e.tipo === 'rango') {
       var rp = alg().rangoMenores(A);
@@ -2070,10 +2070,10 @@
     } else if (e.tipo === 'adjunto') {
       var men = alg().menorComp(A, e.i, e.j);
       var sg = alg().signoAdj(e.i, e.j);
-      h += S.paso(1, 'We crossed out the line ' + (e.i + 1) + ' and the column ' + (e.j + 1) + ' and us ' +
-        'we have the following <b> minor </b>:' +
+      h += S.paso(1, 'We cross out row ' + (e.i + 1) + ' and column ' + (e.j + 1) + ' and are left with ' +
+        'the <b>minor</b>:' +
         KD(texMen(e.i, e.j) + ' = ' + (A.f > 2 ? alg().detTex(alg().subMat(A, e.i, e.j)) + ' = ' : '') + FT(men)));
-      h += S.paso(2, 'The sign on the board is ' +
+      h += S.paso(2, 'The sign in the sign chart is ' +
         K('(-1)^{' + (e.i + 1) + '+' + (e.j + 1) + '} = ' + (sg > 0 ? '+1' : '-1')) + '.');
       h += S.paso(3, 'Therefore:' + KD(texAdj(e.i, e.j) + ' = ' + (sg > 0 ? '' : '-') +
         '\\left(' + FT(men) + '\\right) = ' + FT(e.sol)), 'ap-paso-clave');
@@ -2082,11 +2082,11 @@
       var res = alg().inversaDet(A);
       h += S.paso(1, 'Calculate the determinant:' + KD('|A| = ' + FT(res.det) + ' \\ne 0') +
         ' So the inverse exists.');
-      h += S.paso(2, 'Matrix of Cofactors:' + KD('\\operatorname{Adj}(A) = ' + alg().matTex(res.adj)));
+      h += S.paso(2, 'Cofactor matrix:' + KD('\\operatorname{Adj}(A) = ' + alg().matTex(res.adj)));
       h += S.paso(3, 'We transpose it:' + KD('\\operatorname{Adj}(A)^{t} = ' + alg().matTex(res.adjT)));
       h += S.paso(4, 'And we divide by the determinant:' +
         KD('A^{-1} = \\dfrac{1}{' + FT(res.det) + '}' + alg().matTex(res.adjT) + ' = ' + alg().matTex(res.inv)));
-      h += S.paso(5, 'The ordered item, the one in the row ' + (e.i + 1) + ' and the column ' + (e.j + 1) +
+      h += S.paso(5, 'The requested entry, the one in row ' + (e.i + 1) + ' and column ' + (e.j + 1) +
         ', is' + KD('\\left(A^{-1}\\right)_{' + (e.i + 1) + (e.j + 1) + '} = ' + FT(e.sol)), 'ap-paso-clave');
     }
     return h;
@@ -2100,17 +2100,17 @@
   }
 
   R.entrenador = function (node) {
-    return S.shell(node, 'Topic Exercise Coach',
-      'Randomly generated exercises of the whole topic. Choose the <b>type</b> and the <b>difficulty</b>, ' +
-      'type the answer in the box y press <b>Check</b>. The numbers are written as ' +
-      '<code>-3</code>, <code>0,5</code> or <code>-1/3</code>: fractions are given <b>exact</b>, ' +
-      'never like <code>0.3333</code>. With <b>Exercise new</b> you move on to the next; with <b>See the ' +
-      'solution</b> the full resolution appears step by step. The <b>seed</b> the FIX ' +
-      'with the same seed, the same exercises always come out.',
+    return S.shell(node, 'Topic exercise trainer',
+      'Randomly generated exercises from the whole topic. Choose the <b>type</b> and the <b>difficulty</b>, ' +
+      'type the answer in the box and press <b>Check</b>. Numbers are written as ' +
+      '<code>-3</code>, <code>0.5</code> or <code>-1/3</code>: give fractions <b>exactly</b>, ' +
+      'never as <code>0.3333</code>. <b>New exercise</b> takes you to the next one; with <b>See the ' +
+      'solution</b> the complete worked solution appears step by step. The <b>seed</b> fixes the ' +
+      'series: the same seed always gives the same exercises.',
       [
         {
           id: 'tipo', label: 'Type of exercise', type: 'select', value: 'mezcla', ancho: '17rem',
-          options: [{ value: 'mezcla', label: 'A little bit of everything' }].concat(TIPOS.map(function (t) {
+          options: [{ value: 'mezcla', label: 'A bit of everything' }].concat(TIPOS.map(function (t) {
             return { value: t.id, label: t.txt };
           }))
         },
@@ -2118,13 +2118,13 @@
           id: 'dif', label: 'Difficulty', type: 'select', value: 'media', ancho: '11rem',
           options: [
             { value: 'facil', label: 'Easy' },
-            { value: 'media', label: 'Mean' },
+            { value: 'media', label: 'Medium' },
             { value: 'dificil', label: 'Hard' }
           ]
         },
         { id: 'semilla', label: 'Seed', type: 'number', min: 1, max: 999, value: 5, ancho: '8rem' },
-        { id: 'n', label: 'Exercise No', type: 'number', min: 1, max: 199, value: 1, ancho: '9rem' },
-        { id: 'resp', label: 'Your answer', type: 'text', value: '', ancho: '11rem', place: '-3   0,5   -1/3' },
+        { id: 'n', label: 'Exercise no.', type: 'number', min: 1, max: 199, value: 1, ancho: '9rem' },
+        { id: 'resp', label: 'Your answer', type: 'text', value: '', ancho: '11rem', place: '-3   0.5   -1/3' },
         {
           id: 'comprueba', label: 'Check', type: 'button',
           click: function (c, api) { if (api && api.run) api.run(); }
@@ -2138,7 +2138,7 @@
           }
         },
         {
-          id: 'anterior', label: 'Previous year', type: 'button',
+          id: 'anterior', label: 'Previous exercise', type: 'button',
           click: function (c) {
             c.n.value = String(Math.max(1, ent(c.n.value, 1, 199, 1) - 1));
             c.resp.value = '';
@@ -2146,18 +2146,18 @@
         },
         { id: 'ver', label: 'See the solution', type: 'check', value: false, ancho: '13rem' },
         {
-          id: 'reinicia', label: 'Restart the bookmark', type: 'button',
+          id: 'reinicia', label: 'Reset the score', type: 'button',
           click: function (c) { c._marcadorEN = null; c.n.value = '1'; c.resp.value = ''; }
         },
         chips([
-          { txt: 'Order 2 easy', tip: 'for heating', set: { tipo: 'det2', dif: 'facil', semilla: 5, n: 1, resp: '', ver: false } },
-          { txt: 'Sarrus', tip: 'determinants of Order 3', set: { tipo: 'det3', dif: 'media', semilla: 11, n: 1, resp: '', ver: false } },
-          { txt: 'Order 4 making zeros', tip: 'longest of the topic', set: { tipo: 'det4', dif: 'media', semilla: 21, n: 1, resp: '', ver: false } },
-          { txt: 'Rank', tip: 'rank for Minors', set: { tipo: 'rango', dif: 'media', semilla: 31, n: 1, resp: '', ver: false } },
-          { txt: 'Cofactors', tip: 'a cofactor with your sign', set: { tipo: 'adjunto', dif: 'media', semilla: 41, n: 1, resp: '', ver: false } },
-          { txt: 'Inversely Determined', tip: 'an element of inverse', set: { tipo: 'inversa', dif: 'media', semilla: 51, n: 1, resp: '', ver: false } },
-          { txt: 'Difficult mixing', tip: 'everything and with larger numbers', set: { tipo: 'mezcla', dif: 'dificil', semilla: 61, n: 1, resp: '', ver: false } },
-          { txt: 'With the solution in sight', tip: 'to study the method', set: { tipo: 'det3', dif: 'media', semilla: 7, n: 3, resp: '', ver: true } }
+          { txt: 'Easy order 2', tip: 'to warm up', set: { tipo: 'det2', dif: 'facil', semilla: 5, n: 1, resp: '', ver: false } },
+          { txt: 'Sarrus', tip: 'determinants of order 3', set: { tipo: 'det3', dif: 'media', semilla: 11, n: 1, resp: '', ver: false } },
+          { txt: 'Order 4 by making zeros', tip: 'the longest in the topic', set: { tipo: 'det4', dif: 'media', semilla: 21, n: 1, resp: '', ver: false } },
+          { txt: 'Rank', tip: 'rank by minors', set: { tipo: 'rango', dif: 'media', semilla: 31, n: 1, resp: '', ver: false } },
+          { txt: 'Cofactors', tip: 'a cofactor with its sign', set: { tipo: 'adjunto', dif: 'media', semilla: 41, n: 1, resp: '', ver: false } },
+          { txt: 'Inverse by determinants', tip: 'an entry of the inverse', set: { tipo: 'inversa', dif: 'media', semilla: 51, n: 1, resp: '', ver: false } },
+          { txt: 'Hard mix', tip: 'everything, with larger numbers', set: { tipo: 'mezcla', dif: 'dificil', semilla: 61, n: 1, resp: '', ver: false } },
+          { txt: 'With the solution shown', tip: 'to study the method', set: { tipo: 'det3', dif: 'media', semilla: 7, n: 3, resp: '', ver: true } }
         ])
       ],
       safe(function (v, ctl) {
@@ -2171,20 +2171,20 @@
         if (!marc) { marc = { hechas: {}, aciertos: 0, fallos: 0, racha: 0 }; if (ctl) ctl._marcadorEN = marc; }
 
         var h = '';
-        h += titulo('Exercise No ' + idx + ' \u00B7 ' + e.tipoTxt);
-        h += parrafo('<b>Subparagraph ' + e.apartado + '</b> \u00B7 dificultad <b>' +
-          (dif === 'facil' ? 'easy' : (dif === 'dificil' ? 'difficult' : 'media')) +
+        h += titulo('Exercise no. ' + idx + ' \u00B7 ' + e.tipoTxt);
+        h += parrafo('<b>Part ' + e.apartado + '</b> \u00B7 difficulty <b>' +
+          (dif === 'facil' ? 'easy' : (dif === 'dificil' ? 'difficult' : 'medium')) +
           '</b> · series with seed <b>' + semilla + '</b>.');
         h += parrafo(e.enunciado);
-        h += caja('Data for the year', e.tex);
-        h += aviso('The answer is <b>' + e.pide + '</b>. Write it in the box ' +
+        h += caja('Exercise data', e.tex);
+        h += aviso('The answer is <b>' + e.pide + '</b>. Type it in the box ' +
           '<b>Your answer</b> and press <b>Check</b>.');
 
         var r = leeNumero(v.resp);
         var contestado = String(v.resp || '').trim() !== '';
         if (contestado && r === null) {
-          h += mal('I don’t understand the answer.”' + S.esc(String(v.resp)) + '». Write a ' +
-            'whole (<code>-3</code>), a decimal with comma (<code>0.5</code>) or a fraction ' +
+          h += mal('I do not understand the answer “' + S.esc(String(v.resp)) + '”. Type a ' +
+            'whole number (<code>-3</code>), a decimal (<code>0.5</code>) or a fraction ' +
             '(<code>-1/3</code>).');
         } else if (contestado) {
           var acierta = igF(r, e.sol);
@@ -2198,34 +2198,34 @@
             marc.hechas[clave] = acierta;
           }
           if (acierta) {
-            h += bien('<b>Right!</b> The answer is ' + K(e.solTex) + '. Current racha: <b>' +
+            h += bien('<b>Correct.</b> The answer is ' + K(e.solTex) + '. Current streak: <b>' +
               marc.racha + '</b>.');
           } else {
-            h += mal('<b>That\'s not right.</b> You have written ' + K(FT(r)) + ' and the answer is ' +
-              K(e.solTex) + '. Here is the full resolution:');
-            h += titulo('Resolution step by step');
+            h += mal('<b>That is not right.</b> You wrote ' + K(FT(r)) + ' and the answer is ' +
+              K(e.solTex) + '. Here is the complete solution:');
+            h += titulo('Step-by-step solution');
             h += solucionEjercicio(e);
-            h += S.resultado(K(e.solTex), 'exercise Solution');
-            h += ref('Review the <b>section ' + e.apartado + '</b> of the topic: ' + e.tipoTxt + '.');
+            h += S.resultado(K(e.solTex), 'solution of the exercise');
+            h += ref('Review <b>section ' + e.apartado + '</b> of the topic: ' + e.tipoTxt + '.');
           }
         } else {
-          h += pista('If you get stuck, check <b>See the solution</b>: the resolution appears ' +
-            'complete, step by step, not counting as failure.');
+          h += pista('If you get stuck, tick <b>See the solution</b>: the worked solution appears ' +
+            'in full, step by step, without counting as a mistake.');
         }
 
         if (v.ver && !(contestado && r !== null && !igF(r, e.sol))) {
-          h += titulo('Resolution step by step');
+          h += titulo('Step-by-step solution');
           h += solucionEjercicio(e);
-          h += S.resultado(K(e.solTex), 'exercise Solution');
+          h += S.resultado(K(e.solTex), 'solution of the exercise');
         }
 
-        h += figMarcador(marc.aciertos, marc.fallos, marc.racha, 'Coach\'s Marker');
+        h += figMarcador(marc.aciertos, marc.fallos, marc.racha, 'Trainer score');
         h += S.kvs([
-          'tipo = <b>' + e.tipoTxt + '</b>',
-          'apartado = <b>' + e.apartado + '</b>',
-          'aciertos = <b>' + marc.aciertos + '</b>',
-          'fallos = <b>' + marc.fallos + '</b>',
-          'racha = <b>' + marc.racha + '</b>'
+          'type = <b>' + e.tipoTxt + '</b>',
+          'section = <b>' + e.apartado + '</b>',
+          'correct = <b>' + marc.aciertos + '</b>',
+          'wrong = <b>' + marc.fallos + '</b>',
+          'streak = <b>' + marc.racha + '</b>'
         ]);
         return h;
       }, EJEMPLO));
@@ -2235,21 +2235,21 @@
      9 · Autoevaluación del tema (15 cuestiones, una por apartado)
      ================================================================== */
   var APS = [
-    { ap: '2.1', t: 'What is a Determinant' },
+    { ap: '2.1', t: 'What is a determinant' },
     { ap: '2.2', t: 'Determinants of order 2' },
-    { ap: '2.3', t: 'Order 3 Determinants: Sarrus' },
+    { ap: '2.3', t: 'Determinants of order 3: Sarrus' },
     { ap: '2.4', t: 'Properties of determinants' },
-    { ap: '2.5', t: 'minor' },
+    { ap: '2.5', t: 'Minor' },
     { ap: '2.6', t: 'Cofactor of an element' },
-    { ap: '2.7', t: 'Development by cofactors of a line' },
-    { ap: '2.8', t: 'Higher order determinants' },
+    { ap: '2.7', t: 'Cofactor expansion along a line' },
+    { ap: '2.8', t: 'Higher-order determinants' },
     { ap: '2.9', t: 'The method of making zeros' },
-    { ap: '2.10', t: 'Minors in a matrix' },
+    { ap: '2.10', t: 'Minors of a matrix' },
     { ap: '2.11', t: 'Rank of a matrix' },
-    { ap: '2.12', t: 'Minor Ornate Rank' },
-    { ap: '2.13', t: 'Determinants with parameter' },
-    { ap: '2.14', t: 'Matrix of cofactors' },
-    { ap: '2.15', t: 'Inversely Determined' }
+    { ap: '2.12', t: 'Rank by bordered minors' },
+    { ap: '2.13', t: 'Determinants with a parameter' },
+    { ap: '2.14', t: 'Cofactor matrix' },
+    { ap: '2.15', t: 'Inverse by determinants' }
   ];
   var LETRAS = ['a', 'b', 'c', 'd'];
 
@@ -2277,17 +2277,17 @@
 
     if (q === 1) {
       c.tipo = 'opcion';
-      c.enunciado = 'Which matrices can be calculated with the determinant?';
+      c.enunciado = 'Which matrices have a determinant?';
       b = baraja(rnd, [
-        'Only to the square matrices <b></b>.',
-        'To any matrix, whatever its dimension.',
-        'Only to the matrices of order 2 and 3.',
-        'Only to matrices that have inverse.'
+        'Only <b>square</b> matrices.',
+        'Any matrix, whatever its size.',
+        'Only matrices of order 2 and 3.',
+        'Only matrices that have an inverse.'
       ], 0);
       c.opciones = b.opciones; c.correcta = b.correcta;
-      c.explicacion = 'The determinant is a number associated with a matrix <b>square</b>: doing ' +
-        'there are as many rows as there are columns. A matrix 2×3 is not determinative (although it is ' +
-        'has a minor and a rank.) And the singular matrices also have a determinant: it is 0.';
+      c.explicacion = 'The determinant is a number attached to a <b>square</b> matrix: you ' +
+        'need as many rows as columns. A 2×3 matrix has no determinant (although it does ' +
+        'have minors and a rank). And singular matrices do have a determinant: it is 0.';
       c.chk = { clase: 'opcion' };
     } else if (q === 2) {
       c.tipo = 'num';
@@ -2297,48 +2297,48 @@
       c.tex = alg().detTex(A);
       c.sol = alg().det(A);
       c.chk = { clase: 'det', A: A };
-      c.explicacion = 'In order 2, ' + K('|A| = a_{11}a_{22} - a_{12}a_{21}') + ': product of the ' +
-        'main diagonal minus secondary product. Here it comes out ' + FT(alg().det(A)) + '.';
+      c.explicacion = 'For order 2, ' + K('|A| = a_{11}a_{22} - a_{12}a_{21}') + ': product of the ' +
+        'main diagonal minus the product of the other one. Here we get ' + FT(alg().det(A)) + '.';
     } else if (q === 3) {
       c.tipo = 'num';
       A = matNums(rnd, 3, 3, -4, 4);
       c.A = A;
-      c.enunciado = 'Calculate this determinant of order 3 with the Sarrus rule.';
+      c.enunciado = 'Calculate this determinant of order 3 with Sarrus’ rule.';
       c.tex = alg().detTex(A);
       c.sol = alg().det(A);
       c.chk = { clase: 'det', A: A };
-      c.explicacion = 'Sarrus: the three products of the main diagonal and their parallels add up to ' +
-        '<b>+</b>, and the three of them in high school with <b>−</b>. Sarrus is worth <b>only</b> for the ' +
+      c.explicacion = 'Sarrus: the three products along the main diagonal and its parallels are added with ' +
+        '<b>+</b>, and the three of the other diagonal with <b>−</b>. Note: Sarrus works <b>only</b> for ' +
         'order 3.';
     } else if (q === 4) {
       c.tipo = 'opcion';
-      c.enunciado = 'A square matrix has two rows <b>proportional</b>. How much is it worth ' +
+      c.enunciado = 'A square matrix has two <b>proportional</b> rows. What is the value of ' +
         'its determinant?';
       b = baraja(rnd, [
-        'Okay ' + K('0') + 'No need to calculate anything.',
-        'It is worth the product of the two rows.',
+        'It is ' + K('0') + ', with no need to calculate anything.',
+        'It equals the product of the two rows.',
         'It depends on the order of the matrix.',
-        'You cannot know without developing it.'
+        'It cannot be known without expanding it.'
       ], 0);
       c.opciones = b.opciones; c.correcta = b.correcta;
-      c.explicacion = 'If one line is a multiple of another, the factor can be taken out and ' +
-        'there are two lines <b>equals</b>: the determinant is ' + K('0') + '. One of the ' +
-        'properties that save more time on the exam.';
+      c.explicacion = 'If one line is a multiple of another, the factor can be taken out, leaving ' +
+        'two <b>equal</b> lines: the determinant is ' + K('0') + '. One of the ' +
+        'properties that save the most time in an exam.';
       c.chk = { clase: 'opcion' };
     } else if (q === 5) {
       c.tipo = 'num';
       A = matNums(rnd, 3, 3, -4, 4);
       i = dado(rnd, 0, 2); j = dado(rnd, 0, 2);
       c.A = A; c.i = i; c.j = j;
-      c.enunciado = 'Compute the supplementary <b>minor </b> ' + K(texMen(i, j)) + ', which is obtained ' +
-        'crossing the Row ' + (i + 1) + ' and the column ' + (j + 1) + '. (Unsigned: the minor, not the ' +
-        'adjunto.)';
+      c.enunciado = 'Calculate the <b>minor</b> ' + K(texMen(i, j)) + ', obtained by ' +
+        'crossing out row ' + (i + 1) + ' and column ' + (j + 1) + '. (No sign: the minor, not the ' +
+        'cofactor.)';
       c.tex = 'A = ' + alg().matTex(A, { marca: [[i, j]] });
       c.sol = alg().menorComp(A, i, j);
       c.chk = { clase: 'menor', A: A, i: i, j: j };
-      c.explicacion = 'The minor is the determinant of what <b>  </b> the Cross Out ' +
-        'row and the column of the element; the sign of the board is added afterwards, and that is already ' +
-        '<b> and </b>.';
+      c.explicacion = 'The minor is the determinant of what <b>is left</b> after crossing out the ' +
+        'row and the column of the element; the sign from the sign chart is added afterwards, and that gives ' +
+        'the <b>cofactor</b>.';
     } else if (q === 6) {
       c.tipo = 'num';
       A = matNums(rnd, 3, 3, -4, 4);
@@ -2351,22 +2351,22 @@
       c.chk = { clase: 'adjunto', A: A, i: i, j: j };
       c.explicacion = 'The cofactor is ' + K('A_{ij} = (-1)^{i+j}\\alpha_{ij}') + '. Here ' +
         K('(-1)^{' + (i + 1) + '+' + (j + 1) + '} = ' + (alg().signoAdj(i, j) > 0 ? '+1' : '-1')) +
-        ', so the cofactor is worth ' + FT(alg().adjunto(A, i, j)) + '.';
+        ', so the cofactor is ' + FT(alg().adjunto(A, i, j)) + '.';
     } else if (q === 7) {
       c.tipo = 'opcion';
-      c.enunciado = 'How much is the sum of the elements in the <b>first row</b> worth ' +
+      c.enunciado = 'What is the sum of the entries of the <b>first row</b> ' +
         'multiplied by the cofactors of the <b>second row</b>?';
       b = baraja(rnd, [
-        'Okay ' + K('0') + ' always.',
-        'Okay ' + K('|A|') + ' always.',
-        'Okay ' + K('|A|') + ' if the matrix is regular.',
-        'It\'s worth the sum of the cofactors from the second row.'
+        'It is ' + K('0') + ' always.',
+        'It is ' + K('|A|') + ' always.',
+        'It is ' + K('|A|') + ' if the matrix is regular.',
+        'It equals the sum of the cofactors of the second row.'
       ], 0);
       c.opciones = b.opciones; c.correcta = b.correcta;
-      c.explicacion = 'Multiply a line by the cofactors of <b>another</b> line gives ' +
-        'always ' + K('0') + ': equals to developing the determinant of a matrix with two rows ' +
-        'equals. Only when using the cofactors of the <b>own</b> row Exit ' + K('|A|') + '. ' +
-        'It\'s just what makes ' + K('A\\cdot\\operatorname{Adj}(A)^{t}') + ' it is a scalar matrix.';
+      c.explicacion = 'Multiplying a line by the cofactors of <b>another</b> line gives ' +
+        'always ' + K('0') + ': it is the same as expanding the determinant of a matrix with two ' +
+        'equal rows. Only with the cofactors of the row <b>itself</b> do you get ' + K('|A|') + '. ' +
+        'That is exactly what makes ' + K('A\\cdot\\operatorname{Adj}(A)^{t}') + ' a scalar matrix.';
       c.chk = { clase: 'opcion' };
     } else if (q === 8) {
       c.tipo = 'num';
@@ -2374,40 +2374,40 @@
       A.a[0][1] = F0(); A.a[0][2] = F0();
       A.a[0][0] = new Frac(dadoNoCero(rnd, 1, 3));
       c.A = A;
-      c.enunciado = 'Calculate this determinant of order 4 by developing along the line with more zeros.';
+      c.enunciado = 'Calculate this determinant of order 4 by expanding along the line with most zeros.';
       c.tex = alg().detTex(A);
       c.sol = alg().det(A);
       c.chk = { clase: 'det', A: A };
-      c.explicacion = 'From order 4 there is no Sarrus: it is developed by a line (better the ' +
-        'have more zeros, because those summands disappear) or they become zeros first.';
+      c.explicacion = 'From order 4 on there is no Sarrus’ rule: you expand along a line (ideally the one ' +
+        'with most zeros, because those terms vanish) or you make zeros first.';
     } else if (q === 9) {
       c.tipo = 'opcion';
-      c.enunciado = 'In the method of making zeros, which transformation <b> does not change</b> ' +
+      c.enunciado = 'In the method of making zeros, which transformation <b>does not change</b> ' +
         'the value of the determinant?';
       b = baraja(rnd, [
         'Add to a row a multiple of another row.',
-        'Exchange two rows.',
+        'Swap two rows.',
         'Multiply a row by ' + K('3') + '.',
-        'Divide a row between ' + K('2') + '.'
+        'Divide a row by ' + K('2') + '.'
       ], 0);
       c.opciones = b.opciones; c.correcta = b.correcta;
-      c.explicacion = 'Adding to a line a linear combination of others leaves the determinant ' +
-        '<b>same</b>: is the transformation used to make zeros. Swap two rows ' +
-        'it changes him <b>sign</b>, and multiply a row by ' + K('t') + ' multiply it by ' +
+      c.explicacion = 'Adding to a line a linear combination of the others leaves the determinant ' +
+        '<b>unchanged</b>: it is the transformation used to make zeros. Swapping two rows ' +
+        'changes its <b>sign</b>, and multiplying a row by ' + K('t') + ' multiplies it by ' +
         K('t') + '.';
       c.chk = { clase: 'opcion' };
     } else if (q === 10) {
       c.tipo = 'num';
       var f10 = dado(rnd, 3, 4), c10 = dado(rnd, 3, 4), h10 = 2;
       c.f = f10; c.c = c10; c.h = h10;
-      c.enunciado = 'How many children in order ' + h10 + ' it has a matrix of ' + f10 +
-        '\u00D7' + c10 + '(Write the number.)';
-      c.tex = '\\text{matrix of } ' + f10 + '\\times' + c10;
+      c.enunciado = 'Number of minors of order ' + h10 + ' in a matrix of size ' + f10 +
+        '\u00D7' + c10 + '? (Type the number.)';
+      c.tex = '\\text{matrix of size } ' + f10 + '\\times' + c10;
       c.sol = new Frac(alg().cuentaMenores(f10, c10, h10));
       c.chk = { clase: 'cuenta', f: f10, c: c10, h: h10 };
-      c.explicacion = 'You have to choose ' + h10 + ' rows of ' + f10 + ' and ' + h10 +
-        ' columns of between ' + c10 + ': ' + K('\\binom{' + f10 + '}{' + h10 + '}\\cdot\\binom{' +
-        c10 + '}{' + h10 + '} = ' + alg().cuentaMenores(f10, c10, h10)) + ' menores.';
+      c.explicacion = 'You have to choose ' + h10 + ' rows from ' + f10 + ' and ' + h10 +
+        ' columns from ' + c10 + ': ' + K('\\binom{' + f10 + '}{' + h10 + '}\\cdot\\binom{' +
+        c10 + '}{' + h10 + '} = ' + alg().cuentaMenores(f10, c10, h10)) + ' minors.';
     } else if (q === 11) {
       c.tipo = 'num';
       A = matNums(rnd, 3, 3, -3, 3);
@@ -2420,65 +2420,65 @@
       c.tex = alg().matTex(A);
       c.sol = new Frac(alg().rango(A));
       c.chk = { clase: 'rango', A: A };
-      c.explicacion = 'The rank is the order of the major non-zero minor. If the determinant of order 3 ' +
-        'cancels, children of order 2 are lowered; if any is not canceled, the rank is 2.';
+      c.explicacion = 'The rank is the order of the largest non-zero minor. If the determinant of order 3 ' +
+        'vanishes, you go down to the minors of order 2; if any of them is non-zero, the rank is 2.';
     } else if (q === 12) {
       c.tipo = 'opcion';
-      c.enunciado = 'You\'re calculating the rank for minor rows and you find a minor order ' +
-        '2 not null, but <b>all</b> its 3rd-order edges are nullified. What conclusion ' +
-        'sacas?';
+      c.enunciado = 'You are calculating the rank by bordered minors and you find a minor of order ' +
+        '2 that is non-zero, but <b>all</b> its bordered minors of order 3 are zero. What conclusion ' +
+        'do you reach?';
       b = baraja(rnd, [
         'The rank is exactly 2.',
         'The rank is 3.',
-        'You have to try another minor order 2.',
+        'You have to try another minor of order 2.',
         'Nothing can be concluded.'
       ], 0);
       c.opciones = b.opciones; c.correcta = b.correcta;
-      c.explicacion = 'That is the criterion of the edges: if a minor of order ' + K('h') +
-        ' it is not null and <b>all</b> minors of order ' + K('h+1') + ' and those who do have them are destroyed ' +
-        'the rank is ' + K('h') + '. No need to look at the other kids.';
+      c.explicacion = 'That is exactly the bordered-minor criterion: if a minor of order ' + K('h') +
+        ' is non-zero and <b>all</b> the minors of order ' + K('h+1') + ' that contain it vanish, ' +
+        'the rank is ' + K('h') + '. There is no need to look at the other minors.';
       c.chk = { clase: 'opcion' };
     } else if (q === 13) {
       c.tipo = 'num';
       var a13 = dadoNoCero(rnd, 1, 3);
       /* |A| = a13·k + b13, con raíz entera porque b13 es múltiplo de a13 */
       var b13 = a13 * dado(rnd, -3, 3);
-      c.enunciado = 'For what value of ' + K('k') + ' <b>no</b> there is the inverse of an ' +
+      c.enunciado = 'For what value of ' + K('k') + ' is there <b>no</b> inverse of ' +
         'the matrix whose determinant is ' + K((a13 === 1 ? 'k' : a13 + 'k') +
-        (b13 >= 0 ? '+' + b13 : b13)) + '(Write the value of ' + K('k') + '.)';
+        (b13 >= 0 ? '+' + b13 : b13)) + '? (Type the value of ' + K('k') + '.)';
       c.tex = '|A| = ' + (a13 === 1 ? 'k' : a13 + 'k') + (b13 >= 0 ? '+' + b13 : b13);
       c.sol = new Frac(-b13, a13);
       c.chk = { clase: 'raiz', a: a13, b: b13 };
       c.explicacion = 'There is no inverse exactly when ' + K('|A| = 0') + '. Solving ' +
-        K((a13 === 1 ? 'k' : a13 + 'k') + (b13 >= 0 ? '+' + b13 : b13) + ' = 0') + ' sale ' +
+        K((a13 === 1 ? 'k' : a13 + 'k') + (b13 >= 0 ? '+' + b13 : b13) + ' = 0') + ' we get ' +
         K('k = ' + FT(new Frac(-b13, a13))) + '. For any other value, the matrix is regular.';
     } else if (q === 14) {
       c.tipo = 'num';
       A = matNums(rnd, 3, 3, -3, 3);
       i = dado(rnd, 0, 2); j = dado(rnd, 0, 2);
       c.A = A; c.i = i; c.j = j;
-      c.enunciado = 'From the <b>matrix of cofactors</b> ' + K('\\operatorname{Adj}(A)') + ', ' +
-        'what number is in the row ' + (i + 1) + ' and the column ' + (j + 1) + '?';
+      c.enunciado = 'In the <b>cofactor matrix</b> ' + K('\\operatorname{Adj}(A)') + ', ' +
+        'what number is in row ' + (i + 1) + ' and column ' + (j + 1) + '?';
       c.tex = 'A = ' + alg().matTex(A);
       c.sol = alg().matAdjuntos(A).a[i][j];
       c.chk = { clase: 'adjM', A: A, i: i, j: j };
-      c.explicacion = 'In the place (' + (i + 1) + ', ' + (j + 1) + ') of the ' +
-        K('\\operatorname{Adj}(A)') + ' go to Cofactor ' + K(texAdj(i, j)) + ' of the element it occupies ' +
-        'that same place in ' + K('A') + '. Only when <b>transpose</b> do they change places.';
+      c.explicacion = 'In position (' + (i + 1) + ', ' + (j + 1) + ') of ' +
+        K('\\operatorname{Adj}(A)') + ' goes the cofactor ' + K(texAdj(i, j)) + ' of the element in ' +
+        'that same place in ' + K('A') + '. Only when you <b>transpose</b> do they change places.';
     } else {
       c.tipo = 'num';
       A = matRegular(rnd, 2, -4, 4);
       i = dado(rnd, 0, 1); j = dado(rnd, 0, 1);
       c.A = A; c.i = i; c.j = j;
-      c.enunciado = 'Calculate ' + K('A^{-1}') + ' by determinants and write the row element ' +
-        (i + 1) + ' and the column ' + (j + 1) + '. Da la <b>exact fraction</b>.';
+      c.enunciado = 'Calculate ' + K('A^{-1}') + ' by determinants and type the entry in row ' +
+        (i + 1) + ' and column ' + (j + 1) + '. Give the <b>exact fraction</b>.';
       c.tex = 'A = ' + alg().matTex(A);
       c.sol = alg().inversaDet(A).inv.a[i][j];
       c.chk = { clase: 'inversa', A: A, i: i, j: j };
-      c.explicacion = 'With ' + K('A^{-1} = \\dfrac{1}{|A|}\\operatorname{Adj}(A)^{t}') + ' sale ' +
-        K('A^{-1} = ' + alg().matTex(alg().inversaDet(A).inv)) + 'whose element (' + (i + 1) + ', ' +
-        (j + 1) + ') is ' + K(FT(alg().inversaDet(A).inv.a[i][j])) + '. Fractions are left ' +
-        'exact: A rounded decimal does not meet ' + K('A\\cdot A^{-1} = I') + '.';
+      c.explicacion = 'With ' + K('A^{-1} = \\dfrac{1}{|A|}\\operatorname{Adj}(A)^{t}') + ' we get ' +
+        K('A^{-1} = ' + alg().matTex(alg().inversaDet(A).inv)) + ', whose entry (' + (i + 1) + ', ' +
+        (j + 1) + ') is ' + K(FT(alg().inversaDet(A).inv.a[i][j])) + '. Fractions are kept ' +
+        'exact: a rounded decimal would not satisfy ' + K('A\\cdot A^{-1} = I') + '.';
     }
     if (c.tipo === 'num') { c.solTxt = numTxt(c.sol); c.solTex = FT(c.sol); }
     else { c.solTxt = LETRAS[c.correcta] + ') ' + c.opciones[c.correcta]; }
@@ -2501,12 +2501,12 @@
 
   /* Regla de Sarrus, reescrita.  El .tex que devuelve el núcleo une
      los VALORES de los seis productos con ' + ' a secas y saca cosas
-     como «( 45 + 5 + − 40 )», además de poner paréntesis al sustraendo
-     aunque sea positivo («− 89 − ( 95 )»). Es el defecto grave de seis
+     como “( 45 + 5 + − 40 )”, además de poner paréntesis al sustraendo
+     aunque sea positivo (“− 89 − ( 95 )”). Es el defecto grave de seis
      estados del entrenador. Se conserva la primera línea —los
      productos, que ya vienen con sus paréntesis— y se rehacen las dos
      siguientes con S.sumandosTex y S.parNegTex, los helpers únicos del
-     núcleo: todo sumando negativo va entre paréntesis, «45 + 5 + (−40)».
+     núcleo: todo sumando negativo va entre paréntesis, “45 + 5 + (−40)”.
      Se hace aquí, en el módulo, para no tocar el núcleo compartido. */
   function sarrusTex(sr) {
     var l1 = String(sr.tex).split('\\\\')[0];
@@ -2519,24 +2519,24 @@
   }
 
   /* Cola del único aviso de instrucciones de la autoevaluación. */
-  var AE_CORRIGE = 'When you have fifteen, press <b>Correct all </b>: until then ' +
-    'no correction is shown, this is a test and not a coach.';
+  var AE_CORRIGE = 'When you have all fifteen, press <b>Mark all</b>: until then ' +
+    'no marking is shown: this is a test, not a trainer.';
 
   R.autoevaluacion = function (node) {
-    return S.shell(node, 'Self-assessment of the topic',
-      'Fifteen issues, one for each item, in the same order as the items. Some ' +
-      'are from <b>multiple choice</b> (answer with the letter: <code>a</code>, <code>b</code>, ' +
-      '<code>c</code> or <code>d</code>) and others of <b>numerical response</b> (answer with an ' +
-      'number: <code>-3</code>, <code>0.5</code> or <code>-1/3</code>, always in fraction ' +
-      'exact). Press <b> Save answer </b> on each one, move with <b>Next</b> and ' +
-      '<b>Previous</b>, and when you have them all press <b>Correct everything</b>: there appears the ' +
-      'the score and, for each failure, the explanation and the section that must be reviewed.',
+    return S.shell(node, 'Topic self-assessment',
+      'Fifteen questions, one for each section of the topic, in the same order as the sections. Some ' +
+      'are <b>multiple choice</b> (answer with the letter: <code>a</code>, <code>b</code>, ' +
+      '<code>c</code> or <code>d</code>) and others are <b>numerical</b> (answer with a ' +
+      'number: <code>-3</code>, <code>0.5</code> or <code>-1/3</code>, always as an ' +
+      'exact fraction). Press <b>Save answer</b> on each one, move with <b>Save and next</b> and ' +
+      '<b>Previous</b>, and when you have them all press <b>Mark all</b>: you will see the ' +
+      'score and, for each mistake, the explanation and the section to review.',
       [
-        { id: 'semilla', label: 'Seed of test', type: 'number', min: 1, max: 999, value: 1, ancho: '9rem' },
-        { id: 'n', label: 'Issue No. 1 to 15', type: 'number', min: 1, max: 15, value: 1, ancho: '11rem' },
-        { id: 'resp', label: 'Your answer', type: 'text', value: '', ancho: '11rem', place: 'a   o   -1/3' },
+        { id: 'semilla', label: 'Test seed', type: 'number', min: 1, max: 999, value: 1, ancho: '9rem' },
+        { id: 'n', label: 'Question no. (1 to 15)', type: 'number', min: 1, max: 15, value: 1, ancho: '11rem' },
+        { id: 'resp', label: 'Your answer', type: 'text', value: '', ancho: '11rem', place: 'a   or   -1/3' },
         {
-          id: 'guarda', label: 'Save reply', type: 'button',
+          id: 'guarda', label: 'Save answer', type: 'button',
           click: function (c, api) {
             if (!c._resAE) c._resAE = {};
             c._resAE[ent(c.n.value, 1, 15, 1)] = String(c.resp.value || '');
@@ -2544,7 +2544,7 @@
           }
         },
         {
-          id: 'siguiente', label: 'Save and Next', type: 'button',
+          id: 'siguiente', label: 'Save and next', type: 'button',
           click: function (c, api) {
             if (!c._resAE) c._resAE = {};
             var k = ent(c.n.value, 1, 15, 1);
@@ -2564,7 +2564,7 @@
           }
         },
         {
-          id: 'corrige', label: 'Correct everything', type: 'button',
+          id: 'corrige', label: 'Mark all', type: 'button',
           click: function (c, api) {
             if (!c._resAE) c._resAE = {};
             c._resAE[ent(c.n.value, 1, 15, 1)] = String(c.resp.value || '');
@@ -2580,13 +2580,13 @@
           }
         },
         chips([
-          { txt: 'Test 1 · from the beginning', tip: 'the Default Series', set: { semilla: 1, n: 1, resp: '' } },
-          { txt: 'Test 2', tip: '15 other issues', set: { semilla: 2, n: 1, resp: '' } },
-          { txt: 'Test 3', tip: 'a Third Series', set: { semilla: 3, n: 1, resp: '' } },
+          { txt: 'Test 1 · from the start', tip: 'the default series', set: { semilla: 1, n: 1, resp: '' } },
+          { txt: 'Test 2', tip: '15 different questions', set: { semilla: 2, n: 1, resp: '' } },
+          { txt: 'Test 3', tip: 'a third series', set: { semilla: 3, n: 1, resp: '' } },
           { txt: 'Go to question 5', tip: 'minor', set: { semilla: 1, n: 5, resp: '' } },
           { txt: 'Go to question 8', tip: 'determinant of order 4', set: { semilla: 1, n: 8, resp: '' } },
-          { txt: 'Go to question 12', tip: 'ornate minors', set: { semilla: 1, n: 12, resp: '' } },
-          { txt: 'Go to question 15', tip: 'inverse of Determinants', set: { semilla: 1, n: 15, resp: '' } }
+          { txt: 'Go to question 12', tip: 'bordered minors', set: { semilla: 1, n: 12, resp: '' } },
+          { txt: 'Go to question 15', tip: 'inverse by determinants', set: { semilla: 1, n: 15, resp: '' } }
         ])
       ],
       safe(function (v, ctl) {
@@ -2601,7 +2601,7 @@
 
         var c = generaCuestion(idx, semilla);
         var h = '';
-        h += titulo('Question ' + idx + ' of 15 · paragraph ' + c.apartado + ' \u00B7 ' + c.tema);
+        h += titulo('Question ' + idx + ' of 15 · section ' + c.apartado + ' \u00B7 ' + c.tema);
         h += parrafo(c.enunciado);
         if (c.tex) h += caja('Data', c.tex);
         if (c.tipo === 'opcion') {
@@ -2613,16 +2613,16 @@
           /* Un solo aviso con TODA la instrucción: antes había dos cajas
              naranjas a la vez y no se sabía cuál era la acción
              (auditoría: autoevaluacion D1).                          */
-          h += aviso('Answer with the <b> letter </b> of the option (<code>a</code>, <code>b</code>, ' +
-            '<code>c</code> or <code>d</code>) and press <b>Save reply</b>. ' + AE_CORRIGE);
+          h += aviso('Answer with the <b>letter</b> of the option (<code>a</code>, <code>b</code>, ' +
+            '<code>c</code> or <code>d</code>) and press <b>Save answer</b>. ' + AE_CORRIGE);
         } else {
-          h += aviso('Answer with a <b>number</b>: <code>-3</code>, <code>0.5,</code> or ' +
-            '<code>-1/3</code>. Fractions are exact. Tap <b>Save answer </b>. ' + AE_CORRIGE);
+          h += aviso('Answer with a <b>number</b>: <code>-3</code>, <code>0.5</code> or ' +
+            '<code>-1/3</code>. Fractions must be exact. Press <b>Save answer</b>. ' + AE_CORRIGE);
         }
         var guardada = vivo[idx];
         if (guardada !== undefined && String(guardada).trim() !== '') {
           h += pista('Saved answer to this question: <b>' + S.esc(String(guardada)) +
-            '</b>. You can change it y back to save.');
+            '</b>. You can change it and save again.');
         } else {
           h += pista('You have not yet saved an answer to this question.');
         }
@@ -2635,15 +2635,15 @@
           if (ok !== null) contestadas++;
           estado.push(ok);
         }
-        h += parrafo('You\'re wearing <b>' + contestadas + '</b> <b>15 </b> questions answered.');
+        h += parrafo('You have answered <b>' + contestadas + '</b> of <b>15</b> questions.');
 
         if (!ctl || !ctl._verAE) {
           h += S.kvs([
-            'cuesti\u00F3n = <b>' + idx + ' of 15</b>',
-            'apartado = <b>' + c.apartado + '</b>',
-            'tipo = <b>' + (c.tipo === 'opcion' ? 'multiple choice' : 'numerical response') + '</b>',
-            'contestadas = <b>' + contestadas + '</b>',
-            'semilla = <b>' + semilla + '</b>'
+            'question = <b>' + idx + ' of 15</b>',
+            'section = <b>' + c.apartado + '</b>',
+            'type = <b>' + (c.tipo === 'opcion' ? 'multiple choice' : 'numerical answer') + '</b>',
+            'answered = <b>' + contestadas + '</b>',
+            'seed = <b>' + semilla + '</b>'
           ]);
           return h;
         }
@@ -2651,20 +2651,20 @@
         /* ---- corrección final ---- */
         var aciertos = 0;
         estado.forEach(function (x) { if (x === true) aciertos++; });
-        h += titulo('Correction and punctuation');
+        h += titulo('Marking and score');
         h += figPuntuacion(estado);
         var nota = Math.round(1000 * aciertos / 15) / 100;
-        h += S.resultado(K('\\text{' + aciertos + ' of 15}') + ' \u00B7 nota ' + S.etq(nota, 2),
-          'result of self-evaluation');
+        h += S.resultado(K('\\text{' + aciertos + ' of 15}') + ' \u00B7 grade ' + S.etq(nota, 2),
+          'self-assessment result');
         if (aciertos === 15) {
-          h += bien('<b>Fifteen out of fifteen.</b> You have the theme by the hand: determinants, rank, ' +
+          h += bien('<b>Fifteen out of fifteen.</b> You have mastered the topic: determinants, rank, ' +
             'cofactors and inverse.');
         } else if (aciertos * 2 >= 15) {
-          h += bien('<b>Approved</b>, but look down at the faults: everyone tells you what part ' +
-            'it should be reviewed.');
+          h += bien('<b>Pass</b>, but look at your mistakes below: each one tells you which section ' +
+            'to review.');
         } else {
-          h += mal('<b>It\'s time to review.</b> Below you have, question by question, what ' +
-            'you failed and why.');
+          h += mal('<b>Time to review.</b> Below you have, question by question, what ' +
+            'you got wrong and why.');
         }
 
         var filasR = [];
@@ -2676,10 +2676,10 @@
             cq.apartado + ' \u00B7 ' + cq.tema,
             ok === null ? '<i>unanswered</i>' : S.esc(String(vivo[k2])),
             cq.solTxt,
-            ok === true ? '<b class="ap-ok">bien</b>' : (ok === false ? '<b class="ap-ko">mal</b>' : '<b>\u2013</b>')
+            ok === true ? '<b class="ap-ok">correct</b>' : (ok === false ? '<b class="ap-ko">wrong</b>' : '<b>\u2013</b>')
           ]);
         }
-        h += S.tabla(['N\u00BA', 'Subparagraph', 'Your answer', 'Correct answer', 'Result'], filasR);
+        h += S.tabla(['No.', 'Part', 'Your answer', 'Correct answer', 'Result'], filasR);
 
         var hayFallos = false;
         for (k2 = 1; k2 <= 15; k2++) {
@@ -2687,27 +2687,27 @@
           if (ok === true) continue;
           hayFallos = true;
           cq = generaCuestion(k2, semilla);
-          h += titulo('Question ' + k2 + (ok === null ? ' · unanswered' : ' \u00B7 fallo'));
+          h += titulo('Question ' + k2 + (ok === null ? ' · unanswered' : ' \u00B7 wrong'));
           h += parrafo(cq.enunciado);
           if (cq.tex) h += caja('Data', cq.tex);
           h += parrafo('<b>Correct answer:</b> ' + cq.solTxt);
           h += parrafo('<b>Why:</b> ' + cq.explicacion);
-          h += ref('Review the <b>section ' + cq.apartado + '</b>: ' + cq.tema + '.');
+          h += ref('Review <b>section ' + cq.apartado + '</b>: ' + cq.tema + '.');
           if (cq.chk && cq.chk.clase === 'inversa') {
-            h += parrafo('You can use the applet <b>Inverse by determinants, step by step </b>.');
+            h += parrafo('The applet <b>Inverse by determinants, step by step</b> can help you.');
           } else if (cq.chk && (cq.chk.clase === 'adjunto' || cq.chk.clase === 'adjM' || cq.chk.clase === 'menor')) {
-            h += parrafo('You can use the applet <b>Building the cofactor matrix </b>.');
+            h += parrafo('The applet <b>Building the cofactor matrix</b> can help you.');
           }
         }
         if (!hayFallos) {
-          h += bien('There is no fault to explain. Try another seed for a new test.');
+          h += bien('There are no mistakes to explain. Try another seed for a new test.');
         }
         h += S.kvs([
-          'aciertos = <b>' + aciertos + ' of 15</b>',
-          'nota = <b>' + S.etq(nota, 2) + '</b>',
-          'contestadas = <b>' + contestadas + '</b>',
+          'correct = <b>' + aciertos + ' of 15</b>',
+          'grade = <b>' + S.etq(nota, 2) + '</b>',
+          'answered = <b>' + contestadas + '</b>',
           'unanswered = <b>' + (15 - contestadas) + '</b>',
-          'semilla = <b>' + semilla + '</b>'
+          'seed = <b>' + semilla + '</b>'
         ]);
         return h;
       }, EJEMPLO));

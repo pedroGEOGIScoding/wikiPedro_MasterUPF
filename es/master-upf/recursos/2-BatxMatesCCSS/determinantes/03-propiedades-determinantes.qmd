@@ -60,7 +60,7 @@ $$
 |A^{t}| = -1 + 0 + 0 - 0 - 6 - 8 = -15
 $$
 
-Esta propiedad se enuncia la primera porque duplica gratis todas las demás: cualquier afirmación sobre filas se traduce automáticamente en la misma afirmación sobre columnas. Y tiene una consecuencia práctica enorme: al simplificar un determinante **no estás obligado a trabajar por filas**, puedes operar por columnas o alternar ambas cosas, una libertad que no tenías al calcular rangos por Gauss.
+Esta propiedad se enuncia la primera porque duplica gratis todas las demás: cualquier afirmación sobre filas se traduce automáticamente en la misma afirmación sobre columnas. Y tiene una consecuencia práctica enorme: al simplificar un determinante **no estás obligado a trabajar por filas**, puedes operar por columnas o alternar ambas cosas, igual que al calcular rangos por Gauss.
 
 ## Propiedad 2. Una línea de ceros
 
@@ -138,9 +138,9 @@ Las filas primera y tercera coinciden. Si desarrollas por Sarrus obtendrás $0+4
 
 ### Applet · Laboratorio de propiedades {.unnumbered}
 
-Este applet es el banco de pruebas del apartado. Introduce una matriz de orden 2 o 3, anota su determinante y aplícale después las transformaciones que ofrece el panel: transponer, intercambiar dos líneas, multiplicar una línea por un número, sumar a una línea un múltiplo de otra, repetir una línea. En cada caso el applet muestra la matriz transformada, su determinante y el **factor** por el que ha quedado multiplicado el original.
+Este applet es el banco de pruebas del apartado. Introduce una matriz de orden 2 o 3, anota su determinante y aplícale después las transformaciones que ofrece el panel: transponer, intercambiar dos líneas, multiplicar una línea por un número, sumar a una línea un múltiplo de otra, sustituir una línea por una combinación de las demás. En cada caso el applet muestra la matriz transformada, su determinante y el **factor** por el que ha quedado multiplicado el original.
 
-Haz al menos estos cuatro experimentos y anota tus conclusiones antes de leer las propiedades siguientes. Primero, transpón y comprueba que el determinante no se mueve. Segundo, intercambia dos filas y después las mismas dos columnas, y observa que los dos cambios de signo se cancelan. Tercero, multiplica una fila por $3$ y comprueba que el factor que aparece es exactamente $3$; multiplica después **todas** las filas por $3$ y verás que el factor es $27$, no $3$. Y cuarto, suma a una fila el doble de otra y comprueba que el determinante no varía en absoluto: esa será la propiedad 9, la más útil de todas.
+Haz al menos estos cuatro experimentos y anota tus conclusiones antes de leer las propiedades siguientes. Primero, transpón y comprueba que el determinante no se mueve. Segundo, intercambia dos filas y después las mismas dos columnas, y observa que los dos cambios de signo se cancelan. Tercero, multiplica una fila por $3$ y comprueba que el factor que aparece es exactamente $3$; multiplica después **todas** las filas por $3$ y verás que, si la matriz es de orden $3$, el factor es $27$, no $3$. Y cuarto, suma a una fila el doble de otra y comprueba que el determinante no varía en absoluto: esa será la propiedad 9, la más útil de todas.
 
 ::: {#panel-propiedades .applet-panel data-applet-det="propiedades"}
 :::
@@ -299,7 +299,7 @@ $$
 \begin{vmatrix} 1 & 2 & 0 \\ 0 & -7 & 2 \\ 0 & 4 & 1 \end{vmatrix}
 $$
 
-El nuevo determinante tiene dos ceros en la primera columna y se calcula casi de cabeza: solo sobrevive el sumando de la diagonal principal más el que baja por la izquierda, y resulta $1\cdot(-7)\cdot 1 - 1\cdot 2\cdot 4 = -7 - 8 = -15$. Coincide, como debía.
+El nuevo determinante tiene dos ceros en la primera columna y se calcula casi de cabeza: solo sobreviven dos productos, los que pasan por el $1$ de la primera columna, y resulta $1\cdot(-7)\cdot 1 - 1\cdot 2\cdot 4 = -7 - 8 = -15$. Coincide, como debía.
 
 ::: {.callout-important}
 ## La propiedad más importante del tema
@@ -394,7 +394,7 @@ Esta propiedad es el destino natural del método de hacer ceros: se usa la propi
 
 ### Applet · Determinante de una matriz triangular {.unnumbered}
 
-Usa este applet para ver por qué la propiedad 11 es cierta y no solo para creerla. Introduce una matriz triangular y el panel te muestra los $n!$ sumandos del desarrollo señalando en rojo el factor nulo que anula a cada uno; al final queda uno solo en pie, el de la diagonal. Experimenta cambiando los elementos que están **por encima** de la diagonal y comprueba que el resultado no se mueve ni un ápice; cambia después uno de la diagonal y verás que el determinante cambia proporcionalmente. Pon un cero en la diagonal y observa cómo todo se anula. Prueba también con la identidad de varios órdenes para confirmar que su determinante vale siempre $1$.
+Usa este applet para ver por qué la propiedad 11 es cierta y no solo para creerla. Introduce una matriz triangular y el panel te muestra los $n!$ sumandos del desarrollo (en órdenes 2, 3 y 4) señalando en rojo el factor nulo que anula a cada uno; al final queda uno solo en pie, el de la diagonal. Experimenta cambiando los elementos que están **por encima** de la diagonal y comprueba que el resultado no se mueve ni un ápice; cambia después uno de la diagonal y verás que el determinante cambia proporcionalmente. Pon un cero en la diagonal y observa cómo todo se anula. Prueba también con la identidad de varios órdenes para confirmar que su determinante vale siempre $1$.
 
 ::: {#panel-triangular .applet-panel data-applet-det="triangular"}
 :::
@@ -421,7 +421,7 @@ La razón profunda es la que ya se advirtió en la propiedad 7. Allí se podía 
 
 ### Applet · El determinante de una suma {.unnumbered}
 
-Este applet existe para que la advertencia anterior deje de ser una frase y pase a ser una evidencia. Introduce dos matrices cuadradas y compara en pantalla $|A+B|$ con $|A|+|B|$: el panel te muestra los dos números juntos y su diferencia. Genera diez pares de matrices al azar y cuenta en cuántos casos coinciden; comprobarás que casi nunca. Busca después algún par en que sí coincidan —los hay— y razona por qué esos casos no salvan la igualdad general: **una propiedad matemática debe cumplirse siempre, y basta un contraejemplo para derribarla**. Aprovecha también para comparar $|A\cdot B|$ con $|A|\cdot|B|$ en los mismos pares y ver la diferencia de comportamiento.
+Este applet muestra el único caso en el que un determinante **sí** se puede separar en una suma: cuando **una sola línea** es suma de dos sumandos (propiedad 7). Elige una fila o una columna, escribe el primer sumando (el segundo se calcula solo) y comprueba que el determinante de partida coincide con la suma de los otros dos. Fíjate en que las demás líneas se copian tal cual: por eso funciona. En cambio, al sumar dos matrices completas cambian **todas** las líneas a la vez y, en general, $|A+B|\neq|A|+|B|$; puedes verlo en el applet del determinante de un producto (botón **Contraejemplo de la suma**). **Una propiedad debe cumplirse siempre, y basta un contraejemplo para derribarla.**
 
 ::: {#panel-sumaNoSuma .applet-panel data-applet-det="sumaNoSuma"}
 :::

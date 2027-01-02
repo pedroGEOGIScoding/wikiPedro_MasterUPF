@@ -163,7 +163,7 @@
         var r = limPunto(P, Q, c);
         var base = limTex(a, frac(P, Q));
         if (r.tipo === 'num') {
-          L.push(t('Volvemos a sustituir: ', 'Tornem a substituir: ', 'Substitute again: ') + K('\\dfrac{' + ft(r.pc) + '}{' + ft(r.qc) + '}=' + ft(r.v)));
+          L.push(t('Volvemos a sustituir: ', 'Tornem a substituir: ', 'Substitute again: ') + K((function (s, w) { return s === w || s.replace('tfrac', 'dfrac') === w.replace('tfrac', 'dfrac') ? s : s + '=' + w; })('\\dfrac{' + ft(r.pc) + '}{' + ft(r.qc) + '}', ft(r.v))));
           return pasos(L) + h + resultado(K(base + '=' + ft(r.v)), t('límite', 'límit', 'limit'));
         }
         L.push(t('Queda del tipo ', 'Queda del tipus ', 'We are left with the type ') + K('\\dfrac{k}{0}') + t(': los límites laterales son infinitos. Miramos el signo de cada lado.', ': els límits laterals són infinits. Mirem el signe de cada costat.', ': the one-sided limits are infinite. Check the sign on each side.'));
@@ -559,7 +559,7 @@
         var segs = [], lim = [m.t0].concat(m.cortes).concat([m.t1]), i;
         for (i = 0; i + 1 < lim.length; i++) segs.push({ f: m.f, a: lim[i], b: lim[i + 1] });
         h += grafica({ x0: m.t0 - (m.t1 - m.t0) * 0.04, x1: m.t1, y0: m.y0, y1: m.y1, segs: segs, pts: [{ x: x, y: y, color: COL.naranja }],
-          hlines: m.L === null ? [] : [{ y: m.L, l: nu(m.L, 1) }] });
+          hlines: m.L === null ? [] : [{ y: m.L, l: 'y = ' + nu(m.L, 1) }] });
         return h + nota(m.por);
       });
   };

@@ -127,6 +127,18 @@
 
   function FR(v) { return cap().fracDe(v); }
   function FT(f) { return cap().fracTex(f, true); }
+  /* F_i -> F_i + k F_j:  « + 3 », « - \frac{1}{2} » o « + » si k = 1 */
+  function sumaCoef(s) {
+    var neg = s.charAt(0) === '-' || s.charAt(0) === '\u2212';
+    var abs = neg ? s.slice(1) : s;
+    return (neg ? ' - ' : ' + ') + (abs === '1' ? '' : abs);
+  }
+  /* Igual en texto llano (rótulos):  « − 3· » o « + » si k = 1 */
+  function sumaCoefTxt(s) {
+    var neg = s.charAt(0) === '-' || s.charAt(0) === '\u2212';
+    var abs = neg ? s.slice(1) : s;
+    return (neg ? ' \u2212 ' : ' + ') + (abs === '1' ? '' : abs + '\u00b7');
+  }
   function F0() { return new Frac(0); }
   function F1() { return new Frac(1); }
   function cero(f) { return f.n === 0n; }
@@ -179,11 +191,11 @@
   }
   /* Operación en texto plano y BASE 1: «F₃ → F₃ + (−2)·F₁» */
   function opTxt(i1, j1, k) {
-    return FTX(i1) + ' \u2192 ' + FTX(i1) + ' + ' + PT(k) + '\u00b7' + FTX(j1);
+    return FTX(i1) + ' \u2192 ' + FTX(i1) + sumaCoefTxt(NT(k)) + FTX(j1);
   }
   /* La misma operación en LaTeX (fuera del SVG). */
   function opTex(i1, j1, k) {
-    return 'F_{' + i1 + '} \\to F_{' + i1 + '} + \\left(' + FT(k) + '\\right)F_{' + j1 + '}';
+    return 'F_{' + i1 + '} \\to F_{' + i1 + '}' + sumaCoef(FT(k)) + 'F_{' + j1 + '}';
   }
 
   /* Botones de escenario a partir de una lista { txt, tip, set, extra }. */
@@ -861,11 +873,10 @@
               }
               return [K(String(nv.nivel)), K(String(nv.orden)), K(String(nv.nodos)), como];
             }));
-          h += parrafo('El último nivel tiene <b>' + hojas + '</b> determinante(s) de orden 2. ' +
-            'Como cada determinante de orden 2 son dos productos, la cuenta total es de ' +
-            K(String(2 * hojas)) + ' productos de dos factores solo en las hojas del árbol, y eso ' +
-            'coincide con los ' + K(n + '! = ' + factorial(n)) + ' sumandos de la definición general ' +
-            'partidos por 2 y multiplicados por 2.');
+          h += parrafo('El último nivel tiene <b>' + hojas + '</b> ' + (hojas === 1 ? 'determinante' : 'determinantes') +
+            ' de orden 2. Cada uno aporta dos productos, así que en total salen ' +
+            K('2 \\cdot ' + hojas + ' = ' + (2 * hojas)) + ' productos: exactamente los ' +
+            K(n + '! = ' + factorial(n)) + ' sumandos de la definición general.');
         }
 
         h += S.kvs([
@@ -1047,7 +1058,7 @@
               K(String(cd)),
               K(String(ca)),
               K(String(cc)),
-              K(Math.round(cd / cc) + '\\times')
+              K(String(Math.round(10 * cd / cc) / 10).replace('.', '{,}') + '\\times')
             ],
             clase: n >= 5 ? 'detd-paso-mal' : ''
           });

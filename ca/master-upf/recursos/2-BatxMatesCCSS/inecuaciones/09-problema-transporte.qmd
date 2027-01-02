@@ -21,9 +21,9 @@ Un problema de transport minimitza el cost de moure mercaderies des d'orígens a
 
 ### Exemple del llibre
 
-Dos boscos, B1 i B2, produeixen 26 i 30 tones. Tres serradores necessiten 20, 22 i 14. Els costos per tona són 10, 30 i 10 des de B1, i 20, 10 i 10 des de B2.
+Dos boscos, B1 i B2, produeixen 26 i 30 tones de fusta. Tres serradores, A1, A2 i A3, necessiten 20, 22 i 14 tones. El cost per tona (en €) cap a A1, A2 i A3 és 10, 30 i 10 des de B1, i 20, 10 i 10 des de B2.
 
-Prenent $x$ com a tones B1→A1 i $y$ com B1→A2, les altres quantitats es dedueixen per oferta i demanda. El cost reduït és $10x+20y+760$ i les restriccions delimiten una regió factible. El mínim s'obté amb $x=20$, $y=0$: B1 porta 20 t a A1 i 6 a A3; B2 porta 22 a A2 i 8 a A3; cost 560 €.
+Siguin $x$ les tones de B1 a A1 i $y$ les de B1 a A2. Les altres quantitats es dedueixen per oferta i demanda: B1→A3 envia $26-x-y$, B2→A1 envia $20-x$, B2→A2 envia $22-y$ i B2→A3 envia $x+y-12$. Cap no pot ser negativa, i d'aquí surten les restriccions. En sumar els sis costos queda el cost total simplificat $f(x,y)=-10x+20y+760$. El mínim s'obté en $x=20$, $y=0$: B1 porta 20 t a A1 i 6 t a A3; B2 porta 22 t a A2 i 8 t a A3; cost total 560 €.
 
 ### Applet · Problema de transport {.unnumbered}
 
@@ -47,13 +47,13 @@ Cada origen ha d'enviar exactament el que ofereix i cada destinació rebre exact
 
 Abans de tancar programació lineal, comprova que saps:
 
-- Inverteix el signe en dividir una inequació per un negatiu.
+- Invertir el signe en dividir una inequació per un negatiu.
 - Decidir si una frontera és oberta o tancada.
 - Representar la regió factible com a intersecció.
-- Calcula i comprova tots els vèrtexs.
+- Calcular i comprovar tots els vèrtexs.
 - Distingir solució única, múltiple, no acotada i no factible.
 - Plantejar funció objectiu i restriccions des d'una taula.
-- Resol un problema per vèrtexs i per rectes de nivell.
+- Resoldre un problema per vèrtexs i per rectes de nivell.
 - Traduir balanços d'oferta i demanda en un transport.
 
 ### Applet · Entrenador de programació lineal {.unnumbered}
@@ -64,7 +64,26 @@ Abans de tancar programació lineal, comprova que saps:
 
 **1.** Transporta 1.600 persones i 96 t d'equipatge amb avions A i B. A porta 200 persones i 6 t, costa 4000 €; B porta 100 i 15, costa 1000 €; hi ha com a màxim 11 A i 8 B. Minimitza cost.
 
-**2.** Dos magatzems tenen 10 i 15 t de fruita; tres mercats demanen 8, 8 i 9. Els costos són 10,15,20 i 15,10,10 €/t. Planifica el transport mínim.
+**2.** Dos magatzems tenen 10 i 15 t de fruita i tres mercats demanen 8, 8 i 9 t. Els costos (en €/t) cap als tres mercats són 10, 15 i 20 des del primer magatzem, i 15, 10 i 10 des del segon. Planifica el transport de cost mínim.
+
+:::: {.callout-note collapse="true"}
+## Solucions
+
+**1.** Siguin $x$ els avions A i $y$ els avions B. Cal minimitzar $f(x,y)=4000x+1000y$ amb
+
+$$
+200x+100y\geq1600,\quad 6x+15y\geq96,\quad 0\leq x\leq11,\quad 0\leq y\leq8
+$$
+
+Els vèrtexs són $(4,8)$, $(6,4)$, $(11,2)$ i $(11,8)$, amb costos $24\,000$, $28\,000$, $46\,000$ i $52\,000$ €. El mínim, $24\,000$ €, s'obté amb $4$ avions A i $8$ avions B.
+
+**2.** Siguin $x$ les tones que van del primer magatzem al primer mercat i $y$ les que van del primer al segon. La resta es dedueix: del primer al tercer, $10-x-y$; del segon, $8-x$, $8-y$ i $x+y-1$. El cost és $f(x,y)=390-15x-5y$, amb $0\leq x\leq8$, $0\leq y\leq8$ i $1\leq x+y\leq10$. El mínim és a $x=8$, $y=2$ i val $260$ €:
+
+| | Mercat 1 | Mercat 2 | Mercat 3 |
+|---|---|---|---|
+| Magatzem 1 | $8$ | $2$ | $0$ |
+| Magatzem 2 | $0$ | $6$ | $9$ |
+::::
 
 ## Final del tema 4
 

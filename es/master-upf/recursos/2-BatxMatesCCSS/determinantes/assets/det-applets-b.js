@@ -139,6 +139,18 @@
   function cero(f) { return f.n === 0n; }
   function igF(a, b) { return a.cmp(b) === 0; }
   function FT(f) { return f.tex(true); }
+  /* F_i -> F_i + k F_j:  « + 3 », « - \frac{1}{2} » o « + » si k = 1 */
+  function sumaCoef(s) {
+    var neg = s.charAt(0) === '-' || s.charAt(0) === '\u2212';
+    var abs = neg ? s.slice(1) : s;
+    return (neg ? ' - ' : ' + ') + (abs === '1' ? '' : abs);
+  }
+  /* Igual en texto llano (rótulos):  « − 3· » o « + » si k = 1 */
+  function sumaCoefTxt(s) {
+    var neg = s.charAt(0) === '-' || s.charAt(0) === '\u2212';
+    var abs = neg ? s.slice(1) : s;
+    return (neg ? ' \u2212 ' : ' + ') + (abs === '1' ? '' : abs + '\u00b7');
+  }
 
   /* Número en TEXTO LLANO para los <text> del SVG: «−7», «−0,5», «1/3». */
   function nt(f) { return capa().numTxtDet(f); }
@@ -719,8 +731,8 @@
       nueva = sumaV(lineaDe(A, tipo, i), porK(lineaDe(A, tipo, j), k));
       return {
         M: ponLinea(A, tipo, i, nueva), prop: PROP.suma, efecto: 'igual', factor: F1(),
-        txt: lin(tipo, i + 1) + ' \u2192 ' + lin(tipo, i + 1) + ' + ' + pt(k) + ' \u00b7 ' + lin(tipo, j + 1),
-        tex: linTex(tipo, i + 1) + ' \\to ' + linTex(tipo, i + 1) + ' + ' + S.parNegTex(FT(k)) +
+        txt: lin(tipo, i + 1) + ' \u2192 ' + lin(tipo, i + 1) + sumaCoefTxt(nt(k)) + lin(tipo, j + 1),
+        tex: linTex(tipo, i + 1) + ' \\to ' + linTex(tipo, i + 1) + sumaCoef(FT(k)) +
           linTex(tipo, j + 1),
         desc: 'A la ' + nombreLinea(tipo, i + 1) + ' le hemos sumado ' + nt(k) + ' veces la ' +
           nombreLinea(tipo, j + 1) + '.'
@@ -835,7 +847,7 @@
             extra: limpia
           },
           {
-            txt: 'Hacer un cero', tip: 'F₃ → F₃ + (−2)·F₁: el determinante no cambia',
+            txt: 'Hacer un cero', tip: 'F₃ → F₃ + (−3)·F₁: el determinante no cambia',
             set: { A: '1 2 3; 2 5 3; 3 8 4', op: 'sumar', tipo: 'fila', i: 3, j: 1, k: '-3' },
             extra: limpia
           },
@@ -1073,8 +1085,8 @@
         k = M.a[i][j].entre(M.a[j][j]).opuesto();
         M = ponLinea(M, 'fila', i, sumaV(lineaDe(M, 'fila', i), porK(lineaDe(M, 'fila', j), k)));
         pasos.push({
-          txt: 'F' + sub(i + 1) + ' \u2192 F' + sub(i + 1) + ' + ' + pt(k) + ' \u00b7 F' + sub(j + 1),
-          tex: 'F_{' + (i + 1) + '} \\to F_{' + (i + 1) + '} + ' + S.parNegTex(FT(k)) +
+          txt: 'F' + sub(i + 1) + ' \u2192 F' + sub(i + 1) + sumaCoefTxt(nt(k)) + 'F' + sub(j + 1),
+          tex: 'F_{' + (i + 1) + '} \\to F_{' + (i + 1) + '}' + sumaCoef(FT(k)) +
             'F_{' + (j + 1) + '}',
           desc: 'Hacemos un cero en la fila ' + (i + 1) + ' de la columna ' + (j + 1) +
             ' sumándole ' + nt(k) + ' veces la fila ' + (j + 1) + '. El determinante <b>no cambia</b>.',
@@ -1221,6 +1233,35 @@
                 'sea 0: el determinante se anula y la matriz es singular.'
               : 'Por eso conviene tanto triangular antes de calcular: en cuanto la matriz es ' +
                 'triangular, el determinante sale de un vistazo.'));
+          if (n >= 2 && n <= 4) {
+            var perms = [];
+            (function rec(act) {
+              if (act.length === n) { perms.push(act.slice()); return; }
+              for (var j = 0; j < n; j++) {
+                if (act.indexOf(j) < 0) { act.push(j); rec(act); act.pop(); }
+              }
+            })([]);
+            var filasS = perms.map(function (p, q) {
+              var sg = 1, x, y, valor = F1(), nombres = [], cifras = [];
+              for (x = 0; x < n; x++) {
+                for (y = x + 1; y < n; y++) if (p[x] > p[y]) sg = -sg;
+                var f = A.a[x][p[x]];
+                valor = valor.por(f);
+                nombres.push('a_{' + (x + 1) + (p[x] + 1) + '}');
+                cifras.push(cero(f) ? '\\textcolor{#c0392b}{\\mathbf{0}}'
+                  : (x && f.n < 0n ? '\\left(' + FT(f) + '\\right)' : FT(f)));
+              }
+              return { clase: q === 0 ? 'detb-ok' : '', celdas: [
+                K((sg > 0 ? '+' : '-') + nombres.join('\\,')), K(cifras.join('\\cdot ')),
+                K(FT(sg > 0 ? valor : valor.opuesto()))] };
+            });
+            h += titulillo('Los ' + n + '! = ' + perms.length + ' sumandos, uno a uno');
+            h += parrafo('Cada sumando toma un elemento de cada fila y de cada columna. En <b style="color:#c0392b">rojo</b>, ' +
+              'los factores nulos que lo anulan: solo puede quedar en pie el de la diagonal.');
+            h += S.tabla(['sumando', 'factores', 'con su signo'], filasS);
+          } else if (n > 4) {
+            h += pista('Con ' + n + '! = 120 sumandos ya no se listan, pero pasa lo mismo: todos menos el de la diagonal tienen algún factor nulo.');
+          }
           if (forma.clave === 'identidad') {
             h += parrafo(S.badge('caso especial', 'si') + ' La identidad tiene unos en toda la diagonal, ' +
               'así que ' + K('\\left|I_{' + n + '}\\right| = 1') + '. Es el determinante más fácil del tema.');
@@ -1302,7 +1343,7 @@
       'El applet calcula ' + K('A\\cdot B') + ' y compara ' + K('\\left|A\\cdot B\\right|') + ' con ' +
       K('\\left|A\\right|\\cdot\\left|B\\right|') + ': salen <b>siempre</b> iguales. Y justo debajo hace ' +
       'la misma prueba con la <b>suma</b>, donde la igualdad <b>falla</b>: ' +
-      K('\\left|A + B\\right| \\ne \\left|A\\right| + \\left|B\\right|') + '.',
+      K('\\left|A + B\\right| \\ne \\left|A\\right| + \\left|B\\right|') + '. En la tabla aparecen además ' + K('B\\cdot A') + ' y ' + K('A^{3}') + '.',
       [
         { id: 'A', label: 'Matriz A', type: 'textarea', rows: 3, value: '2 1; 3 4', ancho: '220px' },
         { id: 'B', label: 'Matriz B', type: 'textarea', rows: 3, value: '1 0; -2 5', ancho: '220px' },
@@ -1335,7 +1376,7 @@
             'escribe las dos con ' + A.f + ' filas y ' + A.f + ' columnas.');
         }
         var n = A.f;
-        var AB = S.matProd(A, B);
+        var AB = S.matProd(A, B), BA = S.matProd(B, A), A3 = S.matProd(S.matProd(A, A), A);
         var dA = det(A), dB = det(B), dAB = det(AB);
         var producto = dA.por(dB);
 
@@ -1385,11 +1426,13 @@
             : S.badge('revisa los datos', 'no') + ' Con estos números no coinciden, lo que solo puede ' +
               'ocurrir si las matrices no son cuadradas del mismo orden.'));
 
-        h += titulillo('Las tres cuentas, una al lado de la otra');
+        h += titulillo('Las cuentas, una al lado de la otra');
         h += S.tabla(['qué se calcula', 'matriz', 'determinante'], [
           [K('A'), KD(S.matTex(A)), K(FT(dA))],
           [K('B'), KD(S.matTex(B)), K(FT(dB))],
-          [K('A\\cdot B'), KD(S.matTex(AB)), K(FT(dAB))]
+          [K('A\\cdot B'), KD(S.matTex(AB)), K(FT(dAB))],
+          [K('B\\cdot A'), KD(S.matTex(BA)), K(FT(det(BA)))],
+          [K('A^{3}'), KD(S.matTex(A3)), K(FT(det(A3)))]
         ]);
 
         /* --- consecuencias --- */
@@ -1408,6 +1451,11 @@
           cons.push('Ninguno de los dos determinantes es 0, así que las dos matrices son <b>regulares</b> ' +
             'y su producto también: ' + K('\\left|A\\cdot B\\right| = ' + FT(dAB) + ' \\ne 0') + '.');
         }
+        cons.push(S.matIgual(AB, BA)
+          ? 'Con estas dos matrices ' + K('B\\cdot A = A\\cdot B') + ', así que también coinciden sus determinantes.'
+          : 'Aunque ' + K('B\\cdot A \\ne A\\cdot B') + ', los dos productos tienen el <b>mismo determinante</b>: ' +
+            K('\\left|B\\cdot A\\right| = ' + FT(det(BA))) + '.');
+        cons.push('Con la tercera potencia: ' + K('\\left|A^{3}\\right| = ' + FT(det(A3)) + ' = \\left|A\\right|^{3}') + '.');
         cons.push('De esta propiedad sale también ' + K('\\left|A^{n}\\right| = \\left|A\\right|^{n}') +
           ' y, cuando existe la inversa, ' +
           K('\\left|A^{-1}\\right| = \\dfrac{1}{\\left|A\\right|}') + '.');
@@ -1604,7 +1652,7 @@
         ]);
         h += (igF(dA, suma)
           ? bien('<b>La igualdad se cumple exactamente:</b> ' +
-              K('\\det(A) = ' + FT(dA) + ' = ' + FT(d1) + ' + \\left(' + FT(d2) + '\\right) = ' + FT(suma)) +
+              K('\\det(A) = ' + FT(dA) + ' = ' + FT(d1) + ' + ' + S.parNegTex(FT(d2)) + ' = ' + FT(suma)) +
               '. Y no es casualidad: pasa siempre, con cualquier reparto de cualquier línea.')
           : mal('Algo no cuadra en el reparto; revisa el primer sumando.'));
 

@@ -453,15 +453,15 @@ return S.shell(node, 'Dimensió i elements d\'una matriu',
       'Amb el mode <i>posicions</i> cada element s\'escriu com a <code>10i+j</code>, de manera que ' +
       '<code>23</code> significa «fila 2, columna 3» i es veu d\'un cop d\'ull on està cadascun. ' +
       'Amb el mode <i>la meva matriu</i> escriu la teva: ' + COMO_MAT + ' ' +
-      'Trieu després la posició amb els controls lliscants <b>i</b> i <b>j</b> (o feu clic directament ' +
+      'Tria després la posició amb els controls lliscants <b>i</b> i <b>j</b> (o fes clic directament ' +
       'sobre una cel·la de la figura): es ressaltaran la seva fila sencera en blava i la seva columna sencera ' +
       'en taronja.',
       [
         { id: 'modo', label: 'Contingut', type: 'select', value: 'posicion', options: [
-          { value: 'posicion', label: 'posiciones (10i+j)' },
+          { value: 'posicion', label: 'posicions (10i+j)' },
           { value: 'propia', label: 'la meva matriu' }
         ] },
-        { id: 'f', label: 'Filas m', type: 'range', min: 1, max: MAXDIM, value: 3 },
+        { id: 'f', label: 'Files m', type: 'range', min: 1, max: MAXDIM, value: 3 },
         { id: 'c', label: 'Columnes n', type: 'range', min: 1, max: MAXDIM, value: 4 },
         { id: 'txt', label: 'La meva matriu', type: 'text', value: '1 2 3; 4 5 6', ancho: '16rem' },
         { id: 'i', label: 'Fila i', type: 'range', min: 1, max: MAXDIM, value: 2 },
@@ -472,7 +472,7 @@ return S.shell(node, 'Dimensió i elements d\'una matriu',
           pon(ctl, { modo: 'propia', txt: S.matTxt(S.matAleatoria(m, n, { min: -6, max: 9 })) });
         } },
         escenarios([
-          { txt: 'matriz 2×3', tit: 'La dimensió es llegeix «2 per 3»', set: { modo: 'posicion', f: 2, c: 3, i: 2, j: 3 } },
+          { txt: 'matriu 2×3', tit: 'La dimensió es llegeix «2 per 3»', set: { modo: 'posicion', f: 2, c: 3, i: 2, j: 3 } },
           { txt: 'matriu fila 1×5', tit: 'Una sola fila', set: { modo: 'posicion', f: 1, c: 5, i: 1, j: 4 } },
           { txt: 'matriu columna 4×1', tit: 'Una sola columna', set: { modo: 'posicion', f: 4, c: 1, i: 3, j: 1 } },
           { txt: 'quadrada d\'ordre 4', tit: 'Tantes files com columnes', set: { modo: 'posicion', f: 4, c: 4, i: 3, j: 3 } },
@@ -498,7 +498,7 @@ return S.shell(node, 'Dimensió i elements d\'una matriu',
           ', així que s\'ha pres $j = ' + n + '$.'); j = n; }
         if (v.modo === 'propia') {
           avisos += avisoSuave('En el mode <i>la meva matriu</i> la dimensió la marca el que escriu: ' +
-            'aquesta matriu és de $' + S.dimTex(A) + '$, i els deslizadores de files i columnes no s\'usen.');
+            'aquesta matriu és de $' + S.dimTex(A) + '$, i els controls lliscants de files i columnes no s\'usen.');
         }
         var val = A.a[i - 1][j - 1];
         var cl = S.clasifica(A);
@@ -560,7 +560,7 @@ return S.shell(node, 'Dimensió i elements d\'una matriu',
           ['És quadrada?', cl.cuadrada ? S.badge('sí, d\'ordre ' + m, 'si') : S.badge('no', 'no')]
         ], { thPrimera: true });
 
-        h += nota('Cura amb l\'ordre dels índexs: $a_{23}$ i $a_{32}$ ' +
+        h += nota('Compte amb l\'ordre dels índexs: $a_{23}$ i $a_{32}$ ' +
           (m === n ? 'solen ser elements diferents' : 'ni tan sols existeixen els dos en tota matriu') +
           '. El primer sempre compta files; el segon, columnes.');
         return h;
@@ -592,7 +592,7 @@ return S.shell(node, 'Dimensió i elements d\'una matriu',
     { value: '(-1)^(i+j)', label: '(−1)^(i+j)' },
     { value: 'i^2-j', label: 'i² − j' },
     { value: 'i/j', label: 'i / j' },
-    { value: '10i+j', label: '10i + j (posiciones)' },
+    { value: '10i+j', label: '10i + j (posicions)' },
     { value: 'otra', label: 'una altra fórmula (l\'escric jo)' }
   ];
 
@@ -600,23 +600,23 @@ return S.shell(node, 'Dimensió i elements d\'una matriu',
 return S.shell(node, 'Matrius definides per una fórmula',
       'Moltes matrius no es donen escrivint els seus elements, sinó amb una <b>fórmula de l\'element ' +
       'general</b>: $a_{ij} = i + j$, $a_{ij} = i \\cdot j$, $a_{ij} = (-1)^{i+j}$… ' +
-      'Tria l\'ordre amb els controls lliscants, trieu una fórmula de la llista (o marca ' +
+      'Tria l\'ordre amb els controls lliscants, tria una fórmula de la llista (o marca ' +
       '<i>una altra fórmula</i> i escriu-la tu usant sol <code>i</code>, <code>j</code>, números i ' +
       'els signes <code>+ - * / ^ ( )</code>, per exemple <code>2i-j</code> o <code>(-1)^(i+j)</code>) ' +
-      'i mou el deslizador <b>destapades</b> per a veure com es construeix la matriu cel·la a cel·la, ' +
+      'i mou el control lliscant <b>destapades</b> per a veure com es construeix la matriu cel·la a cel·la, ' +
       'en l\'ordre de lectura: primer tota la fila 1, després la fila 2, etc.',
       [
-        { id: 'f', label: 'Filas m', type: 'range', min: 1, max: 5, value: 3 },
+        { id: 'f', label: 'Files m', type: 'range', min: 1, max: 5, value: 3 },
         { id: 'c', label: 'Columnes n', type: 'range', min: 1, max: 5, value: 3 },
         { id: 'sel', label: 'Fórmula de a_ij', type: 'select', value: 'i+j', options: FORMULAS },
         { id: 'fx', label: 'Una altra fórmula', type: 'text', value: 'i+2j', ancho: '10rem' },
         { id: 'k', label: 'Cel·les destapades', type: 'range', min: 0, max: 25, value: 25 },
         escenarios([
           { txt: 'a_ij = i + j (3×3)', tit: 'La matriu surt simètrica', set: { f: 3, c: 3, sel: 'i+j', k: 25 } },
-          { txt: 'a_ij = i · j (3×4)', tit: 'Multiplica la taula', set: { f: 3, c: 4, sel: 'i*j', k: 25 } },
+          { txt: 'a_ij = i · j (3×4)', tit: 'Taula de multiplicar', set: { f: 3, c: 4, sel: 'i*j', k: 25 } },
           { txt: 'a_ij = i − j (4×4)', tit: 'Surt antisimètric: diagonal de zeros', set: { f: 4, c: 4, sel: 'i-j', k: 25 } },
           { txt: 'a_ij = (−1)^(i+j)', tit: 'El tauler d\'escacs', set: { f: 4, c: 4, sel: '(-1)^(i+j)', k: 25 } },
-          { txt: 'a_ij = i / j (fracciones)', tit: 'Els elements són fraccions exactes', set: { f: 3, c: 3, sel: 'i/j', k: 25 } },
+          { txt: 'a_ij = i / j (fraccions)', tit: 'Els elements són fraccions exactes', set: { f: 3, c: 3, sel: 'i/j', k: 25 } },
           { txt: 'pas a pas (2 cel·les)', tit: 'Destapa la matriu a poc a poc', set: { f: 3, c: 3, sel: '2i-j', k: 2 } },
           { txt: 'fórmula pròpia i+2j', set: { f: 3, c: 4, sel: 'otra', fx: 'i+2j', k: 25 } }
         ])
@@ -625,7 +625,7 @@ return S.shell(node, 'Matrius definides per una fórmula',
         var m = ent(v.f, 1, 5, 3), n = ent(v.c, 1, 5, 3);
         var expr = v.sel === 'otra' ? String(v.fx || '').trim() : String(v.sel);
         if (expr === '') {
-          throw Error('Heu triat «una altra fórmula» però la casella està buida. Escriu la fórmula ' +
+          throw Error('Has triat «una altra fórmula» però la casella està buida. Escriu la fórmula ' +
             'de l\'element general amb i i j, per exemple i+2j o (-1)^(i+j).');
         }
         var A = S.matPorFormula(m, n, expr);
@@ -644,7 +644,7 @@ return S.shell(node, 'Matrius definides per una fórmula',
 
         h += figuraMat(A, {
           titulo: 'Construcció de a' + 'ij' + ' = ' + TP(etiqueta),
-          subtitulo: 'destapadas ' + k + ' de ' + total + ' cel·les, en ordre de lectura',
+          subtitulo: 'destapades ' + k + ' de ' + total + ' cel·les, en ordre de lectura',
           nombre: 'A',
           celda: function (i, j) {
             var pos = i * n + j;
@@ -662,7 +662,7 @@ return S.shell(node, 'Matrius definides per una fórmula',
           pulsable: false,
           label: 'Matriu construïda cel·la a cel·la a partir de la fórmula',
           cap: k < total
-            ? 'Queden ' + (total - k) + ' cel·les per calcular: mou el deslizador per a seguir.'
+            ? 'Queden ' + (total - k) + ' cel·les per calcular: mou el control lliscant per a seguir.'
             : 'Matriu completa de dimensió $' + S.dimTex(A) + '$.'
         });
 
@@ -690,8 +690,8 @@ return S.shell(node, 'Matrius definides per una fórmula',
           var etiquetas = cl.nombres.length ? cl.nombres.join(', ') : 'sense etiquetes especials';
           h += S.kvs([
             'dimensió ' + K(S.dimTex(A)),
-            'tipo: ' + esc(etiquetas),
-            cl.cuadrada ? 'traza ' + K('\\operatorname{tr}(A) = ' + FT(cl.traza)) : 'no és quadrada: no té traça'
+            'tipus: ' + esc(etiquetas),
+            cl.cuadrada ? 'traça ' + K('\\operatorname{tr}(A) = ' + FT(cl.traza)) : 'no és quadrada: no té traça'
           ]);
           if (cl.simetrica) h += nota('Fixa\'t: la fórmula és <b>simètrica a $i$ i $j$</b> (en intercanviar-los ' +
             'surt el mateix), i per això la matriu compleix $a_{ij} = a_{ji}$.');
@@ -734,7 +734,7 @@ return S.shell(node, 'Matrius definides per una fórmula',
     t.forEach(function (u) {
       var neg = false;
       if (u.charAt(0) === '-') { neg = true; u = u.slice(1); }
-      if (u === '') throw Error('No entenc la casella de selecció «' + tok + '» de la posició (' + fila +
+      if (u === '') throw Error('No entenc la casella «' + tok + '» de la posició (' + fila +
         ', ' + col + '). Escriu un número (3, -2, 0,5, 3/4) o alguna cosa com 2x-1.');
       var tieneVar = /[a-z]/.test(u);
       var num = u.replace(/[a-z]/g, '').replace(/\*/g, '');
@@ -810,7 +810,7 @@ return S.shell(node, 'Igualtat de matrius',
         var GB = rejillaTexto(v.b, 'la matriu B');
         var fa = GA.length, ca = GA[0].length, fb = GB.length, cb = GB[0].length;
 
-        var h = enun('Es comparen dues matrius. Primer la dimensió; només si coincideixeu té sentit ' +
+        var h = enun('Es comparen dues matrius. Primer la dimensió; només si coincideixen té sentit ' +
           'comparar element a element.');
         h += S.kvs([
           'A és de ' + K(fa + ' \\times ' + ca),
@@ -850,13 +850,13 @@ return S.shell(node, 'Igualtat de matrius',
             if (!incog) {
               if (igualF(EA.b, EB.b)) { res = S.badge('es compleix', 'si'); clase = 'ap-ok-row'; }
               else {
-                res = S.badge('imposible: ' + FT(EA.b) + ' ≠ ' + FT(EB.b), 'no');
+                res = S.badge('impossible: ' + FT(EA.b) + ' ≠ ' + FT(EB.b), 'no');
                 trivialesFalsas.push({ pos: pos, i: i, j: j, a: EA.b, b: EB.b });
               }
             } else if (cero(k)) {
               if (cero(b)) { res = S.badge('sempre es compleix', 'info'); libres.push(incog); }
               else {
-                res = S.badge('imposible', 'no');
+                res = S.badge('impossible', 'no');
                 trivialesFalsas.push({ pos: pos, i: i, j: j, a: EA.b, b: EB.b });
               }
             } else {
@@ -896,7 +896,7 @@ return S.shell(node, 'Igualtat de matrius',
           choques.forEach(function (c, p) {
             h += S.paso(trivialesFalsas.length + p + 1,
               'La incògnita $' + c.u + '$ hauria de valer $' + FT(c.a.val) + '$ per la posició ' + c.a.pos +
-              ' y $' + FT(c.b.val) + '$ per la posició ' + c.b.pos + ' alhora, la qual cosa és impossible.',
+              ' i $' + FT(c.b.val) + '$ per la posició ' + c.b.pos + ' alhora, la qual cosa és impossible.',
               'ap-paso-avi');
           });
           h += nota('Recorda: la igualtat de matrius exigeix que <b>totes</b> les posicions quadren. ' +
@@ -906,7 +906,7 @@ return S.shell(node, 'Igualtat de matrius',
 
         if (!vars.length) {
           h += S.expr('Conclusió', 'A = B');
-          h += nota('Totes les posicions coincideixen i no hi ha cap incògnita que determinar: ' +
+          h += nota('Totes les posicions coincideixen i no hi ha cap incògnita per determinar: ' +
             'les dues matrius són <b>iguals</b>.');
           return h;
         }
@@ -987,7 +987,7 @@ return S.shell(node, 'Classificador de matriu',
       COMO_MAT + ' L\'applet enumera <b>totes</b> les etiquetes que corresponen a la matriu ' +
       '(fila, columna, rectangular, quadrada, nul·la, diagonal, escalar, identitat, triangular superior ' +
       'o inferior, simètrica, antisimètrica, regular o singular) i explica cada «sí» i cada «no». ' +
-      'Si activeu el <b>mode repte</b>, primer marques tu les caselles que creeu que es compleixen i ' +
+      'Si actives el <b>mode repte</b>, primer marques tu les caselles que creus que es compleixen i ' +
       'després prems <i>destapar</i> per a veure el teu marcador.',
       [
         { id: 'txt', label: 'Matriu', type: 'text', value: '2 0 0; 0 3 0; 0 0 -1', ancho: '18rem' },
@@ -1001,17 +1001,17 @@ return S.shell(node, 'Classificador de matriu',
         { id: 'gReg', label: 'regular?', type: 'check', value: false },
         { id: 'destapa', label: 'Destapar', type: 'check', value: false },
         escenarios([
-          { txt: 'diagonal', tit: 'Ceros fora de la diagonal principal', set: { txt: '2 0 0; 0 3 0; 0 0 -1', reto: false, destapa: false } },
+          { txt: 'diagonal', tit: 'Zeros fora de la diagonal principal', set: { txt: '2 0 0; 0 3 0; 0 0 -1', reto: false, destapa: false } },
           { txt: 'identitat d\'ordre 3', set: { txt: '1 0 0; 0 1 0; 0 0 1', reto: false, destapa: false } },
           { txt: 'escalar 4I', tit: 'Diagonal amb tots els elements iguals', set: { txt: '4 0; 0 4', reto: false, destapa: false } },
           { txt: 'triangular superior', set: { txt: '1 2 3; 0 4 5; 0 0 6', reto: false, destapa: false } },
           { txt: 'triangular inferior', set: { txt: '1 0 0; 2 3 0; 4 5 6', reto: false, destapa: false } },
-          { txt: 'simètrica', tit: 'Coincideix amb la vostra transposada', set: { txt: '1 2 3; 2 5 -1; 3 -1 0', reto: false, destapa: false } },
+          { txt: 'simètrica', tit: 'Coincideix amb la seva transposada', set: { txt: '1 2 3; 2 5 -1; 3 -1 0', reto: false, destapa: false } },
           { txt: 'antisimètrica', tit: 'Diagonal de zeros i signes oposats', set: { txt: '0 2 -3; -2 0 5; 3 -5 0', reto: false, destapa: false } },
           { txt: 'singular', tit: 'Determinant nul: no té inversa', set: { txt: '1 2; 2 4', reto: false, destapa: false } },
           { txt: 'matriu fila', set: { txt: '3 -1 0 5', reto: false, destapa: false } },
           { txt: 'matriu nul·la 2×3', set: { txt: '0 0 0; 0 0 0', reto: false, destapa: false } },
-          { txt: 'repte: endevina les etiquetes', tit: 'Marca les vostres respostes i destapa',
+          { txt: 'repte: endevina les etiquetes', tit: 'Marca les teves respostes i destapa',
             set: { txt: '0 3 -2; -3 0 1; 2 -1 0', reto: true, destapa: false, gCuad: false, gDiag: false, gTsup: false, gTinf: false, gSim: false, gAnti: false, gReg: false } }
         ])
       ],
@@ -1030,9 +1030,9 @@ return S.shell(node, 'Classificador de matriu',
         }
         h += figuraMat(A, {
           titulo: 'Matriu que cal classificar',
-          subtitulo: cl.cuadrada ? 'la diagonal principal va marcada en blava' : 'matriu rectangular: no hi ha diagonal principal que estudiar',
+          subtitulo: cl.cuadrada ? 'la diagonal principal va marcada en blava' : 'matriu rectangular: no hi ha diagonal principal per estudiar',
           nombre: 'A', marcas: marcasDiag, pulsable: false,
-          pie: 'Dimensió ' + A.f + ' × ' + A.c + (cl.cuadrada ? ' · traza ' + llano(cl.traza) : ''),
+          pie: 'Dimensió ' + A.f + ' × ' + A.c + (cl.cuadrada ? ' · traça ' + llano(cl.traza) : ''),
           label: 'Matriu que es classificarà',
           cap: 'Dimensió $' + S.dimTex(A) + '$' + (cl.cuadrada
             ? ', determinant $\\det(A) = ' + FT(cl.det) + '$ i rang $\\operatorname{rg}(A) = ' + cl.rango + '$.'
@@ -1062,12 +1062,12 @@ return S.shell(node, 'Classificador de matriu',
                 p.nom,
                 tuya ? 'sí' : 'no',
                 real ? 'sí' : 'no',
-                tuya === real ? S.badge('acierto', 'si') : S.badge('fallo', 'no')
+                tuya === real ? S.badge('encert', 'si') : S.badge('error', 'no')
               ]
             });
           });
-          h += S.tabla(['Propietat', 'La vostra resposta', 'La correcta', 'Resultat'], filasR, { thPrimera: false });
-          h += S.resultado(K(aciertos + '/' + ptotal), 'encerts en la manera repto');
+          h += S.tabla(['Propietat', 'La teva resposta', 'La correcta', 'Resultat'], filasR, { thPrimera: false });
+          h += S.resultado(K(aciertos + '/' + ptotal), 'encerts en el mode repte');
         }
 
         /* etiquetas y explicaciones completas */
@@ -1134,7 +1134,7 @@ return S.shell(node, 'Matrius quadrades notables',
       'Una matriu <b>quadrada</b> té tantes files com columnes, i llavors apareixen dos objectes ' +
       'nous: la <b>diagonal principal</b> (els elements $a_{11}, a_{22}, \\dots, a_{nn}$) i la ' +
       '<b>diagonal secundària</b> (els que van de la cantonada superior dreta a la inferior esquerra). ' +
-      'Trieu un tipus, feu clic a <b>Genera l\'exemple</b> i estudia la matriu que surt; després editeu-la a mà ' +
+      'Tria un tipus, fes clic a <b>Genera l\'exemple</b> i estudia la matriu que surt; després edita-la a mà ' +
       'per a comprovar si continua sent d\'aquest tipus. ' + COMO_MAT,
       [
         { id: 'tipo', label: 'Tipus', type: 'select', value: 'diagonal',
@@ -1191,10 +1191,10 @@ return S.shell(node, 'Matrius quadrades notables',
         ]);
 
         h += S.kvs([
-          'orden ' + K(String(n)),
-          'traza ' + K('\\operatorname{tr}(A) = ' + FT(cl.traza)),
-          'determinante ' + K('\\det(A) = ' + FT(cl.det)),
-          'rango ' + K('\\operatorname{rg}(A) = ' + cl.rango),
+          'ordre ' + K(String(n)),
+          'traça ' + K('\\operatorname{tr}(A) = ' + FT(cl.traza)),
+          'determinant ' + K('\\det(A) = ' + FT(cl.det)),
+          'rang ' + K('\\operatorname{rg}(A) = ' + cl.rango),
           cumple ? S.badge('sí que és ' + T.nom, 'si') : S.badge('ja no és ' + T.nom, 'no')
         ]);
 
@@ -1206,7 +1206,7 @@ return S.shell(node, 'Matrius quadrades notables',
             (cl.razones[T.prop] || '') + '</p>', 'ap-card-ok')
           : tarjeta('Continua sent ' + T.nom + '?', '<p>' + S.badge('no', 'no') + ' ' +
             (cl.razones[T.prop] || '') + '</p>' +
-            nota('Edita la matriu o premeu <b>Genera l\'exemple</b> per a obtenir una altra del tipus escollit.'),
+            nota('Edita la matriu o prem <b>Genera l\'exemple</b> per a obtenir una altra del tipus escollit.'),
             'ap-card-ko'));
 
         h += S.kvs(cl.nombres.length
@@ -1324,7 +1324,7 @@ return S.shell(node, 'Transposició de matrius',
                 S.expr('Primer se suma i després es transposa', '(A + B)^t = ' + S.matTex(Sm) + '^t = ' + S.matTex(izq)) +
                 S.expr('Primer es transposa i després se suma', 'A^t + B^t = ' + S.matTex(S.matTrans(A)) +
                   ' + ' + S.matTex(Bt) + ' = ' + S.matTex(der)) +
-                '<p>' + (ok2 ? S.badge('coinciden', 'si') + ' ' + K('(A+B)^t = A^t + B^t') : S.badge('no coincideixen', 'no')) +
+                '<p>' + (ok2 ? S.badge('coincideixen', 'si') + ' ' + K('(A+B)^t = A^t + B^t') : S.badge('no coincideixen', 'no')) +
                 ' L\'ordre dels sumands no importa: transposar respecta la suma.</p>',
                 ok2 ? 'ap-card-ok' : 'ap-card-ko');
             }
@@ -1334,7 +1334,7 @@ return S.shell(node, 'Transposició de matrius',
                 '<p>' + S.badge('no es pot multiplicar', 'no') + ' $A$ és de $' + S.dimTex(A) +
                 '$ i $B$ és de $' + S.dimTex(B) + '$: per a multiplicar $A \\cdot B$ les <b>columnes de $A$</b> ' +
                 '(' + A.c + ') han de coincidir amb les <b>files de $B$</b> (' + B.f + '). ' +
-                'Escriu una $B$ amb ' + A.c + ' filas.</p>', 'ap-card-ko');
+                'Escriu una $B$ amb ' + A.c + ' files.</p>', 'ap-card-ko');
             } else {
               var P = S.matProd(A, B), izq2 = S.matTrans(P), der2 = S.matProd(Bt, S.matTrans(A));
               var ok3 = S.matIgual(izq2, der2);
@@ -1342,8 +1342,8 @@ return S.shell(node, 'Transposició de matrius',
               h += tarjeta('Propietat: transposada d\'un producte',
                 S.expr('Producte i després transposició', '(A \\cdot B)^t = ' + S.matTex(P) + '^t = ' + S.matTex(izq2)) +
                 S.expr('Transposa i inverteix l\'ordre', 'B^t \\cdot A^t = ' + S.matTex(izq2)) +
-                '<p>' + (ok3 ? S.badge('coinciden', 'si') + ' ' + K('(A \\cdot B)^t = B^t \\cdot A^t') : S.badge('no coincideixen', 'no')) +
-                ' Aquí s\'inverteix <b>ordre</b>: primer $B^t$ i després $A^t$.</p>' +
+                '<p>' + (ok3 ? S.badge('coincideixen', 'si') + ' ' + K('(A \\cdot B)^t = B^t \\cdot A^t') : S.badge('no coincideixen', 'no')) +
+                ' Aquí <b>l\'ordre s\'inverteix</b>: primer $B^t$ i després $A^t$.</p>' +
                 (mal ? '<p>Si es fa $A^t \\cdot B^t$ sortiria ' + K(S.matTex(mal)) +
                   ', que en general no és el mateix.</p>'
                   : '<p>De fet, $A^t \\cdot B^t$ ni tan sols es pot calcular: les dimensions no encaixen.</p>'),
@@ -1355,10 +1355,10 @@ return S.shell(node, 'Transposició de matrius',
         var cl = S.clasifica(A);
         if (cl.cuadrada) {
           h += nota(cl.simetrica
-            ? 'Aquesta matriu és <b>simètrica</b>: coincideix amb la vostra transposada, $A^t = A$.'
+            ? 'Aquesta matriu és <b>simètrica</b>: coincideix amb la seva transposada, $A^t = A$.'
             : (cl.antisimetrica
               ? 'Aquesta matriu és <b>antisimètrica</b>: en transposar canvien tots els signes, $A^t = -A$.'
-              : 'Compara $A$ amb $A^t$: si coincideixin, la matriu seria simètrica.'));
+              : 'Compara $A$ amb $A^t$: si coincidissin, la matriu seria simètrica.'));
         }
         return h;
       }));
@@ -1389,7 +1389,7 @@ return S.shell(node, 'Transposició de matrius',
       if (leidas[i].length !== esperado) {
         throw Error('En el triangle superior d\'una matriu d\'ordre ' + n + ', la fila ' + (i + 1) +
           ' ha de tenir ' + esperado + (esperado === 1 ? ' element' : ' elements') +
-          ' (des de la diagonal cap a la dreta) i heu escrit ' + leidas[i].length +
+          ' (des de la diagonal cap a la dreta) i has escrit ' + leidas[i].length +
           '. Per ordre ' + n + ' cal escriure, per exemple, ' + ejemploTriangulo(n) + '.');
       }
     }
@@ -1419,12 +1419,12 @@ return S.shell(node, 'Transposició de matrius',
 
   R.simetrica = function (node) {
 return S.shell(node, 'Simetria i antisimetria',
-      'Una matriu quadrada és <b>simètrica</b> si $a_{ij} = a_{ji}$ (coincideix amb la vostra transposada) i ' +
+      'Una matriu quadrada és <b>simètrica</b> si $a_{ij} = a_{ji}$ (coincideix amb la seva transposada) i ' +
       '<b>antisimètrica</b> si $a_{ij} = -a_{ji}$ (i llavors la seva diagonal principal és forçosament de ' +
       'zeros). En el mode <i>triangle superior</i> escriu només la meitat de dalt, una línia per fila ' +
       'començant en la diagonal i separant les files amb <code>;</code>: per a ordre 3, ' +
-      '<code>1 2 3; 4 5; 6</code>, i la miniaplicació reflecteix la resta. En el mode <i>matriu completa</i> ' +
-      'escrius la matriu sencera (<code>1 2; 2 5</code>) i la miniaplicació marca els parells que es corresponen ' +
+      '<code>1 2 3; 4 5; 6</code>, i l\'applet reflecteix la resta. En el mode <i>matriu completa</i> ' +
+      'escrius la matriu sencera (<code>1 2; 2 5</code>) i l\'applet marca els parells que es corresponen ' +
       'i els que fallen. S\'admeten fraccions (<code>1/2 3; 0 -2</code>).',
       [
         { id: 'modo', label: 'Tipus', type: 'select', value: 'sim', options: [
@@ -1513,7 +1513,7 @@ return S.shell(node, 'Simetria i antisimetria',
         });
 
         h += S.kvs([
-          'orden ' + K(String(n)),
+          'ordre ' + K(String(n)),
           cumple ? S.badge(anti ? 'és antisimètrica' : 'és simètrica', 'si')
             : S.badge(anti ? 'no és antisimètrica' : 'no és simètrica', 'no'),
           'parells comparats: ' + K(String(pares.length)),
@@ -1536,7 +1536,7 @@ return S.shell(node, 'Simetria i antisimetria',
 
         if (anti) {
           h += (diagMal.length
-            ? tarjeta('Diagonal principal', '<p>' + S.badge('mal', 'no') +
+            ? tarjeta('Diagonal principal', '<p>' + S.badge('malament', 'no') +
               ' En una matriu antisimètrica tots els elements de la diagonal han de ser zero, ' +
               'i aquí no ho són: ' + diagMal.map(function (k) {
                 return '$a_{' + (k + 1) + (k + 1) + '} = ' + FT(A.a[k][k]) + '$';
@@ -1548,7 +1548,7 @@ return S.shell(node, 'Simetria i antisimetria',
 
         h += rejilla2([
           tarjeta('Matriu A', S.expr('', 'A = ' + S.matTex(A), false)),
-          tarjeta(anti ? 'La seva transposada i la seva oposada' : 'La vostra transposada',
+          tarjeta(anti ? 'La seva transposada i la seva oposada' : 'La seva transposada',
             S.expr('', 'A^t = ' + S.matTex(S.matTrans(A)), false) +
             (anti ? S.expr('', '-A = ' + S.matTex(S.opuesta(A)), false) : ''))
         ]);
@@ -1639,7 +1639,7 @@ return S.shell(node, 'Tota matriu quadrada és suma d\'una simètrica i una anti
         }
 
         h += S.kvs([
-          D.simetricaOk ? S.badge('S és simètrica', 'si') : S.badge('No és simètrica', 'no'),
+          D.simetricaOk ? S.badge('S és simètrica', 'si') : S.badge('S no és simètrica', 'no'),
           D.antisimetricaOk ? S.badge('H és antisimètrica', 'si') : S.badge('H no és antisimètrica', 'no'),
           D.sumaOk ? S.badge('S + H = A', 'si') : S.badge('S + H ≠ A', 'no'),
           'traça de A: ' + K('\\operatorname{tr}(A) = ' + FT(S.traza(A)))
@@ -1673,10 +1673,10 @@ return S.shell(node, 'Tota matriu quadrada és suma d\'una simètrica i una anti
         ]);
 
         var cl = S.clasifica(A);
-        if (cl.simetrica) h += nota('Com $A$ ja era simètrica, la seva part antisimètrica és la <b>matriu nul·la</b>: ' +
-          '$H = 0$ y $S = A$.');
-        if (cl.antisimetrica) h += nota('Com $A$ ja era antisimètrica, la seva part simètrica és la <b>matriu nul·la</b>: ' +
-          '$S = 0$ y $H = A$.');
+        if (cl.simetrica) h += nota('Com que $A$ ja era simètrica, la seva part antisimètrica és la <b>matriu nul·la</b>: ' +
+          '$H = 0$ i $S = A$.');
+        if (cl.antisimetrica) h += nota('Com que $A$ ja era antisimètrica, la seva part simètrica és la <b>matriu nul·la</b>: ' +
+          '$S = 0$ i $H = A$.');
         h += nota('Aquesta descomposició és <b>única</b>: si $A = S\' + H\'$ amb $S\'$ simètrica i $H\'$ ' +
           'antisimètrica, en transposar s\'obté $A^t = S\' - H\'$, i sumant i restant les dues ' +
           'igualtats surten exactament $S\' = \\tfrac12(A + A^t)$ i $H\' = \\tfrac12(A - A^t)$.');

@@ -579,7 +579,7 @@
       '<div class="mx-instr">' + texifica(instr) + '</div>' +
       '<div class="mx-inputs"></div>' +
       '<div class="ap-chips"></div>' +
-      '<div class="mx-out ap-out"></div>';
+      '<div class="mx-out ap-out" aria-live="polite"></div>';
     tex(node);
     var inp = node.querySelector('.mx-inputs');
     var chips = node.querySelector('.ap-chips');
@@ -994,6 +994,7 @@
   /* Divisores enteros de un entero (positivos y negativos) */
   function divisores(n) {
     n = Math.abs(Math.trunc(n));
+    if (!(n <= 1e12)) throw new Error('Los números son demasiado grandes para buscar las raíces: usa coeficientes más pequeños.');
     var d = [];
     if (n === 0) return [1];
     for (var i = 1; i * i <= n; i++) {
@@ -1376,6 +1377,7 @@
   function simplRaiz(n) {                      /* n entero >= 0 */
     n = Number(n);
     if (n < 0) return null;
+    if (!(n <= 1e14)) throw new Error('Los números son demasiado grandes para buscar las raíces: usa coeficientes más pequeños.');
     if (n === 0) return { fuera: 0, dentro: 1 };
     var fuera = 1, dentro = n, p = 2;
     while (p * p <= dentro) {

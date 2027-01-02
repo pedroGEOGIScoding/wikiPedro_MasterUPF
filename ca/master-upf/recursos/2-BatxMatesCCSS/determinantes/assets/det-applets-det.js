@@ -138,13 +138,13 @@
   var S = window.DET;
   if (!S) {
     if (window.console && console.warn) {
-      console.warn('det-miniaplicacions-det.js necessita det-miniaplicacions.js carregat abans.');
+      console.warn('det-applets-det.js necessita det-applets.js carregat abans.');
     }
     return;
   }
   if (!S.matricial) {
     if (window.console && console.warn) {
-      console.warn('det-miniaplicacions-det.js necessita det-miniaplicacions-alg.js carregat abans.');
+      console.warn('det-applets-det.js necessita det-applets-alg.js carregat abans.');
     }
   }
 
@@ -162,6 +162,18 @@
   function absF(f) { return negat(f) ? f.opuesto() : new Frac(f.n, f.d); }
   function igualF(a, b) { return a.cmp(b) === 0; }
   function fTex(f) { return f.tex(true); }
+  /* F_i -> F_i + k F_j:  « + 3 », « - \frac{1}{2} » o « + » si k = 1 */
+  function sumaCoef(s) {
+    var neg = s.charAt(0) === '-' || s.charAt(0) === '\u2212';
+    var abs = neg ? s.slice(1) : s;
+    return (neg ? ' - ' : ' + ') + (abs === '1' ? '' : abs);
+  }
+  /* Igual en texto llano (rótulos):  « − 3· » o « + » si k = 1 */
+  function sumaCoefTxt(s) {
+    var neg = s.charAt(0) === '-' || s.charAt(0) === '\u2212';
+    var abs = neg ? s.slice(1) : s;
+    return (neg ? ' \u2212 ' : ' + ') + (abs === '1' ? '' : abs + '\u00b7');
+  }
 
   /* Normaliza cualquier entrada admitida a un Mat. */
   function mat(A, nombre) {
@@ -169,13 +181,13 @@
     if (A && A.a && A.f !== undefined && A.c !== undefined) return A;
     if (typeof A === 'string') return S.parseMat(A);
     if (A && A.length) return new S.Mat(A);
-    throw Error('Falta ' + nombre + '. Escríbela amb les files separades per «;» i els ' +
+    throw Error('Falta ' + nombre + '. Escriu-la amb les files separades per «;» i els ' +
       'elements amb espais, per exemple 1 2 3; 4 5 6; 7 8 10.');
   }
   function exigeCuadrada(A, para) {
     A = mat(A);
     if (A.f !== A.c) {
-      throw Error('Només les matrius quadrades tenen determinant: aquesta ' + A.f + '×' + A.c +
+      throw Error('Només les matrius quadrades tenen determinant: aquesta és de ' + A.f + '×' + A.c +
         '. ' + (para || 'Escriu tantes files com columnes.'));
     }
     return A;
@@ -204,6 +216,7 @@
   /* Texto de un número para el alumno: entero, decimal con coma o
      fracción, siempre con el signo menos U+2212. */
   function numTxt(f) {
+    if (f && f.irracional) return f.txt();
     f = F(f);
     var neg = negat(f), n = neg ? -f.n : f.n, d = f.d, k, pot = 1n;
     if (d === 1n) return (neg ? MENOS : '') + n.toString();
@@ -405,8 +418,8 @@
      ================================================================== */
   function normTipo(tipo) {
     var t = String(tipo === undefined ? 'fila' : tipo).toLowerCase();
-    if (t === 'fila' || t === 'f' || t === 'filas') return 'fila';
-    if (t === 'columna' || t === 'c' || t === 'columnas' || t === 'col') return 'columna';
+    if (t === 'fila' || t === 'f' || t === 'filas' || t === 'files') return 'fila';
+    if (t === 'columna' || t === 'c' || t === 'columnas' || t === 'columnes' || t === 'col') return 'columna';
     throw Error('El desenvolupament es fa per una fila o per una columna: escriu «fila» o «columna», ' +
       'no «' + tipo + '».');
   }
@@ -448,10 +461,10 @@
       terminos: terminos, total: total, valor: total, ceros: ceros,
       tipo: tipo, indice: k, indice1: k + 1, orden: n,
       matriz: A, matTex: S.matTex(A), tex: tex,
-      descripcion: 'Desenvolupem per la ' + ordinalLinea(tipo) + ' ' + (k + 1) + ': multiplicamos ' +
+      descripcion: 'Desenvolupem per la ' + ordinalLinea(tipo) + ' ' + (k + 1) + ': multipliquem ' +
         'cada element d\'aquesta ' + ordinalLinea(tipo) + ' pel seu adjunt i sumem els ' + n +
         ' productes. El resultat és ' + numTxt(total) + '.' +
-        (ceros ? ' Esa ' + ordinalLinea(tipo) + ' té ' + ceros + ' zero' + (ceros === 1 ? '' : 's') +
+        (ceros ? ' Aquesta ' + ordinalLinea(tipo) + ' té ' + ceros + ' zero' + (ceros === 1 ? '' : 's') +
           ', així que ' + (ceros === 1 ? 'un sumand desapareix' : 'aquests sumands desapareixen') + '.' : '')
     };
   }
@@ -481,10 +494,10 @@
       tipo: mejor.tipo, indice: mejor.indice, indice1: mejor.indice1, ceros: mejor.ceros,
       lineas: empates, empates: iguales,
       descripcion: mejor.ceros === 0
-        ? 'Cap línia té zeros, així que dóna igual per on desenvolupar: triem la fila 1.'
+        ? 'Cap línia té zeros, així que és igual per on desenvolupar: triem la fila 1.'
         : 'La ' + ordinalLinea(mejor.tipo) + ' ' + mejor.indice1 + ' és la que més zeros té (' +
           mejor.ceros + '), així que desenvolupant per ella ens estalviem ' + mejor.ceros +
-          ' menor' + (mejor.ceros === 1 ? '' : 'es') + ' d\'ordre ' + (n - 1) + '.'
+          (mejor.ceros === 1 ? ' menor' : ' menors') + ' d\'ordre ' + (n - 1) + '.'
     };
   }
 
@@ -539,7 +552,7 @@
 
     pasos.push({
       tipo: 'inicio', factor: null, matriz: actual.copia(),
-      descripcion: 'Partim del determinant d\'ordre ' + actual.f + '. Només usarem la ' +
+      descripcion: 'Partim del determinant d\'ordre ' + actual.f + '. Només usarem l\'' +
         'operació Fi → Fi + k·Fj, que no canvia el valor del determinant.',
       tex: '\\det(A) = ' + detTex(actual)
     });
@@ -568,7 +581,7 @@
         var pf = {
           tipo: 'factor', factor: g, matriz: nueva.copia(),
           descripcion: 'El pivot triat és l\'element de la fila ' + (pi + 1) + ', columna ' +
-            (pj + 1) + ', que val ' + numTxt(g) + '. Saquem factor comú ' + numTxt(g) +
+            (pj + 1) + ', que val ' + numTxt(g) + '. Traiem factor comú ' + numTxt(g) +
             ' de la fila ' + (pi + 1) + ': multiplicar una línia per un nombre multiplica el ' +
             'determinant per aquest número, així que el factor ' + numTxt(g) + ' surt fora i el ' +
             'pivot passa a ser 1.',
@@ -600,10 +613,10 @@
           tipo: 'ceros', factor: null, matriz: M.copia(),
           fila: i, filaPivote: pi, k: kf,
           descripcion: 'A la fila ' + (i + 1) + ' li sumem ' + parTxt(kf) + ' vegades la fila ' +
-            (pi + 1) + ' (F' + (i + 1) + ' → F' + (i + 1) + ' + ' + parTxt(kf) + '·F' + (pi + 1) +
+            (pi + 1) + ' (F' + (i + 1) + ' → F' + (i + 1) + sumaCoefTxt(numTxt(kf)) + 'F' + (pi + 1) +
             '), i així l\'element de la fila ' + (i + 1) + ', columna ' + (pj + 1) +
             ' passa a ser 0. Sumar a una línia un múltiple d\'una altra no altera el determinant.',
-          tex: 'F_{' + (i + 1) + '} \\to F_{' + (i + 1) + '} + \\left(' + fTex(kf) + '\\right)F_{' +
+          tex: 'F_{' + (i + 1) + '} \\to F_{' + (i + 1) + '}' + sumaCoef(fTex(kf)) + 'F_{' +
             (pi + 1) + '}'
         };
         pasos.push(ps); ronda.pasos.push(ps);
@@ -624,9 +637,9 @@
         tipo: 'desarrollo', factor: elem.por(new Frac(sg)), matriz: men.copia(),
         descripcion: 'A la columna ' + (pj + 1) + ' només queda un element diferent de zero, el de ' +
           'la fila ' + (pi + 1) + ', que val ' + numTxt(elem) + '. Desenvolupant per aquesta columna ' +
-          'queda un sol sumant: ' + numTxt(elem) + ' pel seu adjunt, el signe del qual és ' +
+          'queda un sol sumand: ' + numTxt(elem) + ' pel seu adjunt, el signe del qual és ' +
           (sg === 1 ? '+' : MENOS) + ' perquè ' + (pi + 1) + ' + ' + (pj + 1) + ' = ' +
-          (pi + pj + 2) + ' és ' + ((pi + pj) % 2 === 0 ? 'par' : 'senar') + '. Ens queda un ' +
+          (pi + pj + 2) + ' és ' + ((pi + pj) % 2 === 0 ? 'parell' : 'senar') + '. Ens queda un ' +
           'determinant d\'ordre ' + men.f + '.',
         tex: '\\det = ' + (sg === 1 ? '' : '-') + prodTex([elem]) + '\\cdot' +
           detTex(men)
@@ -644,11 +657,11 @@
         tipo: 'final', factor: factor, matriz: actual.copia(),
         descripcion: actual.f === 1
           ? 'El determinant d\'ordre 1 que queda val ' + numTxt(restante) + '. Multiplicant per ' +
-            'tot el que hem anat traient fos (' + numTxt(factor) + '), la comanda determinant ' +
-            'vale ' + numTxt(total) + '.'
+            'tot el que hem anat traient fora (' + numTxt(factor) + '), el determinant demanat ' +
+            'val ' + numTxt(total) + '.'
           : 'El determinant d\'ordre ' + actual.f + ' que queda es calcula directament i val ' +
             numTxt(restante) + '. Multiplicant per tot el que hem anat traient fora (' +
-            numTxt(factor) + '), la determinant comanda val ' + numTxt(total) + '.',
+            numTxt(factor) + '), el determinant demanat val ' + numTxt(total) + '.',
         tex: '\\det(A) = ' + prodTex([factor, restante]) + ' = ' + fTex(total)
       });
     }
@@ -731,7 +744,7 @@
     for (j = 0; j < n; j++) {
       if (A.col(j).every(cero)) {
         out.push({
-          clave: 'columnaNula', titulo: 'Una columna de zero', tipo: 'anula', anula: true,
+          clave: 'columnaNula', titulo: 'Una columna de zeros', tipo: 'anula', anula: true,
           valor: F0(), factor: null, lineas: [{ tipo: 'columna', indice: j, indice1: j + 1 }],
           descripcion: 'La columna ' + (j + 1) + ' és tota de zeros: un determinant amb una línia ' +
             'de zeros val 0.',
@@ -865,7 +878,7 @@
       orden: filas.length, mat: M, matriz: M, valor: v, nulo: cero(v),
       tex: detTex(M) + ' = ' + fTex(v),
       descripcion: 'Menor d\'ordre ' + filas.length + ' amb les files ' + lista1(filas) +
-        ' i les columnes ' + lista1(cols) + ': vale ' + numTxt(v) + '.'
+        ' i les columnes ' + lista1(cols) + ': val ' + numTxt(v) + '.'
     };
   }
 
@@ -889,8 +902,8 @@
   function orlados(A, filas, cols) {
     A = mat(A);
     if (!filas || !cols || !filas.length || !cols.length || filas.length !== cols.length) {
-      throw Error('Per a pregar un menor gest arribar les seves files i les seves columnes, tantes d\'unes ' +
-        'com d\'unes altres, per exemple orlats(A, [0,1], [0,2]).');
+      throw Error('Per a orlar un menor fes-me arribar les seves files i les seves columnes, tantes d\'unes ' +
+        'com de les altres, per exemple orlats(A, [0,1], [0,2]).');
     }
     var out = [], i, j;
     for (i = 0; i < A.f; i++) {
@@ -903,7 +916,7 @@
         fi.filaNueva = i; fi.colNueva = j;
         fi.filaNueva1 = i + 1; fi.colNueva1 = j + 1;
         fi.descripcion = 'Orlem el menor amb la fila ' + (i + 1) + ' i la columna ' + (j + 1) +
-          ': el menor d\'ordre ' + nf.length + ' que sali val ' + numTxt(fi.valor) + '.';
+          ': el menor d\'ordre ' + nf.length + ' que surti val ' + numTxt(fi.valor) + '.';
         out.push(fi);
       }
     }
@@ -941,8 +954,8 @@
     pasos.push({
       tipo: 'primero', orden: 1, menor: testigo, valor: testigo.valor,
       descripcion: 'L\'element de la fila ' + testigo.filas1[0] + ', columna ' + testigo.cols1[0] +
-        ' vale ' + numTxt(testigo.valor) + ', diferent de zero. Ja tenim un menor d\'ordre 1 ' +
-        'nul, així que el rang és almenys 1.',
+        ' val ' + numTxt(testigo.valor) + ', diferent de zero. Ja tenim un menor d\'ordre 1 ' +
+        'no nul, així que el rang és almenys 1.',
       tex: testigo.tex
     });
     /* 2 · orlar mientras se pueda */
@@ -958,7 +971,7 @@
           descripcion: 'Orlem el menor d\'ordre ' + rango + ' amb la fila ' + bueno.filaNueva1 +
             ' i la columna ' + bueno.colNueva1 + '. El menor d\'ordre ' + (rango + 1) +
             ' amb les files ' + lista1(bueno.filas) + ' i les columnes ' + lista1(bueno.cols) +
-            ' vale ' + numTxt(bueno.valor) + ', diferent de zero: el rang és almenys ' +
+            ' val ' + numTxt(bueno.valor) + ', diferent de zero: el rang és almenys ' +
             (rango + 1) + '.',
           tex: bueno.tex
         });
@@ -969,8 +982,8 @@
           tipo: 'todosNulos', orden: rango + 1, menor: null, valor: F0(),
           probados: cand.length, orladosNulos: cand,
           descripcion: 'Tots els menors orlats del menor d\'ordre ' + rango + ' que hem ' +
-            'encontrado (' + cand.length + ' en total) valen 0. Pel mètode dels orlats, això ' +
-            'basta per a assegurar que no hi ha cap menor d\'ordre ' + (rango + 1) +
+            'trobat (' + cand.length + ' en total) valen 0. Pel mètode dels orlats, això ' +
+            'n\'hi ha prou per a assegurar que no hi ha cap menor d\'ordre ' + (rango + 1) +
             ' diferent de zero: el rang és ' + rango + '.',
           tex: '\\operatorname{rg}(A) = ' + rango
         });
@@ -1013,7 +1026,7 @@
     });
     if (cero(d)) {
       pasos.push({
-        descripcion: 'Com el determinant és 0, la matriu és singular i no té inversa: ' +
+        descripcion: 'Com que el determinant és 0, la matriu és singular i no té inversa: a la ' +
           'fórmula A⁻¹ = (1/|A|)·Adj(A)ᵗ caldria dividir entre 0.',
         tex: '\\det(A) = 0 \\Rightarrow \\nexists A^{-1}'
       });
@@ -1044,7 +1057,7 @@
     var prod = S.matProd(A, inv);
     var okI = S.esIdentidad(prod);
     pasos.push({
-      descripcion: 'Comprovem el resultat: A·A⁻¹ ' + (okI ? 'es' : 'no és') + ' la matriu identitat.',
+      descripcion: 'Comprovem el resultat: A·A⁻¹ ' + (okI ? 'és' : 'no és') + ' la matriu identitat.',
       tex: 'A\\cdot A^{-1} = ' + S.matTex(prod)
     });
     return {
@@ -1075,7 +1088,7 @@
       return S.pRecorta(S.parsePol(String(txt).replace(/^\+/, ''), letra));
     } catch (e) {
       throw Error('No entenc l\'element «' + txt + '» (fila ' + (i + 1) + ', columna ' + (j + 1) +
-        '). Pot ser un número (3, −2, 1/2) o una expressió en ' + letra + ' como ' + letra + ', ' +
+        '). Pot ser un número (3, −2, 1/2) o una expressió en ' + letra + ' com ' + letra + ', ' +
         letra + '−1, 2' + letra + '+3 o ' + letra + '^2.');
     }
   }
@@ -1111,8 +1124,8 @@
       }
       return { A: a, f: a.length, c: c, letra: letra };
     }
-    throw Error('Per a treballar amb un paràmetre de treball la matriu com a cadena («1 ' + letra + '; ' +
-      letra + ' 1»), com a matriu de cadenes (\'1\',\'' + letra + '\') o llegida amb ' +
+    throw Error('Per a treballar amb un paràmetre passa\'m la matriu com a cadena («1 ' + letra + '; ' +
+      letra + ' 1»), com a array de cadenes ([[\'1\',\'' + letra + '\']]) o llegida amb ' +
       'DET.parseMatParam.');
   }
 
@@ -1161,6 +1174,116 @@
     return new S.Mat(a);
   }
 
+  /* ------------------------------------------------------------------
+     Raíces REALES de un polinomio, incluidas las irracionales: las de un
+     factor de segundo grado salen exactas con radicales y las de un factor
+     de grado mayor, aproximadas. Sin ellas, un caso como k² − 2 = 0 se
+     daría erróneamente por «sin valores críticos».
+     ------------------------------------------------------------------ */
+  function raizIrracional(x, factor) {
+    x.irracional = true;
+    x.factor = factor;
+    x.txt = function () {
+      var q = Math.abs(x.q), rad = (q === 1 ? '' : q) + '√' + x.r;
+      var num = x.p === 0 ? (x.q < 0 ? '\u2212' : '') + rad
+        : (x.p < 0 ? '\u2212' + (-x.p) : x.p) + (x.q < 0 ? ' \u2212 ' : ' + ') + rad;
+      return x.s === 1 ? num : (x.p === 0 ? num : '(' + num + ')') + '/' + x.s;
+    };
+    x.cmp = function (o) { var d = x.val() - o.val(); return Math.abs(d) < 0.006 ? 0 : (d < 0 ? -1 : 1); };
+    return x;
+  }
+  function raizAproximada(v) {
+    var t = v.toFixed(3);
+    return {
+      irracional: true, factor: null,
+      val: function () { return v; },
+      tex: function () { return t.replace('.', '{,}') + '\\ldots'; },
+      txt: function () { return t.replace('.', ',').replace('-', '\u2212') + '…'; },
+      cmp: function (o) { var d = v - o.val(); return Math.abs(d) < 0.006 ? 0 : (d < 0 ? -1 : 1); }
+    };
+  }
+  function raicesNumericas(p) {
+    var lider = p[p.length - 1].val();
+    var cota = 1 + Math.max.apply(null, p.map(function (c) { return Math.abs(c.val() / lider); }));
+    var out = [], N = 4000, previo = S.pEvalNum(p, -cota), i, it;
+    for (i = 1; i <= N; i++) {
+      var x1 = -cota + 2 * cota * i / N, y1 = S.pEvalNum(p, x1);
+      if (previo * y1 < 0) {
+        var lo = x1 - 2 * cota / N, hi = x1;
+        for (it = 0; it < 60; it++) {
+          var med = (lo + hi) / 2;
+          if (S.pEvalNum(p, lo) * S.pEvalNum(p, med) <= 0) hi = med; else lo = med;
+        }
+        out.push((lo + hi) / 2);
+      }
+      previo = y1;
+    }
+    return out;
+  }
+  function raicesReales(pol) {
+    var rr = S.raicesRacionales(pol);
+    var out = rr.raices.map(function (z) { return { raiz: z.raiz, mult: z.mult }; });
+    var resto = S.pRecorta(rr.resto);
+    if (!S.pEsCero(resto) && S.pGrado(resto) >= 2) {
+      var a = resto, b = S.pDeriva(resto), g = 0;          /* mcd(p, p') */
+      while (!S.pEsCero(b) && g++ < 20) { var t = S.pDiv(a, b).r; a = b; b = t; }
+      var simple = S.pGrado(a) > 0 ? S.pDiv(resto, a).q : resto;
+      var mult = 0, p = resto;
+      while (S.pGrado(p) >= S.pGrado(simple)) {
+        var d = S.pDiv(p, simple);
+        if (!S.pEsCero(d.r)) break;
+        p = d.q; mult++;
+      }
+      if (S.pGrado(simple) === 2) {
+        var C = S.solCuadratica(simple[2], simple[1], simple[0]);
+        if (C.tipo === 'dos') {
+          C.raices.forEach(function (x) { out.push({ raiz: raizIrracional(x, simple), mult: mult || 1 }); });
+        }
+      } else {
+        raicesNumericas(simple).forEach(function (x) { out.push({ raiz: raizAproximada(x), mult: 1 }); });
+      }
+    }
+    out.sort(function (u, v) { return u.raiz.val() - v.raiz.val(); });
+    return out;
+  }
+  /* Rango en una raíz irracional: Gauss numérico con tolerancia */
+  function rangoNumerico(Q, x) {
+    var A = Q.A.map(function (f) { return f.map(function (p) { return S.pEvalNum(p, x); }); });
+    var m = A.length, n = A[0].length, r = 0, c, i, j, escala = 1;
+    A.forEach(function (f) { f.forEach(function (v) { escala = Math.max(escala, Math.abs(v)); }); });
+    for (c = 0; c < n && r < m; c++) {
+      var piv = -1, mejor = 1e-8 * escala;
+      for (i = r; i < m; i++) if (Math.abs(A[i][c]) > mejor) { mejor = Math.abs(A[i][c]); piv = i; }
+      if (piv < 0) continue;
+      var tmp = A[r]; A[r] = A[piv]; A[piv] = tmp;
+      for (i = r + 1; i < m; i++) {
+        var f = A[i][c] / A[r][c];
+        for (j = c; j < n; j++) A[i][j] -= f * A[r][j];
+      }
+      r++;
+    }
+    return r;
+  }
+  /* La matriz con la letra sustituida por la raíz: exacta (radicales) si
+     el factor es de grado 2; si no, con decimales. */
+  function matrizEn(Q, raiz) {
+    var a = Q.A.map(function (fila) {
+      return fila.map(function (p) {
+        if (S.pGrado(p) <= 0) return p[0] || new S.Frac(0);
+        if (raiz.factor) {
+          var res = S.pDiv(p, raiz.factor).r;        /* p = cociente·factor + (c0 + c1·k) */
+          var c0 = res[0] || new S.Frac(0), c1 = res[1] || new S.Frac(0);
+          var n0 = Number(c0.n), d0 = Number(c0.d), n1 = Number(c1.n), d1 = Number(c1.d);
+          var v = new S.Irr(n0 * d1 * raiz.s + n1 * d0 * raiz.p, n1 * d0 * raiz.q, raiz.r, d0 * d1 * raiz.s);
+          return v.esRacional() ? v.frac() : raizIrracional(v, null);
+        }
+        var x = S.pEvalNum(p, raiz.val());
+        return Math.abs(x - Math.round(x)) < 1e-9 ? new S.Frac(Math.round(x)) : raizAproximada(x);
+      });
+    });
+    return { a: a, f: Q.f, c: Q.c };
+  }
+
   function detParam(A, letra) {
     var Q = matParam(A, letra);
     var R = polDeMatriz(Q, Q.letra);
@@ -1192,12 +1315,12 @@
     var grado = S.pGrado(pol);
     var constante = grado === 0;
     var fact = S.factorizaPol(pol);
-    var rr = S.raicesRacionales(pol);
-    var raices = rr.raices.map(function (z) {
-      var Av = evalParam(Q, z.raiz);
+    var raices = raicesReales(pol).map(function (z) {
+      var irr = z.raiz.irracional;
+      var Av = irr ? matrizEn(Q, z.raiz) : evalParam(Q, z.raiz);
       return {
         valor: z.raiz, mult: z.mult, tex: L + ' = ' + fTex(z.raiz), txt: L + ' = ' + numTxt(z.raiz),
-        matriz: Av, rango: S.rango(Av), det: S.det(Av)
+        matriz: Av, rango: irr ? rangoNumerico(Q, z.raiz.val()) : S.rango(Av), det: irr ? F0() : S.det(Av)
       };
     });
     var cuad = null;
@@ -1221,8 +1344,8 @@
           ? 'Les solucions són ' + raices.map(function (z) { return numTxt(z.valor); }).join(' i ') +
             '. Per a aquests valors el determinant val 0 i la matriu no té inversa; per a ' +
             'qualsevol altre valor de ' + L + ' el determinant és diferent de zero.'
-          : 'L\'equació no té cap solució real racional, així que el determinant no es ' +
-            'anul·la per a cap valor sencer ni fraccionari de ' + L + '.',
+          : 'L\'equació no té cap solució real, així que el determinant no s\'anul·la ' +
+            'per a cap valor de ' + L + '.',
         tex: raices.length
           ? raices.map(function (z) { return z.tex; }).join(', \\quad ')
           : '\\varnothing'
@@ -1261,6 +1384,13 @@
     };
   }
 
+  /* «d'ordre 3» o «d'ordres 2 i 3»: els menors que s'anul·len si el rang baixa a r */
+  function ordenesNulos(r, g) {
+    var a = [], o;
+    for (o = r + 1; o <= g; o++) a.push(o);
+    return a.length > 1 ? 'd\'ordres ' + a.slice(0, -1).join(', ') + ' i ' + a[a.length - 1] : 'd\'ordre ' + g;
+  }
+
   function rangoParamEstudio(A, letra) {
     var Q = matParam(A, letra);
     var L = Q.letra;
@@ -1287,15 +1417,18 @@
           var dp = S.pRecorta(detPolSub(Q.A, filas[p], cols[q]));
           if (S.pEsCero(dp)) continue;
           if (S.pGrado(dp) === 0) { hayConstante = true; cands = []; vistos = {}; break; }
-          S.raicesRacionales(dp).raices.forEach(function (z) {
-            var kx = z.raiz.txt();
-            if (!vistos[kx]) { vistos[kx] = 1; cands.push(z.raiz); }
+          raicesReales(dp).forEach(function (z) {
+            var ya = cands.filter(function (c) { return Math.abs(c.val() - z.raiz.val()) < 1e-9; })[0];
+            if (!ya) cands.push(z.raiz);
+            else if (z.raiz.factor && ya.irracional && !ya.factor) cands[cands.indexOf(ya)] = z.raiz;
           });
         }
       }
     }
     pasos.push({
-      descripcion: hayConstante
+      descripcion: generico === 0
+        ? 'Tots els elements de la matriu són zero, així que el rang és 0 per a qualsevol valor de ' + L + '.'
+        : hayConstante
         ? 'Hi ha un menor d\'ordre ' + generico + ' que no depèn de ' + L + ' i no és nul, així que ' +
           'el rang és ' + generico + ' per a qualsevol valor de ' + L + '.'
         : 'Igualem a zero els menors d\'ordre ' + generico + ' i resolem: els valors de ' + L +
@@ -1306,13 +1439,13 @@
     cands.sort(function (x, y) { return x.val() - y.val(); });
     var criticos = [];
     cands.forEach(function (v) {
-      var Av = evalParam(Q, v);
-      var RM = rangoMenores(Av);
+      var Av = v.irracional ? matrizEn(Q, v) : evalParam(Q, v);
+      var RM = v.irracional ? { rango: rangoNumerico(Q, v.val()) } : rangoMenores(Av);
       if (RM.rango < generico) {
         criticos.push({
           valor: v, tex: L + ' = ' + fTex(v), txt: L + ' = ' + numTxt(v),
-          rango: RM.rango, matriz: Av, estudio: RM,
-          descripcion: 'Amb ' + L + ' = ' + numTxt(v) + ' tots els menors d\'ordre ' + generico +
+          rango: RM.rango, matriz: Av, estudio: v.irracional ? null : RM,
+          descripcion: 'Amb ' + L + ' = ' + numTxt(v) + ' tots els menors ' + ordenesNulos(RM.rango, generico) +
             ' s\'anul·len i el rang baixa a ' + RM.rango + '.'
         });
       }
@@ -1334,14 +1467,14 @@
       return {
         caso: '$' + cr.tex + '$', condicion: cr.tex, rango: cr.rango,
         explicacion: 'En substituir ' + L + ' = ' + numTxt(cr.valor) + ' s\'anul·len tots els menors ' +
-          'd\'ordre ' + generico + ', i queda rang ' + cr.rango + ': alguna fila passa a ser ' +
+          ordenesNulos(cr.rango, generico) + ', i queda rang ' + cr.rango + ': alguna fila passa a ser ' +
           'combinació lineal de les altres.'
       };
     });
     tabla.push({
       caso: criticos.length ? '$' + cond + '$' : 'per a qualsevol valor de $' + L + '$',
       condicion: cond, rango: generico,
-      explicacion: 'En el cas general hi ha un menor d\'ordre ' + generico + ' diferent de zero, així ' +
+      explicacion: generico === 0 ? 'Tots els elements són zero, així que el rang és 0.' : 'En el cas general hi ha un menor d\'ordre ' + generico + ' diferent de zero, així ' +
         'que el rang és ' + generico + '.'
     });
     var tex = criticos.length
@@ -1394,6 +1527,8 @@
 
   /* parámetro */
   S.polDeMatriz = polDeMatriz;
+  S.raicesReales = raicesReales;
+  S.matrizEn = matrizEn;
   S.detParam = detParam;
   S.rangoParamEstudio = rangoParamEstudio;
   S.matParamDe = matParam;

@@ -1,12 +1,12 @@
 ---
-title: "Topic 1.14 Reverse matrix and its properties"
-subtitle: "Mathematics Applied to the CCSS · 2nd Baccalaureate   Matrices (Part 14 of 17)"
+title: "Topic 1.14 The inverse matrix and its properties"
+subtitle: "Mathematics applied to the Social Sciences · Year 2 Baccalaureate — Matrices (Part 14 of 17)"
 filename: 14-matriz-inversa
 author: "Pedro Martínez Durán"
 date-modified: last-modified
 date-format: full
-description: "Definition of inverse matrix by means of the double equality with the identity matrix, proof of uniqueness, regular and singular matrices, condition of existence in terms of the rank, calculation of the inverse by definition solving systems of equations, quick formula for order two and properties of the inverse with their justifications, including the inversion of order in the product, with manipulable applets."
-categories: [matrices, algebra, 2 Batx, CCSS Mathematics, Inverse Matrix, Regular matrices, Singular matrices, Rank, properties]
+description: Definition of the inverse matrix by means of the double equality with the identity matrix, proof of uniqueness, invertible and singular matrices, existence condition in terms of the rank, calculation of the inverse from the definition by solving systems of equations, quick formula for order two and properties of the inverse with their justifications, including the reversal of the order in the product, with interactive applets.
+categories: [matrices, algebra, 2 Batx, CCSS Mathematics, inverse matrix, invertible matrices, singular matrices, rank, properties]
 toc: true
 number-sections: true
 lightbox:
@@ -20,139 +20,139 @@ format:
     html-math-method: katex
 ---
 
-## The Missing Operation
+## The missing operation
 
-Mentally review what you know to do with matrices: add, subtract, multiply by a number, multiply two matrices, raise to a power, transpose. And now look at what **no** it appears in that list: **split**. It is not a forgetfulness or a pedagogical omission. The division of matrices, as you know it with numbers, **does not exist**.
+Go over in your head what you know how to do with matrices: add, subtract, multiply by a number, multiply two matrices, raise to a power, transpose. And now notice what **does not** appear in that list: **dividing**. It is not an oversight or a teaching omission. Matrix division, as you know it with numbers, **does not exist**.
 
-With real numbers the division works because every non-zero number has a **reverse**: the inverse of $3$ is $\tfrac13$, and divide between $3$ is exactly the same as multiplying by $\tfrac13$. The equality that defines this relationship is
+With real numbers division works because every non-zero number has an **inverse**: the inverse of $3$ is $\tfrac13$, and dividing by $3$ is exactly the same as multiplying by $\tfrac13$. The equality that defines this relationship is
 $$
 3 \cdot \tfrac13 = \tfrac13 \cdot 3 = 1 .
 $$
-The strategy with matrices will trace this idea. The role of the $1$ is played by the **identity matrix** $I$, which is the neutral element of the product of matrices: $A\cdot I = I\cdot A = A$. We will then say that a matrix $A^{-1}$ is the inverse of $A$ when the product of both gives the identity.
+The strategy with matrices will be to copy this idea. The role of $1$ is played by the **identity matrix** $I$, which is the neutral element of matrix multiplication: $A\cdot I = I\cdot A = A$. We will then say that a matrix $A^{-1}$ is the inverse of $A$ when the product of the two gives the identity.
 
-But here two differences appear that change everything, and it is convenient to keep them in mind from the first minute. The first is that among the real numbers only the $0$ runs out of inverse; among the matrices, **many matrices run out of inverse**, and need not look anything like the null matrix. The second: the product of matrices **is not commutative**, so multiplying the inverse by left and right are different operations, and in the equations you have to choose the side carefully. That will be the subject of paragraph 1.16.
+But here two differences appear that change everything, and it is worth keeping them in mind from the very first minute. The first: among real numbers only $0$ has no inverse; among matrices, **a great many matrices have no inverse**, and they need not look anything like the zero matrix. The second: matrix multiplication **is not commutative**, so multiplying by the inverse on the left and on the right are different operations, and in equations you will have to choose the side carefully. That will be the topic of section 1.16.
 
 ## Definition and uniqueness
 
 ::: {.callout-note}
-## Reverse matrix
+## Inverse matrix
 
-Be $A$ a Matrix **square** of order $n$. It is said that $A$ has **inverse** if there is another square matrix of the same order, which is represented by $A^{-1}$, such that
+Let $A$ be a **square** matrix of order $n$. We say that $A$ has an **inverse** if there is another square matrix of the same order, denoted by $A^{-1}$, such that
 $$
 A\cdot A^{-1} = A^{-1}\cdot A = I_n ,
 $$
-where $I_n$ is the order identity matrix $n$.
+where $I_n$ is the identity matrix of order $n$.
 
-- If that matrix exists, it is said that $A$ is **regular** or **invertible**, and $A^{-1}$ it is called **inverse Matrix** of $A$.
-- If it does not exist, it is said that $A$ is **single** or **not invertible**.
+- If that matrix exists, we say that $A$ is **invertible** (or **non-singular**), and $A^{-1}$ is called the **inverse matrix** of $A$.
+- If it does not exist, we say that $A$ is **singular** or **non-invertible**.
 :::
 
 There are three details in this definition that deserve attention.
 
-**Only square matrices can have inverse.** If $A$ is of order $m\times n$ with $m\neq n$, the product $A\cdot B$ and the product $B\cdot A$ cannot both give an identity matrix of the same order, because the dimensions do not fit. When a statement asks for the inverse of a rectangular matrix, the complete answer is: it does not exist, because it is not square.
+**Only square matrices can have an inverse.** If $A$ has order $m\times n$ with $m\neq n$, the product $A\cdot B$ and the product $B\cdot A$ cannot both give an identity matrix of the same order, because the dimensions do not match. Faced with a question asking for the inverse of a rectangular matrix, the complete answer is: it does not exist, because it is not square.
 
-**Being square is not enough.** The matrix $\begin{pmatrix} 1 & 2 \\ 2 & 4\end{pmatrix}$ is square and has no inverse, as we will check below. There are infinite singular square matrices.
+**Being square is not enough.** The matrix $\begin{pmatrix} 1 & 2 \\ 2 & 4\end{pmatrix}$ is square and has no inverse, as we will check below. There are infinitely many singular square matrices.
 
-**The definition requires the product on both sides.** He asks for $A\cdot A^{-1}=I$ **and** $A^{-1}\cdot A=I$. Since the product of matrices is not commutative, they are in principle two distinct conditions. However, for square matrices it is shown that if one also meets the other, so that in practice it is enough to check one of them. This is the only place in the whole subject where the order of the factors does not matter, and precisely for this reason it is advisable not to trust: in the matrix equations the order becomes decisive again.
+**The definition requires the product on both sides.** It asks for $A\cdot A^{-1}=I$ **and** $A^{-1}\cdot A=I$. Since matrix multiplication is not commutative, in principle they are two different conditions. However, for square matrices it can be proved that if one holds so does the other, so in practice it is enough to check one of them. It is one of the few cases in which the order of the factors does not matter (another is multiplication by the identity, $A\cdot I = I\cdot A$), and precisely for that reason you should not trust it: in matrix equations the order becomes decisive again.
 
 ::: {.callout-important}
-## The reverse, if it exists, is unique
+## The inverse, if it exists, is unique
 
-This is a short and elegant result, and it is the kind of demonstration that is called for in tests. Assume that $B$ and $C$ are the two inverses of the same matrix $A$, i.e
+This is a short and elegant result, and it is the kind of proof asked for in tests. Suppose that $B$ and $C$ are inverses of the same matrix $A$, that is,
 $$
 A\cdot B = B\cdot A = I, \qquad A\cdot C = C\cdot A = I .
 $$
-We start from $B$ and use that $I$ is the neutral of the product:
+We start from $B$ and use that $I$ is the neutral element of the product:
 $$
 B = B\cdot I = B\cdot (A\cdot C) = (B\cdot A)\cdot C = I\cdot C = C .
 $$
-In the third step we used the **associative Property** of the product of matrices, which is true. The bottom line is that $B=C$: the inverse is unique, and so it makes sense to give it a proper name, $A^{-1}$, and talk about “the” inverse and not “one” inverse.
+In the third step we have used the **associative property** of matrix multiplication, which does hold. The conclusion is that $B=C$: the inverse is unique, and that is why it makes sense to give it a name of its own, $A^{-1}$, and to speak of "the" inverse and not "an" inverse.
 
-Look at the structure of the argument: the identity is placed where it interests, substituted by a product and regrouped. It is the same trick that is used in almost all demonstrations of this section.
+Notice the structure of the argument: the identity is placed where it is useful, replaced by a product and regrouped. It is the same trick used in almost all the proofs in this section.
 :::
 
-## When is the inverse? The criterion of rank
+## When does the inverse exist? The rank criterion
 
-We have not yet seen the determinants, so we will give the criterion of existence in terms of the **rank**, now we know how to calculate using Gauss's method.
+We have not yet seen determinants, so we will give the existence criterion in terms of the **rank**, which we already know how to compute by Gaussian elimination.
 
 ::: {.callout-note}
-## Condition of existence
+## Existence condition
 
-A square matrix $A$ of order $n$ has inverse **if and only if** its rank is maximum:
+A square matrix $A$ of order $n$ has an inverse **if and only if** its rank is full:
 $$
 A \text{ it is regular} \iff \operatorname{rg}(A) = n .
 $$
-Equivalently: $A$ has an inverse if and only if its $n$ rows are linearly independent, that is, if no null row appears after row reduction.
+Equivalently: $A$ has an inverse if and only if its $n$ rows are linearly independent, that is, if no zero row appears when reducing it to echelon form.
 :::
 
 ::: {.callout-important}
-## Why the rank has to be maximum
+## Why the rank must be full
 
-**If $\operatorname{rg}(A) < n$, the inverse cannot exist.** To see it we use a product property: **the rows of a product $A\cdot B$ are linear combinations of the rows of $B$** (each row of the result is obtained by combining the rows of $B$ with the coefficients of the corresponding row of $A$). It follows that
+**If $\operatorname{rg}(A) < n$, the inverse cannot exist.** To see this we use a property of the product: **the rows of a product $A\cdot B$ are linear combinations of the rows of $B$** (each row of the result is obtained by combining the rows of $B$ with the coefficients of the corresponding row of $A$) and, in the same way, **its columns are linear combinations of the columns of $A$**. Since the rank is the same whether counted by rows or by columns, it follows that
 $$
 \operatorname{rg}(A\cdot B) \le \operatorname{rg}(A) \quad \text{and} \quad \operatorname{rg}(A\cdot B)\le \operatorname{rg}(B):
 $$
-a product cannot have more rank than any of its factors. Now, yes $A$ had inverse would be fulfilled $A\cdot A^{-1} = I_n$, identity has a rank $n$ (is in echelon form with $n$ pivots). Then
+a product cannot have a larger rank than any of its factors. Now, if $A$ had an inverse we would have $A\cdot A^{-1} = I_n$, and the identity has rank $n$ (it is in echelon form with $n$ pivots). Then
 $$
 n = \operatorname{rg}(I_n) = \operatorname{rg}(A\cdot A^{-1}) \le \operatorname{rg}(A),
 $$
-what Strength $\operatorname{rg}(A)=n$. If the rank is lower, there is no inverse possible.
+which forces $\operatorname{rg}(A)=n$. If the rank is smaller, no inverse is possible.
 
-**And if $\operatorname{rg}(A)=n$, the inverse exists.** We will see this constructively in the following section: the Gauss-Jordan method manufactures it. When the rank is maximum, row reduction never produces a null row y you can always reach the identity; the matrix that appears on the other side is the inverse.
+**And if $\operatorname{rg}(A)=n$, the inverse exists.** We will see this constructively in the next section: the Gauss-Jordan method builds it. When the rank is full, row reduction never produces a zero row and you can always reach the identity; the matrix that appears on the other side is the inverse.
 
-An intuitive reading: if the rank is less than $n$, some row of $A$ is a linear combination of the others, so $A$ “loses information” when multiplying. And what is lost cannot be recovered: there is no matrix that undoes the operation.
+An intuitive reading: if the rank is less than $n$, some row of $A$ is a linear combination of the others, so $A$ "loses information" when multiplying. And what is lost cannot be recovered: there is no matrix that undoes the operation.
 :::
 
 ### Applet · When does a matrix have an inverse? {.unnumbered}
 
-Edit a square matrix and the panel calculates its rank, determinant, and verdict: regular or singular, explaining why a singular matrix cannot have inverse. Test matrix scenarios **almost unique** and see what happens when you change a single element: you will see that it is enough to modify a number so that the rank goes down and the inverse disappears, and that the rank and the determinant always give the same verdict.
+Edit a square matrix and the panel computes its rank, its determinant and the verdict: invertible or singular, with the explanation of why a singular matrix cannot have an inverse. Try the scenarios of **almost singular** matrices and see what happens when you change a single entry: you will see that modifying one number is enough to lower the rank and make the inverse disappear, and that the rank and the determinant always give the same verdict.
 
 ::: {#panel-inversaExiste .applet-panel data-applet-mtx="inversaExiste"}
 :::
 
-## Calculation of the inverse by definition
+## Computing the inverse from the definition
 
-The first method for calculating an inverse is the most straightforward possible: **apply the definition**. The unknown inverse is called $X$, its elements are written as unknowns, the equality is raised $A\cdot X = I$, the product is made and the matrices element by element are equalized. What comes out is a system of linear equations.
+The first method for computing an inverse is the most direct possible one: **applying the definition**. We call the unknown inverse $X$, write its entries as unknowns, set up the equality $A\cdot X = I$, carry out the product and equate the matrices entry by entry. What comes out is a system of linear equations.
 
 ::: {.callout-note}
-## Direct method (or by definition)
+## Direct method (or from the definition)
 
 For a matrix $A$ of order $n$:
 
 1. Write $X = (x_{ij})$ with $n^2$ unknowns.
-2. $A\cdot X = I_n$ and perform the product.
-3. Match element to element. A system of $n^2$ equations with $n^2$ unknowns appears that **is decomposed into $n$ independent systems** of $n$ equations with $n$ unknowns: one for each column of $X$.
-4. Solve each system. If one is incompatible, the inverse does not exist.
-5. Check that also $X\cdot A = I_n$.
+2. Set up $A\cdot X = I_n$ and carry out the product.
+3. Equate entry by entry. A system of $n^2$ equations with $n^2$ unknowns appears, which **splits into $n$ independent systems** of $n$ equations with $n$ unknowns: one for each column of $X$.
+4. Solve each system. If any of them is inconsistent, the inverse does not exist.
+5. Check that $X\cdot A = I_n$ also holds.
 
-The decomposition of step 3 is the key to not drowning: the first column of $X$ only intervenes in the first column of the product, the second in the second, and so on.
+The splitting in step 3 is the key to not getting swamped: the first column of $X$ only takes part in the first column of the product, the second in the second, and so on.
 :::
 
-### Example solved 1 · An inverse with integers
+### Worked example 1 · An inverse with whole numbers
 
-If there is an inverse of $A = \begin{pmatrix} 7 & 3 \\ 2 & 1 \end{pmatrix}$.
+Find, if it exists, the inverse of $A = \begin{pmatrix} 7 & 3 \\ 2 & 1 \end{pmatrix}$.
 
-We call $X = \begin{pmatrix} x & y \\ z & t \end{pmatrix}$ and we impose $A\cdot X = I_2$:
+We call $X = \begin{pmatrix} x & y \\ z & t \end{pmatrix}$ and impose $A\cdot X = I_2$:
 $$
 \begin{pmatrix} 7 & 3 \\ 2 & 1 \end{pmatrix}\cdot\begin{pmatrix} x & y \\ z & t \end{pmatrix}
 = \begin{pmatrix} 7x+3z & 7y+3t \\ 2x+z & 2y+t \end{pmatrix}
 = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}.
 $$
-Matching element by element are four equations that are separated into two blocks that do not share unknowns:
+Equating entry by entry gives four equations that split into two blocks with no unknowns in common:
 $$
 \left\{\begin{array}{rcl} 7x+3z & = & 1 \\ 2x+z & = & 0 \end{array}\right.
 \qquad\qquad
 \left\{\begin{array}{rcl} 7y+3t & = & 0 \\ 2y+t & = & 1 \end{array}\right.
 $$
-**First system.** In the second equation, $z = -2x$. The first one is the one that substitutes the first one: $7x + 3(-2x) = 1$, that is $x = 1$, and then $z=-2$.
+**First system.** From the second equation, $z = -2x$. Substituting into the first: $7x + 3(-2x) = 1$, that is, $x = 1$, and then $z=-2$.
 
-**Second system.** In the second equation, $t = 1-2y$. And they will be substituted by: $7y + 3(1-2y) = 0$, that is, $y+3 = 0$, then $y=-3$ and $t = 1-2(-3) = 7$.
+**Second system.** From the second equation, $t = 1-2y$. Substituting: $7y + 3(1-2y) = 0$, that is, $y+3 = 0$, so $y=-3$ and $t = 1-2(-3) = 7$.
 
-The inverse candidate is
+The candidate inverse is
 $$
 X = \begin{pmatrix} 1 & -3 \\ -2 & 7 \end{pmatrix}.
 $$
-**Check on the other side**, which is what converts the candidate into the inverse:
+**Check on the other side**, which is what turns the candidate into the inverse:
 $$
 \begin{pmatrix} 1 & -3 \\ -2 & 7 \end{pmatrix}\cdot\begin{pmatrix} 7 & 3 \\ 2 & 1 \end{pmatrix}
 = \begin{pmatrix} 7-6 & 3-3 \\ -14+14 & -6+7 \end{pmatrix}
@@ -160,9 +160,9 @@ $$
 $$
 Therefore $A^{-1} = \begin{pmatrix} 1 & -3 \\ -2 & 7 \end{pmatrix}$.
 
-### Example solved 2 · An inverse with fractions
+### Worked example 2 · An inverse with fractions
 
-Calculate the inverse of $A = \begin{pmatrix} 1 & 2 \\ 0 & 3 \end{pmatrix}$.
+Compute the inverse of $A = \begin{pmatrix} 1 & 2 \\ 0 & 3 \end{pmatrix}$.
 
 $$
 \begin{pmatrix} 1 & 2 \\ 0 & 3 \end{pmatrix}\cdot\begin{pmatrix} x & y \\ z & t \end{pmatrix}
@@ -175,15 +175,15 @@ $$
 \qquad\qquad
 \left\{\begin{array}{rcl} y+2t & = & 0 \\ 3t & = & 1 \end{array}\right.
 $$
-The first is $z=0$ and $x=1$. The second: $t=\tfrac13$ and $y = -2t = -\tfrac23$. Like this
+From the first: $z=0$ and $x=1$. From the second: $t=\tfrac13$ and $y = -2t = -\tfrac23$. So
 $$
 A^{-1} = \begin{pmatrix} 1 & -\tfrac23 \\[2pt] 0 & \tfrac13 \end{pmatrix},
 $$
-the check is immediate. Notice two things: the inverse of a matrix of integers **does not have to have integer elements**, and the inverse of an upper triangular matrix returns to be upper triangular. The latter is not coincidental and can be reasoned by looking at the system: the $0$ of the position $(2,1)$ forces it $z=0$.
+and the check is immediate. Notice two things: the inverse of a matrix of whole numbers **need not have whole-number entries**, and the inverse of an upper triangular matrix is again upper triangular. The latter is no coincidence and can be reasoned by looking at the system: the $0$ in position $(2,1)$ forces $z=0$.
 
-### Example solved 3 · When the inverse does not exist
+### Worked example 3 · When the inverse does not exist
 
-Try calculating the inverse of $A = \begin{pmatrix} 1 & 2 \\ 2 & 4 \end{pmatrix}$.
+Try to compute the inverse of $A = \begin{pmatrix} 1 & 2 \\ 2 & 4 \end{pmatrix}$.
 
 $$
 \begin{pmatrix} 1 & 2 \\ 2 & 4 \end{pmatrix}\cdot\begin{pmatrix} x & y \\ z & t \end{pmatrix}
@@ -194,29 +194,29 @@ The first system is
 $$
 \left\{\begin{array}{rcl} x+2z & = & 1 \\ 2x+4z & = & 0 \end{array}\right.
 $$
-and there is no solution: the second equation is twice the first on its left side, so it would require both $x+2z = 1$ and $x+2z = 0$. The system is **inconsistent** and therefore **$A$ has no inverse**: it is singular.
+and it has no solution: the left-hand side of the second equation is twice that of the first, so it would require $x+2z = 1$ and $x+2z = 0$ at the same time. The system is **inconsistent** and therefore **$A$ has no inverse**: it is singular.
 
-This was predictable without any account being made. The second row of $A$ is twice the first, so $\operatorname{rg}(A) = 1 < 2$ and the rank criterion already dictated judgment. That is why it is convenient **calculate the Rank First**: if it’s not maximal, the exercise ends there, and that’s the complete answer.
+This could have been foreseen without any calculation. The second row of $A$ is twice the first, so $\operatorname{rg}(A) = 1 < 2$ and the rank criterion had already given the verdict. That is why it is best to **compute the rank first**: if it is not full, the exercise ends there, and that is the complete answer.
 
-### Applet · The inverse by definition {.unnumbered}
+### Applet · The inverse from the definition {.unnumbered}
 
-The panel poses $A\cdot X = I$ with the unknowns of $X$ for a matrix of order $2$, shows the symbolic product, separates the system of four equations in the two systems from two unknowns, solves them step by step and then checks that as well $X\cdot A = I$. Try a singular matrix and see at what exact moment the system becomes inconsistent: there is the reason that the inverse does not exist.
+The panel sets up $A\cdot X = I$ with the unknowns of $X$ for a matrix of order $2$, shows the symbolic product, separates the system of four equations into the two systems with two unknowns, solves them step by step and then checks that $X\cdot A = I$ also holds. Try a singular matrix and watch at exactly what moment the system becomes inconsistent: that is why the inverse does not exist.
 
 ::: {#panel-inversaDef .applet-panel data-applet-mtx="inversaDef"}
 :::
 
-## The quick formula of order 2
+## The quick formula for order 2
 
-If the direct method is applied to a general matrix of order $2$, the result is a formula that should be memorized because it saves a lot of time.
+If the direct method is applied to a general matrix of order $2$, the result is a formula worth memorizing because it saves a great deal of time.
 
 ::: {.callout-note}
-## Reverse of a matrix of order 2
+## Inverse of a matrix of order 2
 
-If $A = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$ and $ad - bc \neq 0$ then
+If $A = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$ and $ad - bc \neq 0$, then
 $$
 A^{-1} = \frac{1}{ad-bc}\begin{pmatrix} d & -b \\ -c & a \end{pmatrix}.
 $$
-The recipe is remembered in three gestures: **the elements of the main diagonal are exchanged**, **the sign is changed to those of the secondary diagonal** and **everything is divided between $ad-bc$**.
+The recipe is remembered in three moves: **swap the entries of the main diagonal**, **change the sign of those on the secondary diagonal** and **divide everything by $ad-bc$**.
 
 If $ad - bc = 0$, the matrix is singular and has no inverse.
 :::
@@ -224,48 +224,48 @@ If $ad - bc = 0$, the matrix is singular and has no inverse.
 ::: {.callout-important}
 ## Checking the formula
 
-Do not believe the formula: it is verified by multiplying.
+There is no need to take the formula on trust: it is verified by multiplying.
 $$
 \begin{pmatrix} a & b \\ c & d \end{pmatrix}\cdot\begin{pmatrix} d & -b \\ -c & a \end{pmatrix}
 = \begin{pmatrix} ad-bc & -ab+ba \\ cd-dc & -cb+da \end{pmatrix}
 = \begin{pmatrix} ad-bc & 0 \\ 0 & ad-bc \end{pmatrix}
 = (ad-bc)\, I_2 .
 $$
-Dividing by $ad-bc$  which demands that it be non-zero  is exactly $I_2$. And the same calculation on the other side is the same.
+Dividing by $ad-bc$ — which requires it not to be zero — gives exactly $I_2$. And the same calculation on the other side gives the same result.
 
-The number $ad-bc$ will be called **determinant** of $A$ and will be written $|A|$; it is the protagonist of the following theme. You can already guess its role: **it is the number that decides whether a matrix has an inverse or not**. Look at example 3: for $\begin{pmatrix} 1 & 2 \\ 2 & 4\end{pmatrix}$ you have $ad-bc = 4-4 = 0$, and indeed there was no reverse.
+The number $ad-bc$ will be called the **determinant** of $A$ and written $|A|$; it is the protagonist of the next topic. You can already sense its role: **it is the number that decides whether a matrix has an inverse or not**. Look at example 3: for $\begin{pmatrix} 1 & 2 \\ 2 & 4\end{pmatrix}$ we have $ad-bc = 4-4 = 0$, and indeed there was no inverse.
 :::
 
-With the formula, Example 1 is solved in one line. $A = \begin{pmatrix} 7 & 3 \\ 2 & 1\end{pmatrix}$, the number $ad-bc = 7\cdot 1 - 3\cdot 2 = 1$, and therefore
+With the formula, example 1 is solved in one line. For $A = \begin{pmatrix} 7 & 3 \\ 2 & 1\end{pmatrix}$, the number $ad-bc = 7\cdot 1 - 3\cdot 2 = 1$, and therefore
 $$
 A^{-1} = \frac{1}{1}\begin{pmatrix} 1 & -3 \\ -2 & 7 \end{pmatrix} = \begin{pmatrix} 1 & -3 \\ -2 & 7 \end{pmatrix},
 $$
-which matches what was obtained by solving the systems. For example, if $B = \begin{pmatrix} 3 & 5 \\ 1 & 2 \end{pmatrix}$, then $ad-bc = 6-5 = 1$ and $B^{-1} = \begin{pmatrix} 2 & -5 \\ -1 & 3\end{pmatrix}$. And if $C = \begin{pmatrix} 2 & 1 \\ 4 & 3\end{pmatrix}$, with $ad-bc = 6-4 = 2$, it comes out
+which matches what we obtained by solving the systems. Another example: if $B = \begin{pmatrix} 3 & 5 \\ 1 & 2 \end{pmatrix}$, then $ad-bc = 6-5 = 1$ and $B^{-1} = \begin{pmatrix} 2 & -5 \\ -1 & 3\end{pmatrix}$. And if $C = \begin{pmatrix} 2 & 1 \\ 4 & 3\end{pmatrix}$, with $ad-bc = 6-4 = 2$, we get
 $$
 C^{-1} = \frac12\begin{pmatrix} 3 & -1 \\ -4 & 2 \end{pmatrix} = \begin{pmatrix} \tfrac32 & -\tfrac12 \\[2pt] -2 & 1 \end{pmatrix}.
 $$
 
 ::: {.callout-warning}
-## The formula is only valid for order 2
+## The formula only works for order 2
 
-There is no version of this shortcut for the order $3$ that consists of exchanging and changing signs. Applying it to a matrix $3\times 3$ is one of the most serious mistakes that can be made on the subject, because it produces a reasonably-looking matrix that is not the inverse of anything. For order $3$ or higher there are two ways: the method of **Gauss - Jordan** (paragraph 1.15) and, in the following item, the method of **adjugate matrix**.
+There is no version of this shortcut for order $3$ consisting of swapping and changing signs. Applying it to a $3\times 3$ matrix is one of the most serious mistakes that can be made in this topic, because it produces a reasonable-looking matrix that is not the inverse of anything. For order $3$ or higher there are two routes: the **Gauss-Jordan** method (section 1.15) and, in the next topic, the **cofactor matrix** method.
 :::
 
-### Applet · Quick formula of the inverse of order 2 {.unnumbered}
+### Applet · Quick formula for the inverse of order 2 {.unnumbered}
 
-Write the four elements of an order matrix $2$ and follow the formula step by step: first the calculation of $ad-bc$, then the exchange of the main diagonal and the change of sign of the secondary, and finally the division. Observe the warning that appears when $ad-bc=0$ and check with the product that the result is correct; try also to move an element to null $ad-bc$ to see how the inverse “explodes” when approaching that value.
+Type the four entries of a matrix of order $2$ and follow the formula step by step: first the calculation of $ad-bc$, then the swap of the main diagonal and the change of sign of the secondary one, and finally the division. Notice the warning that appears when $ad-bc=0$ and check with the product that the result is correct; also try moving an entry until $ad-bc$ becomes zero to see how the inverse "explodes" as it approaches that value.
 
 ::: {#panel-inversa2x2 .applet-panel data-applet-mtx="inversa2x2"}
 :::
 
 ## Properties of the inverse matrix
 
-These four properties are constantly used to simplify expressions without calculating any inverses, and their demonstrations are short. They all follow the same scheme: **to show that one matrix is the inverse of another, just multiply them and see that the identity comes out**, because the inverse is unique.
+These four properties are used constantly to simplify expressions without computing any inverse, and their proofs are short. They all follow the same pattern: **to prove that a certain matrix is the inverse of another, it is enough to multiply them and see that the identity comes out**, because the inverse is unique.
 
 ::: {.callout-note}
 ## The four properties
 
-If $A$ and $B$ are regular matrices of the same order y $k\neq 0$:
+If $A$ and $B$ are invertible matrices of the same order and $k\neq 0$:
 
 $$
 (A^{-1})^{-1} = A, \qquad
@@ -278,162 +278,162 @@ $$
 :::
 
 ::: {.callout-important}
-## The four demonstrations
+## The four proofs
 
-**$(A^{-1})^{-1} = A$.** The definition of $A^{-1}$ says that $A\cdot A^{-1} = A^{-1}\cdot A = I$. Read the other way around, that same equality states that $A$ is a matrix that multiplied by $A^{-1}$ on both sides gives the identity, i.e. that $A$ is the inverse of $A^{-1}$. for the uniqueness, $(A^{-1})^{-1} = A$. Investing twice returns you to the starting point.
+**$(A^{-1})^{-1} = A$.** The definition of $A^{-1}$ says that $A\cdot A^{-1} = A^{-1}\cdot A = I$. Read backwards, that same equality states that $A$ is a matrix that, multiplied by $A^{-1}$ on both sides, gives the identity, that is, that $A$ is the inverse of $A^{-1}$. By uniqueness, $(A^{-1})^{-1} = A$. Inverting twice takes you back to the starting point.
 
-**$(A\cdot B)^{-1} = B^{-1}\cdot A^{-1}$.** Let's multiply $A\cdot B$ by $B^{-1}\cdot A^{-1}$ and see what comes out, using the associative:
+**$(A\cdot B)^{-1} = B^{-1}\cdot A^{-1}$.** Let us multiply $A\cdot B$ by $B^{-1}\cdot A^{-1}$ and see what comes out, using associativity:
 $$
 (A\cdot B)\cdot(B^{-1}\cdot A^{-1}) = A\cdot (B\cdot B^{-1})\cdot A^{-1} = A\cdot I\cdot A^{-1} = A\cdot A^{-1} = I .
 $$
-And on the other side, $(B^{-1}\cdot A^{-1})\cdot (A\cdot B) = B^{-1}\cdot(A^{-1}\cdot A)\cdot B = B^{-1}\cdot B = I$. Then $B^{-1}A^{-1}$ is the inverse of $AB$.
+And on the other side, $(B^{-1}\cdot A^{-1})\cdot (A\cdot B) = B^{-1}\cdot(A^{-1}\cdot A)\cdot B = B^{-1}\cdot B = I$. So $B^{-1}A^{-1}$ is the inverse of $AB$.
 
-The order **has to be reversed**, and the demonstration explains why: only by placing $B^{-1}$ next to $B$ does the cancellation occur that makes the argument work. If it were written $A^{-1}B^{-1}$, it would remain $A B A^{-1} B^{-1}$, which in general is not the identity. It is the same inversion of order that you already saw in $(A\cdot B)^t = B^t\cdot A^t$, and responds to the same logic: to undo two chained actions you have to undo the last one first.
+The order **must be reversed**, and the proof explains why: only by placing $B^{-1}$ next to $B$ do we get the cancellation that makes the argument work. If we wrote $A^{-1}B^{-1}$, we would be left with $A B A^{-1} B^{-1}$, which in general is not the identity. It is the same reversal of order you saw in $(A\cdot B)^t = B^t\cdot A^t$, and it follows the same logic: to undo two chained actions you must first undo the last one.
 
-**$(A^t)^{-1} = (A^{-1})^t$.** We transpose equality $A\cdot A^{-1} = I$ and use that transposition reverses the order of the product and that $I^t = I$:
+**$(A^t)^{-1} = (A^{-1})^t$.** We transpose the equality $A\cdot A^{-1} = I$ and use that transposition reverses the order of the product and that $I^t = I$:
 $$
 (A\cdot A^{-1})^t = I^t \implies (A^{-1})^t\cdot A^t = I .
 $$
-Thus, by transposing $A^{-1}\cdot A = I$, one obtains $A^t\cdot (A^{-1})^t = I$. The two equalities together say that $(A^{-1})^t$ is the inverse of $A^t$.
+In the same way, transposing $A^{-1}\cdot A = I$ gives $A^t\cdot (A^{-1})^t = I$. The two equalities together say that $(A^{-1})^t$ is the inverse of $A^t$.
 
-**$(kA)^{-1} = \frac1k A^{-1}$.** The product by a number can be pulled out of the matrix product, so
+**$(kA)^{-1} = \frac1k A^{-1}$.** A scalar factor can be taken outside a matrix product, so
 $$
 (kA)\cdot\left(\tfrac1k A^{-1}\right) = k\cdot\tfrac1k\,(A\cdot A^{-1}) = 1\cdot I = I,
 $$
-and similarly on the other side. The condition $k\neq 0$ is imperative: if $k=0$, then $kA$ is the null matrix, which never has an inverse.
+and similarly on the other side. The condition $k\neq 0$ is essential: if $k=0$, then $kA$ is the zero matrix, which never has an inverse.
 :::
 
-From these properties one deduces something else that is useful. Applying the second repeatedly, $(A^n)^{-1} = (A^{-1})^n$, which allows you to write $A^{-n}$ without ambiguity. And if $A$ is regular, the equality $A\cdot B = A\cdot C$ **yes** allows to cancel: multiplying $A^{-1}$ by the left one obtains $B=C$. Remember that without the regularity hypothesis that cancellation is false, as you saw with the zero divisors.
+A few more useful properties follow from these. Applying the second one repeatedly, $(A^n)^{-1} = (A^{-1})^n$, which allows us to write $A^{-n}$ without ambiguity. And if $A$ is invertible, the equality $A\cdot B = A\cdot C$ **does** allow cancellation: multiplying by $A^{-1}$ on the left we get $B=C$. Remember that without the hypothesis of invertibility this cancellation is false, as you saw with zero divisors.
 
 ::: {.callout-caution}
 ## Typical mistakes
 
-1. **Write $A^{-1} = \dfrac{1}{A}$** or calculate the inverse by reversing each element. The inverse of $\begin{pmatrix} 1 & 2 \\ 3 & 4\end{pmatrix}$ is not $\begin{pmatrix} 1 & 1/2 \\ 1/3 & 1/4\end{pmatrix}$. The notation $A^{-1}$ is a symbol, not a fraction.
-2. **Apply the formula of order 2 to matrices of order 3.** There is no such formula.
-3. **Forgetting to divide by $ad-bc$** when using the formula, or dividing only one element instead of all four.
-4. **Write $(AB)^{-1} = A^{-1}B^{-1}$** The order is reversed: $(AB)^{-1} = B^{-1}A^{-1}$.
-5. **Assume that $(A+B)^{-1} = A^{-1}+B^{-1}$.** It's fake almost always. Try with $A=B=I$: the left is $\tfrac12 I$ and the right is $2I$.
-6. **Try to calculate the inverse of a rectangular matrix.** It doesn’t exist, and saying it is the complete answer.
-7. **Reverse without checking.** The test $A\cdot A^{-1}=I$ costs a few seconds, detects any calculation errors and tests are evaluated.
-8. **Confusing "singular" with "null matrix".** A singular matrix can have all its elements other than zero; what happens to it is that its rank is not maximum.
+1. **Writing $A^{-1} = \dfrac{1}{A}$** or computing the inverse by inverting each entry. The inverse of $\begin{pmatrix} 1 & 2 \\ 3 & 4\end{pmatrix}$ is not $\begin{pmatrix} 1 & 1/2 \\ 1/3 & 1/4\end{pmatrix}$. The notation $A^{-1}$ is a symbol, not a fraction.
+2. **Applying the order 2 formula to matrices of order 3.** No such formula exists.
+3. **Forgetting to divide by $ad-bc$** when using the formula, or dividing only one entry instead of all four.
+4. **Writing $(AB)^{-1} = A^{-1}B^{-1}$.** The order is reversed: $(AB)^{-1} = B^{-1}A^{-1}$.
+5. **Assuming that $(A+B)^{-1} = A^{-1}+B^{-1}$.** It is almost always false. Try $A=B=I$: the left-hand side is $\tfrac12 I$ and the right-hand side is $2I$.
+6. **Trying to compute the inverse of a rectangular matrix.** It does not exist, and saying so is the complete answer.
+7. **Giving the inverse without checking it.** The check $A\cdot A^{-1}=I$ takes a few seconds, catches any calculation error and is valued in tests.
+8. **Confusing "singular" with "zero matrix".** A singular matrix may have all its entries different from zero; what happens to it is that its rank is not full.
 :::
 
 ::: {.callout-tip}
-## What is the use of undoing a matrix?
+## What undoing a matrix is for
 
-The inverse is the tool of **undo**. If a matrix encodes a transformation  turning a figure, mixing quantities, dividing a production between sectors  its inverse is the operation that returns things to their initial state. That’s why singular matrices have no inverse: they represent transformations that **destroy information**, such as crushing a plane figure on a line, and once crushed there is no way of knowing where each point came from.
+The inverse is the **undo** tool. If a matrix encodes a transformation — rotating a figure, mixing some quantities, sharing out production among sectors —, its inverse is the operation that returns things to their initial state. That is why singular matrices have no inverse: they represent transformations that **destroy information**, such as flattening a figure in the plane onto a straight line, and once it is flattened there is no way of knowing where each point came from.
 
-With this idea, very recognizable applications are built. In classical cryptography, a message is encrypted by multiplying blocks of letters converted into numbers by a regular matrix, and the recipient decrypts them by multiplying in reverse; if the chosen matrix were singular, the message would be unrecoverable even for those who knew the key. In economics, input-output models between productive sectors calculate how much needs to be produced to meet a demand by solving a system whose solution is to meet the demand $X = (I-A)^{-1}D$. And in computer graphics, every time a camera returns to its starting position, the inverse of the matrix that had moved it is being applied.
+Very recognizable applications are built on this idea. In classical cryptography, a message is encrypted by multiplying blocks of letters converted into numbers by an invertible matrix, and the recipient decrypts it by multiplying by the inverse; if the chosen matrix were singular, the message would be unrecoverable even for someone who knew the key. In economics, input-output models between production sectors calculate how much has to be produced to satisfy a demand by solving a system whose solution is $X = (I-A)^{-1}D$. And in computer graphics, every time a camera returns to its initial position the inverse of the matrix that had moved it is being applied.
 :::
 
-## Summary of paragraph
+## Summary of this section
 
-between the matrices **there is no division**; his role is played by the **inverse Matrix**. A square matrix $A$ of order $n$ is **regular** if it exists $A^{-1}$ of the same order with $A\cdot A^{-1} = A^{-1}\cdot A = I_n$, and is **singular** if it does not exist. Only square matrices can have inverse, and not all of them have inverse. When it exists, it is **unique**, as demonstrated in three lines with the associative and the neutral.
+Among matrices **there is no division**; its role is played by the **inverse matrix**. A square matrix $A$ of order $n$ is **invertible** if there is $A^{-1}$ of the same order with $A\cdot A^{-1} = A^{-1}\cdot A = I_n$, and it is **singular** if there is not. Only square matrices can have an inverse, and not all of them do. When it exists, it is **unique**, as is proved in three lines with associativity and the neutral element.
 
-The existence criterion is expressed with the rank: $A$ it has inverse if and only if $\operatorname{rg}(A) = n$, that is, if its rows are linearly independent and after row reduction no null row appears. The profound reason is that a product can have no more rank than its factors, and identity has maximum rank.
+The existence criterion is expressed with the rank: $A$ has an inverse if and only if $\operatorname{rg}(A) = n$, that is, if its rows are linearly independent and no zero row appears when reducing it to echelon form. The underlying reason is that a product cannot have a larger rank than its factors, and the identity has full rank.
 
-To calculate it you can use the **definition**: it is called $X$ in reverse, it is raised $A\cdot X = I$ and the $n$ systems that appear are solved, one per column; if any is inconsistent, the inverse does not exist. In the **order 2** there is a shortcut that should be memorized:
+To compute it we can use the **definition**: we call the inverse $X$, set up $A\cdot X = I$ and solve the $n$ systems that appear, one per column; if any of them is inconsistent, the inverse does not exist. For **order 2** there is a shortcut worth memorizing:
 $$
 \begin{pmatrix} a & b \\ c & d\end{pmatrix}^{-1} = \frac{1}{ad-bc}\begin{pmatrix} d & -b \\ -c & a\end{pmatrix},
 $$
-this number will be valid as long as $ad-bc\neq 0$; that number will be the **determinant**, protagonist of the following theme.
+valid whenever $ad-bc\neq 0$; that number will be the **determinant**, the protagonist of the next topic.
 
-**The fundamental properties** are $(A^{-1})^{-1}=A$, $(A\cdot B)^{-1} = B^{-1}\cdot A^{-1}$ (inverted order), $(A^t)^{-1} = (A^{-1})^t$ and $(kA)^{-1} = \tfrac1k A^{-1}$ with $k\neq 0$. All are demonstrated by multiplying and checking for identity, and all will be used relentlessly in solving matrix equations.
+The fundamental **properties** are $(A^{-1})^{-1}=A$, $(A\cdot B)^{-1} = B^{-1}\cdot A^{-1}$ — with the order reversed —, $(A^t)^{-1} = (A^{-1})^t$ and $(kA)^{-1} = \tfrac1k A^{-1}$ with $k\neq 0$. All of them are proved by multiplying and checking that the identity comes out, and all of them will be used relentlessly when solving matrix equations.
 
-The most practical thing is missing: an effective method for inverting matrices of order $3$ or higher. That is exactly the next paragraph.
+The most practical thing is still missing: an effective method for inverting matrices of order $3$ or higher. That is exactly the next section.
 
-## Proposed exercises
+## Practice exercises
 
 **1 (basic).** Check that $B = \begin{pmatrix} 3 & -5 \\ -1 & 2 \end{pmatrix}$ is the inverse of $A = \begin{pmatrix} 2 & 5 \\ 1 & 3 \end{pmatrix}$.
 
 ::: {.callout-note collapse="true"}
 ## Solution
 
-$A\cdot B = \begin{pmatrix} 6-5 & -10+10 \\ 3-3 & -5+6 \end{pmatrix} = \begin{pmatrix} 1 & 0 \\ 0 & 1\end{pmatrix}$, and $B\cdot A = \begin{pmatrix} 6-5 & 15-15 \\ -2+2 & -5+6\end{pmatrix} = I_2$. It works on both sides, so $B = A^{-1}$.
+$A\cdot B = \begin{pmatrix} 6-5 & -10+10 \\ 3-3 & -5+6 \end{pmatrix} = \begin{pmatrix} 1 & 0 \\ 0 & 1\end{pmatrix}$, and $B\cdot A = \begin{pmatrix} 6-5 & 15-15 \\ -2+2 & -5+6\end{pmatrix} = I_2$. It holds on both sides, so $B = A^{-1}$.
 :::
 
-**2 (basic).** Use the formula of the order $2$ to calculate the inverse of $\begin{pmatrix} 4 & 7 \\ 1 & 2 \end{pmatrix}$ and $\begin{pmatrix} 3 & 6 \\ 1 & 2 \end{pmatrix}$.
+**2 (basic).** Use the order $2$ formula to compute the inverse of $\begin{pmatrix} 4 & 7 \\ 1 & 2 \end{pmatrix}$ and of $\begin{pmatrix} 3 & 6 \\ 1 & 2 \end{pmatrix}$.
 
 ::: {.callout-note collapse="true"}
 ## Solution
 
-The first one, $ad-bc = 8-7 = 1$, then the inverse is $\begin{pmatrix} 2 & -7 \\ -1 & 4\end{pmatrix}$.
+For the first, $ad-bc = 8-7 = 1$, so the inverse is $\begin{pmatrix} 2 & -7 \\ -1 & 4\end{pmatrix}$.
 
-For the second, $ad-bc = 6-6 = 0$: the matrix is **singular** and has no inverse. It was seen with the naked eye, because the first row is triple the second and therefore the rank is $1$.
+For the second, $ad-bc = 6-6 = 0$: the matrix is **singular** and has no inverse. It could be seen at a glance, because the first row is three times the second and therefore the rank is $1$.
 :::
 
-**3 (basic).** Can you have inverse matrix $\begin{pmatrix} 1 & 0 & 2 \\ 3 & 1 & 4 \end{pmatrix}$? Reason the answer.
+**3 (basic).** Can the matrix $\begin{pmatrix} 1 & 0 & 2 \\ 3 & 1 & 4 \end{pmatrix}$ have an inverse? Give reasons.
 
 ::: {.callout-note collapse="true"}
 ## Solution
 
-No: it is not square, it is order $2\times 3$. No rectangular matrix has an inverse, because the products $A\cdot X$ and $X\cdot A$ cannot both give the same identity matrix.
+No: it is not square, it has order $2\times 3$. No rectangular matrix has an inverse, because the products $A\cdot X$ and $X\cdot A$ cannot both give the same identity matrix.
 :::
 
-**4 (medium).** Calculate by definition the inverse of $A = \begin{pmatrix} 2 & 1 \\ 3 & 2 \end{pmatrix}$ and then check the result with the formula of the order $2$.
+**4 (intermediate).** Compute from the definition the inverse of $A = \begin{pmatrix} 2 & 1 \\ 3 & 2 \end{pmatrix}$ and then check the result with the order $2$ formula.
 
 ::: {.callout-note collapse="true"}
 ## Solution
 
-With $X = \begin{pmatrix} x & y \\ z & t\end{pmatrix}$, product $A\cdot X = \begin{pmatrix} 2x+z & 2y+t \\ 3x+2z & 3y+2t \end{pmatrix} = I_2$ gives the systems
+With $X = \begin{pmatrix} x & y \\ z & t\end{pmatrix}$, the product $A\cdot X = \begin{pmatrix} 2x+z & 2y+t \\ 3x+2z & 3y+2t \end{pmatrix} = I_2$ gives the systems
 $$
 \left\{\begin{array}{rcl} 2x+z & = & 1 \\ 3x+2z & = & 0\end{array}\right.
 \qquad
 \left\{\begin{array}{rcl} 2y+t & = & 0 \\ 3y+2t & = & 1\end{array}\right.
 $$
-From the first, $z = 1-2x$ and $3x + 2 - 4x = 0$, then $x = 2$ and $z = -3$. From the second, $t = -2y$ and $3y - 4y = 1$, then $y = -1$ and $t = 2$. Like this $A^{-1} = \begin{pmatrix} 2 & -1 \\ -3 & 2\end{pmatrix}$.
+From the first, $z = 1-2x$ and $3x + 2 - 4x = 0$, so $x = 2$ and $z = -3$. From the second, $t = -2y$ and $3y - 4y = 1$, so $y = -1$ and $t = 2$. So $A^{-1} = \begin{pmatrix} 2 & -1 \\ -3 & 2\end{pmatrix}$.
 
 With the formula: $ad-bc = 4-3 = 1$ and $A^{-1} = \begin{pmatrix} 2 & -1 \\ -3 & 2\end{pmatrix}$. It matches.
 :::
 
-**5 (medium).** It studies for which values of $k$ the matrix has inverse $A = \begin{pmatrix} k & 1 \\ 4 & k \end{pmatrix}$ and calculates $A^{-1}$ when it exists.
+**5 (intermediate).** Study for which values of $k$ the matrix $A = \begin{pmatrix} k & 1 \\ 4 & k \end{pmatrix}$ has an inverse and compute $A^{-1}$ when it exists.
 
 ::: {.callout-note collapse="true"}
 ## Solution
 
-$ad-bc = k^2 - 4$, which cancels if $k=2$ or $k=-2$. So $A$ is regular if $k\neq 2$ and $k\neq -2$, and in that case
+$ad-bc = k^2 - 4$, which vanishes if $k=2$ or $k=-2$. Therefore $A$ is invertible if $k\neq 2$ and $k\neq -2$, and in that case
 $$
 A^{-1} = \frac{1}{k^2-4}\begin{pmatrix} k & -1 \\ -4 & k \end{pmatrix}.
 $$
-For $k=2$ the matrix is $\begin{pmatrix} 2 & 1 \\ 4 & 2\end{pmatrix}$, whose second row is twice the first: rank $1$, singular. For $k=-2$ the analogue occurs.
+For $k=2$ the matrix is $\begin{pmatrix} 2 & 1 \\ 4 & 2\end{pmatrix}$, whose second row is twice the first: rank $1$, singular. Something similar happens for $k=-2$.
 :::
 
-**6 (medium).** Knowing that $A^{-1} = \begin{pmatrix} 1 & -1 \\ 0 & 2 \end{pmatrix}$, calculate $A$, $(A^t)^{-1}$ and $(3A)^{-1}$.
+**6 (intermediate).** Knowing that $A^{-1} = \begin{pmatrix} 1 & -1 \\ 0 & 2 \end{pmatrix}$, find $A$, $(A^t)^{-1}$ and $(3A)^{-1}$.
 
 ::: {.callout-note collapse="true"}
 ## Solution
 
-By property $(A^{-1})^{-1}=A$, it suffices to invert the given matrix. Its $ad-bc$ okay $2$, so
+By the property $(A^{-1})^{-1}=A$, it is enough to invert the given matrix. Its $ad-bc$ equals $2$, so
 $$
 A = \frac12\begin{pmatrix} 2 & 1 \\ 0 & 1\end{pmatrix} = \begin{pmatrix} 1 & \tfrac12 \\[2pt] 0 & \tfrac12 \end{pmatrix}.
 $$
 By the property of the transpose, $(A^t)^{-1} = (A^{-1})^t = \begin{pmatrix} 1 & 0 \\ -1 & 2\end{pmatrix}$.
 
-And by the product by a number, $(3A)^{-1} = \tfrac13 A^{-1} = \begin{pmatrix} \tfrac13 & -\tfrac13 \\[2pt] 0 & \tfrac23\end{pmatrix}$.
+And by that of the product by a number, $(3A)^{-1} = \tfrac13 A^{-1} = \begin{pmatrix} \tfrac13 & -\tfrac13 \\[2pt] 0 & \tfrac23\end{pmatrix}$.
 :::
 
-**7 (advanced).** It shows that if $A$ is regular and $A\cdot B = A\cdot C$, then $B = C$. Why do we need the hypothesis that $A$ is regular?
+**7 (advanced).** Prove that if $A$ is invertible and $A\cdot B = A\cdot C$, then $B = C$. Why is the hypothesis that $A$ is invertible needed?
 
 ::: {.callout-note collapse="true"}
 ## Solution
 
-Multiplying by $A^{-1}$ **by the left** in the two members:
+Multiplying by $A^{-1}$ **on the left** on both sides:
 $$
 A^{-1}(A\cdot B) = A^{-1}(A\cdot C) \implies (A^{-1}A)B = (A^{-1}A)C \implies I\cdot B = I\cdot C \implies B = C .
 $$
-The hypothesis is essential because without it the cancellation is false. With $A = \begin{pmatrix} 1 & 1 \\ 1 & 1\end{pmatrix}$, $B = \begin{pmatrix} 1 & 0 \\ 0 & 1\end{pmatrix}$ and $C = \begin{pmatrix} 0 & 1 \\ 1 & 0\end{pmatrix}$ is met $A\cdot B = A\cdot C = \begin{pmatrix} 1 & 1 \\ 1 & 1\end{pmatrix}$ and yet $B\neq C$. That $A$ is singular, with rank $1$.
+The hypothesis is essential because without it cancellation is false. With $A = \begin{pmatrix} 1 & 1 \\ 1 & 1\end{pmatrix}$, $B = \begin{pmatrix} 1 & 0 \\ 0 & 1\end{pmatrix}$ and $C = \begin{pmatrix} 0 & 1 \\ 1 & 0\end{pmatrix}$ we have $A\cdot B = A\cdot C = \begin{pmatrix} 1 & 1 \\ 1 & 1\end{pmatrix}$ and yet $B\neq C$. That $A$ is singular, with rank $1$.
 :::
 
-**8 (advanced).** Be $A$ a matrix that complies $A^2 = A$ (idempotent) and $A \neq I$. It shows that $A$ cannot be regular.
+**8 (advanced).** Let $A$ be a matrix satisfying $A^2 = A$ (idempotent) and $A \neq I$. Prove that $A$ cannot be invertible.
 
 ::: {.callout-note collapse="true"}
 ## Solution
 
-Let's say $A$ was regular. Multiplying equality $A^2 = A$ by $A^{-1}$ by the left:
+Suppose $A$ were invertible. Multiplying the equality $A^2 = A$ by $A^{-1}$ on the left:
 $$
 A^{-1}A^2 = A^{-1}A \implies (A^{-1}A)A = I \implies A = I,
 $$
-against the Hypothesis $A\neq I$. $A$ is unique.
+contrary to the hypothesis $A\neq I$. Therefore $A$ is singular.
 
-A concrete example: $A = \begin{pmatrix} 1 & 0 \\ 0 & 0\end{pmatrix}$ meets $A^2 = A$, is not identity and its rank is $1$, less than $2$.
+A concrete example: $A = \begin{pmatrix} 1 & 0 \\ 0 & 0\end{pmatrix}$ satisfies $A^2 = A$, is not the identity and its rank is $1$, less than $2$.
 :::

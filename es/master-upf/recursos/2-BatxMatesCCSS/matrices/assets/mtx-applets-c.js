@@ -122,16 +122,26 @@
 
   function FR(v) { return alg().fracDe(v); }
   function FT(f) { return alg().fracTex(f, true); }
+  /* F_i -> F_i + k F_j:  « + 3 », « - \frac{1}{2} » o « + » si k = 1 */
+  function sumaCoef(s) {
+    var neg = s.charAt(0) === '-' || s.charAt(0) === '\u2212';
+    var abs = neg ? s.slice(1) : s;
+    return (neg ? ' - ' : ' + ') + (abs === '1' ? '' : abs);
+  }
   function F0() { return new Frac(0); }
   function F1() { return new Frac(1); }
   function cero(f) { return f.n === 0n; }
   function negF(f) { return (f.n < 0n) !== (f.d < 0n); }
-  function igF(a, b) { return a.cmp(b) === 0; }
-  function numF(f) { return Number(f.n) / Number(f.d); }
+  function igF(a, b) {
+    if (a.irracional || b.irracional) return Math.abs(a.val() - b.val()) < 0.006;
+    return a.cmp(b) === 0;
+  }
+  function numF(f) { return f.irracional ? f.val() : Number(f.n) / Number(f.d); }
 
   /* Fracción exacta en TEXTO LLANO, para los rótulos de los SVG:
      «8/5», «−3/5», «2». Signo menos tipográfico U+2212. */
   function fracTxt(f) {
+    if (f.irracional) return f.txt();
     var n = String(f.n), d = String(f.d), neg = false;
     if (n.charAt(0) === '-') { n = n.slice(1); neg = !neg; }
     if (d.charAt(0) === '-') { d = d.slice(1); neg = !neg; }
@@ -451,7 +461,7 @@
         if (pj === pi) {
           var k = A.a[j][pj].entre(A.a[i][pi]);
           return 'haz cero el elemento de la fila ' + (j + 1) + ', columna ' + (pj + 1) + ' con ' +
-            K('F_{' + (j + 1) + '} \\to F_{' + (j + 1) + '} - ' + FT(k) + 'F_{' + (i + 1) + '}') + '.';
+            K('F_{' + (j + 1) + '} \\to F_{' + (j + 1) + '}' + sumaCoef(FT(k.opuesto())) + 'F_{' + (i + 1) + '}') + '.';
         }
       }
     }
@@ -511,7 +521,7 @@
       'fracciones (<code>3/4</code>). Mueve los deslizadores de ' + K('a') + ' y de ' + K('b') +
       ' para ver nacer la fila resultante elemento a elemento. En el <b>sentido contrario</b>, escribe una ' +
       'tercera fila ' + K('F_3') + ' y el applet averigua si es combinación lineal de las dos primeras y con ' +
-      'qué coeficientes exactos. En el applet con parámetro puedes usar <code>k</code>: <code>1 2; k 4</code>.',
+      'qué coeficientes exactos.',
       [
         { id: 'f1', label: 'Fila F₁', type: 'text', value: '1 2 3', ancho: '12rem' },
         { id: 'f2', label: 'Fila F₂', type: 'text', value: '2 -1 0', ancho: '12rem' },
@@ -698,8 +708,7 @@
       'fracciones (<code>3/4</code>). El applet dice <b>qué filas son independientes</b> (aportan información ' +
       'nueva), <b>qué filas dependen de otras</b> y escribe la relación en forma de igualdad, del tipo ' +
       K('F_3 = 2F_1 - F_2') + '. Recuerda: un conjunto de filas es <b>dependiente</b> cuando alguna de ellas se ' +
-      'puede escribir como combinación lineal de las demás. En el applet con parámetro puedes usar ' +
-      '<code>k</code>: <code>1 2; k 4</code>.',
+      'puede escribir como combinación lineal de las demás.',
       [
         {
           id: 'A', label: 'Matriz (una fila por línea)', type: 'textarea', rows: 4,
@@ -781,13 +790,16 @@
         if (FI.rango === 0) {
           h += aviso('Todas las filas son nulas: la matriz es la <b>matriz nula</b> y su rango es ' + K('0') +
             '. Es el único caso de rango cero.');
+        } else if (A.f === 1) {
+          h += bien('Solo hay una fila y no es nula, así que ' + K('\\operatorname{rg}(A) = 1') + '.');
         } else if (FI.rango === A.f) {
           h += bien('Las ' + A.f + ' filas son <b>linealmente independientes</b>: ninguna se puede escribir con ' +
             'las otras, así que ' + K('\\operatorname{rg}(A) = ' + FI.rango) + ' es el mayor posible con ' +
             A.f + ' filas.');
         } else {
-          h += parrafo('Hay ' + (A.f - FI.rango) + ' fila(s) que <b>sobran</b>: son combinación lineal de las ' +
-            'otras. Quedan ' + FI.rango + ' filas independientes, luego ' +
+          h += parrafo((A.f - FI.rango === 1 ? 'Hay una fila que <b>sobra</b>: es combinación lineal de las ' :
+            'Hay ' + (A.f - FI.rango) + ' filas que <b>sobran</b>: son combinación lineal de las ') +
+            'otras. ' + (FI.rango === 1 ? 'Queda 1 fila independiente' : 'Quedan ' + FI.rango + ' filas independientes') + ', luego ' +
             K('\\operatorname{rg}(A) = ' + FI.rango) + '.');
           h += parrafo('Las filas que forman la «base» elegida por el applet son ' +
             FI.indices.map(function (k) { return K(fTex(k)); }).join(', ') + '. Podrían elegirse otras: lo que ' +
@@ -806,7 +818,7 @@
       'el número de filas no nulas que quedan al escalonarla. ' + EJEMPLO + ' Valen enteros, decimales con coma ' +
       '(<code>0,5</code>) y fracciones (<code>3/4</code>). El applet escalona, señala las filas que aportan ' +
       'información nueva y las que no, y comprueba la cota ' + K('\\operatorname{rg}(A) \\le \\min(m, n)') +
-      '. En el applet con parámetro puedes usar <code>k</code>: <code>1 2; k 4</code>.',
+      '. Si la matriz lleva un parámetro, usa el applet «Rango de una matriz con un parámetro» del apartado 1.13.',
       [
         {
           id: 'A', label: 'Matriz (una fila por línea)', type: 'textarea', rows: 4,
@@ -889,7 +901,7 @@
         } else {
           h += aviso('El rango es <b>menor</b> que la cota: ' +
             K('\\operatorname{rg}(A) = ' + P.rango + ' < \\min(' + A.f + ', ' + A.c + ') = ' + cota) +
-            '. Eso significa que ' + (A.f - P.rango) + ' fila(s) dependen de las demás.');
+            '. Eso significa que ' + (A.f - P.rango === 1 ? '1 fila depende' : (A.f - P.rango) + ' filas dependen') + ' de las demás.');
         }
         if (A.f === A.c) {
           var d = alg().det(A);
@@ -921,8 +933,7 @@
       '. Esa sí puede bajarlo, y por eso no vale. ' + EJEMPLO + ' Las filas se numeran desde 1; el multiplicador ' +
       K('k') + ' admite enteros (<code>3</code>), decimales con coma (<code>0,5</code>), fracciones ' +
       '(<code>3/4</code>) y negativos (<code>-2</code>). Elige la operación y pulsa <b>Aplicar operación</b>; ' +
-      'puedes <b>Deshacer</b> o <b>Reiniciar</b>. En el applet con parámetro puedes usar <code>k</code>: ' +
-      '<code>1 2; k 4</code>.',
+      'puedes <b>Deshacer</b> o <b>Reiniciar</b>. Si la matriz lleva un parámetro, usa el applet «Rango de una matriz con un parámetro» del apartado 1.13.',
       [
         {
           id: 'A', label: 'Matriz (una fila por línea)', type: 'textarea', rows: 3,
@@ -1139,8 +1150,7 @@
       '(<code>0,5</code>) y fracciones (<code>3/4</code>). En el <b>modo automático</b> verás todos los pasos ' +
       'con la notación ' + K('F_i \\to F_i - kF_j') + ' y los pivotes marcados. En el <b>modo manual</b> eliges ' +
       'tú la operación (tipo, filas y multiplicador ' + K('k') + '): el applet la valida, la aplica y te avisa ' +
-      'si no te acerca a la forma escalonada. Las filas se numeran desde 1. En el applet con parámetro puedes ' +
-      'usar <code>k</code>: <code>1 2; k 4</code>.',
+      'si no te acerca a la forma escalonada. Las filas se numeran desde 1. Si la matriz lleva un parámetro, usa el applet siguiente.',
       [
         {
           id: 'A', label: 'Matriz (una fila por línea)', type: 'textarea', rows: 4,
@@ -1244,7 +1254,7 @@
           ]);
           h += M.resultado(K('\\operatorname{rg}(A) = ' + G.rango), 'rango de la matriz');
           if (nulas.length) {
-            h += parrafo('Han quedado ' + nulas.length + ' fila(s) nula(s) (la fila ' +
+            h += parrafo((nulas.length === 1 ? 'Ha quedado 1 fila nula' : 'Han quedado ' + nulas.length + ' filas nulas') + ' (la fila ' +
               nulas.map(function (i) { return i + 1; }).join(', la fila ') + ' de la matriz escalonada). ' +
               'Cada fila de ceros delata una fila que era <b>combinación lineal</b> de las otras: no aportaba nada.');
           } else {
@@ -1303,7 +1313,7 @@
             juicio = '<span class="mtxc-bien">Buen movimiento: te has acercado a la forma escalonada.</span>';
           } else {
             juicio = '<span class="mtxc-mal">Ojo: esta operación es legal, pero <b>no te acerca</b> a la forma ' +
-              'escalonada (sigue habiendo ' + dNue + ' pareja(s) de filas mal ordenadas). Busca hacer cero un ' +
+              'escalonada (sigue habiendo ' + (dNue === 1 ? '1 pareja' : dNue + ' parejas') + ' de filas mal ordenadas). Busca hacer cero un ' +
               'elemento que esté <b>debajo</b> de un pivote.</span>';
           }
           lista += M.paso(String(nOk),
@@ -1430,8 +1440,8 @@
         h += titulo('Mueve k y mira el salto del rango');
         h += parrafo('El deslizador toma valores de ' + K('-4') + ' a ' + K('4') + ' de medio en medio, así que ' +
           'puede caer exactamente sobre un valor crítico o quedarse entre dos. Ahora vale ' +
-          K('k = ' + FT(kv)) + '.');
-        h += caja('Matriz para k = ' + FT(kv), alg().matTex(Ak));
+          K('k = ' + FT(kv)) + '.' + (Q.criticos.some(function (c) { return c.valor.irracional; }) ? ' Los valores críticos irracionales no se pueden alcanzar exactamente con el deslizador: su rango está en la tabla de arriba.' : ''));
+        h += caja('Matriz para k = ' + kv.txt(), alg().matTex(Ak));
         h += M.resultado(K('\\operatorname{rg}(A) = ' + rk), 'rango para k = ' + M.nc(numF(kv), 3));
         var esCritico = Q.criticos.some(function (c) { return igF(c.valor, kv); });
         if (esCritico) {
@@ -1440,7 +1450,7 @@
             'las otras. Mueve un poco el deslizador y verás que el rango vuelve a subir.');
         } else if (rk === Q.generico) {
           h += bien('Para ' + K('k = ' + FT(kv)) + ' estamos en el <b>caso general</b>: el rango vale ' +
-            K(String(Q.generico)) + '. Prueba a poner el deslizador en un valor crítico para ver el salto.');
+            K(String(Q.generico)) + '.' + (Q.criticos.some(function (c) { var x = c.valor.val(); return !c.valor.irracional && Math.abs(x) <= 4 && Math.abs(2 * x - Math.round(2 * x)) < 1e-9; }) ? ' Prueba a poner el deslizador en un valor crítico para ver el salto.' : ''));
         } else {
           h += aviso('Para ' + K('k = ' + FT(kv)) + ' el rango es ' + K(String(rk)) +
             ', distinto del genérico ' + K(String(Q.generico)) + '.');

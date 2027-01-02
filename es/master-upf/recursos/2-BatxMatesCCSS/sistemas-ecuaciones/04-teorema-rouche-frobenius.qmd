@@ -112,9 +112,9 @@ Un tipo de ejercicio muy frecuente: dado un sistema, **añadir una ecuación** p
 
 Con el teorema en la mano, la receta es inmediata:
 
-- Para conseguir **SCD**: añade una ecuación cuyos coeficientes **no** sean combinación lineal de los anteriores. Así sube el rango de $A$ hasta igualar $n$.
-- Para conseguir **SCI**: añade una combinación lineal **exacta** de las que ya hay, término independiente incluido. No cambia nada.
-- Para conseguir **SI**: copia los coeficientes de una combinación lineal pero **cambia** el término independiente. Así sube el rango de $A^{*}$ pero no el de $A$.
+- Para conseguir **SCD** (partiendo de un sistema compatible al que solo le falta un rango, $\operatorname{rg}(A)=n-1$): añade una ecuación cuyos coeficientes **no** sean combinación lineal de los anteriores. Así el rango sube hasta $n$. Si faltan dos o más rangos, no basta con una sola ecuación.
+- Para conseguir **SCI**: añade una combinación lineal **exacta** de las que ya hay, término independiente incluido. No cambia nada (sirve si el sistema de partida ya es indeterminado).
+- Para conseguir **SI**: copia los coeficientes de una combinación lineal pero **cambia** el término independiente. Así sube el rango de $A^{*}$ pero no el de $A$. Ojo: si el sistema de partida ya es incompatible, ninguna ecuación añadida lo arregla.
 
 ::: {.callout-note}
 ## El tercer caso es el más instructivo
@@ -132,12 +132,12 @@ Eso es exactamente lo que dice el teorema: la incompatibilidad vive en la **colu
 
 El nombre de **teorema de Rouché-Frobenius** se lo debemos al matemático español Julio Rey Pastor.
 
-Frobenius, en 1905, discrepó del enunciado tal como lo había formulado Rouché y propuso una demostración alternativa. Fuera de España el resultado se conoce con otros nombres, y en algunos países se llama simplemente teorema de Rouché-Capelli.
+En 1905, Frobenius publicó su propia demostración y atribuyó el resultado a Rouché y a Fontené. Fuera de España el teorema se conoce con otros nombres, y en algunos países se llama teorema de Rouché-Capelli.
 
 ::: {.callout-tip}
 ## Por qué merece la pena saber esto
 
-Porque un teorema con dos apellidos y una discusión detrás deja de ser una fórmula caída del cielo. Alguien lo pensó, alguien lo discutió y alguien decidió cómo llamarlo.
+Porque un teorema con dos apellidos y una historia detrás deja de ser una fórmula caída del cielo. Alguien lo pensó, alguien lo completó y alguien decidió cómo llamarlo.
 
 Y su alcance es enorme: hace posible resolver cualquier tipo de sistema de primer grado, sin excepciones, en función de dos rangos.
 :::
@@ -173,19 +173,19 @@ a) compatible determinado, b) compatible indeterminado, c) incompatible.
 ::: {.callout-note collapse="true"}
 ## Soluciones
 
-**1.** En a, hay que calcular los dos rangos. Compruébalo con el applet, que los muestra y aplica el teorema automáticamente. En b, fíjate en si la tercera ecuación es combinación de las dos primeras.
+**1.** a) $\operatorname{rg}(A)=\operatorname{rg}(A^{*})=2<3$: compatible indeterminado, con $x=\lambda-\dfrac25$, $y=\lambda+\dfrac25$, $z=\lambda$. b) $\operatorname{rg}(A)=2$ y $\operatorname{rg}(A^{*})=3$: **incompatible** ($E_1+E_2$ da $-x-z=11$, que contradice a la tercera, $-x-z=7$).
 
-**2.** El apartado a resulta compatible; el b hay que estudiarlo con cuidado, comparando los dos rangos. Los dos se resuelven con el applet, pero hazlos primero a mano.
+**2.** a) Compatible indeterminado ($E_3=E_1+E_2$): $x=16-5\lambda$, $y=\dfrac{10\lambda}{3}-8$, $z=\lambda$. b) $|A|=-3\neq 0$: compatible determinado, $x=-4$, $y=4$, $z=-1$.
 
-**3.** Para a, algo como $z=0$, es decir $0x+0y+z=0$: aporta rango nuevo. Para b, una combinación como $x+y+0z=4$, que sale de sumar las dos ecuaciones adecuadamente ponderadas. Para c, la misma combinación pero cambiando el término independiente.
+**3.** El sistema de partida se cumple con $x+y=4$ y $z=7$. Para a, por ejemplo $x=0$ (queda $x=0$, $y=4$, $z=7$). Para b, $x+y=4$, que es la suma $E_1+E_2$. Para c, la misma combinación cambiando el término independiente: $x+y=5$.
 
 El applet te dice al instante qué has conseguido con la ecuación que escribas.
 
-**4.** Con tres incógnitas y rango 2, **un** parámetro. Con rango 1, **dos** parámetros. Y en general, $n-m$ parámetros.
+**4.** Con tres incógnitas y rango 2, **un** parámetro. Con rango 1, **dos** parámetros. En general, si el sistema es compatible, $n-m$ parámetros.
 
-**5.** Como el rango de $M$ es 3 y hay tres incógnitas, cualquiera de las cuatro filas se puede eliminar: sobra una, porque tres ya dan el rango máximo. El sistema, si es compatible, es **compatible determinado**.
+**5.** Como $\operatorname{rg}(F_1,F_2,F_3)=3$ y solo hay tres incógnitas, $F_4$ es combinación de $F_1,F_2,F_3$ y se puede eliminar. Con la segunda terna se puede eliminar $F_3$ y, con la tercera, $F_1$. De $F_2$ no se puede asegurar nada, porque no se da $\operatorname{rg}(F_1,F_3,F_4)$. Si el sistema es compatible, es **compatible determinado**.
 
-La condición del enunciado es la clave: cualquier terna de filas tiene rango 3, así que ninguna es imprescindible.
+La clave es que cada terna dada tiene rango 3, el máximo posible con tres incógnitas: la fila que queda fuera no aporta información nueva.
 
 **6.** No es posible. Si un sistema lineal tiene dos soluciones distintas, tiene **infinitas**: la semisuma de dos soluciones también es solución, y así sucesivamente.
 

@@ -581,7 +581,7 @@
           for (j = 0; j < A.c; j++) {
             var f2 = [
               K('c_{' + (i + 1) + (j + 1) + '}'),
-              K(FT(A.a[i][j]) + signoTex + '\\left(' + FT(B.a[i][j]) + '\\right)'),
+              K(FT(A.a[i][j]) + signoTex + S.parNegTex(FT(B.a[i][j]))),
               K(FT(Cm.a[i][j]))
             ];
             f2.clase = (hayPaso && i === pi && j === pj) ? 'mtxb-ok' : '';
@@ -1161,7 +1161,7 @@
           40 + anchoLineas(titFC, 18) + 40, 60 + anchoTxt(sumaTxt, 24) + 40), H = yS + 64;
 
         var h = figura(body, W, H, 'Producto de una fila por una columna',
-          'En s\u00edmbolos: ' + K('F\\cdot C = a_1b_1 + a_2b_2 + \\dots + a_' + n + 'b_' + n) +
+          'En s\u00edmbolos: ' + K('F\\cdot C = ' + (n > 3 ? 'a_1b_1 + a_2b_2 + \\dots + a_{' + n + '}b_{' + n + '}' : ['a_1b_1', 'a_2b_2', 'a_3b_3'].slice(0, n).join(' + '))) +
           '. El resultado es una matriz ' + K('1\\times 1') + ', es decir, <strong>un número</strong>.');
 
         h += KD(S.matTex(fila) + '\\cdot' + S.matTex(colm) + '=' + fc.tex);
@@ -1171,7 +1171,7 @@
         for (i = 0; i < n; i++) {
           var ft = [
             K('a_{' + (i + 1) + '}\\cdot b_{' + (i + 1) + '}'),
-            K(FT(fc.pasos[i].a) + '\\cdot\\left(' + FT(fc.pasos[i].b) + '\\right)'),
+            K(FT(fc.pasos[i].a) + '\\cdot ' + S.parNegTex(FT(fc.pasos[i].b))),
             K(FT(fc.pasos[i].prod))
           ];
           ft.clase = activo(i) && paso !== 0 ? 'mtxb-ok' : '';
@@ -1340,7 +1340,7 @@
             KD('c_{' + i + j + '} = ' + FT(c3.valor)));
           var filasD = c3.sumandos.map(function (p, k) {
             return [K('a_{' + i + (k + 1) + '}\\cdot b_{' + (k + 1) + j + '}'),
-              K(FT(p.a) + '\\cdot\\left(' + FT(p.b) + '\\right)'), K(FT(p.prod))];
+              K(FT(p.a) + '\\cdot ' + S.parNegTex(FT(p.b))), K(FT(p.prod))];
           });
           filasD.push({ celdas: ['<strong>suma</strong>', '', '<strong>' + K(FT(c3.valor)) + '</strong>'], clase: 'mtxb-ok' });
           h += S.tabla(['pareja', 'producto', 'valor'], filasD);
@@ -1566,7 +1566,7 @@
       'Escribe una matriz <strong>cuadrada</strong> por filas, separando las filas con «;»: por ejemplo ' +
       '<code>1 1; 0 1</code> o <code>0 -1; 1 0</code>. También valen fracciones (<code>1/2 0; 0 1/2</code>). ' +
       'Mueve el deslizador de $n$ para ver la tabla $A, A^2, A^3, \\dots, A^n$: el applet busca ' +
-      'automáticamente si hay <em>patrón</em> (periodicidad, idempotencia o nilpotencia) y, si lo hay, ' +
+      'automáticamente si hay <em>patrón</em> (periodicidad, idempotencia, nilpotencia o una regla para $A^n$) y, si lo hay, ' +
       'responde a la pregunta «¿cuánto vale $A^{100}$?» sin calcular las cien potencias. Recuerda que ' +
       'por definición $A^0 = I$ y $A^{k+1} = A^k \\cdot A$.',
       [
@@ -1648,6 +1648,9 @@
           : pp.idempotente ? 'La matriz es idempotente: A\u00b2 = A, y todas las potencias valen A.'
           : (pp.periodo !== null && pp.desde === 0) ? 'Las potencias se repiten cada ' + pp.periodo + ' pasos: A' + expTxt(pp.periodo) + ' = I.'
           : (pp.periodo !== null) ? 'A partir de A' + expTxt(pp.desde) + ' las potencias se repiten cada ' + pp.periodo + ' pasos.'
+          : pp.diagonal ? 'Matriz diagonal: se eleva cada elemento de la diagonal.'
+          : pp.lineal ? 'Hay una regla lineal: A\u207f = I + n \u00b7 (A \u2212 I).'
+          : pp.lambda !== null ? 'A\u00b2 es un m\u00faltiplo de A: cada potencia repite ese factor.'
           : 'Aqu\u00ed las potencias no se repiten: hay que buscar el patr\u00f3n en los n\u00fameros.';
         body += S.txt(40, ymax + 66, pie, { size: 19, weight: '700', anchor: 'start', fill: COL.morado });
         var W = Math.max(x + 10, 780), H = ymax + 110;
@@ -1683,7 +1686,7 @@
         h += titulillo('La pregunta de siempre: ¿cuánto vale ' + K('A^{100}') + '?');
         if (pp.nilpotente) {
           h += parrafo('Como $A^{' + pp.indice + '} = 0$ y multiplicar por la matriz nula vuelve a dar la ' +
-            'matriz nula, todas las potencias a partir de la ' + pp.indice + '-ésima son nulas. En particular:');
+            'matriz nula, todas las potencias a partir de $A^{' + pp.indice + '}$ son nulas. En particular:');
           h += KD('A^{100} = ' + S.matTex(S.matNula(A.f, A.f)));
         } else if (pp.idempotente) {
           h += parrafo('Como $A^2 = A$, al multiplicar otra vez por $A$ se vuelve a obtener $A$, y así ' +
@@ -1705,16 +1708,21 @@
             pp.desde + '}$. Como $100 \\ge ' + pp.desde + '$, se puede bajar el exponente de ' +
             pp.periodo + ' en ' + pp.periodo + ' hasta llegar a $A^{' + r2 + '}$:');
           h += KD('A^{100} = A^{' + r2 + '} = ' + S.matTex(M2));
+        } else if (pp.diagonal) {
+          h += parrafo('Al ser diagonal, basta elevar cada elemento de la diagonal:');
+          h += KD('A^{100} = ' + S.diagPot(A, '100'));
+        } else if (pp.lineal) {
+          h += parrafo('Con la regla $A^n = I + n(A - I)$, basta sustituir $n = 100$:');
+          h += KD('A^{100} = I + 100\\,(A - I) = ' + S.matTex(S.matSuma(I, S.matEscalar(pp.lineal, 100))));
+        } else if (pp.lambda !== null) {
+          h += parrafo('Con la regla $A^n = k^{n-1}A$, siendo $k$ el factor, basta sustituir $n = 100$ (no hace falta calcular el número):');
+          h += KD('A^{100} = ' + S.conParentesis(pp.lambda) + '^{99}\\,' + S.matTex(A));
         } else {
-          h += parrafo('Con esta matriz no se detecta periodicidad, así que $A^{100}$ no se puede ' +
-            'obtener con un truco de restos. En un examen habría que <strong>conjeturar la fórmula ' +
-            'general de $A^n$</strong> mirando las primeras potencias y después demostrarla por ' +
-            'inducción. Prueba los escenarios «Patrón visible», «Periódica» o «Nilpotente»: ahí sí ' +
-            'aparece la regla.');
-          if (A.f === 2 && cero(A.a[1][0]) && igF(A.a[0][0], F1()) && igF(A.a[1][1], F1())) {
-            h += parrafo('Pista para esta matriz concreta: fíjate en la esquina superior derecha de cada ' +
-              'potencia y compárala con el exponente.');
-          }
+          h += parrafo('Con esta matriz no aparece ninguna regla sencilla (ni periodicidad, ni ' +
+            'nilpotencia, ni una fórmula para $A^n$), así que no hay atajo para $A^{100}$. Cuando un ejercicio ' +
+            'pide $A^{100}$, la matriz sí sigue alguna regla: se calculan $A^2, A^3, A^4$, se ' +
+            '<strong>conjetura la fórmula de $A^n$</strong> y se demuestra por inducción. Prueba los ' +
+            'escenarios «Patrón visible», «Periódica» o «Nilpotente».');
         }
 
         /* --- avisos didácticos --- */

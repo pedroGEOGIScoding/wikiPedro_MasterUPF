@@ -22,16 +22,16 @@ format:
 
 ## De què va aquest apartat
 
-Fins ara, cada vegada que apareixia la paraula «menor» venia acompanyada del cognom «complementari» i sempre anava enganxada a un element concret: el menor complementari de $a_{23}$, el de $a_{11}$. Tatxaves la fila i la columna d'aquest element i calculaven el determinant del que quedava. Era una eina al servei del desenvolupament per adjunts, i només tenia sentit en matrius **quadrades**, perquè només elles tenen determinant.
+Fins ara, cada vegada que apareixia la paraula «menor» venia acompanyada del cognom «complementari» i sempre anava enganxada a un element concret: el menor complementari de $a_{23}$, el de $a_{11}$. Ratllaves la fila i la columna d'aquest element i calculaves el determinant del que quedava. Era una eina al servei del desenvolupament per adjunts, i només tenia sentit en matrius **quadrades**, perquè només elles tenen determinant.
 
-Aquest apartat fa un salt de generalitat que sembla petit i no ho és. Ferem el contrari de ratllar: **elegir** unes quantes files i unes quantes columnes —tantes files com columnes— i quedar-nos amb el trosset quadrat que formen els seus encreuaments. El determinant d'aquest trosset és el que anomenarem un **menor de la matriu**.
+Aquest apartat fa un salt de generalitat que sembla petit i no ho és. Farem el contrari de ratllar: **triar** unes quantes files i unes quantes columnes —tantes files com columnes— i quedar-nos amb el trosset quadrat que formen els seus encreuaments. El determinant d'aquest trosset és el que anomenarem un **menor de la matriu**.
 
 L'avantatge és enorme. En no dependre d'un element concret, aquesta idea ja no necessita que la matriu de partida sigui quadrada: es pot extreure un bloc $2\times 2$ d'una matriu $3\times 7$. I amb això s'obre la porta a mesurar amb determinants alguna cosa que fins ara només sabíem mesurar per Gauss: el **rang** d'una matriu rectangular.
 
 ::: {.callout-tip}
 ## Per què val la pena aquest canvi de punt de vista
 
-En el bloc de matrius calculesti rangs escalonant: transformaves la matriu fins que es llegís el nombre de files no nul·les. El mètode funciona i és ràpid, però **amb paràmetres s'embussa**: quan fas $F_2 \to F_2 - \frac{1}{k}F_1$ estàs dividint entre $k$, i has d'obrir un cas a part per a $k = 0$; dos o tres pivots més i la discussió es ramifica sense control.
+En el bloc de matrius vas calcular rangs esglaonant: transformaves la matriu fins que es llegís el nombre de files no nul·les. El mètode funciona i és ràpid, però **amb paràmetres s'embussa**: quan fas $F_2 \to F_2 - \frac{1}{k}F_1$ estàs dividint entre $k$, i has d'obrir un cas a part per a $k = 0$; dos o tres pivots més i la discussió es ramifica sense control.
 
 Els determinants ofereixen una sortida elegant. Un menor amb paràmetre és un polinomi, i un polinomi s'iguala a zero i es resol. Tota la discussió queda concentrada en unes poques arrels, en lloc de dispersar-se en una cadena de divisions sospitoses. Aquest és el motiu real pel qual el rang s'estudia una altra vegada, ara des dels determinants.
 :::
@@ -40,7 +40,7 @@ Els determinants ofereixen una sortida elegant. Un menor amb paràmetre és un p
 
 ### Recordatori: el menor complementari
 
-Si $A$ és quadrada d'ordre $n$, el més petit complementari de l'element $a_{ij}$, que escrivim $\alpha_{ij}$, és el determinant d'ordre $n-1$ que s'obté **suprimint** la fila $i$ i la columna $j$. Per exemple, si
+Si $A$ és quadrada d'ordre $n$, el menor complementari de l'element $a_{ij}$, que escrivim $\alpha_{ij}$, és el determinant d'ordre $n-1$ que s'obté **suprimint** la fila $i$ i la columna $j$. Per exemple, si
 
 $$
 A = \begin{pmatrix} 2 & -1 & 0 \\ 3 & 5 & 4 \\ 1 & 1 & -2 \end{pmatrix},
@@ -71,29 +71,29 @@ La matriu quadrada que es forma en creuar aquestes files i columnes s'anomena **
 ::: {.callout-warning}
 ## Submatriu i menor no són el mateix
 
-La **submatriu** és el bloc quadrat de nombres i s'escriu amb claudàtors, $\begin{pmatrix} 1 & 0 \\ 2 & 1 \end{pmatrix}$; el **menor** és el determinant d'aquesta submatriu, és a dir, un nombre, i s'escriu amb barres verticals, $\begin{vmatrix} 1 & 0 \\ 2 & 1 \end{vmatrix} = 1$.
+La **submatriu** és el bloc quadrat de nombres i s'escriu amb parèntesis, $\begin{pmatrix} 1 & 0 \\ 2 & 1 \end{pmatrix}$; el **menor** és el determinant d'aquesta submatriu, és a dir, un nombre, i s'escriu amb barres verticals, $\begin{vmatrix} 1 & 0 \\ 2 & 1 \end{vmatrix} = 1$.
 
-Quan llegiu «existeix un menor d'ordre $3$ diferent de zero», s'està afirmant que existeix un bloc quadrat $3\times 3$ el **determinant** no s'anul·la. Dir «un menor d'ordre $3$ és igual a $\begin{pmatrix} \cdots \end{pmatrix}$» és un error de tipus: un nombre mai no és igual a una matriu.
+Quan llegeixis «existeix un menor d'ordre $3$ diferent de zero», s'afirma que existeix un bloc quadrat $3\times 3$ el **determinant** no s'anul·la. Dir «un menor d'ordre $3$ és igual a $\begin{pmatrix} \cdots \end{pmatrix}$» és un error de tipus: un nombre mai no és igual a una matriu.
 :::
 
 ### Com s'anomena un menor
 
-Perquè la comunicació sigui possible cal deixar clar **quines files i quines columnes** s'han triat. Escriurem $M_{\,1\,3\;\mid\;2\,4}$ per al menor que es forma amb les files $1$ i $3$ i amb les columnes $2$ i $4$. En la pràctica n'hi ha prou amb anunciar-ho en paraules abans del càlcul: «prenc les files primera i tercera i les columnes segona i quarta». El que **no** val és escriure un determinant solt i esperar que s'endevingui d'on ha sortit.
+Perquè la comunicació sigui possible cal deixar clar **quines files i quines columnes** s'han triat. Escriurem $M_{\,1\,3\;\mid\;2\,4}$ per al menor que es forma amb les files $1$ i $3$ i amb les columnes $2$ i $4$. En la pràctica n'hi ha prou amb anunciar-ho en paraules abans del càlcul: «prenc les files primera i tercera i les columnes segona i quarta». El que **no** val és escriure un determinant solt i esperar que s'endevini d'on ha sortit.
 
 ::: {.callout-caution}
 ## L'error més freqüent de tot l'apartat
 
-Confon **menor complementari d'un element** amb **menor d'una matriu**. Són dos conceptes diferents, encara que el primer sigui un cas particular del segon:
+Confondre **menor complementari d'un element** amb **menor d'una matriu**. Són dos conceptes diferents, encara que el primer sigui un cas particular del segon:
 
 | | Menor complementari $\alpha_{ij}$ | Menor d'ordre $h$ |
 |---|---|---|
 | Matriu de partida | Només quadrada, d'ordre $n$ | Qualsevol, de dimensió $m\times n$ |
-| Construcció | **suprimeix** la fila $i$ i la columna $j$ | **Trieu** $h$ files i $h$ columnes |
+| Construcció | **suprimeix** la fila $i$ i la columna $j$ | **Tries** $h$ files i $h$ columnes |
 | Ordre del resultat | Sempre $n-1$ | Qualsevol $h$ amb $1\le h\le\min\{m,n\}$ |
 | Etiqueta | Un element, $a_{ij}$ | Dues llistes: files i columnes |
 | Serveix per | Adjunts, desenvolupament, inversa | Rang, dependència lineal |
 
-Regla mnemotècnica: en el complementari **potes dues línies**; en el menor d'una matriu **te quedes amb les quals vulgueu **.
+Regla mnemotècnica: en el complementari **treus dues línies**; en el menor d'una matriu **et quedes amb les que vulguis**.
 :::
 
 ## Exemples d'extracció de menors
@@ -106,7 +106,7 @@ $$
 A = \begin{pmatrix} 1 & 2 & -1 & 3 \\ 2 & 4 & 1 & 0 \\ 3 & 6 & 0 & 3 \end{pmatrix}
 $$
 
-Com $m = 3$ i $n = 4$, es té $\min\{3,4\} = 3$: en aquesta matriu hi ha menors d'ordre $1$, d'ordre $2$ i d'ordre $3$, i **cap d'ordre $4$**, perquè caldria triar quatre files i només n'hi ha tres.
+Com que $m = 3$ i $n = 4$, es té $\min\{3,4\} = 3$: en aquesta matriu hi ha menors d'ordre $1$, d'ordre $2$ i d'ordre $3$, i **cap d'ordre $4$**, perquè caldria triar quatre files i només n'hi ha tres.
 
 **Un menor d'ordre $1$.** N'hi ha prou amb triar una fila i una columna. Amb la fila $2$ i la columna $3$ obtenim $M_{\,2\;\mid\;3} = \begin{vmatrix} 1 \end{vmatrix} = 1$. Un menor d'ordre $1$ és, literalment, **un element de la matriu**, perquè el determinant d'ordre $1$ coincideix amb el seu únic element.
 
@@ -146,7 +146,7 @@ $$
 B = \begin{pmatrix} -1 & 0 & 2 \\ 0 & -2 & 3 \end{pmatrix}
 $$
 
-Aquí $\min\{2,3\} = 2$, només hi ha menys d'ordre $1$ i d'ordre $2$. Els llistarem **tots**, sense excepció.
+Aquí $\min\{2,3\} = 2$, només hi ha menors d'ordre $1$ i d'ordre $2$. Els llistarem **tots**, sense excepció.
 
 **Menors d'ordre $1$.** Són els sis elements de la matriu: $-1$, $0$, $2$, $0$, $-2$ i $3$. Quatre són no nuls i dos valen zero.
 
@@ -164,13 +164,13 @@ $$
 M_{\,1\,2\;\mid\;2\,3} = \begin{vmatrix} 0 & 2 \\ -2 & 3 \end{vmatrix} = 0\cdot 3 - 2\cdot(-2) = 4
 $$
 
-**Recompte.** La matriu $B$ té en total $6 + 3 = 9$ menors. Els tres d'ordre $2$ són diferents de zero, el que anticipa que l'interval de $B$ serà $2$.
+**Recompte.** La matriu $B$ té en total $6 + 3 = 9$ menors. Els tres d'ordre $2$ són diferents de zero, el que anticipa que el rang de $B$ serà $2$.
 
 **Menors d'ordre $3$: no existeixen.** Es necessitarien tres files i $B$ només en té dues. Aquest és el punt en què la restricció $h \le \min\{m,n\}$ deixa de ser una fórmula i es converteix en una cosa evident.
 
 ### Applet · Menor d'una matriu {.unnumbered}
 
-Escriu una matriu rectangular, marca en la quadrícula les files i columnes que vols seleccionar i observa com es retalla la submatriu corresponent i quin és el valor del seu determinant; prova a seleccionar el mateix nombre de files que de columnes en posicions no consecutives —per exemple les files primera i tercera amb les columnes segona i quarta— per convèncer-te que un menor no exigeix que les línies triades estiguin enganxades.
+Escriu una matriu rectangular, tria l'ordre $h$ i indica quines files i quines columnes selecciones: l'applet ressalta la submatriu que es retalla i en calcula el determinant. Prova d'agafar files i columnes no consecutives —per exemple les files $1$ i $3$ amb les columnes $2$ i $4$— per convèncer-te que un menor no exigeix que les línies triades estiguin juntes.
 
 ::: {#panel-menorGeneral .applet-panel data-applet-det="menorGeneral"}
 :::
@@ -178,7 +178,7 @@ Escriu una matriu rectangular, marca en la quadrícula les files i columnes que 
 ::: {.callout-important}
 ## Les files i columnes triades no han de ser consecutives
 
-És un dubte que apareix sempre. La definició diu «$h$ files i $h$ columnes triades lliurement», i lliurement significa lliurement. En una matriu $4\times 5$ és perfectament legítim prendre les files $1$ i $4$ juntament amb les columnes $2$ i $5$:
+És un dubte que apareix sempre. La definició diu «$h$ files i $h$ columnes triades lliurement», i lliurement significa lliurement. En una matriu $4\times 5$ és perfectament legítim prendre les files $1$ i $4$ juntament amb les columnes $1$ i $5$:
 
 $$
 A = \begin{pmatrix} \mathbf{1} & 0 & 3 & -1 & \mathbf{2} \\ 4 & 5 & 6 & 7 & 8 \\ 0 & 1 & 0 & 1 & 0 \\ \mathbf{2} & 1 & 1 & 3 & \mathbf{5} \end{pmatrix}
@@ -186,7 +186,7 @@ A = \begin{pmatrix} \mathbf{1} & 0 & 3 & -1 & \mathbf{2} \\ 4 & 5 & 6 & 7 & 8 \\
 M_{\,1\,4\;\mid\;1\,5} = \begin{vmatrix} 1 & 2 \\ 2 & 5 \end{vmatrix} = 5 - 4 = 1
 $$
 
-L'única cosa que cal respectar és el **ordre relatiu**: la fila que estava abans a $A$ segueix estant abans en la submatriu, i el mateix amb les columnes. Si us permetes reordenar-les canviaries el signe del determinant i el menor deixaria d'estar ben definit. Per això les llistes s'escriuen sempre en ordre creixent.
+L'única cosa que cal respectar és l'**ordre relatiu**: la fila que anava abans a $A$ continua anant abans a la submatriu, i el mateix amb les columnes. Si et permetessis reordenar-les podries canviar el signe del determinant i el menor deixaria d'estar ben definit. Per això les llistes s'escriuen sempre en ordre creixent.
 :::
 
 ## Quants menors té una matriu
@@ -208,15 +208,15 @@ on $\dbinom{m}{h} = \dfrac{m!}{h!\,(m-h)!}$ és el número combinatori que compt
 ::: {.callout-important}
 ## Per què el recompte és un producte de nombres combinatoris
 
-Construeix un menor d'ordre $h$ consisteix a prendre **dues decisions independents**:
+Construir un menor d'ordre $h$ consisteix a prendre **dues decisions independents**:
 
-**Primera decisió: què $h$ files.** Es trien $h$ files entre les $m$ disponibles. L'ordre en què els noms és irrellevant, perquè en la submatriu es col·loquen sempre en ordre creixent: «les files $1$ i $3$» i «les files $3$ i $1$» produeixen la mateixa submatriu. Trieu subconjunts sense importar l'ordre justament el que compta el nombre combinatori, de manera que hi ha $\dbinom{m}{h}$ possibilitats.
+**Primera decisió: què $h$ files.** Es trien $h$ files entre les $m$ disponibles. L'ordre en què els noms és irrellevant, perquè en la submatriu es col·loquen sempre en ordre creixent: «les files $1$ i $3$» i «les files $3$ i $1$» produeixen la mateixa submatriu. Tria subconjunts sense importar l'ordre justament el que compta el nombre combinatori, de manera que hi ha $\dbinom{m}{h}$ possibilitats.
 
 **Segona decisió: què $h$ columnes.** Pel mateix raonament, $\dbinom{n}{h}$ possibilitats.
 
 **Les dues decisions són independents:** qualsevol elecció de files es combina amb qualsevol elecció de columnes, i cada parella produeix un menor diferent. Pel principi de multiplicació, el total és el producte dels dos nombres.
 
-**Comprovació en un cas conegut.** Si $A$ és quadrada d'ordre $n$ i prenem $h = n-1$, és $N(n-1) = \dbinom{n}{n-1}^2 = n^2$, i en efecte una matriu quadrada d'ordre $n$ té exactament $n^2$ menors complementaris, un per cadascun dels seus $n^2$ elements. El recompte general conté el que ja coneixien.
+**Comprovació en un cas conegut.** Si $A$ és quadrada d'ordre $n$ i prenem $h = n-1$, és $N(n-1) = \dbinom{n}{n-1}^2 = n^2$, i en efecte una matriu quadrada d'ordre $n$ té exactament $n^2$ menors complementaris, un per cadascun dels seus $n^2$ elements. El recompte general conté el que ja coneixies.
 :::
 
 ### Exemple resolt 3: recompte en una matriu $3\times 4$
@@ -248,7 +248,7 @@ N(3) = \binom{4}{3}^2 = 16, \quad
 N(4) = 1
 $$
 
-Total: $16 + 36 + 16 + 1 = 69$ menors. Els $16$ d'ordre $3$ són els més petits complementaris, i l'únic d'ordre $4$ és el mateix determinant $|A|$.
+Total: $16 + 36 + 16 + 1 = 69$ menors. Els $16$ d'ordre $3$ són els menors complementaris, i l'únic d'ordre $4$ és el mateix determinant $|A|$.
 
 ### Exemple resolt 5: l'explosió combinatòria
 
@@ -275,7 +275,7 @@ Fixa el nombre de files i columnes d'una matriu i comprova com canvia el nombre 
 ::: {.callout-tip}
 ## Un cas particular amb nom propi
 
-Quan la matriu és quadrada d'ordre $n$ i prenem $h = n$, el recompte dóna
+Quan la matriu és quadrada d'ordre $n$ i prenem $h = n$, el recompte dona
 
 $$
 N(n) = \binom{n}{n}\binom{n}{n} = 1
@@ -326,9 +326,9 @@ Per Sarrus, els productes positius sumen $2\cdot 4\cdot 1 + 0\cdot 0\cdot 1 + (-
 ::: {.callout-caution}
 ## Tres confusions que cal evitar
 
-**«Un menor té signe.»** No. El signe $(-1)^{i+j}$ pertany al **adjunt**, no al menor. La construcció $A_{ij} = (-1)^{i+j}\alpha_{ij}$ només té sentit en el desenvolupament per adjunts, on hi ha un element $a_{ij}$ de referència; en un menor d'ordre $h$ escollit lliurement no hi ha cap element privilegiat, així que no hi ha cap signe que aplicar.
+**«Un menor té signe.»** No. El signe $(-1)^{i+j}$ pertany a l'**adjunt**, no al menor. La construcció $A_{ij} = (-1)^{i+j}\alpha_{ij}$ només té sentit en el desenvolupament per adjunts, on hi ha un element $a_{ij}$ de referència; en un menor d'ordre $h$ escollit lliurement no hi ha cap element privilegiat, així que no hi ha cap signe que aplicar.
 
-**«Un menor d'ordre $h$ surt de ratllar $h$ files.»** Al contrari: surt de **trieu ** $h$ files. Si una matriu té $5$ files i prenc un menor d'ordre $2$, estic triant $2$ files i descartant $3$, no ratllant $2$.
+**«Un menor d'ordre $h$ surt de ratllar $h$ files.»** Al contrari: surt de **triar** $h$ files. Si una matriu té $5$ files i prenc un menor d'ordre $2$, estic triant $2$ files i descartant $3$, no ratllant $2$.
 
 **«Només les matrius quadrades tenen menors.»** Fals, i aquesta és la novetat de l'apartat. El que només tenen les quadrades és **determinant**. Menors té qualsevol matriu: una matriu $2\times 100$ no té determinant i no obstant això té $\dbinom{2}{2}\dbinom{100}{2} = 4950$ menors d'ordre $2$.
 :::
@@ -340,7 +340,7 @@ Encara no hem definit el rang amb determinants —això és l'apartat següent�
 ::: {.callout-important}
 ## Un menor no nul certifica independència
 
-Supó que en una matriu $A$ trobeu un menor d'ordre $h$ diferent de zero, format amb les files $i_1,\ldots,i_h$ i les columnes $j_1,\ldots,j_h$. Llavors aquestes $h$ files de $A$ són **linealment independents**.
+Suposa que en una matriu $A$ trobes un menor d'ordre $h$ diferent de zero, format amb les files $i_1,\ldots,i_h$ i les columnes $j_1,\ldots,j_h$. Llavors aquestes $h$ files de $A$ són **linealment independents**.
 
 **Per què.** Per reducció a l'absurd. Si aquestes $h$ files fossin dependents, una d'elles seria combinació lineal de les altres $h-1$. En restringir-nos a les columnes $j_1,\ldots,j_h$, aquesta relació seguiria complint-se entre les files de la submatriu, perquè una igualtat entre línies completes es compleix posició a posició. Però un determinant amb una línia combinació lineal de les altres val zero, i havíem suposat que el menor **no** és zero. Contradicció.
 
@@ -352,7 +352,7 @@ Supó que en una matriu $A$ trobeu un menor d'ordre $h$ diferent de zero, format
 ::: {.callout-tip}
 ## Els menors fora de l'examen
 
-La idea de mirar blocs quadrats d'una taula rectangular no és un truc escolar. En estadística aplicada, comprovar si certs menors de la matriu de dades s'anul·len equival a detectar variables redundants, que es podrien eliminar sense perdre informació. En teoria de codis, els menors no nuls d'una matriu generadora garanteixen que un missatge es reconstrueixi encara que es perdin algunes de les seves parts. I en geometria, un menor d'ordre $2$ format amb les coordenades de dos vectors mesura l'àrea del paral·lelogram que determinen, de manera que la seva anul·lació significa que estan alineats.
+La idea de mirar blocs quadrats d'una taula rectangular no és un truc escolar. En estadística aplicada, comprovar si certs menors de la matriu de dades s'anul·len equival a detectar variables redundants, que es podrien eliminar sense perdre informació. En teoria de codis, els menors no nuls d'una matriu generadora garanteixen que un missatge es reconstrueixi encara que es perdin algunes de les seves parts. I en geometria, un menor d'ordre $2$ format amb les coordenades de dos vectors del pla mesura, en valor absolut, l'àrea del paral·lelogram que determinen, de manera que la seva anul·lació significa que estan alineats.
 
 En els tres casos la pregunta és la mateixa que aprendrem a respondre: quin és l'ordre del major bloc quadrat amb determinant diferent de zero?
 :::
@@ -360,9 +360,9 @@ En els tres casos la pregunta és la mateixa que aprendrem a respondre: quin és
 ## Resum de l'apartat
 
 - Un **menor d'ordre $h$** d'una matriu $A$ de dimensió $m\times n$ és el determinant de la submatriu quadrada d'ordre $h$ obtinguda en **elegir** $h$ files i $h$ columnes de $A$, respectant el seu ordre relatiu.
-- La **submatriu** és una taula i s'escriu amb claudàtors; el **menor** és un nombre i s'escriu amb barres verticals.
+- La **submatriu** és una taula i s'escriu amb parèntesis; el **menor** és un nombre i s'escriu amb barres verticals.
 - L'ordre d'un menor compleix $1 \le h \le \min\{m,n\}$, i els menors d'ordre $1$ són els elements de la matriu.
-- **Tota matriu té menys **, sigui quadrada o no. Només el determinant exigeix matriu quadrada.
+- **Tota matriu té menors**, sigui quadrada o no. Només el determinant exigeix matriu quadrada.
 - El **menor complementari** $\alpha_{ij}$ és el menor d'ordre $n-1$ obtingut triant totes les files menys la $i$ i totes les columnes menys la $j$: un cas particular del concepte general. El **signe** $(-1)^{i+j}$ pertany a l'adjunt, no al menor.
 - Nombre de menors d'ordre $h$: $\;N(h) = \dbinom{m}{h}\dbinom{n}{h}$. Una matriu quadrada té $n^2$ menors d'ordre $n-1$ i exactament **un** d'ordre $n$, que és $|A|$.
 - El total creix molt de pressa: $34$ en una matriu $3\times 4$, $69$ en una $4\times 4$, $125$ en una $4\times 5$. Calcular-los tots no és una estratègia viable.
@@ -370,7 +370,7 @@ En els tres casos la pregunta és la mateixa que aprendrem a respondre: quin és
 
 ## Exercicis proposats
 
-**1.** Atesa la matriu
+**1.** Donada la matriu
 
 $$
 A = \begin{pmatrix} 1 & -2 & 0 & 4 \\ 3 & 1 & 5 & -1 \\ 0 & 2 & -3 & 2 \end{pmatrix}
@@ -378,7 +378,7 @@ $$
 
 escriu la submatriu i calcula el menor corresponent a: **(a)** les files $1$ i $3$ amb les columnes $2$ i $4$; **(b)** les files $1$, $2$, $3$ amb les columnes $1$, $2$, $3$; **(c)** la fila $2$ amb la columna $3$.
 
-**2.** Quin és l'ordre màxim d'un menor en una matriu de dimensió $2\times 7$? Y en una de $6\times 3$? Y en una de $5\times 5$?
+**2.** Quin és l'ordre màxim d'un menor en una matriu de dimensió $2\times 7$? I en una de $6\times 3$? I en una de $5\times 5$?
 
 **3.** Calcula quantes menors de cada ordre té una matriu de dimensió $3\times 5$ i quants tenen en total.
 
@@ -400,7 +400,7 @@ $$
 
 troba un menor d'ordre $2$ diferent de zero i un altre que sigui nul, explicant en cada cas per què surt aquest resultat.
 
-**7.** Sigui $A$ quadrada d'ordre $4$. Expressa el més petit complementari $\alpha_{31}$ com a mínim d'ordre $3$ indicant la llista de files i la llista de columnes escollides.
+**7.** Sigui $A$ quadrada d'ordre $4$. Expressa el menor complementari $\alpha_{31}$ com a menor d'ordre $3$ indicant la llista de files i la llista de columnes escollides.
 
 **8.** Justifica que si una matriu de dimensió $m\times n$ té una fila de zeros, tots els menors que la continguin són nuls. Es pot concloure que **tots** els menors de la matriu són nuls?
 
@@ -420,7 +420,7 @@ $$
 M_{\,1\,2\,3\;\mid\;1\,2\,3} = \begin{vmatrix} 1 & -2 & 0 \\ 3 & 1 & 5 \\ 0 & 2 & -3 \end{vmatrix}
 $$
 
-Productes positius: $1\cdot 1\cdot(-3) + (-2)\cdot 5\cdot 0 + 0\cdot 3\cdot 2 = -3$. Productes negatius: $0\cdot 1\cdot 0 + 1\cdot 5\cdot 2 + (-2)\cdot 3\cdot(-3) = 28$. Després el menor val $-3 - 28 = -31$.
+Productes positius: $1\cdot 1\cdot(-3) + (-2)\cdot 5\cdot 0 + 0\cdot 3\cdot 2 = -3$. Productes negatius: $0\cdot 1\cdot 0 + 1\cdot 5\cdot 2 + (-2)\cdot 3\cdot(-3) = 28$. Per tant, el menor val $-3 - 28 = -31$.
 
 **(c)** Fila $2$, columna $3$: la submatriu és $\begin{pmatrix} 5 \end{pmatrix}$ i el menor d'ordre $1$ val $5$.
 
@@ -436,7 +436,7 @@ $$
 
 Total: $15 + 30 + 10 = 55$ menors.
 
-**4.** Per a $m = n = 5$: $\;N(4) = \dbinom{5}{4}^2 = 25$ i $N(5) = \dbinom{5}{5}^2 = 1$. Els $25$ menors d'ordre $4$ són els més petits complementaris, un per cada element. A més $N(1) = 25$, $N(2) = \dbinom{5}{2}^2 = 100$ i $N(3) = \dbinom{5}{3}^2 = 100$. Total: $25 + 100 + 100 + 25 + 1 = 251$.
+**4.** Per a $m = n = 5$: $\;N(4) = \dbinom{5}{4}^2 = 25$ i $N(5) = \dbinom{5}{5}^2 = 1$. Els $25$ menors d'ordre $4$ són els menors complementaris, un per cada element. A més $N(1) = 25$, $N(2) = \dbinom{5}{2}^2 = 100$ i $N(3) = \dbinom{5}{3}^2 = 100$. Total: $25 + 100 + 100 + 25 + 1 = 251$.
 
 **5.** Cal triar $2$ files entre $4$ i les $2$ úniques columnes: $\dbinom{4}{2}\dbinom{2}{2} = 6$ menors.
 
@@ -467,7 +467,7 @@ $$
 \alpha_{31} = M_{\,1\,2\,4\;\mid\;2\,3\,4}
 $$
 
-**8.** Si una fila de $A$ és de zeros i un menor la inclou entre les seves $h$ files triades, la submatriu també té una fila de zeros, i un determinant amb una línia de zeros val zero. Després tots aquests menors són nuls. **No** es pot concloure que tots els menors de la matriu siguin nuls: només cal no triar aquesta fila. Per exemple,
+**8.** Si una fila de $A$ és de zeros i un menor la inclou entre les seves $h$ files triades, la submatriu també té una fila de zeros, i un determinant amb una línia de zeros val zero. Per tant, tots aquests menors són nuls. **No** es pot concloure que tots els menors de la matriu siguin nuls: només cal no triar aquesta fila. Per exemple,
 
 $$
 \begin{pmatrix} 1 & 0 \\ 0 & 0 \\ 0 & 1 \end{pmatrix}

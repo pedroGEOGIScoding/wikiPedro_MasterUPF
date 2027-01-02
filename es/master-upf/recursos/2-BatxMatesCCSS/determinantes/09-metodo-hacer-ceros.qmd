@@ -32,7 +32,7 @@ Existe una transformación que modifica los números de una matriz sin tocar el 
 2. Con esa transformación se anulan **todos los demás elementos de su columna** (o de su fila).
 3. Se desarrolla por esa columna: como solo queda un elemento no nulo, **el determinante se reduce a un único sumando** de orden $n-1$.
 
-Repitiendo el proceso se baja de orden en orden hasta llegar a un determinante de orden $3$ que se resuelve con Sarrus. Es el método que se usa de verdad en los ejercicios de orden $4$ y $5$, y el que conviene dominar antes de la selectividad.
+Repitiendo el proceso se baja de orden en orden hasta llegar a un determinante de orden $3$ que se resuelve con Sarrus. Es el método que se usa de verdad en los ejercicios de orden $4$ y $5$, y el que conviene dominar en este curso.
 
 Pero hay un peligro que hay que señalar desde ya: **no todas las transformaciones dejan el determinante igual**. Confundirlas es el fallo más caro de este apartado, porque produce resultados erróneos que parecen perfectamente razonables.
 
@@ -88,7 +88,7 @@ Este es el punto donde más resultados se echan a perder. Conviene tenerlo escri
 | $F_i \to F_i + k\,C_j$ (mezclar fila y columna) | Sin sentido | **No** |
 | $F_i \to 0\cdot F_i$ | Anula el determinante | **No** |
 
-Las tres primeras filas de la tabla son las herramientas del método. Las tres últimas no son «operaciones peligrosas»: son operaciones **incorrectas**, que no tienen ningún significado en este contexto.
+Las cuatro primeras filas de la tabla son las herramientas del método. Las tres últimas no son «operaciones peligrosas»: son operaciones **incorrectas**, que no tienen ningún significado en este contexto.
 :::
 
 ::: {.callout-caution}
@@ -240,7 +240,7 @@ Coincide con el resultado del apartado anterior, como tenía que ser. Los númer
 
 ### Applet · Hacer ceros {.unnumbered}
 
-Introduce una matriz, marca el pivote y ejecuta las transformaciones paso a paso viendo el determinante recalculado después de cada una. Experimenta comprobando que el valor se mantiene constante cuando la operación es del tipo $F_i \to F_i + k F_j$, y observa qué ocurre con ese valor si en cambio intercambias dos filas o multiplicas una fila por un número.
+Introduce una matriz de orden $3$, $4$ o $5$ y avanza paso a paso. El applet elige como pivote un $1$ o un $-1$ si lo hay; si no, saca factor común de su fila para conseguirlo, y ese número queda fuera multiplicando. Después hace ceros en la columna del pivote con $F_i \to F_i + k F_j$, que no cambia el valor del determinante, y desarrolla por esa columna. Para elegir tú el pivote o probar operaciones que sí alteran el valor, usa el applet de elección del pivote y el laboratorio de ceros.
 
 ::: {#panel-hacerCeros .applet-panel data-applet-det="hacerCeros"}
 :::
@@ -294,7 +294,7 @@ $$
 |C| = -1\cdot 14 = -14
 $$
 
-Un determinante de orden $5$ resuelto con **una sola** regla de Sarrus y ocho transformaciones elementales. Por la definición habrían hecho falta $120$ productos de cinco factores.
+Un determinante de orden $5$ resuelto con **una sola** regla de Sarrus y cinco transformaciones elementales. Por la definición habrían hecho falta $120$ productos de cinco factores.
 
 ::: {.callout-tip}
 ## La variante de triangular
@@ -333,7 +333,7 @@ Diseña tu propia secuencia de transformaciones sobre una matriz y comprueba en 
 - **Olvidar compensar un factor.** Si sacas un $2$ de una fila, ese $2$ multiplica al determinante y tiene que reaparecer en el resultado.
 - **Modificar la fila del pivote.** La fila que se usa para hacer ceros **no se toca**: es la que se suma a las demás. Si la modificas a mitad de proceso, las transformaciones siguientes ya no anulan lo que debían.
 - **Hacer dos transformaciones encadenadas mal.** Si haces $F_2 \to F_2 + F_1$ y a continuación $F_3 \to F_3 + F_2$, la segunda usa la **nueva** $F_2$, no la original. Es válido, pero hay que ser consciente de ello. Lo más seguro es hacer todas las operaciones de una ronda tomando siempre como referencia la fila del pivote, que no cambia.
-- **Errores de aritmética con los negativos.** El $80\,\%$ de los fallos de este método son sumas mal hechas con signos, no errores de concepto. Escribe cada nueva fila completa antes de pasar a la siguiente y comprueba que el elemento que debía anularse ha quedado efectivamente en cero.
+- **Errores de aritmética con los negativos.** La mayoría de los fallos de este método son sumas mal hechas con signos, no errores de concepto. Escribe cada nueva fila completa antes de pasar a la siguiente y comprueba que el elemento que debía anularse ha quedado efectivamente en cero.
 - **No verificar el resultado.** Si el determinante debía salir entero y sale fraccionario, hay un error. Y si tienes tiempo, calcula el mismo determinante desarrollando por otra línea: es la mejor comprobación posible.
 :::
 

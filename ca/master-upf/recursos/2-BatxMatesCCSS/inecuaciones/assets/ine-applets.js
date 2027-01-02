@@ -35,6 +35,18 @@
 (function () {
   'use strict';
 
+  /* Idioma de esta copia del motor, y escritura de números (coma decimal en es/ca) */
+  var LANG = 'ca';
+  var COMA = LANG !== 'en';
+  function t(es, ca, en) { return LANG === 'es' ? es : (LANG === 'ca' ? ca : en); }
+  function dec(x, n) {
+    var p = Math.pow(10, n === undefined ? 4 : n), r = Math.round(x * p) / p;
+    if (r === 0) r = 0;
+    var s = String(r);
+    return COMA ? s.replace('.', ',') : s;
+  }
+  function decT(x, n) { return dec(x, n).replace(',', '{,}'); }
+
   /* ==================================================================
      1. FRACCIONES EXACTAS
      ================================================================== */
@@ -72,18 +84,24 @@
   };
 
   function parseEntry(s) {
-    s = String(s).trim();
+    s = String(s).trim().replace(/\u2212/g, '-');
     if (!s.length) return null;
-    if (/^[+-]?\d+$/.test(s)) return R(parseInt(s, 10), 1);
-    var fr = s.match(/^([+-]?\d+)\s*\/\s*([+-]?\d+)$/);
+    if (/^[+-]?\d{1,9}$/.test(s)) return R(parseInt(s, 10), 1);
+    var fr = s.match(/^([+-]?\d{1,9})\s*\/\s*([+-]?\d{1,9})$/);
     if (fr) { var d = parseInt(fr[2], 10); return d === 0 ? null : R(parseInt(fr[1], 10), d); }
-    var de = s.match(/^([+-]?)(\d*)\.(\d+)$/);
+    var de = s.match(/^([+-]?)(\d{0,9})[.,](\d{1,6})$/);
     if (de) {
       var den = Math.pow(10, de[3].length);
       var num = (de[2] === '' ? 0 : parseInt(de[2], 10)) * den + parseInt(de[3], 10);
       return R(de[1] === '-' ? -num : num, den);
     }
     return null;
+  }
+
+  /* «1,5 2» se lee como «1.5 2»: la coma es decimal cuando los números van separados por espacios */
+  function comaDec(s) {
+    s = String(s).trim();
+    return /\s/.test(s) ? s.replace(/(\d),(\d)/g, '$1.$2') : s;
   }
 
   /* ==================================================================
@@ -94,23 +112,28 @@
 
   function parseIne(txt) {
     var s = String(txt == null ? '' : txt).trim();
-    if (!s.length) return { err: 'Escriu una inequació.' };
+    if (!s.length) return { err: t('Escribe una inecuación.', 'Escriu una inequació.', 'Write an inequality.') };
     var m = s.match(/^(.+?)\s*(<=|>=|=<|=>|<|>)\s*(.+)$/);
     if (!m) {
-      return { err: 'Falta el signe de desigualtat. Escriu els dos coeficients, signe i terme: ' +
-        'per exemple <code>2 1 &lt;= 8</code> per a ' + esc('2x + y ≤ 8') + '.' };
+      return { err: t('Falta el signo de desigualdad. Escribe los dos coeficientes, el signo y el término: por ejemplo, <code>2 1 &lt;= 8</code> para ',
+        'Falta el signe de desigualtat. Escriu els dos coeficients, el signe i el terme: per exemple, <code>2 1 &lt;= 8</code> per a ',
+        'The inequality sign is missing. Write the two coefficients, the sign and the constant term: for example, <code>2 1 &lt;= 8</code> means ') + esc('2x + y ≤ 8') + '.' };
     }
-    var izq = m[1].trim().split(/[\s,]+/).filter(function (c) { return c.length; });
+    var izq = comaDec(m[1]).split(/[\s,]+/).filter(function (c) { return c.length; });
     if (izq.length !== 2) {
-      return { err: 'A l\'esquerra del signe van <b>dos</b> coeficients, el de ' +
-        'x i el d\'i, separats per un espai. Si una incògnita no apareix, escriviu <code>0</code>.' };
+      return { err: t('A la izquierda del signo van <b>dos</b> coeficientes, el de x y el de y, separados por un espacio. Si una incógnita no aparece, escribe <code>0</code>.',
+        'A l’esquerra del signe hi van <b>dos</b> coeficients, el de x i el de y, separats per un espai. Si una incògnita no apareix, escriu <code>0</code>.',
+        'Write <b>two</b> numbers to the left of the sign, the coefficients of x and y, separated by a space. If an unknown does not appear, type <code>0</code>.') };
     }
     var a = parseEntry(izq[0]), b = parseEntry(izq[1]), c = parseEntry(m[3].trim());
-    if (!a || !b || !c) return { err: 'Algun número no s\'entén. Usa enters, decimals amb punt o fraccions com 3/4.' };
+    if (!a || !b || !c) return { err: t('Algún número no se entiende. Usa enteros, decimales o fracciones como 3/4.',
+      'Hi ha algun nombre que no s’entén. Fes servir enters, decimals o fraccions com 3/4.',
+      'One of the numbers cannot be read. Use integers, decimals or fractions such as 3/4.') };
     var sg = m[2].replace('=<', '<=').replace('=>', '>=');
     if (F.isZero(a) && F.isZero(b)) {
-      return { err: 'Els dos coeficients són zero, així que no hi ha inequació lineal: queda ' +
-        'una comparació entre números.' };
+      return { err: t('Los dos coeficientes son cero, así que no hay inecuación lineal: queda una comparación entre números.',
+        'Els dos coeficients són zero, així que no hi ha inequació lineal: queda una comparació entre nombres.',
+        'Both coefficients are zero, so this is not a linear inequality, just a comparison between two numbers.') };
     }
     return { a: a, b: b, c: c, sg: sg, estricta: (sg === '<' || sg === '>') };
   }
@@ -119,11 +142,11 @@
     var lineas = String(txt == null ? '' : txt).trim().split(/[\n;]+/)
       .map(function (r) { return r.trim(); })
       .filter(function (r) { return r.length > 0; });
-    if (!lineas.length) return { err: 'Escriu almenys una inequació, una per línia.' };
+    if (!lineas.length) return { err: t('Escribe al menos una inecuación, una por línea.', 'Escriu almenys una inequació, una per línia.', 'Write at least one inequality, one per line.') };
     var res = [];
     for (var i = 0; i < lineas.length; i++) {
       var p = parseIne(lineas[i]);
-      if (p.err) return { err: 'En la inequació ' + (i + 1) + ': ' + p.err };
+      if (p.err) return { err: t('En la inecuación ', 'A la inequació ', 'In inequality ') + (i + 1) + ': ' + p.err };
       res.push(p);
     }
     return { L: res, m: res.length };
@@ -190,39 +213,47 @@
     return V;
   }
 
-  /* ¿La región es acotada? Heurística: muestreo en un radio grande */
-  function acotada(L, lim) {
-    lim = lim || 400;
-    var pasos = 72;
-    for (var t = 0; t < pasos; t++) {
-      var ang = 2 * Math.PI * t / pasos;
-      var x = R(Math.round(lim * Math.cos(ang)));
-      var y = R(Math.round(lim * Math.sin(ang)));
-      if (cumpleTodas(L, x, y)) return false;
-    }
-    return true;
+  function acotada(L) { return recesion(L).length === 0; }
+
+  /* Direcciones en las que la región se extiende sin límite (cono de recesión) */
+  function recesion(L) {
+    var N = L.map(normal), cand = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+    N.forEach(function (q) { var a = F.num(q.a), b = F.num(q.b); cand.push([-b, a], [b, -a], [-a, -b]); });
+    return cand.filter(function (d) {
+      return N.every(function (q) { return F.num(q.a) * d[0] + F.num(q.b) * d[1] <= 1e-12; });
+    });
   }
 
-  /* ¿Existe algún punto que cumpla todas? Muestreo + vértices */
-  function noVacia(L, lim) {
-    lim = lim || 40;
-    var V = vertices(L);
-    if (V.length) {
-      /* Si hay vértices, comprobamos el centroide o un punto interior cercano */
-      if (V.length === 1) return cumpleTodasAmplio(L, V[0].x, V[0].y);
-      var cx = 0, cy = 0;
-      V.forEach(function (v) { cx += F.num(v.x); cy += F.num(v.y); });
-      cx /= V.length; cy /= V.length;
-      var p = parseEntry(String(Math.round(cx * 1000) / 1000));
-      var q = parseEntry(String(Math.round(cy * 1000) / 1000));
-      if (p && q && cumpleTodasAmplio(L, p, q)) return true;
-    }
-    for (var i = -lim; i <= lim; i++) {
-      for (var j = -lim; j <= lim; j++) {
-        if (cumpleTodas(L, R(i), R(j))) return true;
+  /* ¿Hay algún punto que las cumpla todas? Se elimina la y (Fourier-Motzkin), con fracciones exactas */
+  function noVacia(L) {
+    var inf = [], sup = [], enX = [];
+    L.map(normal).forEach(function (q) {
+      if (q.b.n > 0) sup.push(q);
+      else if (q.b.n < 0) inf.push(q);
+      else enX.push({ p: q.a, c: q.c, e: q.estricta });
+    });
+    inf.forEach(function (l) {
+      sup.forEach(function (u) {
+        enX.push({ p: F.sub(F.div(u.a, u.b), F.div(l.a, l.b)), c: F.sub(F.div(u.c, u.b), F.div(l.c, l.b)),
+          e: l.estricta || u.estricta });
+      });
+    });
+    var lo = null, hi = null, loE = false, hiE = false;
+    for (var i = 0; i < enX.length; i++) {
+      var s = enX[i];
+      if (F.isZero(s.p)) {
+        if (s.e ? !F.lt(R(0), s.c) : !F.le(R(0), s.c)) return false;
+        continue;
+      }
+      var v = F.div(s.c, s.p);
+      if (s.p.n > 0) {
+        if (hi === null || F.lt(v, hi)) { hi = v; hiE = s.e; } else if (F.eq(v, hi)) hiE = hiE || s.e;
+      } else {
+        if (lo === null || F.lt(lo, v)) { lo = v; loE = s.e; } else if (F.eq(v, lo)) loE = loE || s.e;
       }
     }
-    return false;
+    if (lo === null || hi === null) return true;
+    return F.lt(lo, hi) || (F.eq(lo, hi) && !loE && !hiE);
   }
 
   function cumpleTodasAmplio(L, x, y) {
@@ -262,18 +293,24 @@
     };
   }
 
+  /* Paso de marcas 1, 2 o 5 por una potencia de 10 */
+  function bonito(x) {
+    var p = Math.pow(10, Math.floor(Math.log(Math.max(x, 1)) / Math.LN10)), m = Math.max(x, 1) / p;
+    return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 5 ? 5 : 10) * p;
+  }
+
   function ejes(L) {
     var h = '';
     /* Rejilla */
-    var paso = (L.xmax - L.xmin > 40) ? 10 : ((L.xmax - L.xmin > 16) ? 5 : 1);
+    var labX = bonito((L.xmax - L.xmin) / 7), paso = labX >= 5 ? labX / 5 : 1;
     for (var x = Math.ceil(L.xmin / paso) * paso; x <= L.xmax; x += paso) {
-      var cls = (x % (paso * 5) === 0) ? 'plot-grid-5' : 'plot-grid';
+      var cls = (x % labX === 0) ? 'plot-grid-5' : 'plot-grid';
       h += '<line class="' + cls + '" x1="' + L.X(x).toFixed(1) + '" y1="' + L.Y(L.ymin).toFixed(1) +
         '" x2="' + L.X(x).toFixed(1) + '" y2="' + L.Y(L.ymax).toFixed(1) + '"/>';
     }
-    var pasoY = (L.ymax - L.ymin > 40) ? 10 : ((L.ymax - L.ymin > 16) ? 5 : 1);
+    var labY = bonito((L.ymax - L.ymin) / 7), pasoY = labY >= 5 ? labY / 5 : 1;
     for (var y = Math.ceil(L.ymin / pasoY) * pasoY; y <= L.ymax; y += pasoY) {
-      var cls2 = (y % (pasoY * 5) === 0) ? 'plot-grid-5' : 'plot-grid';
+      var cls2 = (y % labY === 0) ? 'plot-grid-5' : 'plot-grid';
       h += '<line class="' + cls2 + '" x1="' + L.X(L.xmin).toFixed(1) + '" y1="' + L.Y(y).toFixed(1) +
         '" x2="' + L.X(L.xmax).toFixed(1) + '" y2="' + L.Y(y).toFixed(1) + '"/>';
     }
@@ -288,13 +325,13 @@
     h += '<text class="plot-lab-ax" x="' + (L.X(L.xmax) - 10) + '" y="' + (L.Y(y0) + 15) + '">x</text>';
     h += '<text class="plot-lab-ax" x="' + (L.X(x0) + 6) + '" y="' + (L.Y(L.ymax) + 12) + '">y</text>';
     /* Marcas numéricas, pocas para no saturar */
-    var pasoT = paso * ((L.xmax - L.xmin > 16) ? 2 : 2);
+    var pasoT = labX;
     for (var xt = Math.ceil(L.xmin / pasoT) * pasoT; xt <= L.xmax; xt += pasoT) {
       if (xt === 0) continue;
       h += '<text class="plot-lab" text-anchor="middle" x="' + L.X(xt).toFixed(1) + '" y="' +
         (L.Y(y0) + 13) + '">' + xt + '</text>';
     }
-    var pasoTY = pasoY * ((L.ymax - L.ymin > 16) ? 2 : 2);
+    var pasoTY = labY;
     for (var yt = Math.ceil(L.ymin / pasoTY) * pasoTY; yt <= L.ymax; yt += pasoTY) {
       if (yt === 0) continue;
       h += '<text class="plot-lab" text-anchor="end" x="' + (L.X(x0) - 4) + '" y="' +
@@ -514,23 +551,45 @@
     node.classList.add('applet');
     node.innerHTML = '<h4 class="mx-title">' + title + '</h4>' +
       (instr ? '<div class="mx-instr">' + instr + '</div>' : '') +
-      '<div class="mx-inputs"></div><div class="mx-out ap-out"></div>';
+      '<div class="mx-inputs"></div><div class="ap-chips"></div><div class="mx-out ap-out" aria-live="polite"></div>';
     var box = node.querySelector('.mx-inputs');
+    var chips = node.querySelector('.ap-chips');
     var out = node.querySelector('.mx-out');
-    var ctl = {};
+    var ctl = {}, extra = {};
+
+    function boton(html, cls, fn) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = cls; b.innerHTML = html;
+      b.addEventListener('click', function () { fn(); run(); });
+      chips.appendChild(b);
+    }
 
     fields.forEach(function (f) {
+      if (f.type === 'presets') {
+        f.list.forEach(function (p) {
+          boton(p.l, 'ap-chip', function () {
+            Object.keys(p.v).forEach(function (key) { if (ctl[key]) ctl[key].value = p.v[key]; });
+          });
+        });
+        return;
+      }
+      if (f.type === 'boton') {
+        boton(f.label, 'ap-chip ap-chip-accion', function () { if (f.onClick) f.onClick(ctl, extra); });
+        return;
+      }
       var wrap = document.createElement('label');
       wrap.className = 'mx-field';
       var cap = document.createElement('span');
-      cap.textContent = f.label;
+      cap.innerHTML = f.label;
       wrap.appendChild(cap);
       var el;
       if (f.type === 'select') {
         el = document.createElement('select');
         f.options.forEach(function (o) {
           var op = document.createElement('option');
-          op.value = o; op.textContent = o; el.appendChild(op);
+          op.value = o.value !== undefined ? o.value : o;
+          op.textContent = o.label !== undefined ? o.label : o;
+          el.appendChild(op);
         });
         if (f.value) el.value = f.value;
       } else if (f.type === 'range') {
@@ -540,6 +599,7 @@
       } else if (f.type === 'text') {
         el = document.createElement('input');
         el.type = 'text'; el.value = f.value || '';
+        el.setAttribute('autocomplete', 'off');
       } else {
         el = document.createElement('textarea');
         el.rows = f.rows || 3; el.value = f.value || ''; el.spellcheck = false;
@@ -549,8 +609,8 @@
       if (f.type === 'range') {
         var live = document.createElement('span');
         live.className = 'mx-mono';
-        live.textContent = f.value;
-        el.addEventListener('input', function () { live.textContent = el.value; });
+        live.textContent = dec(Number(f.value));
+        el.addEventListener('input', function () { live.textContent = dec(Number(el.value)); });
         wrap.appendChild(live);
       }
       box.appendChild(wrap);
@@ -558,84 +618,131 @@
       el.addEventListener('input', run);
       el.addEventListener('change', run);
     });
+    if (!chips.children.length) chips.style.display = 'none';
+    if (!box.children.length) box.style.display = 'none';
+    renderTex(node);
 
     function run() {
       var v = {};
       for (var key in ctl) v[key] = ctl[key].value;
       var html;
-      try { html = compute(v); }
-      catch (e) { html = err('Error inesperat a l\'applet: ' + e.message); }
+      try { html = compute(v, ctl, extra); }
+      catch (e) { html = err(t('Error inesperado en el applet: ', 'Error inesperat a l’applet: ', 'Unexpected error in the applet: ') + e.message); }
       out.innerHTML = html;
       renderTex(out);
     }
     run();
-    return { out: out, ctl: ctl, run: run };
+    return { out: out, ctl: ctl, run: run, extra: extra };
   }
 
   /* Texto de formato, reutilizado en casi todos los applets */
-  var FORMATO = 'Escriu cada inequació com <b>dos coeficients, signe i terme</b>: ' +
-    'primer el coeficient de ' + k('x') + ', després el ' + k('y') + ', després <code>&lt;=</code>, ' +
-    '<code>&gt;=</code>, <code>&lt;</code> o <code>&gt;</code>, i finalment el número. ' +
-    'Si una incògnita no apareix, escriviu <code>0</code>.<br>' +
-    'Exemples: ' + k('2x+y \\leq 8') + ' s\'escriu <code>2 1 &lt;= 8</code> · ' +
-    k('x \\geq 0') + ' s\'escriu <code>1 0 &gt;= 0</code> · ' +
-    k('y < 3') + ' s\'escriu <code>0 1 &lt; 3</code>.';
+  var FORMATO = t('Escribe cada inecuación como <b>dos coeficientes, el signo y el término</b>: primero el coeficiente de ',
+      'Escriu cada inequació com <b>dos coeficients, el signe i el terme</b>: primer el coeficient de ',
+      'Write each inequality as <b>two coefficients, the sign and the constant term</b>: first the coefficient of ') + k('x') +
+    t(', luego el de ', ', després el de ', ', then that of ') + k('y') + t(', después ', ', després ', ', then ') +
+    '<code>&lt;=</code>, <code>&gt;=</code>, <code>&lt;</code> ' + t('o', 'o', 'or') + ' <code>&gt;</code>' +
+    t(' y, por último, el número. Si una incógnita no aparece, escribe <code>0</code>.<br>Ejemplos: ',
+      ' i, al final, el nombre. Si una incògnita no apareix, escriu <code>0</code>.<br>Exemples: ',
+      ' and finally the number. If an unknown does not appear, type <code>0</code>.<br>Examples: ') +
+    k('2x+y \\leq 8') + t(' se escribe ', ' s’escriu ', ' is written ') + '<code>2 1 &lt;= 8</code> · ' +
+    k('x \\geq 0') + t(' se escribe ', ' s’escriu ', ' is written ') + '<code>1 0 &gt;= 0</code> · ' +
+    k('y < 3') + t(' se escribe ', ' s’escriu ', ' is written ') + '<code>0 1 &lt; 3</code>. ' +
+    t('Se admiten fracciones (<code>3/4</code>) y decimales (<code>2,5</code>).',
+      'S’admeten fraccions (<code>3/4</code>) i decimals (<code>2,5</code>).', 'Fractions (<code>3/4</code>) and decimals (<code>2.5</code>) are accepted.');
 
-  var FORMATO_SIS = FORMATO + '<br><b>Una inequació per línia.</b>';
+  var FORMATO_SIS = FORMATO + '<br><b>' + t('Una inecuación por línea.', 'Una inequació per línia.', 'One inequality per line.') + '</b>';
+
+  /* Ventana que enseña el origen y los cortes de la recta con los ejes */
+  function ventanaRecta(p) {
+    var a = F.num(p.a), b = F.num(p.b), c = F.num(p.c), xs = [-4, 8], ys = [-4, 8];
+    if (a) xs.push(c / a + (c / a < 0 ? -2 : 2));
+    if (b) ys.push(c / b + (c / b < 0 ? -2 : 2));
+    return { xmin: Math.floor(Math.min.apply(null, xs)), xmax: Math.ceil(Math.max.apply(null, xs)),
+      ymin: Math.floor(Math.min.apply(null, ys)), ymax: Math.ceil(Math.max.apply(null, ys)) };
+  }
+
+  /* Punto de prueba para decidir el semiplano: el origen o, si está en la recta, otro sencillo */
+  function puntoPrueba(p) {
+    var cand = [[0, 0], [1, 0], [0, 1], [1, 1], [2, 0], [0, 2], [-1, 0]];
+    for (var i = 0; i < cand.length; i++) {
+      var x = R(cand[i][0]), y = R(cand[i][1]);
+      var val = F.add(F.mul(p.a, x), F.mul(p.b, y));
+      if (!F.eq(val, p.c)) return { x: cand[i][0], y: cand[i][1], val: val, ok: cumple(p, x, y) };
+    }
+    return null;
+  }
 
   /* ==================================================================
      PARTE 1 · INECUACIONES
      ================================================================== */
 
   reg('ine1g', function (node) {
-    build(node, 'Applet · Inequació de primer grau',
-      'Escriu una inequació amb <b>una sola incògnita</b>: coeficient, signe i terme. ' +
-      'Per exemple <code>3 &lt;= 9</code> representa ' + k('3x \\leq 9') + '. ' +
-      'Prova amb coeficient <b>negatiu</b>, com <code>-3 &lt;= 9</code>, i observa què passa al signe.',
+    var SEP = COMA ? ';\\ ' : ',\\ ';
+    build(node, t('Applet · Inecuación de primer grado', 'Applet · Inequació de primer grau', 'Applet · First-degree inequality'),
+      t('Escribe una inecuación con <b>una sola incógnita</b>: coeficiente, signo y término. Por ejemplo, <code>3 &lt;= 9</code> representa ',
+        'Escriu una inequació amb <b>una sola incògnita</b>: coeficient, signe i terme. Per exemple, <code>3 &lt;= 9</code> representa ',
+        'Write an inequality in <b>one unknown</b>: coefficient, sign and constant term. For example, <code>3 &lt;= 9</code> means ') + k('3x \\leq 9') + '. ' +
+      t('Prueba con un coeficiente <b>negativo</b>, como <code>-3 &lt;= 9</code>, y observa qué le pasa al signo.',
+        'Prova un coeficient <b>negatiu</b>, com <code>-3 &lt;= 9</code>, i observa què li passa al signe.',
+        'Try a <b>negative</b> coefficient, such as <code>-3 &lt;= 9</code>, and watch what happens to the sign.'),
       [
-        { id: 'a', label: 'Coeficient de x', type: 'text', value: '3' },
-        { id: 'sg', label: 'Signe', type: 'select', value: '<=', options: ['<=', '>=', '<', '>'] },
-        { id: 'c', label: 'Terme independent', type: 'text', value: '9' }
+        { id: 'a', label: t('Coeficiente de x', 'Coeficient de x', 'Coefficient of x'), type: 'text', value: '3' },
+        { id: 'sg', label: t('Signo', 'Signe', 'Sign'), type: 'select', value: '<=', options: ['<=', '>=', '<', '>'] },
+        { id: 'c', label: t('Término independiente', 'Terme independent', 'Constant term'), type: 'text', value: '9' },
+        { type: 'presets', list: [
+          { l: k('3x\\leq 9'), v: { a: '3', sg: '<=', c: '9' } },
+          { l: k('-3x\\leq 9'), v: { a: '-3', sg: '<=', c: '9' } },
+          { l: k('2x<-5'), v: { a: '2', sg: '<', c: '-5' } },
+          { l: k('0x>4'), v: { a: '0', sg: '>', c: '4' } }
+        ] }
       ],
       function (v) {
         var a = parseEntry(v.a), c = parseEntry(v.c);
-        if (!a) return err('El coeficient no val. Usa un enter, un decimal amb punt o una fracció.');
-        if (!c) return err('El terme independent no val.');
-        var h = '<div class="mx-flex">' + kd(F.tex(a) + 'x \\;' + SG[v.sg] + '\\; ' + F.tex(c)) + '</div>';
+        if (!a) return err(t('El coeficiente no se entiende. Usa un entero, un decimal o una fracción.',
+          'El coeficient no s’entén. Fes servir un enter, un decimal o una fracció.', 'The coefficient cannot be read. Use an integer, a decimal or a fraction.'));
+        if (!c) return err(t('El término independiente no se entiende.', 'El terme independent no s’entén.', 'The constant term cannot be read.'));
+        var coef = F.eq(a, R(1)) ? '' : (F.eq(a, R(-1)) ? '-' : F.tex(a));
+        var h = '<div class="mx-flex">' + kd(coef + 'x \\;' + SG[v.sg] + '\\; ' + F.tex(c)) + '</div>';
         if (F.isZero(a)) {
           var cierto = (v.sg === '<=') ? F.le(R(0), c) : (v.sg === '<') ? F.lt(R(0), c)
             : (v.sg === '>=') ? F.le(c, R(0)) : F.lt(c, R(0));
+          var queda = t('El coeficiente es cero, así que la inecuación queda ', 'El coeficient és zero, així que la inequació queda ',
+            'The coefficient is zero, so the inequality becomes ') + k('0 \\;' + SG[v.sg] + '\\; ' + F.tex(c));
           return h + (cierto
-            ? warn('El coeficient és zero, així que la inequació queda ' +
-              k('0 \\;' + SG[v.sg] + '\\; ' + F.tex(c)) + ', que és <b>certa</b>. ' +
-              'La compleix qualsevol valor de ' + k('x') + ': la solució és tot ' + k('\\mathbb{R}') + '.')
-            : err('El coeficient és zero i la inequació queda ' +
-              k('0 \\;' + SG[v.sg] + '\\; ' + F.tex(c)) + ', que és <b>falsa</b>. ' +
-              'No hi ha cap valor de ' + k('x') + ' que la compleixi.'));
+            ? warn(queda + t(', que es <b>verdadera</b>. La cumple cualquier valor de ', ', que és <b>certa</b>. La compleix qualsevol valor de ',
+              ', which is <b>true</b>. Every value of ') + k('x') + t(': la solución es todo ', ': la solució és tot ', ' satisfies it: the solution is all of ') + k('\\mathbb{R}') + '.')
+            : err(queda + t(', que es <b>falsa</b>. No hay ningún valor de ', ', que és <b>falsa</b>. No hi ha cap valor de ', ', which is <b>false</b>. No value of ') + k('x') +
+              t(' que la cumpla: no tiene solución.', ' que la compleixi: no té solució.', ' satisfies it: there is no solution.')));
         }
         var q = F.div(c, a);
         var neg = F.num(a) < 0;
         var sgFinal = v.sg;
-        if (neg) {
-          sgFinal = (v.sg === '<=') ? '>=' : (v.sg === '>=') ? '<=' : (v.sg === '<') ? '>' : '<';
-        }
-        h += '<p><b>Pas 1.</b> Acomiadaments ' + k('x') + ' dividint entre ' + k(F.tex(a)) + ':</p>';
-        h += kd('x \\;' + SG[sgFinal] + '\\; \\frac{' + F.tex(c) + '}{' + F.tex(a) + '} = ' + F.tex(q));
-        if (neg) {
-          h += warn('<b>Atenció al signe.</b> Com hem dividit entre un número <b>negatiu</b>, ' +
-            'la desigualtat ha <b>canviat de sentit</b>: de ' + k(SG[v.sg]) + ' ha passat a ' + k(SG[sgFinal]) + '.');
+        if (neg) sgFinal = (v.sg === '<=') ? '>=' : (v.sg === '>=') ? '<=' : (v.sg === '<') ? '>' : '<';
+        if (F.eq(a, R(1))) {
+          h += '<p>' + t('La incógnita ya está despejada.', 'La incògnita ja està aïllada.', 'The unknown is already isolated.') + '</p>';
         } else {
-          h += ok('El coeficient és positiu, així que la desigualtat <b>manté</b> el seu sentit.');
+          h += '<p><b>' + t('Paso 1.', 'Pas 1.', 'Step 1.') + '</b> ' + t('Despejamos ', 'Aïllem ', 'Isolate ') + k('x') +
+            t(' dividiendo entre ', ' dividint entre ', ' by dividing by ') + k(F.tex(a)) + ':</p>';
+          h += kd('x \\;' + SG[sgFinal] + '\\; \\frac{' + F.tex(c) + '}{' + F.tex(a) + '} = ' + F.tex(q));
         }
+        if (neg) {
+          h += warn(t('<b>Atención al signo.</b> Como hemos dividido entre un número <b>negativo</b>, la desigualdad ha <b>cambiado de sentido</b>: ',
+            '<b>Atenció al signe.</b> Com que hem dividit entre un nombre <b>negatiu</b>, la desigualtat ha <b>canviat de sentit</b>: ',
+            '<b>Watch the sign.</b> We have divided by a <b>negative</b> number, so the inequality has <b>reversed</b>: ') +
+            k(SG[v.sg]) + t(' ha pasado a ser ', ' ha passat a ser ', ' has become ') + k(SG[sgFinal]) + '.');
+        } else {
+          h += ok(t('El coeficiente es positivo, así que la desigualdad <b>mantiene</b> su sentido.',
+            'El coeficient és positiu, així que la desigualtat <b>manté</b> el sentit.', 'The coefficient is positive, so the inequality <b>keeps</b> its direction.'));
+        }
+        var menor = (sgFinal === '<=' || sgFinal === '<');
         var abierto = (sgFinal === '<' || sgFinal === '>');
-        var sol = (sgFinal === '<=' || sgFinal === '<')
-          ? '\\left(-\\infty,\\; ' + F.tex(q) + (abierto ? '\\right)' : '\\right]')
-          : (abierto ? '\\left(' : '\\left[') + F.tex(q) + ',\\; +\\infty\\right)';
-        h += '<p><b>Solució:</b></p>' + kd(sol);
+        var sol = menor ? '\\left(-\\infty' + SEP + F.tex(q) + (abierto ? '\\right)' : '\\right]')
+          : (abierto ? '\\left(' : '\\left[') + F.tex(q) + SEP + '+\\infty\\right)';
+        h += '<p><b>' + t('Solución:', 'Solució:', 'Solution:') + '</b></p>' + kd('x\\in ' + sol);
         /* Recta real */
-        var Lz = lienzo({ W: 340, H: 90, xmin: F.num(q) - 6, xmax: F.num(q) + 6, ymin: -1, ymax: 1 });
-        var hh = '';
-        var paso = 1;
+        var qn = F.num(q);
+        var Lz = lienzo({ W: 340, H: 90, xmin: qn - 6, xmax: qn + 6, ymin: -1, ymax: 1 });
+        var hh = '', paso = Math.abs(qn) >= 1000 ? 3 : 1;
         for (var xx = Math.ceil(Lz.xmin); xx <= Lz.xmax; xx += paso) {
           hh += '<line class="plot-tick" x1="' + Lz.X(xx).toFixed(1) + '" y1="' + (Lz.Y(0) - 4) +
             '" x2="' + Lz.X(xx).toFixed(1) + '" y2="' + (Lz.Y(0) + 4) + '"/>';
@@ -644,207 +751,271 @@
         }
         hh += '<line class="plot-axis" x1="' + Lz.X(Lz.xmin) + '" y1="' + Lz.Y(0) +
           '" x2="' + Lz.X(Lz.xmax) + '" y2="' + Lz.Y(0) + '"/>';
-        var qn = F.num(q);
-        var x1 = (sgFinal === '<=' || sgFinal === '<') ? Lz.xmin : qn;
-        var x2 = (sgFinal === '<=' || sgFinal === '<') ? qn : Lz.xmax;
-        hh += '<line style="stroke:#2e7d32;stroke-width:5;opacity:.55" x1="' + Lz.X(x1).toFixed(1) +
-          '" y1="' + Lz.Y(0) + '" x2="' + Lz.X(x2).toFixed(1) + '" y2="' + Lz.Y(0) + '"/>';
+        hh += '<line style="stroke:#2e7d32;stroke-width:5;opacity:.55" x1="' + Lz.X(menor ? Lz.xmin : qn).toFixed(1) +
+          '" y1="' + Lz.Y(0) + '" x2="' + Lz.X(menor ? qn : Lz.xmax).toFixed(1) + '" y2="' + Lz.Y(0) + '"/>';
         hh += '<circle cx="' + Lz.X(qn).toFixed(1) + '" cy="' + Lz.Y(0) + '" r="5" fill="' +
           (abierto ? '#fff' : '#c62828') + '" stroke="#c62828" stroke-width="2"/>';
         Lz.add(hh);
         h += '<div class="plot-wrap">' + svg(Lz) +
-          leyenda([['chip-region', 'Interval solució'],
-            ['chip-' + (abierto ? 'vertex' : 'opt'), abierto ? 'Extrem <b>obert</b>: no entra' : 'Extrem <b>tancat</b>: sí que entra']]) + '</div>';
-        h += info('Regla que cal tenir sempre present: en multiplicar o dividir els dos membres ' +
-          'd\'una inequació per un número <b>negatiu</b>, el signe de la desigualtat s\'inverteix. ' +
-          'Amb les equacions això no passava, i és l\'error més freqüent en començar el tema.');
+          leyenda([['chip-region', t('Intervalo solución', 'Interval solució', 'Solution interval')],
+            ['chip-' + (abierto ? 'vertex' : 'opt'), abierto
+              ? t('Extremo <b>abierto</b>: no entra', 'Extrem <b>obert</b>: no hi entra', '<b>Open</b> end: not included')
+              : t('Extremo <b>cerrado</b>: sí entra', 'Extrem <b>tancat</b>: sí que hi entra', '<b>Closed</b> end: included')]]) + '</div>';
+        h += info(t('Regla que hay que tener siempre presente: al multiplicar o dividir los dos miembros de una inecuación por un número <b>negativo</b>, el signo de la desigualdad se invierte. Con las ecuaciones esto no pasaba, y es el error más frecuente al empezar el tema.',
+          'Regla que cal tenir sempre present: en multiplicar o dividir els dos membres d’una inequació per un nombre <b>negatiu</b>, el signe de la desigualtat s’inverteix. Amb les equacions això no passava, i és l’error més freqüent quan es comença el tema.',
+          'Rule to remember: when you multiply or divide both sides of an inequality by a <b>negative</b> number, the inequality sign reverses. This does not happen with equations, and it is the most common mistake when starting this topic.'));
         return h;
       });
   });
 
   reg('ine2g', function (node) {
-    build(node, 'Applet · Inequació de segon grau',
-      'Escriu els tres coeficients de ' + k('ax^2+bx+c') + ' i tria el signe. L\'applet resol la ' +
-      'equació associada, divideix la recta real en intervals i comprova cadascun. ' +
-      'Exemples del llibre: <code>1 -1 -2</code> amb ' + k('\\leq 0') + ' <code>1 -2 1</code> amb ' +
-      k('\\geq 0') + ' <code>1 2 3</code> amb ' + k('< 0') + ', que no té solució.',
+    var SEP = COMA ? ';\\ ' : ',\\ ';
+    function mono(c, x) {            /* coeficiente por la parte literal */
+      if (!x) return F.tex(c);
+      if (F.eq(c, R(1))) return x;
+      if (F.eq(c, R(-1))) return '-' + x;
+      return F.tex(c) + x;
+    }
+    function suma(c, x) {
+      if (F.isZero(c)) return '';
+      var neg = c.n < 0, ab = neg ? F.neg(c) : c;
+      return (neg ? ' - ' : ' + ') + mono(ab, x);
+    }
+    function raizExacta(q) {
+      var n = Math.round(Math.sqrt(q.n)), d = Math.round(Math.sqrt(q.d));
+      return (q.n >= 0 && n * n === q.n && d * d === q.d) ? R(n, d) : null;
+    }
+    build(node, t('Applet · Inecuación de segundo grado', 'Applet · Inequació de segon grau', 'Applet · Second-degree inequality'),
+      t('Escribe los tres coeficientes de ', 'Escriu els tres coeficients de ', 'Type the three coefficients of ') + k('ax^2+bx+c') +
+      t(' y elige el signo. El applet resuelve la ecuación asociada, prueba un punto de cada intervalo y escribe la solución.',
+        ' i tria el signe. L’applet resol l’equació associada, prova un punt de cada interval i escriu la solució.',
+        ' and choose the sign. The applet solves the associated equation, tests a point in each interval and writes the solution.'),
       [
-        { id: 'abc', label: 'Coeficients a b c', type: 'text', value: '1 -1 -2' },
-        { id: 'sg', label: 'Signe', type: 'select', value: '<=', options: ['<=', '>=', '<', '>'] }
+        { id: 'abc', label: t('Coeficientes a b c', 'Coeficients a b c', 'Coefficients a b c'), type: 'text', value: '1 -1 -2' },
+        { id: 'sg', label: t('Signo', 'Signe', 'Sign'), type: 'select', value: '<=', options: ['<=', '>=', '<', '>'] },
+        { type: 'presets', list: [
+          { l: k('x^2-x-2\\leq 0'), v: { abc: '1 -1 -2', sg: '<=' } },
+          { l: k('x^2-2x+1\\geq 0'), v: { abc: '1 -2 1', sg: '>=' } },
+          { l: k('x^2+2x+3<0'), v: { abc: '1 2 3', sg: '<' } },
+          { l: k('-x^2+4>0'), v: { abc: '-1 0 4', sg: '>' } },
+          { l: k('x^2-5>0'), v: { abc: '1 0 -5', sg: '>' } }
+        ] }
       ],
       function (v) {
-        var p = String(v.abc).trim().split(/[\s,]+/).filter(function (s) { return s.length; });
-        if (p.length !== 3) return err('Escriu <b>tres</b> coeficients separats per espais: a, b i c.');
+        var p = comaDec(v.abc).split(/[\s,]+/).filter(function (s) { return s.length; });
+        if (p.length !== 3) return err(t('Escribe <b>tres</b> coeficientes separados por espacios: a, b y c.',
+          'Escriu <b>tres</b> coeficients separats per espais: a, b i c.', 'Type <b>three</b> coefficients separated by spaces: a, b and c.'));
         var a = parseEntry(p[0]), b = parseEntry(p[1]), c = parseEntry(p[2]);
-        if (!a || !b || !c) return err('Algun coeficient no s\'entén.');
-        if (F.isZero(a)) return err('Si ' + k('a = 0') + ' no és de segon grau. Usa l\'applet anterior.');
-        var h = '<div class="mx-flex">' + kd(F.tex(a) + 'x^2 ' + (F.num(b) < 0 ? '-' : '+') + ' ' +
-          F.tex(F.num(b) < 0 ? F.neg(b) : b) + 'x ' + (F.num(c) < 0 ? '-' : '+') + ' ' +
-          F.tex(F.num(c) < 0 ? F.neg(c) : c) + ' \\;' + SG[v.sg] + '\\; 0') + '</div>';
+        if (!a || !b || !c) return err(t('Algún coeficiente no se entiende.', 'Algun coeficient no s’entén.', 'One of the coefficients cannot be read.'));
+        if (F.isZero(a)) return err(t('Si ', 'Si ', 'If ') + k('a = 0') + t(' no es de segundo grado. Usa el applet anterior.',
+          ' no és de segon grau. Fes servir l’applet anterior.', ', it is not second degree. Use the previous applet.'));
+        var expr = mono(a, 'x^2') + suma(b, 'x') + suma(c, '');
+        var h = '<div class="mx-flex">' + kd(expr + ' \\;' + SG[v.sg] + '\\; 0') + '</div>';
         var an = F.num(a), bn = F.num(b), cn = F.num(c);
-        var disc = bn * bn - 4 * an * cn;
-        h += '<p><b>Pas 1.</b> Resolem l\'equació associada. Discriminant:</p>';
-        h += kd('\\Delta = b^2-4ac = ' + String(Math.round(disc * 10000) / 10000));
-        var raices = [];
-        if (disc > 1e-12) {
-          var r1 = (-bn - Math.sqrt(disc)) / (2 * an), r2 = (-bn + Math.sqrt(disc)) / (2 * an);
-          raices = [Math.min(r1, r2), Math.max(r1, r2)];
-          h += ok('Hi ha <b>dos</b> arrels: ' + raices.map(function (r) {
-            return k('x = ' + String(Math.round(r * 10000) / 10000));
-          }).join(' i ') + '. La recta real està dividida en <b>tres</b> intervals.');
-        } else if (Math.abs(disc) < 1e-12) {
-          raices = [-bn / (2 * an)];
-          h += ok('Hi ha <b>una</b> arrel doble: ' + k('x = ' + String(Math.round(raices[0] * 10000) / 10000)) +
-            '. La recta real està dividida en <b>dos</b> intervals.');
+        var D = F.sub(F.mul(b, b), F.mul(R(4), F.mul(a, c)));
+        h += '<p><b>' + t('Paso 1.', 'Pas 1.', 'Step 1.') + '</b> ' + t('Resolvemos la ecuación asociada ', 'Resolem l’equació associada ', 'Solve the associated equation ') +
+          k(expr + ' = 0') + t('. Discriminante:', '. Discriminant:', '. Discriminant:') + '</p>';
+        h += kd('\\Delta = b^2-4ac = ' + F.tex(D));
+        var raices = [];   /* { n: valor, tex: escritura } */
+        if (D.n > 0) {
+          var s = raizExacta(D);
+          [-1, 1].forEach(function (sg) {
+            if (s) {
+              var r = F.div(F.add(F.neg(b), F.mul(R(sg), s)), F.mul(R(2), a));
+              raices.push({ n: F.num(r), tex: F.tex(r), exacta: true });
+            } else {
+              var rn = (-bn + sg * Math.sqrt(F.num(D))) / (2 * an);
+              raices.push({ n: rn, tex: decT(rn, 3), exacta: false });
+            }
+          });
+          raices.sort(function (x, y) { return x.n - y.n; });
+          h += kd('x=\\frac{-b\\pm\\sqrt{\\Delta}}{2a}=\\frac{' + F.tex(F.neg(b)) + '\\pm\\sqrt{' + F.tex(D) + '}}{' + F.tex(F.mul(R(2), a)) + '}');
+          h += ok(t('Hay <b>dos</b> raíces: ', 'Hi ha <b>dues</b> arrels: ', 'There are <b>two</b> roots: ') +
+            raices.map(function (r) { return k((r.exacta ? 'x = ' : 'x \\approx ') + r.tex); }).join(t(' y ', ' i ', ' and ')) +
+            t('. La recta real queda dividida en <b>tres</b> intervalos.', '. La recta real queda dividida en <b>tres</b> intervals.', '. The number line is split into <b>three</b> intervals.'));
+        } else if (D.n === 0) {
+          var r0 = F.div(F.neg(b), F.mul(R(2), a));
+          raices = [{ n: F.num(r0), tex: F.tex(r0), exacta: true }];
+          h += ok(t('Hay <b>una</b> raíz doble: ', 'Hi ha <b>una</b> arrel doble: ', 'There is <b>one</b> double root: ') + k('x = ' + raices[0].tex) +
+            t('. La recta real queda dividida en <b>dos</b> intervalos.', '. La recta real queda dividida en <b>dos</b> intervals.', '. The number line is split into <b>two</b> intervals.'));
         } else {
-          h += warn('El discriminant és <b>negatiu</b>: no hi ha arrels reals. La paràbola no curta ' +
-            'a l\'eix ' + k('X') + ', així que la recta real és un <b>únic</b> interval i signe ' +
-            'de l\'expressió és sempre el mateix.');
+          h += warn(t('El discriminante es <b>negativo</b>: no hay raíces reales. La parábola no corta el eje ',
+            'El discriminant és <b>negatiu</b>: no hi ha arrels reals. La paràbola no talla l’eix ',
+            'The discriminant is <b>negative</b>: there are no real roots. The parabola does not cross the ') + k('X') +
+            t(', así que la expresión tiene siempre el mismo signo.', ', de manera que l’expressió té sempre el mateix signe.', '-axis, so the expression always has the same sign.'));
         }
-        /* Intervalos y comprobación */
-        var cortes = raices.slice();
-        var tramos = [];
-        var xs = [cortes.length ? cortes[0] - 2 : 0];
-        for (var i = 0; i < cortes.length; i++) {
-          if (i + 1 < cortes.length) xs.push((cortes[i] + cortes[i + 1]) / 2);
+        /* Un punto de prueba por intervalo, con un número entero cuando se puede */
+        var pts = [];
+        if (!raices.length) pts = [0];
+        else {
+          pts.push(Math.ceil(raices[0].n) - 1);
+          if (raices.length === 2) {
+            var m = Math.round((raices[0].n + raices[1].n) / 2);
+            pts.push(m > raices[0].n && m < raices[1].n ? m : (raices[0].n + raices[1].n) / 2);
+          }
+          pts.push(Math.floor(raices[raices.length - 1].n) + 1);
         }
-        xs.push(cortes.length ? cortes[cortes.length - 1] + 2 : 0);
         function fx(x) { return an * x * x + bn * x + cn; }
-        function testa(val) {
+        function cumpleSg(val) {
           if (v.sg === '<=') return val <= 1e-12;
           if (v.sg === '<') return val < -1e-12;
           if (v.sg === '>=') return val >= -1e-12;
           return val > 1e-12;
         }
-        h += '<p><b>Pas 2.</b> Provem un punt de cada interval:</p><div class="mx-steps">';
+        var ext = function (i) {
+          var izq = i === 0 ? '-\\infty' : raices[i - 1].tex;
+          var der = i === raices.length ? '+\\infty' : raices[i].tex;
+          return '(' + izq + SEP + der + ')';
+        };
+        h += '<p><b>' + t('Paso 2.', 'Pas 2.', 'Step 2.') + '</b> ' + t('Probamos un punto de cada intervalo:', 'Provem un punt de cada interval:', 'Test one point in each interval:') + '</p><div class="mx-steps">';
         var buenos = [];
-        for (var t = 0; t < xs.length; t++) {
-          var val = fx(xs[t]);
-          var bien = testa(val);
-          if (bien) buenos.push(t);
-          h += '<div class="mx-step"><span class="mx-step-lab">' +
-            k('x = ' + String(Math.round(xs[t] * 100) / 100)) + '</span>' +
-            k('f(x) = ' + String(Math.round(val * 10000) / 10000)) +
+        pts.forEach(function (x, i) {
+          var val = fx(x), bien = cumpleSg(val);
+          buenos.push(bien);
+          h += '<div class="mx-step"><span class="mx-step-lab">' + k(ext(i)) + '</span>' +
+            k('f(' + decT(x, 3) + ') = ' + decT(val, 3)) +
             '<span class="mx-mono" style="color:' + (bien ? '#1b5e20' : '#b71c1c') + '">' +
-            (bien ? '✔ l\'interval entra' : '✗ l\'interval no entra') + '</span></div>';
-        }
+            (bien ? '✔ ' + t('cumple', 'compleix', 'satisfies it') : '✗ ' + t('no cumple', 'no compleix', 'does not')) + '</span></div>';
+        });
         h += '</div>';
-        /* Extremos */
         var incluye = (v.sg === '<=' || v.sg === '>=');
-        if (cortes.length && incluye) {
-          h += ok('I com la desigualtat <b>inclou l\'igual</b>, les arrels també són solució: ' +
-            'en elles l\'expressió val exactament zero.');
-        } else if (cortes.length) {
-          h += warn('La desigualtat és <b>estricta</b>, així que les arrels <b>no</b> són solució: ' +
-            'en elles l\'expressió val zero, i zero no és estrictament major ni menor que zero.');
+        if (raices.length) {
+          h += incluye
+            ? ok(t('La desigualdad <b>incluye el igual</b>: las raíces también son solución (allí la expresión vale cero).',
+              'La desigualtat <b>inclou l’igual</b>: les arrels també són solució (allà l’expressió val zero).',
+              'The inequality <b>includes equality</b>: the roots are also solutions (the expression is zero there).'))
+            : warn(t('La desigualdad es <b>estricta</b>: las raíces <b>no</b> son solución (allí la expresión vale cero).',
+              'La desigualtat és <b>estricta</b>: les arrels <b>no</b> són solució (allà l’expressió val zero).',
+              'The inequality is <b>strict</b>: the roots are <b>not</b> solutions (the expression is zero there).'));
         }
-        if (!buenos.length) {
-          h += err('Cap interval compleix la inequació: <b>no té solució</b>.');
-        } else if (buenos.length === xs.length && !cortes.length) {
-          h += ok('Tots els punts compleixen la inequació: la solució és <b>tot</b> ' + k('\\mathbb{R}') + '.');
-        }
-        /* Dibujo de la parábola */
-        var xc = cortes.length ? (cortes[0] + cortes[cortes.length - 1]) / 2 : -bn / (2 * an);
-        var rad = cortes.length > 1 ? Math.max(3, (cortes[1] - cortes[0])) : 4;
-        var Lp = lienzo({ W: 340, H: 260, xmin: Math.floor(xc - rad - 2), xmax: Math.ceil(xc + rad + 2),
-          ymin: -8, ymax: 8 });
+        /* Solución final */
+        var ab = incluye ? '[' : '(', ce = incluye ? ']' : ')', sol;
+        var R_ = '\\mathbb{R}', vacio = '\\varnothing';
+        if (raices.length === 2) {
+          sol = buenos[1] ? ab + raices[0].tex + SEP + raices[1].tex + ce
+            : '(-\\infty' + SEP + raices[0].tex + ce + '\\cup' + ab + raices[1].tex + SEP + '+\\infty)';
+        } else if (raices.length === 1) {
+          if (buenos[0]) sol = incluye ? R_ : R_ + '\\setminus\\{' + raices[0].tex + '\\}';
+          else sol = incluye ? '\\{' + raices[0].tex + '\\}' : vacio;
+        } else sol = buenos[0] ? R_ : vacio;
+        h += '<p><b>' + t('Solución:', 'Solució:', 'Solution:') + '</b></p>' + kd('x\\in ' + sol);
+        if (sol === vacio) h += err(t('Ningún número cumple la inecuación: <b>no tiene solución</b>.', 'Cap nombre compleix la inequació: <b>no té solució</b>.', 'No number satisfies the inequality: <b>there is no solution</b>.'));
+        /* Parábola, con la solución marcada sobre el eje X */
+        var xc = raices.length ? (raices[0].n + raices[raices.length - 1].n) / 2 : -bn / (2 * an);
+        var rad = raices.length > 1 ? Math.max(3, raices[1].n - raices[0].n) : 4;
+        var yv = Math.abs(fx(-bn / (2 * an)));
+        var ylim = Math.max(6, Math.ceil(1.5 * yv));
+        var Lp = lienzo({ W: 340, H: 260, xmin: Math.floor(xc - rad - 1), xmax: Math.ceil(xc + rad + 1), ymin: -ylim, ymax: ylim });
         ejes(Lp);
-        var d = '';
-        for (var xx = Lp.xmin; xx <= Lp.xmax; xx += (Lp.xmax - Lp.xmin) / 160) {
-          var yy = fx(xx);
-          if (yy < Lp.ymin - 5 || yy > Lp.ymax + 5) { d += ' M '; continue; }
-          d += (d === '' || d.slice(-2) === 'M ' ? 'M ' : 'L ') + Lp.X(xx).toFixed(1) + ' ' + Lp.Y(yy).toFixed(1) + ' ';
+        var cortes = [Lp.xmin].concat(raices.map(function (r) { return r.n; }), [Lp.xmax]);
+        buenos.forEach(function (bien, i) {
+          if (bien) Lp.add('<line style="stroke:#2e7d32;stroke-width:5;opacity:.55" x1="' + Lp.X(cortes[i]).toFixed(1) +
+            '" y1="' + Lp.Y(0).toFixed(1) + '" x2="' + Lp.X(cortes[i + 1]).toFixed(1) + '" y2="' + Lp.Y(0).toFixed(1) + '"/>');
+        });
+        var d = '', pluma = false;
+        for (var i = 0; i <= 160; i++) {
+          var xx = Lp.xmin + (Lp.xmax - Lp.xmin) * i / 160, yy = fx(xx);
+          if (yy < Lp.ymin - 0.5 || yy > Lp.ymax + 0.5) { pluma = false; continue; }
+          d += (pluma ? 'L ' : 'M ') + Lp.X(xx).toFixed(1) + ' ' + Lp.Y(yy).toFixed(1) + ' ';
+          pluma = true;
         }
         Lp.add('<path class="plot-line" d="' + d + '"/>');
-        cortes.forEach(function (r) {
-          Lp.add('<circle class="plot-vertex' + (incluye ? '-opt' : '') + '" cx="' + Lp.X(r).toFixed(1) +
-            '" cy="' + Lp.Y(0).toFixed(1) + '" r="4.5"/>');
+        raices.forEach(function (r) {
+          Lp.add('<circle cx="' + Lp.X(r.n).toFixed(1) + '" cy="' + Lp.Y(0).toFixed(1) + '" r="4.5" fill="' +
+            (incluye ? '#c62828' : '#fff') + '" stroke="#c62828" stroke-width="2"/>');
         });
         h += '<div class="plot-wrap">' + svg(Lp) + leyenda([
-          ['chip-half', 'La paràbola ' + k('y = ax^2+bx+c')],
-          ['chip-' + (incluye ? 'opt' : 'vertex'), 'Arrels, on val zero']
+          ['chip-half', t('La parábola ', 'La paràbola ', 'The parabola ') + k('y = ax^2+bx+c')],
+          ['chip-region', t('Solución sobre el eje X', 'Solució sobre l’eix X', 'Solution on the X-axis')],
+          ['chip-' + (incluye ? 'opt' : 'vertex'), incluye ? t('Raíz incluida', 'Arrel inclosa', 'Root included') : t('Raíz excluida', 'Arrel exclosa', 'Root excluded')]
         ]) + '</div>';
-        h += info('La lectura gràfica ho aclareix tot: resoldre ' + k('ax^2+bx+c < 0') +
-          ' és preguntar <b>on la paràbola queda per sota de l\'eix</b> ' + k('X') +
-          '. Y amb ' + k('> 0') + ', per damunt. Si dibuixeu la paràbola, la resposta es veu sense calcular res.');
+        h += info(t('Lectura gráfica: resolver ', 'Lectura gràfica: resoldre ', 'Reading the graph: solving ') + k('ax^2+bx+c < 0') +
+          t(' es preguntar <b>dónde la parábola queda por debajo del eje</b> ', ' és preguntar <b>on la paràbola queda per sota de l’eix</b> ', ' means asking <b>where the parabola lies below the</b> ') + k('X') +
+          t('; con ', '; amb ', '<b>-axis</b>; with ') + k('> 0') + t(', dónde queda por encima.', ', on queda per sobre.', ', where it lies above.'));
         return h;
       });
   });
 
   reg('sisune', function (node) {
-    build(node, 'Applet · Sistema amb una incògnita',
-      'Un sistema d\'inequacions amb una incògnita demana que es compleixin <b>totes alhora</b>, ' +
-      'així que la solució és la <b>intersecció</b> dels intervals. ' +
-      'Escriu una per línia, amb el format <code>coeficient signe terme</code>. ' +
-      'Exemple: <code>1 &lt;= 5<br>1 &gt;= -2<br>2 &lt; 8</code>.',
-      [{ id: 'S', label: 'Sistema', rows: 4, value: '1 <= 5\n1 >= -2\n2 < 8' }],
+    var SEP = COMA ? ';\\ ' : ',\\ ';
+    function coefX(a) { return F.eq(a, R(1)) ? 'x' : (F.eq(a, R(-1)) ? '-x' : F.tex(a) + 'x'); }
+    build(node, t('Applet · Sistema con una incógnita', 'Applet · Sistema amb una incògnita', 'Applet · System in one unknown'),
+      t('Un sistema pide que se cumplan <b>todas</b> las inecuaciones a la vez: la solución es la <b>intersección</b> de los intervalos. Escribe una inecuación por línea: coeficiente de ',
+        'Un sistema demana que es compleixin <b>totes</b> les inequacions alhora: la solució és la <b>intersecció</b> dels intervals. Escriu una inequació per línia: coeficient de ',
+        'A system requires <b>all</b> the inequalities to hold at once: its solution is the <b>intersection</b> of the intervals. Write one inequality per line: coefficient of ') + k('x') +
+      t(', signo y término. Por ejemplo, <code>2 &lt; 8</code> significa ', ', signe i terme. Per exemple, <code>2 &lt; 8</code> significa ', ', sign and constant term. For example, <code>2 &lt; 8</code> means ') + k('2x<8') + '.',
+      [{ id: 'S', label: t('Sistema', 'Sistema', 'System'), rows: 4, value: '1 <= 5\n1 >= -2\n2 < 8' },
+        { type: 'presets', list: [
+          { l: t('Se solapan', 'Se solapen', 'Overlapping'), v: { S: '1 <= 5\n1 >= -2\n2 < 8' } },
+          { l: t('Sin solución', 'Sense solució', 'No solution'), v: { S: '1 >= 3\n2 < 4' } },
+          { l: t('Un solo valor', 'Un sol valor', 'A single value'), v: { S: '1 >= 2\n1 <= 2' } },
+          { l: t('Coeficientes negativos', 'Coeficients negatius', 'Negative coefficients'), v: { S: '-2 < 6\n3 <= 9\n-1 >= -5' } }
+        ] }],
       function (v) {
         var lineas = String(v.S).trim().split(/[\n;]+/).map(function (r) { return r.trim(); })
           .filter(function (r) { return r.length; });
-        if (!lineas.length) return err('Escriu almenys una inequació.');
-        var tramos = [], h = '<div class="mx-steps">';
-        var lo = -Infinity, hi = Infinity, loAb = false, hiAb = false;
+        if (!lineas.length) return err(t('Escribe al menos una inecuación.', 'Escriu almenys una inequació.', 'Write at least one inequality.'));
+        var h = '<div class="mx-steps">', lo = null, hi = null, loAb = false, hiAb = false;
+        var enLinea = function (i) { return t('En la línea ', 'A la línia ', 'On line ') + (i + 1); };
         for (var i = 0; i < lineas.length; i++) {
           var m = lineas[i].match(/^(.+?)\s*(<=|>=|=<|=>|<|>)\s*(.+)$/);
-          if (!m) return err('A la línia ' + (i + 1) + ' falta el signe de desigualtat.');
-          var a = parseEntry(m[1].trim()), c = parseEntry(m[3].trim());
-          if (!a || !c) return err('A la línia ' + (i + 1) + ' hi ha un número que no s\'entén.');
+          if (!m) return err(enLinea(i) + t(' falta el signo de desigualdad.', ' falta el signe de desigualtat.', ' the inequality sign is missing.'));
+          var a = parseEntry(m[1]), c = parseEntry(m[3]);
+          if (!a || !c) return err(enLinea(i) + t(' hay un número que no se entiende.', ' hi ha un nombre que no s’entén.', ' there is a number that cannot be read.'));
           var sg = m[2].replace('=<', '<=').replace('=>', '>=');
-          if (F.isZero(a)) return err('A la línia ' + (i + 1) + ' el coeficient és zero.');
-          var q = F.div(c, a), qn = F.num(q), neg = F.num(a) < 0;
+          if (F.isZero(a)) return err(enLinea(i) + t(' el coeficiente es cero.', ' el coeficient és zero.', ' the coefficient is zero.'));
+          var q = F.div(c, a), neg = a.n < 0;
           var sgF = neg ? ((sg === '<=') ? '>=' : (sg === '>=') ? '<=' : (sg === '<') ? '>' : '<') : sg;
           var abierto = (sgF === '<' || sgF === '>');
           if (sgF === '<=' || sgF === '<') {
-            if (qn < hi || (qn === hi && abierto)) { hi = qn; hiAb = abierto; }
+            if (hi === null || F.lt(q, hi)) { hi = q; hiAb = abierto; } else if (F.eq(q, hi)) hiAb = hiAb || abierto;
           } else {
-            if (qn > lo || (qn === lo && abierto)) { lo = qn; loAb = abierto; }
+            if (lo === null || F.lt(lo, q)) { lo = q; loAb = abierto; } else if (F.eq(q, lo)) loAb = loAb || abierto;
           }
-          h += '<div class="mx-step"><span class="mx-step-lab">' +
-            k(F.tex(a) + 'x \\;' + SG[sg] + '\\; ' + F.tex(c)) + '</span>' +
+          h += '<div class="mx-step"><span class="mx-step-lab">' + k(coefX(a) + ' \\;' + SG[sg] + '\\; ' + F.tex(c)) + '</span>' +
             k('x \\;' + SG[sgF] + '\\; ' + F.tex(q)) +
-            (neg ? '<span class="mx-mono" style="color:#ef6c00">signe invertit</span>' : '') + '</div>';
+            (neg ? '<span class="mx-mono" style="color:#ef6c00">' + t('se ha invertido el signo', 's’ha invertit el signe', 'sign reversed') + '</span>' : '') + '</div>';
         }
         h += '</div>';
-        var vacio = (lo > hi) || (lo === hi && (loAb || hiAb));
-        h += '<p><b>Intersecció de tots els intervals:</b></p>';
+        var vacio = lo !== null && hi !== null && (F.lt(hi, lo) || (F.eq(lo, hi) && (loAb || hiAb)));
+        h += '<p><b>' + t('Intersección de todos los intervalos:', 'Intersecció de tots els intervals:', 'Intersection of all the intervals:') + '</b></p>';
         if (vacio) {
-          h += err('La intersecció és <b>buida</b>: no hi ha cap valor de ' + k('x') +
-            ' que compleixi totes les inequacions alhora. El sistema no té solució.');
+          h += kd('x\\in\\varnothing') + err(t('La intersección es <b>vacía</b>: ningún valor de ', 'La intersecció és <b>buida</b>: cap valor de ', 'The intersection is <b>empty</b>: no value of ') + k('x') +
+            t(' cumple todas a la vez. El sistema no tiene solución.', ' les compleix totes alhora. El sistema no té solució.', ' satisfies them all at once. The system has no solution.'));
           return h;
         }
-        var izq = (lo === -Infinity) ? '\\left(-\\infty' : (loAb ? '\\left(' : '\\left[') + String(Math.round(lo * 10000) / 10000);
-        var der = (hi === Infinity) ? '+\\infty\\right)' : String(Math.round(hi * 10000) / 10000) + (hiAb ? '\\right)' : '\\right]');
-        h += kd(izq + ',\\; ' + der);
+        if (lo !== null && hi !== null && F.eq(lo, hi)) h += kd('x\\in\\{' + F.tex(lo) + '\\}');
+        else {
+          var izq = lo === null ? '(-\\infty' : (loAb ? '(' : '[') + F.tex(lo);
+          var der = hi === null ? '+\\infty)' : F.tex(hi) + (hiAb ? ')' : ']');
+          h += kd('x\\in ' + izq + SEP + der);
+        }
         /* Recta real */
-        var cLo = (lo === -Infinity) ? (hi === Infinity ? -5 : hi - 6) : lo;
-        var cHi = (hi === Infinity) ? cLo + 12 : hi;
+        var ln = lo === null ? null : F.num(lo), hn = hi === null ? null : F.num(hi);
+        var cLo = ln === null ? (hn === null ? -5 : hn - 6) : ln;
+        var cHi = hn === null ? cLo + 12 : hn;
         var Lz = lienzo({ W: 340, H: 90, xmin: Math.floor(cLo - 2), xmax: Math.ceil(cHi + 2), ymin: -1, ymax: 1 });
-        var hh = '';
-        for (var xx = Math.ceil(Lz.xmin); xx <= Lz.xmax; xx++) {
+        var hh = '', paso = Math.max(1, Math.ceil((Lz.xmax - Lz.xmin) / 10));
+        for (var xx = Math.ceil(Lz.xmin / paso) * paso; xx <= Lz.xmax; xx += paso) {
           hh += '<line class="plot-tick" x1="' + Lz.X(xx).toFixed(1) + '" y1="' + (Lz.Y(0) - 4) +
             '" x2="' + Lz.X(xx).toFixed(1) + '" y2="' + (Lz.Y(0) + 4) + '"/>';
-          if (xx % 2 === 0) {
-            hh += '<text class="plot-lab" text-anchor="middle" x="' + Lz.X(xx).toFixed(1) + '" y="' +
-              (Lz.Y(0) + 17) + '">' + xx + '</text>';
-          }
+          hh += '<text class="plot-lab" text-anchor="middle" x="' + Lz.X(xx).toFixed(1) + '" y="' + (Lz.Y(0) + 17) + '">' + xx + '</text>';
         }
-        hh += '<line class="plot-axis" x1="' + Lz.X(Lz.xmin) + '" y1="' + Lz.Y(0) +
-          '" x2="' + Lz.X(Lz.xmax) + '" y2="' + Lz.Y(0) + '"/>';
-        var a1 = (lo === -Infinity) ? Lz.xmin : lo, a2 = (hi === Infinity) ? Lz.xmax : hi;
-        hh += '<line style="stroke:#2e7d32;stroke-width:5;opacity:.55" x1="' + Lz.X(a1).toFixed(1) +
-          '" y1="' + Lz.Y(0) + '" x2="' + Lz.X(a2).toFixed(1) + '" y2="' + Lz.Y(0) + '"/>';
-        if (lo !== -Infinity) hh += '<circle cx="' + Lz.X(lo).toFixed(1) + '" cy="' + Lz.Y(0) +
-          '" r="5" fill="' + (loAb ? '#fff' : '#c62828') + '" stroke="#c62828" stroke-width="2"/>';
-        if (hi !== Infinity) hh += '<circle cx="' + Lz.X(hi).toFixed(1) + '" cy="' + Lz.Y(0) +
-          '" r="5" fill="' + (hiAb ? '#fff' : '#c62828') + '" stroke="#c62828" stroke-width="2"/>';
+        hh += '<line class="plot-axis" x1="' + Lz.X(Lz.xmin) + '" y1="' + Lz.Y(0) + '" x2="' + Lz.X(Lz.xmax) + '" y2="' + Lz.Y(0) + '"/>';
+        hh += '<line style="stroke:#2e7d32;stroke-width:5;opacity:.55" x1="' + Lz.X(ln === null ? Lz.xmin : ln).toFixed(1) +
+          '" y1="' + Lz.Y(0) + '" x2="' + Lz.X(hn === null ? Lz.xmax : hn).toFixed(1) + '" y2="' + Lz.Y(0) + '"/>';
+        [[ln, loAb], [hn, hiAb]].forEach(function (e) {
+          if (e[0] !== null) hh += '<circle cx="' + Lz.X(e[0]).toFixed(1) + '" cy="' + Lz.Y(0) + '" r="5" fill="' +
+            (e[1] ? '#fff' : '#c62828') + '" stroke="#c62828" stroke-width="2"/>';
+        });
         Lz.add(hh);
-        h += '<div class="plot-wrap">' + svg(Lz) +
-          leyenda([['chip-region', 'Solució del sistema'], ['chip-vertex', 'Extrem obert'],
-            ['chip-opt', 'Extrem tancat']]) + '</div>';
-        h += info('En lloc de pintar el que <b>sí</b> és solució de cada ' +
-          'inequació i buscar el que s\'ha pintat totes les vegades, pinta el que <b>no</b> és. ' +
-          'Així la solució és el que ha quedat <b>sense pintar cap vegada</b>, i amb cinc ' +
-          'inequacions això és moltíssim més fàcil de veure.');
+        h += '<div class="plot-wrap">' + svg(Lz) + leyenda([
+          ['chip-region', t('Solución del sistema', 'Solució del sistema', 'Solution of the system')],
+          ['chip-vertex', t('Extremo abierto', 'Extrem obert', 'Open end')],
+          ['chip-opt', t('Extremo cerrado', 'Extrem tancat', 'Closed end')]]) + '</div>';
+        h += info(t('Truco: en lugar de pintar lo que <b>sí</b> es solución de cada inecuación, pinta lo que <b>no</b> lo es. La solución es lo que queda <b>sin pintar</b>.',
+          'Truc: en lloc de pintar el que <b>sí</b> que és solució de cada inequació, pinta el que <b>no</b> ho és. La solució és el que queda <b>sense pintar</b>.',
+          'Tip: instead of shading what <b>is</b> a solution of each inequality, shade what is <b>not</b>. The solution is whatever stays <b>unshaded</b>.'));
         return h;
       });
   });
@@ -854,143 +1025,176 @@
      ================================================================== */
 
   reg('semiplano', function (node) {
-    build(node, 'Applet · Semiplà solució',
-      FORMATO + '<br>Exemple del llibre: ' + k('2x+y > 3') + ' s\'escriu <code>2 1 &gt; 3</code>. ' +
-      'Proveu també <code>1 -1 &lt;= 0</code> i <code>0 1 &gt;= 2</code>.',
-      [{ id: 'I', label: 'Inequació', type: 'text', value: '2 1 > 3' }],
+    build(node, t('Applet · Semiplano solución', 'Applet · Semiplà solució', 'Applet · Solution half-plane'),
+      FORMATO + '<br>' + t('Pulsa un ejemplo o escribe la tuya.', 'Prem un exemple o escriu-ne una.', 'Press an example or type your own.'),
+      [{ id: 'I', label: t('Inecuación', 'Inequació', 'Inequality'), type: 'text', value: '2 1 > 3' },
+        { type: 'presets', list: [
+          { l: k('2x+y>3'), v: { I: '2 1 > 3' } },
+          { l: k('x-y\\leq 0'), v: { I: '1 -1 <= 0' } },
+          { l: k('y\\geq 2'), v: { I: '0 1 >= 2' } },
+          { l: k('3x+2y\\leq 12'), v: { I: '3 2 <= 12' } }
+        ] }],
       function (v) {
         var p = parseIne(v.I);
         if (p.err) return err(p.err);
+        var par = function (x) { return x.n < 0 ? '(' + F.tex(x) + ')' : F.tex(x); };
         var h = '<div class="mx-flex">' + kd(texIne(p)) + '</div>';
-        /* Dos puntos de la recta */
-        var an = F.num(p.a), bn = F.num(p.b), cn = F.num(p.c);
-        h += '<p><b>Pas 1.</b> Dibuixem la recta ' + k(texIne(p).replace(SG[p.sg], '=')) + ', ' +
-          'que divideix el pla en <b>dos semiplans</b>.</p>';
-        var Lz = lienzo({ W: 340, H: 300, xmin: -4, xmax: 8, ymin: -4, ymax: 8 });
+        h += '<p><b>' + t('Paso 1.', 'Pas 1.', 'Step 1.') + '</b> ' + t('Dibujamos la recta ', 'Dibuixem la recta ', 'Draw the line ') +
+          k(texIne(p).replace(SG[p.sg], '=')) + t(', que divide el plano en <b>dos semiplanos</b>.', ', que divideix el pla en <b>dos semiplans</b>.',
+          ', which divides the plane into <b>two half-planes</b>.') + '</p>';
+        h += '<p><b>' + t('Paso 2.', 'Pas 2.', 'Step 2.') + '</b> ' + t('Tomamos un punto que no esté en la recta y comprobamos si cumple la inecuación.',
+          'Prenem un punt que no sigui a la recta i comprovem si compleix la inequació.', 'Take a point that is not on the line and check whether it satisfies the inequality.') + '</p>';
+        var pr = puntoPrueba(p), pt = k('(' + pr.x + (COMA ? ';\\,' : ',\\,') + pr.y + ')');
+        if (pr.x !== 0 || pr.y !== 0) {
+          h += warn(t('El origen está <b>sobre</b> la recta, así que no sirve para decidir. Probamos con ',
+            'L’origen és <b>sobre</b> la recta, de manera que no serveix per decidir. Provem amb ',
+            'The origin lies <b>on</b> the line, so it cannot decide. We test ') + pt + '.');
+        } else {
+          h += '<p>' + t('Probamos con el origen ', 'Provem amb l’origen ', 'We test the origin ') + pt + ':</p>';
+        }
+        h += kd(par(p.a) + '\\cdot ' + par(R(pr.x)) + ' + ' + par(p.b) + '\\cdot ' + par(R(pr.y)) + ' = ' + F.tex(pr.val));
+        h += '<p>' + t('¿Es cierto que ', 'És cert que ', 'Is it true that ') + k(F.tex(pr.val) + ' ' + SG[p.sg] + ' ' + F.tex(p.c)) + '? ' +
+          '<b>' + (pr.ok ? t('Sí', 'Sí', 'Yes') : 'No') + '</b>.</p>';
+        h += ok(t('Por tanto, la solución es el semiplano que ', 'Per tant, la solució és el semiplà que ', 'So the solution is the half-plane that ') +
+          (pr.ok ? t('<b>contiene</b>', '<b>conté</b>', '<b>contains</b>') : t('<b>no contiene</b>', '<b>no conté</b>', 'does <b>not</b> contain')) +
+          t(' el punto ', ' el punt ', ' the point ') + pt + t(': el sombreado del dibujo.', ': el que està ombrejat al dibuix.', ': the shaded one.'));
+        var win = ventanaRecta(p);
+        var Lz = lienzo({ W: 340, H: 300, xmin: win.xmin, xmax: win.xmax, ymin: win.ymin, ymax: win.ymax });
         ejes(Lz);
         semiplano(Lz, p);
         recta(Lz, p);
-        h += '<p><b>Pas 2.</b> Prenem un punt qualsevol que no estigui en la recta i comprovem ' +
-          'si compleix la inequació. Provem amb l\'origen:</p>';
-        var vale = F.add(F.mul(p.a, R(0)), F.mul(p.b, R(0)));
-        var origenOk = cumple(p, R(0), R(0));
-        var enRecta = F.eq(vale, p.c);
-        if (enRecta) {
-          h += warn('L\'origen està <b>sobre</b> la recta, de manera que no serveix per a decidir. ' +
-            'Provem amb un altre punt.');
-          var probado = null;
-          var cand = [[1, 0], [0, 1], [1, 1], [2, 0], [0, 2], [-1, 0]];
-          for (var t = 0; t < cand.length; t++) {
-            var xx = R(cand[t][0]), yy = R(cand[t][1]);
-            if (!F.eq(F.add(F.mul(p.a, xx), F.mul(p.b, yy)), p.c)) {
-              probado = { x: cand[t][0], y: cand[t][1], ok: cumple(p, xx, yy) };
-              break;
-            }
-          }
-          if (probado) {
-            h += '<p>Amb el punt ' + k('(' + probado.x + ',\\;' + probado.y + ')') + ': ' +
-              (probado.ok ? 'la <b>compleix</b>' : 'la <b>incompleix</b>') + '.</p>';
-            h += ok('Per tant el semiplà solució és el que ' +
-              (probado.ok ? 'contiene' : '<b>no</b> conté') + ' a aquest punt, ' +
-              'que és l\'ombreig en el dibuix.');
-          }
-        } else {
-          h += kd(F.tex(p.a) + '\\cdot 0 + ' + F.tex(p.b) + '\\cdot 0 = 0 \\;' +
-            (origenOk ? SG[p.sg] : (p.sg === '<=' || p.sg === '<' ? '\\not' + SG[p.sg] : '\\not' + SG[p.sg])) +
-            '\\; ' + F.tex(p.c));
-          h += origenOk
-            ? ok('L\'origen <b>sí</b> compleix la inequació, de manera que el semiplà solució és ' +
-              'el que <b>conté</b> a l\'origen: l\'ombreig del dibuix.')
-            : ok('L\'origen <b>no</b> compleix la inequació, de manera que el semiplà solució és ' +
-              '<b>l\'altre</b>: l\'ombreig del dibuix.');
-        }
+        Lz.add('<circle cx="' + Lz.X(pr.x).toFixed(1) + '" cy="' + Lz.Y(pr.y).toFixed(1) + '" r="5" fill="' +
+          (pr.ok ? '#2e7d32' : '#c62828') + '" stroke="#fff" stroke-width="1.5"/>');
         h += '<div class="plot-wrap">' + svg(Lz) + leyenda([
-          ['chip-half', 'Semiplà solució'],
-          ['chip-region', p.estricta ? 'Recta <b>discontinua</b>: no entra' : 'Recta <b>continua</b>: sí que entra']
+          ['chip-half', t('Semiplano solución', 'Semiplà solució', 'Solution half-plane')],
+          ['chip-vertex', t('Punto de prueba', 'Punt de prova', 'Test point')],
+          ['chip-region', p.estricta ? t('Recta <b>discontinua</b>: no entra', 'Recta <b>discontínua</b>: no hi entra', '<b>Dashed</b> line: not included')
+            : t('Recta <b>continua</b>: sí entra', 'Recta <b>contínua</b>: sí que hi entra', '<b>Solid</b> line: included')]
         ]) + '</div>';
         h += p.estricta
-          ? warn('La desigualtat és <b>estricta</b>, així que la recta <b>no</b> forma part de la ' +
-            'solució: el recinte és <b>obert</b>. Per això es dibuixa discontínua.')
-          : ok('La desigualtat <b>inclou l\'igual</b>, així que la recta <b>sí</b> forma part de ' +
-            'la solució: el recinte és <b>tancat</b>. Per això es dibuixa contínua.');
-        h += info('El segon mètode del llibre, més ràpid quan es domina: analitzar el signe ' +
-          'dels coeficients. Amb ' + k('a > 0') + ' i la desigualtat apuntant a la dreta, ' +
-          'el semiplà és el de la dreta. Heu d\'analitzar <b>un</b> signe, i haureu d\'escollir el positiu.');
+          ? warn(t('La desigualdad es <b>estricta</b>, así que la recta <b>no</b> forma parte de la solución: el semiplano es <b>abierto</b>. Por eso se dibuja discontinua.',
+            'La desigualtat és <b>estricta</b>, així que la recta <b>no</b> forma part de la solució: el semiplà és <b>obert</b>. Per això es dibuixa discontínua.',
+            'The inequality is <b>strict</b>, so the line is <b>not</b> part of the solution: the half-plane is <b>open</b>. That is why the line is dashed.'))
+          : ok(t('La desigualdad <b>incluye el igual</b>, así que la recta <b>sí</b> forma parte de la solución: el semiplano es <b>cerrado</b>. Por eso se dibuja continua.',
+            'La desigualtat <b>inclou l’igual</b>, així que la recta <b>sí</b> que forma part de la solució: el semiplà és <b>tancat</b>. Per això es dibuixa contínua.',
+            'The inequality <b>includes equality</b>, so the line <b>is</b> part of the solution: the half-plane is <b>closed</b>. That is why the line is solid.'));
+        var vert = F.isZero(p.a);
+        h += info(t('Segundo método, más rápido cuando se domina: ', 'Segon mètode, més ràpid quan el domines: ', 'Second method, faster once mastered: ') +
+          (vert ? t('como no aparece ', 'com que no hi apareix ', 'as there is no ') + k('x') + t(', mira el signo del coeficiente de ', ', mira el signe del coeficient de ', ', look at the sign of the coefficient of ') + k('y')
+            : t('mira el signo del coeficiente de ', 'mira el signe del coeficient de ', 'look at the sign of the coefficient of ') + k('x')) +
+          t('. Si es positivo, ', '. Si és positiu, ', '. If it is positive, ') + k('\\geq') + t(' (o ', ' (o ', ' (or ') + k('>') +
+          (vert ? t(') señala el semiplano de <b>arriba</b> y ', ') assenyala el semiplà de <b>dalt</b> i ', ') points to the half-plane <b>above</b> and ') + k('\\leq') + t(' el de <b>abajo</b>', ' el de <b>baix</b>', ' to the one <b>below</b>')
+            : t(') señala el semiplano de la <b>derecha</b> y ', ') assenyala el semiplà de la <b>dreta</b> i ', ') points to the half-plane on the <b>right</b> and ') + k('\\leq') + t(' el de la <b>izquierda</b>', ' el de l’<b>esquerra</b>', ' to the one on the <b>left</b>')) +
+          t('; si es negativo, al revés.', '; si és negatiu, al revés.', '; if it is negative, the other way round.'));
         return h;
       });
   });
 
   reg('metodos', function (node) {
-    build(node, 'Applet · Els dos mètodes comparats',
-      'El llibre dóna dues formes de decidir quin semiplà és la solució. Aquí s\'apliquen <b>les dues</b> ' +
-      'alhora sobre la mateixa inequació, perquè comprovis que coincideixen i triïs la que prefereixis. ' +
-      FORMATO,
-      [{ id: 'I', label: 'Inequació', type: 'text', value: '3 -2 >= 6' }],
+    build(node, t('Applet · Los dos métodos comparados', 'Applet · Els dos mètodes comparats', 'Applet · Comparing the two methods'),
+      t('El libro da dos formas de decidir qué semiplano es la solución. Aquí se aplican <b>las dos</b> a la vez sobre la misma inecuación, para que compruebes que coinciden y elijas la que prefieras. ',
+        'El llibre dona dues formes de decidir quin semiplà és la solució. Aquí s’apliquen <b>les dues</b> alhora sobre la mateixa inequació, perquè comprovis que coincideixen i triïs la que prefereixis. ',
+        'The textbook gives two ways of deciding which half-plane is the solution. Here <b>both</b> are applied to the same inequality, so you can check that they agree and choose the one you prefer. ') + FORMATO,
+      [{ id: 'I', label: t('Inecuación', 'Inequació', 'Inequality'), type: 'text', value: '3 -2 >= 6' },
+        { type: 'presets', list: [
+          { l: k('3x-2y\\geq 6'), v: { I: '3 -2 >= 6' } },
+          { l: k('-x+2y<4'), v: { I: '-1 2 < 4' } },
+          { l: k('x+y\\leq 0'), v: { I: '1 1 <= 0' } },
+          { l: k('y>-1'), v: { I: '0 1 > -1' } }
+        ] }],
       function (v) {
         var p = parseIne(v.I);
         if (p.err) return err(p.err);
         var h = '<div class="mx-flex">' + kd(texIne(p)) + '</div>';
-        h += '<table class="ap-tbl"><thead><tr><th>Mètode</th><th>Com s\'aplica</th><th>Conclusió</th></tr></thead><tbody>';
-        /* Método 1 */
-        var origenOk = cumple(p, R(0), R(0));
-        var enRecta = F.eq(F.add(F.mul(p.a, R(0)), F.mul(p.b, R(0))), p.c);
-        var m1 = enRecta ? 'l\'origen està en la recta, cal provar un altre punt'
-          : (origenOk ? 'el semiplà <b>de l\'origen</b>' : 'el semiplà <b>contrari a l\'origen</b>');
-        h += '<tr><td><b>1. Prova un punt</b></td><td>Substituïm ' + k('(0,0)') + ' i veiem si compleix</td><td>' + m1 + '</td></tr>';
-        /* Método 2 */
+        h += '<table class="ap-tbl"><thead><tr><th>' + t('Método', 'Mètode', 'Method') + '</th><th>' + t('Cómo se aplica', 'Com s’aplica', 'How it works') +
+          '</th><th>' + t('Conclusión', 'Conclusió', 'Conclusion') + '</th></tr></thead><tbody>';
+        /* Método 1: probar un punto */
+        var pr = puntoPrueba(p), origen = pr.x === 0 && pr.y === 0;
+        var pt = k('(' + pr.x + (COMA ? ';\\,' : ',\\,') + pr.y + ')');
+        var m1 = origen
+          ? (pr.ok ? t('el semiplano <b>del origen</b>', 'el semiplà <b>de l’origen</b>', 'the half-plane <b>containing the origin</b>')
+            : t('el semiplano <b>contrario al origen</b>', 'el semiplà <b>contrari a l’origen</b>', 'the half-plane <b>not containing the origin</b>'))
+          : t('el semiplano que ', 'el semiplà que ', 'the half-plane that ') +
+            (pr.ok ? t('<b>contiene</b>', '<b>conté</b>', '<b>contains</b>') : t('<b>no contiene</b>', '<b>no conté</b>', 'does <b>not</b> contain')) + ' ' + pt;
+        h += '<tr><td><b>' + t('1. Probar un punto', '1. Provar un punt', '1. Test a point') + '</b></td><td>' +
+          (origen ? '' : t('El origen está en la recta. ', 'L’origen és a la recta. ', 'The origin is on the line. ')) +
+          t('Sustituimos ', 'Substituïm ', 'Substitute ') + pt + t(' y vemos si cumple', ' i mirem si compleix', ' and see whether it holds') + '</td><td>' + m1 + '</td></tr>';
+        /* Método 2: mirar los signos */
         var an = F.num(p.a), bn = F.num(p.b);
         var haciaMenor = (p.sg === '<=' || p.sg === '<');
-        var m2 = '';
-        if (Math.abs(an) > 1e-12) {
+        var m2;
+        if (an !== 0) {
           var derecha = haciaMenor ? (an < 0) : (an > 0);
-          m2 = 'amb ' + k('a = ' + F.tex(p.a)) + (an > 0 ? ' positiu' : ' negatiu') +
-            ' i desigualtat ' + k(SG[p.sg]) + ', el semiplà és el de la <b>' +
-            (derecha ? 'dreta' : 'esquerra') + '</b>';
+          m2 = t('con ', 'amb ', 'with ') + k('a = ' + F.tex(p.a)) + (an > 0 ? t(' positivo', ' positiu', ' positive') : t(' negativo', ' negatiu', ' negative')) +
+            t(' y desigualdad ', ' i desigualtat ', ' and inequality ') + k(SG[p.sg]) +
+            (derecha ? t(', el semiplano es el de la <b>derecha</b>', ', el semiplà és el de la <b>dreta</b>', ', it is the half-plane on the <b>right</b>')
+              : t(', el semiplano es el de la <b>izquierda</b>', ', el semiplà és el de l’<b>esquerra</b>', ', it is the half-plane on the <b>left</b>'));
         } else {
           var arriba = haciaMenor ? (bn < 0) : (bn > 0);
-          m2 = 'amb ' + k('b = ' + F.tex(p.b)) + (bn > 0 ? ' positiu' : ' negatiu') +
-            ' i desigualtat ' + k(SG[p.sg]) + ', el semiplà és el de <b>' +
-            (arriba ? 'amunt' : 'avall') + '</b>';
+          m2 = t('con ', 'amb ', 'with ') + k('b = ' + F.tex(p.b)) + (bn > 0 ? t(' positivo', ' positiu', ' positive') : t(' negativo', ' negatiu', ' negative')) +
+            t(' y desigualdad ', ' i desigualtat ', ' and inequality ') + k(SG[p.sg]) +
+            (arriba ? t(', el semiplano es el de <b>arriba</b>', ', el semiplà és el de <b>dalt</b>', ', it is the half-plane <b>above</b> the line')
+              : t(', el semiplano es el de <b>abajo</b>', ', el semiplà és el de <b>baix</b>', ', it is the half-plane <b>below</b> the line'));
         }
-        h += '<tr><td><b>2. Analitza els signes</b></td><td>Mirem el signe d\'un coeficient i el sentit de la desigualtat</td><td>' + m2 + '</td></tr>';
+        h += '<tr><td><b>' + t('2. Analizar los signos', '2. Analitzar els signes', '2. Read the signs') + '</b></td><td>' +
+          t('Miramos el signo de un coeficiente y el sentido de la desigualdad', 'Mirem el signe d’un coeficient i el sentit de la desigualtat',
+            'Look at the sign of one coefficient and the direction of the inequality') + '</td><td>' + m2 + '</td></tr>';
         h += '</tbody></table>';
-        var Lz = lienzo({ W: 340, H: 300, xmin: -4, xmax: 8, ymin: -4, ymax: 8 });
+        var win = ventanaRecta(p);
+        var Lz = lienzo({ W: 340, H: 300, xmin: win.xmin, xmax: win.xmax, ymin: win.ymin, ymax: win.ymax });
         ejes(Lz); semiplano(Lz, p); recta(Lz, p);
         h += '<div class="plot-wrap">' + svg(Lz) + leyenda([
-          ['chip-half', 'Semiplà solució'],
-          ['chip-region', p.estricta ? 'Frontera oberta' : 'Frontera tancada']
+          ['chip-half', t('Semiplano solución', 'Semiplà solució', 'Solution half-plane')],
+          ['chip-region', p.estricta ? t('Frontera no incluida', 'Frontera no inclosa', 'Boundary not included') : t('Frontera incluida', 'Frontera inclosa', 'Boundary included')]
         ]) + '</div>';
-        h += ok('Els dos mètodes han de coincidir <b>sempre</b>. Si en un exercici us donen resultats ' +
-          'diferents, has comès un error en un dels dos i val la pena esbrinar en quin.');
-        h += info('Recomanació pràctica: usa el <b>mètode 1</b> mentre apreneu, perquè és ' +
-          'impossible equivocar-se si se substitueix amb cura. El <b>mètode 2</b> és més ràpid, ' +
-          'i convé dominar-lo per als problemes amb moltes restriccions.');
+        h += ok(t('Los dos métodos deben coincidir <b>siempre</b>. Si en un ejercicio te dan resultados distintos, hay un error en uno de los dos y vale la pena averiguar en cuál.',
+          'Els dos mètodes han de coincidir <b>sempre</b>. Si en un exercici et donen resultats diferents, hi ha un error en un dels dos i val la pena esbrinar en quin.',
+          'The two methods must <b>always</b> agree. If they give different results in an exercise, there is a mistake in one of them, and it is worth finding out which.'));
+        h += info(t('Recomendación práctica: usa el <b>método 1</b> mientras aprendes, porque es muy difícil equivocarse si se sustituye con cuidado. El <b>método 2</b> es más rápido y conviene dominarlo para los problemas con muchas restricciones.',
+          'Recomanació pràctica: fes servir el <b>mètode 1</b> mentre n’aprens, perquè és molt difícil equivocar-se si se substitueix amb cura. El <b>mètode 2</b> és més ràpid i convé dominar-lo per als problemes amb moltes restriccions.',
+          'Practical advice: use <b>method 1</b> while you are learning, because it is very hard to get wrong if you substitute carefully. <b>Method 2</b> is faster and worth mastering for problems with many constraints.'));
         return h;
       });
   });
 
   reg('recta', function (node) {
-    build(node, 'Applet · Pendent i recta frontera',
-      'Abans de dibuixar semiplans cal saber dibuixar la recta. Aquest applet mostra la recta ' +
-      k('y = mx + n') + ' juntament amb el seu pendent i el seu angle, i una taula de valors. ' +
-      'Prova <code>2</code> i <code>-2</code> com a pendent, i observa el signe de l\'angle.',
+    build(node, t('Applet · Pendiente y recta frontera', 'Applet · Pendent i recta frontera', 'Applet · Slope and the boundary line'),
+      t('Antes de dibujar semiplanos hay que saber dibujar la recta. Este applet muestra la recta ', 'Abans de dibuixar semiplans cal saber dibuixar la recta. Aquest applet mostra la recta ',
+        'Before shading half-planes you need to know how to draw the line. This applet shows the line ') + k('y = mx + n') +
+      t(' con su pendiente, su ángulo y una tabla de valores. Prueba las pendientes <code>2</code> y <code>-2</code> y observa el signo del ángulo.',
+        ' amb el seu pendent, el seu angle i una taula de valors. Prova els pendents <code>2</code> i <code>-2</code> i observa el signe de l’angle.',
+        ' with its slope, its angle and a table of values. Try the slopes <code>2</code> and <code>-2</code> and watch the sign of the angle.'),
       [
-        { id: 'm', label: 'Pendent m', type: 'text', value: '2' },
-        { id: 'n', label: 'Ordenada n', type: 'text', value: '-2' }
+        { id: 'm', label: t('Pendiente m', 'Pendent m', 'Slope m'), type: 'text', value: '2' },
+        { id: 'n', label: t('Ordenada en el origen n', 'Ordenada a l’origen n', 'y-intercept n'), type: 'text', value: '-2' },
+        { type: 'presets', list: [
+          { l: k('y=2x-2'), v: { m: '2', n: '-2' } },
+          { l: k('y=-\\tfrac{4}{3}x+4'), v: { m: '-4/3', n: '4' } },
+          { l: k('y=3'), v: { m: '0', n: '3' } },
+          { l: k('y=\\tfrac{1}{2}x'), v: { m: '1/2', n: '0' } }
+        ] }
       ],
       function (v) {
         var m = parseEntry(v.m), n = parseEntry(v.n);
-        if (!m || !n) return err('Els dos valors han de ser nombres: sencers, decimals amb punt o fraccions.');
+        if (!m || !n) return err(t('Los dos valores deben ser números: enteros, decimales o fracciones.',
+          'Els dos valors han de ser nombres: enters, decimals o fraccions.', 'Both values must be numbers: integers, decimals or fractions.'));
         var mn = F.num(m), nn = F.num(n);
-        var h = '<div class="mx-flex">' + kd('y = ' + F.tex(m) + 'x ' + (nn < 0 ? '-' : '+') + ' ' +
-          F.tex(nn < 0 ? F.neg(n) : n)) + '</div>';
-        h += '<p>La recta curta a l\'eix ' + k('Y') + ' en el punt ' + k('(0,\\; ' + F.tex(n) + ')') +
-          ', perquè en fer ' + k('x = 0') + ' queda ' + k('y = n') + '.</p>';
-        h += '<p><b>Pendent:</b> ' + k('m = ' + F.tex(m)) + '. Significa que per cada unitat que ' +
-          'avanza ' + k('x') + ', la ' + k('y') + ' ' + (mn > 0 ? 'puja' : (mn < 0 ? 'baixa' : 'no canvia')) +
-          ' ' + Math.abs(mn) + ' unidad' + (Math.abs(mn) === 1 ? '' : 'es') + '.</p>';
+        var mx = F.isZero(m) ? '' : (F.eq(m, R(1)) ? 'x' : F.eq(m, R(-1)) ? '-x' : F.tex(m) + 'x');
+        var cte = F.isZero(n) ? (mx ? '' : '0') : (mx ? (nn < 0 ? ' - ' : ' + ') + F.tex(nn < 0 ? F.neg(n) : n) : F.tex(n));
+        var h = '<div class="mx-flex">' + kd('y = ' + mx + cte) + '</div>';
+        h += '<p>' + t('La recta corta al eje ', 'La recta talla l’eix ', 'The line crosses the ') + k('Y') + t(' en el punto ', ' al punt ', '-axis at ') +
+          k('(0' + (COMA ? ';\\,' : ',\\,') + F.tex(n) + ')') + t(', porque al hacer ', ', perquè en fer ', ', because setting ') + k('x = 0') +
+          t(' queda ', ' queda ', ' gives ') + k('y = ' + F.tex(n)) + '.</p>';
+        var unidades = Math.abs(mn) <= 1 ? t('unidad', 'unitat', 'unit') : t('unidades', 'unitats', 'units');
+        h += '<p><b>' + t('Pendiente:', 'Pendent:', 'Slope:') + '</b> ' + k('m = ' + F.tex(m)) + '. ' +
+          (mn === 0
+            ? t('La recta es horizontal: ', 'La recta és horitzontal: ', 'The line is horizontal: ') + k('y') + t(' no cambia cuando ', ' no canvia quan ', ' does not change when ') +
+              k('x') + t(' aumenta.', ' augmenta.', ' increases.')
+            : t('Significa que por cada unidad que avanza ', 'Significa que per cada unitat que avança ', 'It means that for every unit that ') + k('x') +
+              t(', la ', ', la ', ' increases, ') + k('y') + ' ' + (mn > 0 ? t('sube', 'puja', 'goes up by') : t('baja', 'baixa', 'goes down by')) + ' ' +
+              k(F.tex(mn < 0 ? F.neg(m) : m)) + ' ' + unidades + '.') + '</p>';
         var ang = Math.atan(mn) * 180 / Math.PI;
-        h += kd('\\alpha = \\arctan(' + F.tex(m) + ') \\approx ' + String(Math.round(ang * 100) / 100) + '^\\circ');
+        h += kd('\\alpha = \\arctan(' + F.tex(m) + ') ' + (Math.abs(ang - Math.round(ang)) < 1e-9 ? '= ' : '\\approx ') + decT(ang, 2) + '^\\circ');
         /* Tabla de valores */
         h += '<table class="ap-tbl"><thead><tr><th>' + k('x') + '</th><th>' + k('y = mx+n') + '</th></tr></thead><tbody>';
         for (var i = -2; i <= 3; i++) {
@@ -998,25 +1202,30 @@
           h += '<tr><td>' + i + '</td><td>' + k(F.tex(y)) + '</td></tr>';
         }
         h += '</tbody></table>';
-        var Lz = lienzo({ W: 340, H: 300, xmin: -5, xmax: 7, ymin: -6, ymax: 8 });
+        var ys = [-6, 8, nn, -2 * mn + nn, 3 * mn + nn];
+        var Lz = lienzo({ W: 340, H: 300, xmin: -5, xmax: 7, ymin: Math.floor(Math.min.apply(null, ys)), ymax: Math.ceil(Math.max.apply(null, ys)) });
         ejes(Lz);
-        recta(Lz, { a: R(-mn * 1000, 1000), b: R(1), c: n, estricta: false, sg: '<=' });
+        recta(Lz, { a: F.neg(m), b: R(1), c: n, estricta: false, sg: '<=' });
         for (var q = -2; q <= 3; q++) {
           var yq = mn * q + nn;
-          if (yq >= Lz.ymin && yq <= Lz.ymax) {
-            Lz.add('<circle class="plot-vertex" cx="' + Lz.X(q).toFixed(1) + '" cy="' + Lz.Y(yq).toFixed(1) + '" r="3.5"/>');
-          }
+          Lz.add('<circle class="plot-vertex" cx="' + Lz.X(q).toFixed(1) + '" cy="' + Lz.Y(yq).toFixed(1) + '" r="3.5"/>');
         }
         h += '<div class="plot-wrap">' + svg(Lz) + leyenda([
-          ['chip-half', 'La recta ' + k('y = mx+n')],
-          ['chip-vertex', 'Punts de la taula']
+          ['chip-half', t('La recta ', 'La recta ', 'The line ') + k('y = mx+n')],
+          ['chip-vertex', t('Puntos de la tabla', 'Punts de la taula', 'Points from the table')]
         ]) + '</div>';
-        h += info('Dues formes de dibuixar una recta: amb una <b>taula de valors</b>, que és el més ' +
-          'directe, o partint del punt ' + k('(0,n)') + ' i usant la <b>pendent</b> per a avançar. ' +
-          'La segona és més ràpida quan el pendent és un enter petit.');
-        h += warn('Cura amb els pendents fraccionaris. Si ' + k('m = -\\tfrac{4}{3}') +
-          ', conveniu a <b>3</b> unitats a ' + k('x') + ' i baixar <b>4</b> en ' + k('y') +
-          ', per caure sempre en punts de coordenades senceres.');
+        h += info(t('Dos formas de dibujar una recta: con una <b>tabla de valores</b>, que es lo más directo, o partiendo del punto ',
+          'Dues formes de dibuixar una recta: amb una <b>taula de valors</b>, que és el més directe, o partint del punt ',
+          'Two ways of drawing a line: with a <b>table of values</b>, which is the most direct, or starting at ') + k('(0' + (COMA ? ';\\,' : ',\\,') + 'n)') +
+          t(' y usando la <b>pendiente</b> para avanzar. La segunda es más rápida cuando la pendiente es un entero pequeño.',
+            ' i fent servir el <b>pendent</b> per avançar. La segona és més ràpida quan el pendent és un enter petit.',
+            ' and using the <b>slope</b> to move. The second is faster when the slope is a small integer.'));
+        h += warn(t('Cuidado con las pendientes fraccionarias. Si ', 'Compte amb els pendents fraccionaris. Si ', 'Watch out for fractional slopes. If ') + k('m = -\\tfrac{4}{3}') +
+          t(', conviene avanzar <b>3</b> unidades en ', ', convé avançar <b>3</b> unitats en ', ', move <b>3</b> units to the right in ') + k('x') +
+          t(' y bajar <b>4</b> en ', ' i baixar-ne <b>4</b> en ', ' and <b>4</b> down in ') + k('y') +
+          t(': partiendo de un punto de coordenadas enteras, se llega a otro de coordenadas enteras.',
+            ': si parteixes d’un punt de coordenades enteres, arribes a un altre de coordenades enteres.',
+            ': starting from a point with integer coordinates, you land on another one.'));
         return h;
       });
   });
@@ -1026,19 +1235,21 @@
      ================================================================== */
 
   reg('region', function (node) {
-    build(node, 'Applet · Regió factible',
-      FORMATO_SIS + '<br>Exemples del llibre: <code>1 0 &gt;= 0<br>0 1 &gt;= 0<br>1 1 &lt;= 10<br>1 2 &lt;= 8</code> · ' +
-      'la de l\'exemple dels avions: <code>1 0 &gt;= 0<br>0 1 &gt;= 0<br>1 1 &lt;= 80<br>30 20 &lt;= 1800</code>.',
-      [{ id: 'S', label: 'Sistema d\'inequacions', rows: 6, value: '1 0 >= 0\n0 1 >= 0\n1 1 <= 80\n30 20 <= 1800' }],
+    build(node, t('Applet · Región factible', 'Applet · Regió factible', 'Applet · Feasible region'),
+      FORMATO_SIS,
+      [{ id: 'S', label: t('Sistema de inecuaciones', 'Sistema d’inequacions', 'System of inequalities'), rows: 6, value: '1 0 >= 0\n0 1 >= 0\n1 1 <= 80\n30 20 <= 1800' },
+        { type: 'presets', list: [
+          { l: t('Aviones', 'Avions', 'Aircraft'), v: { S: '1 0 >= 0\n0 1 >= 0\n1 1 <= 80\n30 20 <= 1800' } },
+          { l: t('Acotada', 'Acotada', 'Bounded'), v: { S: '1 0 >= 0\n0 1 >= 0\n1 1 <= 6\n1 2 <= 8' } },
+          { l: t('No acotada', 'No acotada', 'Unbounded'), v: { S: '1 0 >= 0\n0 1 >= 0\n1 1 >= 4\n1 3 >= 6' } },
+          { l: t('Sin solución', 'Sense solució', 'No solution'), v: { S: '1 1 <= 2\n1 1 >= 8' } }
+        ] }],
       function (v) {
         var p = parseSis(v.S);
         if (p.err) return err(p.err);
         var L = p.L;
         var h = '<div class="mx-flex">' + kd(texSis(L)) + '</div>';
-        var V = vertices(L);
-        var vac = !noVacia(L);
-        var aco = acotada(L);
-        var win = ventana(V, 2);
+        var V = vertices(L), vac = !noVacia(L), aco = acotada(L), win = ventana(V, 2);
         var Lz = lienzo({ W: 360, H: 320, xmin: win.xmin, xmax: win.xmax, ymin: win.ymin, ymax: win.ymax });
         ejes(Lz);
         if (!vac) {
@@ -1049,65 +1260,76 @@
         L.forEach(function (ine, i) { recta(Lz, ine, clases[i % clases.length]); });
         if (!vac) puntos(Lz, V);
         h += '<div class="plot-wrap">' + svg(Lz) + leyenda([
-          ['chip-region', 'Regió factible'],
-          ['chip-half', 'Reptes frontera'],
-          ['chip-vertex', 'Vèrtexs']
+          ['chip-region', t('Región factible', 'Regió factible', 'Feasible region')],
+          ['chip-half', t('Rectas frontera', 'Rectes frontera', 'Boundary lines')],
+          ['chip-vertex', t('Vértices', 'Vèrtexs', 'Vertices')]
         ]) + '</div>';
         if (vac) {
-          h += err('<b>No existeix regió factible.</b> Les condicions no poden satisfer-se ' +
-            'simultàniament: les inequacions són inconsistents entre si.');
+          h += err(t('<b>No existe región factible.</b> Las condiciones no pueden cumplirse a la vez: las inecuaciones son incompatibles.',
+            '<b>No existeix regió factible.</b> Les condicions no es poden complir alhora: les inequacions són incompatibles.',
+            '<b>There is no feasible region.</b> The conditions cannot all hold at once: the inequalities are incompatible.'));
           return h;
         }
-        h += aco
-          ? ok('<b>Solució acotada.</b> Els punts de la regió factible estan tancats per ' +
-            'un polígon convex, amb ' + V.length + ' vèrtex' + (V.length === 1 ? '' : 's') + '.')
-          : warn('<b>Solució no acotada.</b> La regió s\'estén fins a l\'infinit. ' +
-            'Té ' + V.length + ' vèrtex' + (V.length === 1 ? '' : 's') + ', però no està tancada.');
-        if (V.length) {
-          h += '<table class="ap-tbl"><thead><tr><th>Vértice</th><th>Coordenades</th></tr></thead><tbody>';
+        var nv = V.length, cuantos = nv + ' ' + (nv === 1 ? t('vértice', 'vèrtex', 'vertex') : t('vértices', 'vèrtexs', 'vertices'));
+        if (!aco) {
+          h += warn(t('<b>Solución no acotada.</b> La región se extiende hasta el infinito. Tiene ', '<b>Solució no acotada.</b> La regió s’estén fins a l’infinit. Té ',
+            '<b>Unbounded solution.</b> The region extends to infinity. It has ') + cuantos +
+            t(' y sus lados no llegan a cerrar un polígono.', ' i els costats no arriben a tancar cap polígon.', ', and its sides do not close into a polygon.'));
+        } else if (nv >= 3) {
+          h += ok(t('<b>Solución acotada.</b> La región factible está encerrada por un polígono convexo de ', '<b>Solució acotada.</b> La regió factible està tancada per un polígon convex de ',
+            '<b>Bounded solution.</b> The feasible region is enclosed by a convex polygon with ') + cuantos + '.');
+        } else {
+          h += ok(nv === 1
+            ? t('<b>Solución acotada.</b> La región factible es un único punto.', '<b>Solució acotada.</b> La regió factible és un únic punt.', '<b>Bounded solution.</b> The feasible region is a single point.')
+            : t('<b>Solución acotada.</b> La región factible es un segmento.', '<b>Solució acotada.</b> La regió factible és un segment.', '<b>Bounded solution.</b> The feasible region is a segment.'));
+        }
+        if (nv) {
+          h += '<table class="ap-tbl"><thead><tr><th>' + t('Vértice', 'Vèrtex', 'Vertex') + '</th><th>' + t('Coordenadas', 'Coordenades', 'Coordinates') + '</th></tr></thead><tbody>';
           var letras = 'ABCDEFGH';
           V.forEach(function (vv, i) {
             h += '<tr><td>' + (letras[i] || (i + 1)) + '</td><td>' + k(texPunto(vv)) + '</td></tr>';
           });
           h += '</tbody></table>';
         }
-        h += info('Els tres tipus de solució que es poden trobar, segons el llibre: ' +
-          '<b>acotada</b>, quan la regió queda tancada per un polígon convex; ' +
-          '<b>no fitada</b>, quan s\'estén a l\'infinit; i <b>sense solució</b>, quan les ' +
-          'condicions es contradiuen.');
-        h += warn('Es podria cridar a la regió factible, afectuosament, <b>corralit</b>. ' +
-          'I una dada important: és un conjunt <b>convex</b>, el qual significa que donats dos ' +
-          'punts qualssevol de la regió, el segment que els uneix està també dins. ' +
-          'Cada punt «veig» a tots els altres.');
+        h += info(t('Según el libro, hay tres tipos de solución: <b>acotada</b>, cuando la región queda encerrada por un polígono convexo; <b>no acotada</b>, cuando se extiende al infinito; y <b>sin solución</b>, cuando las condiciones se contradicen.',
+          'Segons el llibre, hi ha tres tipus de solució: <b>acotada</b>, quan la regió queda tancada per un polígon convex; <b>no acotada</b>, quan s’estén a l’infinit; i <b>sense solució</b>, quan les condicions es contradiuen.',
+          'According to the textbook there are three types of solution: <b>bounded</b>, when the region is enclosed by a convex polygon; <b>unbounded</b>, when it extends to infinity; and <b>no solution</b>, when the conditions contradict each other.'));
+        h += warn(t('A veces a la región factible se la llama, cariñosamente, el <b>corralito</b>. Y un dato importante: es un conjunto <b>convexo</b>, es decir, dados dos puntos cualesquiera de la región, el segmento que los une está también dentro. Cada punto «ve» a todos los demás.',
+          'De vegades la regió factible s’anomena, afectuosament, el <b>corralet</b>. I una dada important: és un conjunt <b>convex</b>, és a dir, donats dos punts qualssevol de la regió, el segment que els uneix també és a dins. Cada punt «veu» tots els altres.',
+          'The feasible region is sometimes affectionately called the <b>corral</b>. One important fact: it is a <b>convex</b> set, which means that for any two points in the region, the segment joining them lies inside it too. Every point “sees” all the others.'));
         return h;
       });
   });
 
   reg('tiposregion', function (node) {
-    build(node, 'Applet · Els tres tipus de regió',
-      'Tria un dels tres sistemes del llibre i observa la diferència. Després modifica els números ' +
-      'i cerca tu el punt exacte en el qual una regió fitada es torna no fitada, o desapareix.',
-      [
-        { id: 'cual', label: 'Exemple', type: 'select', value: 'Acotada',
-          options: ['Acotada', 'No acotada', 'Sense solució', 'Un sol punt', 'Una recta'] }
-      ],
+    var EJ = [
+      { l: t('Acotada', 'Acotada', 'Bounded'), s: '1 0 >= 0\n0 1 >= 0\n1 1 <= 10\n1 2 <= 8',
+        d: t('Cuatro restricciones que se cierran entre sí. Fíjate: ', 'Quatre restriccions que es tanquen entre elles. Fixa’t: ', 'Four constraints that close the region. Notice that ') + k('x+y\\leq 10') +
+          t(' no recorta nada, porque las otras tres ya la cumplen (es <b>redundante</b>).', ' no retalla res, perquè les altres tres ja la compleixen (és <b>redundant</b>).', ' cuts nothing off, because the other three already guarantee it (it is <b>redundant</b>).') },
+      { l: t('No acotada', 'No acotada', 'Unbounded'), s: '1 0 >= 0\n0 1 >= 0\n1 1 >= 4\n1 3 >= 6',
+        d: t('Las desigualdades apuntan hacia fuera: la región se extiende sin límite.', 'Les desigualtats apunten cap enfora: la regió s’estén sense límit.', 'The inequalities point outwards: the region stretches without limit.') },
+      { l: t('Sin solución', 'Sense solució', 'No solution'), s: '1 1 <= 2\n1 1 >= 8',
+        d: t('Dos condiciones incompatibles: la suma no puede ser a la vez menor o igual que 2 y mayor o igual que 8.', 'Dues condicions incompatibles: la suma no pot ser alhora menor o igual que 2 i major o igual que 8.', 'Two incompatible conditions: the sum cannot be at most 2 and at least 8 at the same time.') },
+      { l: t('Un solo punto', 'Un sol punt', 'A single point'), s: '1 0 >= 2\n1 0 <= 2\n0 1 >= 3\n0 1 <= 3',
+        d: t('Las restricciones aprietan hasta dejar un único punto.', 'Les restriccions estrenyen fins a deixar un únic punt.', 'The constraints squeeze the region down to a single point.') },
+      { l: t('Un segmento', 'Un segment', 'A segment'), s: '1 0 >= 0\n1 0 <= 5\n0 1 >= 2\n0 1 <= 2',
+        d: t('La región se reduce a un segmento: un caso límite.', 'La regió es redueix a un segment: un cas límit.', 'The region shrinks to a segment: a limiting case.') }
+    ];
+    var norm = function (s) { return String(s).replace(/[ \t]+/g, ' ').trim(); };
+    build(node, t('Applet · Los tres tipos de región', 'Applet · Els tres tipus de regió', 'Applet · The three types of region'),
+      t('Pulsa un ejemplo y observa la diferencia. Después cambia los números del sistema y busca cuándo una región acotada se vuelve no acotada o desaparece.',
+        'Prem un exemple i observa la diferència. Després canvia els nombres del sistema i busca quan una regió acotada es torna no acotada o desapareix.',
+        'Press an example and see the difference. Then change the numbers in the system and find when a bounded region becomes unbounded or disappears.') +
+      '<br>' + FORMATO_SIS,
+      [{ id: 'S', label: t('Sistema', 'Sistema', 'System'), rows: 6, value: EJ[0].s },
+        { type: 'presets', list: EJ.map(function (e) { return { l: e.l, v: { S: e.s } }; }) }],
       function (v) {
-        var sistemas = {
-          'Acotada': { s: '1 0 >= 0\n0 1 >= 0\n1 1 <= 10\n1 2 <= 8', t: 'Quatre restriccions que es tanquen entre si.' },
-          'No acotada': { s: '1 0 >= 0\n0 1 >= 0\n1 1 >= 6\n1 2 >= 3', t: 'Les desigualtats apunten cap a fora: la regió creix sense límit.' },
-          'Sense solució': { s: '1 1 <= 2\n1 1 >= 8', t: 'Dues condicions incompatibles: la suma no pot ser alhora menor que 2 i major que 8.' },
-          'Un sol punt': { s: '1 0 >= 2\n1 0 <= 2\n0 1 >= 3\n0 1 <= 3', t: 'Quatre restriccions que estrenyen fins a deixar un únic punt.' },
-          'Una recta': { s: '1 0 >= 0\n1 0 <= 5\n0 1 >= 2\n0 1 <= 2', t: 'La regió es redueix a un segment: un cas límit entre acotada i degenerada.' }
-        };
-        var elegido = sistemas[v.cual];
-        var p = parseSis(elegido.s);
-        var L = p.L;
-        var h = '<p>' + elegido.t + '</p>';
+        var p = parseSis(v.S);
+        if (p.err) return err(p.err);
+        var L = p.L, h = '';
+        EJ.forEach(function (e) { if (norm(e.s) === norm(v.S)) h += '<p>' + e.d + '</p>'; });
         h += '<div class="mx-flex">' + kd(texSis(L)) + '</div>';
-        var V = vertices(L);
-        var vac = !noVacia(L);
-        var aco = acotada(L);
-        var win = ventana(V, 3);
+        var V = vertices(L), vac = !noVacia(L), aco = acotada(L), win = ventana(V, 3);
         var Lz = lienzo({ W: 360, H: 320, xmin: win.xmin, xmax: win.xmax, ymin: win.ymin, ymax: win.ymax });
         ejes(Lz);
         if (!vac) { if (aco && V.length >= 3) region(Lz, V); else regionRecorte(Lz, L); }
@@ -1115,92 +1337,114 @@
         L.forEach(function (ine, i) { recta(Lz, ine, clases[i % clases.length]); });
         if (!vac) puntos(Lz, V);
         h += '<div class="plot-wrap">' + svg(Lz) + leyenda([
-          ['chip-region', 'Regió factible'], ['chip-vertex', 'Vèrtexs']
+          ['chip-region', t('Región factible', 'Regió factible', 'Feasible region')], ['chip-vertex', t('Vértices', 'Vèrtexs', 'Vertices')]
         ]) + '</div>';
-        if (vac) h += err('Sense solució: la intersecció és buida.');
-        else if (!aco) h += warn('Regió <b>no acotada</b>, amb ' + V.length + ' vèrtexs.');
-        else h += ok('Regió <b>acotada</b>, amb ' + V.length + ' vèrtex' + (V.length === 1 ? '' : 's') + '.');
-        h += info('Els casos <b>un sol punt</b> i <b>una recta</b> no solen aparèixer en els llibres, ' +
-          'i val la pena veure\'ls: són la frontera entre el normal i el degenerat. ' +
-          'En ells la programació lineal continua funcionant, però la resposta és forçada: ' +
-          'si hi ha un únic punt factible, aquest és l\'òptim sense necessitat de calcular res.');
+        var nv = !vac ? V.length : 0;
+        var txt = nv + ' ' + (nv === 1 ? t('vértice', 'vèrtex', 'vertex') : t('vértices', 'vèrtexs', 'vertices'));
+        if (vac) h += err(t('<b>Sin solución</b>: la intersección de los semiplanos es vacía.', '<b>Sense solució</b>: la intersecció dels semiplans és buida.', '<b>No solution</b>: the half-planes have an empty intersection.'));
+        else if (!aco) h += warn(t('Región <b>no acotada</b>, con ', 'Regió <b>no acotada</b>, amb ', '<b>Unbounded</b> region, with ') + txt + '.');
+        else h += ok(t('Región <b>acotada</b>, con ', 'Regió <b>acotada</b>, amb ', '<b>Bounded</b> region, with ') + txt + '.');
+        h += info(t('Los casos <b>un solo punto</b> y <b>un segmento</b> casi no aparecen en los libros, pero conviene verlos: si solo hay un punto factible, ese es el óptimo sin calcular nada.',
+          'Els casos <b>un sol punt</b> i <b>un segment</b> gairebé no surten als llibres, però convé veure’ls: si només hi ha un punt factible, aquest és l’òptim sense calcular res.',
+          'The <b>single point</b> and <b>segment</b> cases rarely appear in textbooks, but they are worth seeing: if there is only one feasible point, it is the optimum without any calculation.'));
         return h;
       });
   });
 
   reg('vertices', function (node) {
-    build(node, 'Applet · Determinar els vèrtexs',
-      'Els vèrtexs són els talls entre les rectes frontera, <b>però no tots els talls són ' +
-      'vèrtexs</b>: només els que compleixen <b>totes</b> les restriccions. Aquest applet els calcula ' +
-      'tots i descarta els que no valen, explicant per què. ' + FORMATO_SIS,
-      [{ id: 'S', label: 'Sistema', rows: 6, value: '1 0 >= 0\n0 1 >= 0\n1 1 <= 80\n30 20 <= 1800' }],
+    build(node, t('Applet · Determinar los vértices', 'Applet · Determinar els vèrtexs', 'Applet · Finding the vertices'),
+      t('Los vértices son cortes entre las rectas frontera, <b>pero no todos los cortes son vértices</b>: solo los que cumplen <b>todas</b> las restricciones. Este applet los calcula todos y descarta los que no valen, explicando por qué. ',
+        'Els vèrtexs són talls entre les rectes frontera, <b>però no tots els talls són vèrtexs</b>: només els que compleixen <b>totes</b> les restriccions. Aquest applet els calcula tots i descarta els que no valen, explicant per què. ',
+        'The vertices are intersections of the boundary lines, <b>but not every intersection is a vertex</b>: only those that satisfy <b>all</b> the constraints. This applet computes them all and discards the invalid ones, explaining why. ') + FORMATO_SIS,
+      [{ id: 'S', label: t('Sistema', 'Sistema', 'System'), rows: 6, value: '1 0 >= 0\n0 1 >= 0\n1 1 <= 80\n30 20 <= 1800' },
+        { type: 'presets', list: [
+          { l: t('Aviones', 'Avions', 'Aircraft'), v: { S: '1 0 >= 0\n0 1 >= 0\n1 1 <= 80\n30 20 <= 1800' } },
+          { l: t('Lámparas', 'Làmpades', 'Lamps'), v: { S: '2 1 <= 80\n1 2 <= 100\n1 0 >= 0\n0 1 >= 0' } },
+          { l: t('Café', 'Cafè', 'Coffee'), v: { S: '2 1 <= 2100\n1 2 <= 2400\n1 0 >= 0\n0 1 >= 0' } }
+        ] }],
       function (v) {
         var p = parseSis(v.S);
         if (p.err) return err(p.err);
         var L = p.L;
         var h = '<div class="mx-flex">' + kd(texSis(L)) + '</div>';
-        h += '<p><b>Pas 1.</b> Calculem <b>tots</b> els talls entre parelles de rectes frontera:</p>';
-        var todos = [], letras = 'ABCDEFGHIJKL', idx = 0;
+        h += '<p><b>' + t('Paso 1.', 'Pas 1.', 'Step 1.') + '</b> ' + t('Calculamos <b>todos</b> los cortes entre parejas de rectas frontera:',
+          'Calculem <b>tots</b> els talls entre parelles de rectes frontera:', 'Compute <b>all</b> the intersections between pairs of boundary lines:') + '</p>';
+        var todos = [], letras = 'ABCDEFGHIJKL';
         for (var i = 0; i < L.length; i++) {
           for (var j = i + 1; j < L.length; j++) {
             var pt = corte(L[i], L[j]);
-            if (!pt) { continue; }
-            var falla = -1;
+            if (!pt) continue;
+            var rep = null;
+            for (var s = 0; s < todos.length; s++) if (F.eq(todos[s].p.x, pt.x) && F.eq(todos[s].p.y, pt.y)) rep = todos[s];
+            if (rep) {
+              if (rep.de.indexOf(j + 1) < 0) rep.de.push(j + 1);
+              if (rep.de.indexOf(i + 1) < 0) rep.de.push(i + 1);
+              continue;
+            }
+            var falla = -1, abierto = false;
             for (var q = 0; q < L.length; q++) {
               var val = F.add(F.mul(L[q].a, pt.x), F.mul(L[q].b, pt.y));
               var amplio = (L[q].sg === '<=' || L[q].sg === '<') ? F.le(val, L[q].c) : F.le(L[q].c, val);
-              if (!amplio) { falla = q; break; }
+              if (!amplio && falla < 0) falla = q;
+              if (L[q].estricta && F.eq(val, L[q].c)) abierto = true;
             }
-            todos.push({ p: pt, de: [i + 1, j + 1], falla: falla, nom: letras[idx++] });
+            todos.push({ p: pt, de: [i + 1, j + 1], falla: falla, abierto: abierto, nom: letras[todos.length] || 'P' + (todos.length + 1) });
           }
         }
-        if (!todos.length) return h + err('No hi ha cap tall entre les rectes: són totes paral·leles.');
-        h += '<table class="ap-tbl"><thead><tr><th>Punt</th><th>Tall de</th><th>Coordenades</th>' +
-          '<th>És vèrtex?</th></tr></thead><tbody>';
-        todos.forEach(function (t) {
-          var esV = (t.falla < 0);
-          h += '<tr' + (esV ? ' class="mx-opt-row"' : '') + '><td>' + t.nom + '</td><td>ecuaciones ' +
-            t.de[0] + ' i ' + t.de[1] + '</td><td>' + k(texPunto(t.p)) + '</td><td>' +
-            (esV ? '\u2714 s\u00ed' : '✗ no, incompleix la restricció ' + (t.falla + 1)) + '</td></tr>';
+        if (!todos.length) return h + err(t('No hay ningún corte entre las rectas: son todas paralelas.',
+          'No hi ha cap tall entre les rectes: són totes paral·leles.', 'The lines do not intersect: they are all parallel.'));
+        var lista = function (a) {
+          var n = a.slice().sort(function (x, y) { return x - y; });
+          return n.slice(0, -1).join(', ') + t(' y ', ' i ', ' and ') + n[n.length - 1];
+        };
+        h += '<table class="ap-tbl"><thead><tr><th>' + t('Punto', 'Punt', 'Point') + '</th><th>' + t('Corte de', 'Tall de', 'Intersection of') +
+          '</th><th>' + t('Coordenadas', 'Coordenades', 'Coordinates') + '</th><th>' + t('¿Es vértice?', 'És vèrtex?', 'Is it a vertex?') + '</th></tr></thead><tbody>';
+        todos.forEach(function (o) {
+          var esV = (o.falla < 0);
+          h += '<tr' + (esV ? ' class="mx-opt-row"' : '') + '><td>' + o.nom + '</td><td>' + t('rectas ', 'rectes ', 'lines ') +
+            lista(o.de) + '</td><td>' + k(texPunto(o.p)) + '</td><td>' +
+            (esV ? '✔ ' + t('sí', 'sí', 'yes') + (o.abierto ? ' ' + t('(pero no pertenece a la región: está en una frontera estricta)',
+              '(però no pertany a la regió: és en una frontera estricta)', '(but it is not part of the region: it lies on a strict boundary)') : '')
+              : '✗ ' + t('no, incumple la restricción ', 'no, incompleix la restricció ', 'no, it violates constraint ') + (o.falla + 1)) + '</td></tr>';
         });
         h += '</tbody></table>';
-        var buenos = todos.filter(function (t) { return t.falla < 0; });
-        var malos = todos.filter(function (t) { return t.falla >= 0; });
-        h += ok('Dels <b>' + todos.length + '</b> corts calculades, només <b>' + buenos.length +
-          '</b> són vèrtexs de la regió factible.');
-        if (malos.length) {
-          h += warn('Els <b>' + malos.length + '</b> descartats són corts reals entre dues rectes, ' +
-            'però queden <b>fos</b> de la regió perquè incompleixen alguna de les altres restriccions. ' +
-            'Aquest és justament l\'avís del llibre: els vèrtexs compleixen <b>totes</b> les restriccions, ' +
-            'no sols les dues que els defineixen.');
+        var buenos = todos.filter(function (o) { return o.falla < 0; }).length;
+        h += ok(t('Cortes calculados: ', 'Talls calculats: ', 'Intersections computed: ') + '<b>' + todos.length + '</b>. ' +
+          t('De ellos, son vértices: ', 'D’aquests, són vèrtexs: ', 'Of these, vertices: ') + '<b>' + buenos + '</b>.');
+        if (buenos < todos.length) {
+          h += warn(t('Un corte descartado es un corte real entre dos rectas, pero queda <b>fuera</b> de la región porque incumple alguna otra restricción. Ese es justamente el aviso del libro: un vértice debe cumplir <b>todas</b> las restricciones, no solo las dos que lo definen.',
+            'Un tall descartat és un tall real entre dues rectes, però queda <b>fora</b> de la regió perquè incompleix alguna altra restricció. Aquest és justament l’avís del llibre: un vèrtex ha de complir <b>totes</b> les restriccions, no només les dues que el defineixen.',
+            'A discarded point is a genuine intersection of two lines, but it lies <b>outside</b> the region because it violates another constraint. This is the textbook’s warning: a vertex must satisfy <b>all</b> the constraints, not just the two that define it.'));
         }
+        var vac = !noVacia(L);
+        if (vac) h += err(t('La región factible está <b>vacía</b>: las restricciones son incompatibles.', 'La regió factible és <b>buida</b>: les restriccions són incompatibles.',
+          'The feasible region is <b>empty</b>: the constraints are incompatible.'));
         var V = vertices(L);
         var win = ventana(V, 3);
         var Lz = lienzo({ W: 360, H: 320, xmin: win.xmin, xmax: win.xmax, ymin: win.ymin, ymax: win.ymax });
         ejes(Lz);
-        if (acotada(L) && V.length >= 3) region(Lz, V); else regionRecorte(Lz, L);
+        if (!vac) { if (acotada(L) && V.length >= 3) region(Lz, V); else regionRecorte(Lz, L); }
         var clases = ['plot-line', 'plot-line-2', 'plot-line-3', 'plot-line-4', 'plot-line-5'];
         L.forEach(function (ine, i) { recta(Lz, ine, clases[i % clases.length]); });
         /* Dibujamos todos los cortes, distinguiendo válidos de descartados */
         var hh = '';
-        todos.forEach(function (t) {
-          var cx = Lz.X(F.num(t.p.x)), cy = Lz.Y(F.num(t.p.y));
+        todos.forEach(function (o) {
+          var cx = Lz.X(F.num(o.p.x)), cy = Lz.Y(F.num(o.p.y));
           if (cx < 0 || cx > Lz.W || cy < 0 || cy > Lz.H) return;
-          hh += '<circle class="' + (t.falla < 0 ? 'plot-vertex-opt' : 'plot-vertex') + '" cx="' +
+          hh += '<circle class="' + (o.falla < 0 ? 'plot-vertex-opt' : 'plot-vertex') + '" cx="' +
             cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="4.5"/>';
           hh += '<text class="plot-vlab" x="' + (cx + 7).toFixed(1) + '" y="' + (cy - 5).toFixed(1) +
-            '">' + t.nom + '</text>';
+            '">' + o.nom + '</text>';
         });
         Lz.add(hh);
         h += '<div class="plot-wrap">' + svg(Lz) + leyenda([
-          ['chip-region', 'Regió factible'],
-          ['chip-opt', 'Vèrtexs veritables'],
-          ['chip-vertex', 'Corts descartades']
+          ['chip-region', t('Región factible', 'Regió factible', 'Feasible region')],
+          ['chip-opt', t('Vértices', 'Vèrtexs', 'Vertices')],
+          ['chip-vertex', t('Cortes descartados', 'Talls descartats', 'Discarded points')]
         ]) + '</div>';
-        h += info('Truc pràctic: si dibuixeu primer la regió, veureu a ull nu quins ' +
-          'dels talls són vèrtexs i t\'estalviaràs comprovar d\'un en un. Representa ' +
-          'gràficament estalvia temps; avaluar després la funció és més precís. ' +
-          'El millor és <b>combinar</b> ambdues coses.');
+        h += info(t('Truco práctico: si dibujas primero la región, verás a simple vista cuáles de los cortes son vértices y te ahorrarás comprobarlos uno a uno. El dibujo ahorra tiempo; la comprobación numérica es más precisa. Lo mejor es <b>combinar</b> las dos cosas.',
+          'Truc pràctic: si primer dibuixes la regió, veuràs a simple vista quins talls són vèrtexs i t’estalviaràs comprovar-los un per un. El dibuix estalvia temps; la comprovació amb els nombres és més precisa. El millor és <b>combinar</b> totes dues coses.',
+          'Practical tip: if you draw the region first, you can see at a glance which intersections are vertices and save yourself checking them one by one. The drawing saves time; checking with the numbers is more precise. The best approach is to <b>combine</b> both.'));
         return h;
       });
   });
@@ -1211,7 +1455,7 @@
 
   window.INE = {
     F: F, R: R, parseEntry: parseEntry, parseIne: parseIne, parseSis: parseSis,
-    normal: normal, cumple: cumple, cumpleTodas: cumpleTodas, cumpleTodasAmplio: cumpleTodasAmplio,
+    normal: normal, cumple: cumple, recesion: recesion, comaDec: comaDec, dec: dec, decT: decT, t: t, LANG: LANG, COMA: COMA, cumpleTodas: cumpleTodas, cumpleTodasAmplio: cumpleTodasAmplio,
     corte: corte, vertices: vertices, acotada: acotada, noVacia: noVacia,
     lienzo: lienzo, ejes: ejes, recta: recta, semiplano: semiplano,
     region: region, regionRecorte: regionRecorte, puntos: puntos, nivel: nivel,
@@ -1236,26 +1480,29 @@
       node.setAttribute('data-mounted', '1');
       if (!fn) {
         node.classList.add('applet');
-        node.innerHTML = '<div class="mx-bad ap-err">No existeix cap applet amb la clau <code>' +
-          esc(key) + '</code>. Claus disponibles: <code>' +
+        node.innerHTML = '<div class="mx-bad ap-err">' + t('No existe ningún applet con la clave ', 'No hi ha cap applet amb la clau ', 'There is no applet with the key ') +
+          '<code>' + esc(key) + '</code>. ' + t('Claves disponibles: ', 'Claus disponibles: ', 'Available keys: ') + '<code>' +
           Object.keys(registry).sort().join('</code>, <code>') + '</code>.</div>';
-        window.INE.log.push({ clave: key, error: 'clau inexistent' });
+        window.INE.log.push({ clave: key, error: 'clave inexistente' });
         continue;
       }
       try { fn(node); }
       catch (e) {
         node.classList.add('applet');
-        node.innerHTML = '<div class="mx-bad ap-err">L\'applet <code>' + esc(key) +
-          '</code> no ha pogut muntar-se: ' + esc(e.message) + '</div>';
+        node.innerHTML = '<div class="mx-bad ap-err">' + t('No se ha podido montar el applet ', 'No s’ha pogut muntar l’applet ', 'Could not mount the applet ') +
+          '<code>' + esc(key) + '</code>: ' + esc(e.message) + '</div>';
         window.INE.log.push({ clave: key, error: e.message, stack: e.stack });
       }
     }
   }
 
   window.INE.boot = boot;
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', function () { setTimeout(boot, 0); });
-  } else {
+  /* Los scripts se cargan con «defer»: el documento ya está «interactive» y hay que
+     esperar a DOMContentLoaded para que ine-applets-extra.js registre sus applets. */
+  if (document.readyState === 'complete') {
     setTimeout(boot, 0);
+  } else {
+    document.addEventListener('DOMContentLoaded', function () { setTimeout(boot, 0); });
+    window.addEventListener('load', boot);
   }
 })();

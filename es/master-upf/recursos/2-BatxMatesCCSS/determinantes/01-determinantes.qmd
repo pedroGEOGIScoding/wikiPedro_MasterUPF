@@ -37,7 +37,7 @@ En este primer apartado no vamos a calcular todavía determinantes complicados. 
 ::: {.callout-note}
 ## Definición de determinante
 
-Dada una matriz **cuadrada** $A$ de orden $n$, se llama **determinante de $A$**, y se escribe $|A|$ o $\det(A)$, al número que se obtiene al sumar **todos los productos posibles de $n$ elementos de $A$ tomando uno de cada fila y uno de cada columna**, la mitad de esos productos con su signo y la otra mitad con el signo contrario.
+Dada una matriz **cuadrada** $A$ de orden $n$, se llama **determinante de $A$**, y se escribe $|A|$ o $\det(A)$, al número que se obtiene al sumar **todos los productos posibles de $n$ elementos de $A$ tomando uno de cada fila y uno de cada columna**, la mitad de esos productos con su signo y la otra mitad con el signo contrario (cuando $n\ge 2$; si $n=1$ hay un único producto, con su signo).
 
 Si $A=(a_{ij})_{n\times n}$, el determinante se escribe sustituyendo los paréntesis de la matriz por dos barras verticales:
 
@@ -57,7 +57,7 @@ Conviene leer la definición muy despacio, porque en una sola frase hay tres con
 
 **Segunda: uno de cada fila y uno de cada columna.** Esta es la restricción decisiva y la que da al determinante todo su carácter. No vale coger dos elementos de la misma fila, ni dos de la misma columna. Cada sumando es, por tanto, una manera de emparejar filas con columnas sin repetir ninguna: a la fila 1 le asignamos una columna, a la fila 2 otra distinta, y así hasta agotar las $n$ filas y las $n$ columnas.
 
-**Tercera: la mitad con su signo y la otra mitad con el contrario.** Los productos no se suman todos alegremente. La mitad exacta entra con signo más y la otra mitad con signo menos, según una regla precisa que depende de cómo estén «desordenadas» las columnas elegidas respecto de las filas. Esa alternancia de signos es lo que hace que el determinante detecte repeticiones: cuando dos filas son iguales, cada producto positivo tiene un gemelo negativo que lo cancela y el resultado es cero.
+**Tercera: la mitad con su signo y la otra mitad con el contrario.** Los productos no se suman todos alegremente. La mitad exacta entra con signo más y la otra mitad con signo menos (a partir de $n=2$), según una regla precisa que depende de cómo estén «desordenadas» las columnas elegidas respecto de las filas. Esa alternancia de signos es lo que hace que el determinante detecte repeticiones: cuando dos filas son iguales, cada producto positivo tiene un gemelo negativo que lo cancela y el resultado es cero.
 
 ### Cuántos sumandos tiene un determinante
 
@@ -71,7 +71,7 @@ De la definición se deduce inmediatamente cuántos sumandos hay. Emparejar $n$ 
 | $4$ | $24$ | $12$ | $12$ |
 | $5$ | $120$ | $60$ | $60$ |
 
-La tabla explica por su cuenta la estructura del tema. El orden 2 tiene dos sumandos y se resuelve de memoria. El orden 3 tiene seis y se resuelve con una regla visual, la regla de Sarrus, que aprenderás en la parte 2. A partir del orden 4 la definición directa deja de ser practicable: veinticuatro productos de cuatro factores cada uno son casi cien multiplicaciones, y ningún estudiante razonable las hace a mano sin equivocarse. Por eso, de la parte 3 en adelante construiremos métodos indirectos —los adjuntos y el método de hacer ceros— que reducen un determinante grande a varios pequeños.
+La tabla explica por su cuenta la estructura del tema. El orden 2 tiene dos sumandos y se resuelve de memoria. El orden 3 tiene seis y se resuelve con una regla visual, la regla de Sarrus, que aprenderás en la parte 2. A partir del orden 4 la definición directa deja de ser practicable: veinticuatro productos de cuatro factores cada uno son $72$ multiplicaciones, y es muy fácil equivocarse al hacerlas a mano. Por eso, de la parte 3 en adelante construiremos métodos indirectos —los adjuntos y el método de hacer ceros— que reducen un determinante grande a varios pequeños.
 
 ::: {.callout-important}
 ## Por qué se exige que la matriz sea cuadrada
@@ -118,12 +118,12 @@ Esta es probablemente la confusión más extendida del tema, y conviene desactiv
 
 Así, $|A| = -14$ es una respuesta perfectamente posible y frecuente, mientras que $|-14| = 14$ es una operación completamente distinta que se aplica a números, no a matrices.
 
-El contexto deshace la ambigüedad: dentro de las barras, si hay una tabla o el nombre de una matriz, es un determinante; si hay un número, una letra que representa un número o una expresión algebraica, es un valor absoluto. Cuando en la parte 15 calculemos áreas con determinantes tendremos que escribir las dos cosas a la vez, $\tfrac{1}{2}\,\bigl|\,|A|\,\bigr|$, y ahí sí habrá que leer con cuidado; en la práctica se escribe con palabras para evitar el trabalenguas.
+El contexto deshace la ambigüedad: dentro de las barras, si hay una tabla o el nombre de una matriz, es un determinante; si hay un número, una letra que representa un número o una expresión algebraica, es un valor absoluto. Cuando en la parte 2 calculemos áreas con determinantes tendremos que escribir las dos cosas a la vez, $\tfrac{1}{2}\,\bigl|\,|A|\,\bigr|$, y ahí sí habrá que leer con cuidado; en la práctica se escribe con palabras para evitar el trabalenguas.
 :::
 
 ### Applet · Qué es un determinante {.unnumbered}
 
-Antes de calcular nada, conviene ver la definición en movimiento. En el applet siguiente elige el orden de la matriz y observa cómo se generan **todos** los emparejamientos posibles de filas con columnas: cada uno de ellos ilumina exactamente una casilla por fila y una por columna, y ninguna se repite. Fíjate en tres cosas mientras experimentas. Primera, cuenta los emparejamientos y comprueba que salen $2$ en orden 2, $6$ en orden 3 y $24$ en orden 4, es decir, $n!$. Segunda, comprueba que en cada emparejamiento hay tantos factores como orden tiene la matriz. Y tercera, mira el signo asignado a cada producto y verifica que hay exactamente los mismos positivos que negativos en cuanto el orden es $2$ o mayor. Prueba también a introducir una matriz que no sea cuadrada y observa el mensaje de error: es la traducción práctica de la exigencia que acabamos de justificar.
+Antes de calcular nada, conviene ver la definición en movimiento. En el applet siguiente escribe una matriz, o usa los botones de orden 1, 2 y 3, y recorre con el deslizador **Producto destacado** los emparejamientos posibles de filas con columnas: cada uno de ellos ilumina exactamente una casilla por fila y una por columna, y ninguno se repite. Fíjate en tres cosas mientras experimentas. Primera, cuenta los emparejamientos y comprueba que salen $2$ en orden 2 y $6$ en orden 3; con el botón de orden 4 verás que ya son $24$, es decir, $n!$, demasiados para listarlos. Segunda, comprueba que en cada emparejamiento hay tantos factores como orden tiene la matriz. Y tercera, mira el signo asignado a cada producto y verifica que hay exactamente los mismos positivos que negativos en cuanto el orden es $2$ o mayor. Prueba también con una matriz que no sea cuadrada y lee el aviso que aparece: es la traducción práctica de la exigencia que acabamos de justificar.
 
 ::: {#panel-queEs .applet-panel data-applet-det="queEs"}
 :::
@@ -147,21 +147,21 @@ La definición general lo confirma sin necesidad de convenios adicionales. Con $
 ### Ejemplo 1. Determinantes de orden 1
 
 $$
-\begin{vmatrix} 5 \end{vmatrix} = 5,
+\det(5) = 5,
 \qquad
-\begin{vmatrix} 0 \end{vmatrix} = 0,
+\det(0) = 0,
 \qquad
-\begin{vmatrix} -7 \end{vmatrix} = -7,
+\det(-7) = -7,
 \qquad
-\begin{vmatrix} \tfrac{2}{3} \end{vmatrix} = \tfrac{2}{3}
+\det\!\left(\tfrac{2}{3}\right) = \tfrac{2}{3}
 $$
 
-El tercero merece un comentario. Si las barras fueran un valor absoluto, $|-7|$ valdría $7$. Pero aquí las barras encierran una **matriz de orden 1** cuyo único elemento es $-7$, y el determinante de esa matriz es $-7$, con su signo. Es el ejemplo más limpio de que determinante y valor absoluto son operaciones distintas que comparten símbolo.
+El tercero merece un comentario. El valor absoluto de $-7$ es $7$, pero $\det(-7)$ vale $-7$: es el determinante de una **matriz de orden 1** cuyo único elemento es $-7$, y conserva su signo. En el orden 1 conviene escribir $\det$, porque las barras $|-7|$ se confundirían con el valor absoluto.
 
 ::: {.callout-caution}
 ## Errores típicos con el orden 1
 
-**Cambiar el signo.** Escribir $\begin{vmatrix} -7 \end{vmatrix} = 7$. Ya está comentado, pero es tan frecuente que conviene repetirlo: el determinante conserva el signo del elemento.
+**Cambiar el signo.** Escribir $\det(-7) = 7$. Ya está comentado, pero es tan frecuente que conviene repetirlo: el determinante de orden 1 conserva el signo del elemento.
 
 **Creer que el orden 1 no sirve para nada.** Aparecerá continuamente a partir de la parte 10, cuando estudiemos los **menores** de una matriz: los menores de orden 1 de una matriz son, sencillamente, cada uno de sus elementos. Y el primer paso del algoritmo del rango consiste en buscar un menor de orden 1 distinto de cero, es decir, un elemento no nulo. Sin la convención de orden 1, ese algoritmo no tendría punto de partida.
 
@@ -181,7 +181,7 @@ Un concepto se entiende de verdad cuando se sabe qué preguntas contesta. El det
 
 ### Medir superficies: el área del patio
 
-Volvamos al patio del instituto. Supón que sobre un mapa en línea has marcado las esquinas del recinto y has leído sus coordenadas en metros. La estrategia es la **triangulación**: se elige una esquina cualquiera y se trazan diagonales desde ella a todas las demás, con lo que el recinto queda partido en triángulos que no se solapan. El área total es la suma de las áreas de esos triángulos.
+Volvamos al patio del instituto. Supón que sobre un mapa en línea has marcado las esquinas del recinto y has leído sus coordenadas en metros. La estrategia es la **triangulación**: el recinto se parte en triángulos que no se solapen y que lo cubran entero (si el recinto es convexo, basta trazar desde una esquina las diagonales a todas las demás; si tiene entrantes, hay que elegir las diagonales que queden dentro). El área total es la suma de las áreas de esos triángulos.
 
 Todo depende, pues, de saber calcular el área de un triángulo del que conocemos los tres vértices. Y ese es un cálculo que la fórmula «base por altura partido por dos» resuelve muy mal, porque obliga a averiguar primero la altura, que no aparece en los datos. El determinante lo resuelve de un golpe.
 
@@ -246,7 +246,7 @@ Las matrices, en cambio, no recibieron nombre hasta mediados del siglo XIX. Es d
 ## Resumen del apartado
 
 - El **determinante** asocia a cada matriz **cuadrada** un **número real**, escrito $|A|$ o $\det(A)$.
-- Se obtiene sumando todos los productos posibles de $n$ elementos tomando **uno de cada fila y uno de cada columna**, la mitad con su signo y la otra mitad con el contrario.
+- Se obtiene sumando todos los productos posibles de $n$ elementos tomando **uno de cada fila y uno de cada columna**, la mitad con su signo y la otra mitad con el contrario (si $n\ge 2$).
 - Un determinante de orden $n$ tiene $n!$ sumandos: $2$ en orden 2, $6$ en orden 3, $24$ en orden 4 y $120$ en orden 5. A partir del orden 4 la definición directa deja de ser práctica.
 - **Solo las matrices cuadradas tienen determinante.** Para una matriz rectangular, la expresión $|A|$ carece de sentido.
 - Las barras de $|A|$ **no son un valor absoluto**: el determinante puede ser negativo.
@@ -268,10 +268,10 @@ $$
 **2.** Calcula los siguientes determinantes de orden 1:
 
 $$
-\begin{vmatrix} 12 \end{vmatrix},\qquad
-\begin{vmatrix} -9 \end{vmatrix},\qquad
-\begin{vmatrix} 0 \end{vmatrix},\qquad
-\begin{vmatrix} -\tfrac{5}{2} \end{vmatrix}
+\det(12),\qquad
+\det(-9),\qquad
+\det(0),\qquad
+\det\!\left(-\tfrac{5}{2}\right)
 $$
 
 **3.** ¿Cuántos sumandos tiene el desarrollo del determinante de una matriz de orden $6$? ¿Cuántos de ellos llevan signo positivo?
@@ -284,7 +284,7 @@ a) Si $|A| = 0$, entonces todos los elementos de $A$ son cero.
 
 b) Si $A$ es de dimensión $4\times 3$, entonces $|A|$ existe y vale cero.
 
-c) $\begin{vmatrix} -3 \end{vmatrix} = 3$.
+c) Si $A = (-3)$, entonces $|A| = 3$.
 
 d) Toda matriz cuadrada tiene un único determinante.
 
@@ -301,13 +301,13 @@ d) Toda matriz cuadrada tiene un único determinante.
 
 **1.** Tienen determinante $A$, que es cuadrada de orden $2$, y $C$, que es cuadrada de orden $1$. No lo tienen $B$, de dimensión $2\times 3$, ni $D$, de dimensión $3\times 2$: al no ser cuadradas, no existe ningún emparejamiento completo de filas con columnas y la expresión $|B|$ o $|D|$ no significa nada.
 
-**2.** $\begin{vmatrix} 12 \end{vmatrix} = 12$; $\begin{vmatrix} -9 \end{vmatrix} = -9$; $\begin{vmatrix} 0 \end{vmatrix} = 0$; $\begin{vmatrix} -\tfrac{5}{2} \end{vmatrix} = -\tfrac{5}{2}$, es decir $-2{,}5$.
+**2.** $\det(12) = 12$; $\det(-9) = -9$; $\det(0) = 0$; $\det\!\left(-\tfrac{5}{2}\right) = -\tfrac{5}{2}$, es decir, $-2{,}5$.
 
 **3.** Tiene $6! = 720$ sumandos, de los cuales la mitad, $360$, llevan signo positivo y los otros $360$ signo negativo.
 
 **4.** Hay $2! = 2$ productos. El primero toma el elemento de la fila 1 en la columna 1 y el de la fila 2 en la columna 2: $a_{11}a_{22}$. El segundo toma el de la fila 1 en la columna 2 y el de la fila 2 en la columna 1: $a_{12}a_{21}$. El que debe llevar signo negativo es el segundo, aquel en el que las columnas aparecen «cruzadas» respecto de las filas, y así se obtiene $|A| = a_{11}a_{22}-a_{12}a_{21}$.
 
-**5.** a) **Falsa.** Por ejemplo, una matriz con dos filas iguales llenas de números no nulos tiene determinante cero. Que el determinante se anule indica redundancia entre las líneas, no que la matriz sea nula. b) **Falsa.** Una matriz $4\times 3$ no es cuadrada y no tiene determinante; no es que valga cero, es que no existe. c) **Falsa.** Vale $-3$: las barras encierran una matriz de orden 1, no un número, y el determinante conserva el signo. d) **Verdadera.** El determinante es un número perfectamente definido a partir de los elementos de la matriz; no depende de ningún método de cálculo, así que dos procedimientos distintos deben dar el mismo resultado.
+**5.** a) **Falsa.** Por ejemplo, una matriz con dos filas iguales llenas de números no nulos tiene determinante cero. Que el determinante se anule indica redundancia entre las líneas, no que la matriz sea nula. b) **Falsa.** Una matriz $4\times 3$ no es cuadrada y no tiene determinante; no es que valga cero, es que no existe. c) **Falsa.** $|A| = \det(-3) = -3$: aquí las barras indican el determinante de una matriz de orden 1, no un valor absoluto, y se conserva el signo. d) **Verdadera.** El determinante es un número perfectamente definido a partir de los elementos de la matriz; no depende de ningún método de cálculo, así que dos procedimientos distintos deben dar el mismo resultado.
 
 **6.** Con $|A|=-5\neq 0$ la matriz es regular y **sí** tiene inversa. Con $|A|=0$ sería singular y **no** tendría inversa. Si fuese de dimensión $3\times 4$ no tendría determinante ni tendría inversa: la inversa solo se define para matrices cuadradas.
 

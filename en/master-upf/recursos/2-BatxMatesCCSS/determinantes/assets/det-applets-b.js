@@ -1,5 +1,5 @@
 /* =====================================================================
-   det-applets-b.js · Módulo B del Tema 2 «Determinantes»
+   det-applets-b.js · Módulo B del Tema 2 “Determinantes”
    2.º de Bachillerato · Matemáticas Aplicadas a las Ciencias Sociales
    Ruta: 2-BatxMatesCCSS/determinantes/assets/det-applets-b.js
 
@@ -91,7 +91,7 @@
       con Unicode (F₂, C₃, ·, ×, −, ≠, ↔, →). El LaTeX vive fuera de la
       figura.
    4. Convención española: coma decimal, {,} dentro de KaTeX y menos
-      tipográfico U+2212 en los rótulos. Nunca «+ −3», siempre «+ (−3)».
+      tipográfico U+2212 en los rótulos. Nunca “+ −3”, siempre “+ (−3)”.
    5. Índices mostrados al alumno en BASE 1; los índices internos de la
       capa van en base 0 y se traducen al escribir.
    6. Ninguna entrada mala rompe un applet: todo pasa por `safe`, que
@@ -106,7 +106,7 @@
   var S = window.DET;
   if (!S) {
     if (window.console && console.error) {
-      console.error('[determinants] det-applets-b.js needs det-applets.js loaded before.');
+      console.error('[determinants] det-applets-b.js needs det-applets.js to be loaded first.');
     }
     return;
   }
@@ -123,12 +123,12 @@
      que ve el alumno es claro y no hay ninguna excepción sin capturar. */
   function capa() {
     if (!S.parseMat || !S.det || !S.matProd) {
-      throw Error('The matrix algebra layer (det-apples-alg.js) has not been loaded. ' +
-        'Reload the page; if the warning persists, let the teacher know.');
+      throw Error('The matrix algebra layer (det-applets-alg.js) has not been loaded. ' +
+        'Reload the page; if the warning persists, tell your teacher.');
     }
     if (!S.detPropiedades || !S.desarrollo || !S.numTxtDet) {
       throw Error('The determinant layer (det-applets-det.js) has not been loaded. ' +
-        'Reload the page; if the warning persists, let the teacher know.');
+        'Reload the page; if the warning persists, tell your teacher.');
     }
     return S;
   }
@@ -139,10 +139,22 @@
   function cero(f) { return f.n === 0n; }
   function igF(a, b) { return a.cmp(b) === 0; }
   function FT(f) { return f.tex(true); }
+  /* F_i -> F_i + k F_j:  « + 3 », « - \frac{1}{2} » o « + » si k = 1 */
+  function sumaCoef(s) {
+    var neg = s.charAt(0) === '-' || s.charAt(0) === '\u2212';
+    var abs = neg ? s.slice(1) : s;
+    return (neg ? ' - ' : ' + ') + (abs === '1' ? '' : abs);
+  }
+  /* Igual en texto llano (rótulos):  « − 3· » o « + » si k = 1 */
+  function sumaCoefTxt(s) {
+    var neg = s.charAt(0) === '-' || s.charAt(0) === '\u2212';
+    var abs = neg ? s.slice(1) : s;
+    return (neg ? ' \u2212 ' : ' + ') + (abs === '1' ? '' : abs + '\u00b7');
+  }
 
-  /* Número en TEXTO LLANO para los <text> del SVG: «−7», «−0,5», «1/3». */
+  /* Número en TEXTO LLANO para los <text> del SVG: “−7”, “−0,5”, “1/3”. */
   function nt(f) { return capa().numTxtDet(f); }
-  /* El mismo número entre paréntesis si es negativo: «(−3)». */
+  /* El mismo número entre paréntesis si es negativo: “(−3)”. */
   function pt(f) { return capa().parTxtDet(f); }
 
   /* Subíndices Unicode para los rótulos de las figuras: F₂, C₁₀. */
@@ -181,7 +193,7 @@
   }
 
   /* Envoltorio: cualquier Error se convierte en un aviso amable y no
-     llega a window.DET.log, porque el applet no ha «fallado»: es el
+     llega a window.DET.log, porque el applet no ha “fallado”: es el
      alumno quien tiene que corregir lo que ha escrito. */
   function safe(fn) {
     return function (v, ctl, out, api) {
@@ -191,7 +203,7 @@
           ? '<div class="mx-bad detb-err">There’s nothing to show yet: check the data you’ve written.</div>'
           : h;
       } catch (e) {
-        var m = (e && e.message) ? e.message : 'I could not calculate with this data.';
+        var m = (e && e.message) ? e.message : 'I could not do the calculation with this data.';
         return '<div class="mx-bad detb-err">' + S.esc(m) + '</div>';
       }
     };
@@ -217,10 +229,10 @@
   /* ------------------------------------------------------------------
      Lectura de matrices escritas por el alumno.
      ------------------------------------------------------------------ */
-  var EJEMPLO = 'Write the matrix <b> by rows</b>: the rows are separated with “;” (or with a jump of ' +
-    'line) and elements with spaces. Copyable example: <code>2 1 3; 0 4 1; 5 2 6</code>. ' +
-    'Integers (<code>3</code>), negatives (<code>-2</code>), decimals with comma are allowed ' +
-    '(<code>0.5</code>) and fractions (<code>3/4</code>).';
+  var EJEMPLO = 'Write the matrix <b>by rows</b>: rows are separated with “;” (or with a line ' +
+    'break) and elements with spaces. Example to copy: <code>2 1 3; 0 4 1; 5 2 6</code>. ' +
+    'Integers (<code>3</code>), negatives (<code>-2</code>), decimals ' +
+    '(<code>0.5</code>) and fractions (<code>3/4</code>) are allowed.';
 
   /* ¿Es este trozo de texto un número admitido? (entero, decimal con coma
      —o con punto, que también se tolera— y fracción). */
@@ -229,9 +241,9 @@
     return /^[-\u2212]?(?:\d+(?:[.,]\d+)?|[.,]\d+)(?:\s*\/\s*[-\u2212]?\d+(?:[.,]\d+)?)?$/.test(q);
   }
 
-  /* Trocea el texto igual que la capa (filas con «;» o saltos de línea,
+  /* Trocea el texto igual que la capa (filas con “;” o saltos de línea,
      elementos con espacios) SOLO para poder avisar del tipo antes que de
-     la cantidad: «hola» no es un elemento de la matriz. */
+     la cantidad: “hola” no es un elemento de la matriz. */
   function trozosDe(txt) {
     return String(txt).replace(/[−–—]/g, '-').split(/[;\n\r]+/)
       .map(function (l) { return l.trim(); })
@@ -244,48 +256,48 @@
   }
 
   /* Comprueba el TIPO de cada elemento antes de contar cuántos hay: así el
-     aviso dice que «hola» no es un número en vez de contarlo como si lo
+     aviso dice que “hola” no es un número en vez de contarlo como si lo
      fuera. Y habla siempre de decimales con coma, como el enunciado. */
   function exigeNumeros(txt, nombre) {
     var filas = trozosDe(txt), malos = [], f, q;
     for (f = 0; f < filas.length; f++) {
       for (q = 0; q < filas[f].length; q++) {
         if (!esNumTxt(filas[f][q])) {
-          malos.push('«' + filas[f][q] + '” (row ' + (f + 1) + ')');
+          malos.push('“' + filas[f][q] + '” (row ' + (f + 1) + ')');
         }
       }
     }
     if (malos.length) {
-      throw Error('En ' + nombre + ' there are ' + (malos.length === 1 ? 'an element' : malos.length +
-        ' elements') + ' no ' + (malos.length === 1 ? 'es' : 'son') + ' a number: ' +
-        malos.slice(0, 4).join(', ') + '. Each element has to be an integer (3), a negative ' +
-        '(-2), a decimal with a comma (0.5) or a fraction (3/4). Copyable example: 2 1 3; 0 4 1; 5 2 6.');
+      throw Error('In ' + nombre + ' there ' + (malos.length === 1 ? 'is ' : 'are ') + (malos.length === 1 ? 'an element' : malos.length +
+        ' elements') + ' that ' + (malos.length === 1 ? 'is not a number: ' : 'are not numbers: ') +
+        malos.slice(0, 4).join(', ') + '. Each element must be an integer (3), a negative number ' +
+        '(-2), a decimal (0.5) or a fraction (3/4). Example to copy: 2 1 3; 0 4 1; 5 2 6.');
     }
     /* Y solo después, la cantidad: filas del mismo largo. */
     var c = filas.length ? filas[0].length : 0;
     for (f = 1; f < filas.length; f++) {
       if (filas[f].length !== c) {
-        throw Error('All the rows of ' + nombre + ' they must have the same number of elements: ' +
-          'row 1 has ' + c + ' and the row ' + (f + 1) + ' tiene ' + filas[f].length + '. ' +
-          'If there is nothing in a position, write a 0. Copyable example: 2 1 3; 0 4 1; 5 2 6.');
+        throw Error('All the rows of ' + nombre + ' must have the same number of elements: ' +
+          'row 1 has ' + c + ' and row ' + (f + 1) + ' has ' + filas[f].length + '. ' +
+          'If a position is empty, write a 0. Example to copy: 2 1 3; 0 4 1; 5 2 6.');
       }
     }
   }
 
   function leeMat(txt, nombre, maxOrden) {
-    nombre = nombre || 'the Matrix';
+    nombre = nombre || 'the matrix';
     var s = String(txt === undefined || txt === null ? '' : txt).trim();
     if (s === '') {
-      throw Error('Missing ' + nombre + '. Write the matrix in rows, separating the rows with “;” ' +
+      throw Error('Missing ' + nombre + '. Write the matrix by rows, separating the rows with “;” ' +
         'and elements with spaces, for example 2 1 3; 0 4 1; 5 2 6.');
     }
     exigeNumeros(s, nombre);
     var A = capa().parseMat(s);
     var lim = maxOrden || 5;
     if (A.f > lim || A.c > lim) {
-      throw Error(nombre.charAt(0).toUpperCase() + nombre.slice(1) + '   s ' + S.dimTxt(A) +
-        ' and this applet works up to ' + lim + '\u00d7' + lim + 'So that the figure continues ' +
-        'reading well. Try a smaller matrix.');
+      throw Error(nombre.charAt(0).toUpperCase() + nombre.slice(1) + ' is ' + S.dimTxt(A) +
+        ' and this applet works up to ' + lim + '\u00d7' + lim + ', so that the figure can still be ' +
+        'easy to read. Try a smaller matrix.');
     }
     return A;
   }
@@ -293,8 +305,8 @@
   function leeCuad(txt, nombre, maxOrden) {
     var A = leeMat(txt, nombre, maxOrden);
     if (A.f !== A.c) {
-      throw Error(nombre.charAt(0).toUpperCase() + nombre.slice(1) + '   s ' + S.dimTxt(A) +
-        ' and is not square: only square matrices have determinants. ' +
+      throw Error(nombre.charAt(0).toUpperCase() + nombre.slice(1) + ' is ' + S.dimTxt(A) +
+        ' and is not square: only square matrices have a determinant. ' +
         'Write the same number of rows as columns, for example 2 1 3; 0 4 1; 5 2 6.');
     }
     return A;
@@ -304,12 +316,12 @@
   function leeIndice(valor, n, cual) {
     var q = Number(valor);
     if (!isFinite(q) || q !== Math.round(q)) {
-      throw Error('The number of ' + cual + ' it must be a whole number. The lines are numbered ' +
+      throw Error('The number of ' + cual + ' must be a whole number. Lines are numbered ' +
         'from 1 to ' + n + '.');
     }
     if (q < 1 || q > n) {
-      throw Error('La ' + cual + ' that you have chosen (' + q + ') does not exist: this matrix is of order ' +
-        n + ', so your lines go from 1 to ' + n + '.');
+      throw Error('The ' + cual + ' you have chosen (' + q + ') does not exist: this matrix is of order ' +
+        n + ', so its lines go from 1 to ' + n + '.');
     }
     return q - 1;
   }
@@ -428,7 +440,7 @@
      anclaban a la derecha de una matriz) sin medirlos, así que se salían
      del viewBox y quedaban recortados.
      ------------------------------------------------------------------ */
-  /* Anchura de cada carácter en «em» para la familia con la que se dibujan
+  /* Anchura de cada carácter en “em” para la familia con la que se dibujan
      los rótulos (DejaVu Sans / Liberation Sans / Arial, en negrita), medida
      una sola vez en el navegador. Un carácter que no esté en la tabla se
      estima con ANCHO_CHAR_POR_DEFECTO. */
@@ -438,7 +450,7 @@
     [0.34, 'ijlí'],
     [0.35, ' '],
     [0.36, '/|'],
-    [0.37, 'IJ  '],
+    [0.37, 'IJÍ'],
     [0.38, ',.\u00b7\u22c5'],
     [0.40, ':;'],
     [0.41, '-'],
@@ -456,7 +468,7 @@
     [0.65, 'vxy'],
     [0.67, 'k'],
     [0.68, 'EFTaeÉáé'],
-    [0.69, 'oon'],
+    [0.69, 'oó'],
     [0.70, '$0123456789'],
     [0.71, 'hnu{}ñúü'],
     [0.72, 'SYZbdgpq'],
@@ -464,11 +476,11 @@
     [0.76, 'B'],
     [0.77, 'ARVXÁ'],
     [0.78, 'K'],
-    [0.81, 'U  '],
+    [0.81, 'UÚ'],
     [0.82, 'G'],
     [0.83, 'D'],
     [0.84, '#+<=>HN^~Ñ\u00d7\u2190\u2191\u2192\u2193\u2212\u2260\u2264\u2265\u2713\u2717'],
-    [0.85, 'OQ  '],
+    [0.85, 'OQÓ'],
     [0.87, '&'],
     [0.92, 'w'],
     [0.99, 'M'],
@@ -600,7 +612,7 @@
     };
   }
 
-  /* Producto de la diagonal principal en texto llano: «2 · (−3) · 5». */
+  /* Producto de la diagonal principal en texto llano: “2 · (−3) · 5”. */
   function prodTxt(vals) {
     return vals.map(function (f, q) { return q === 0 ? nt(f) : pt(f); }).join(' \u00b7 ');
   }
@@ -625,36 +637,36 @@
   }
 
   /* ==================================================================
-     2 · applet «propiedades» · laboratorio de propiedades
+     2 · applet “propiedades” · laboratorio de propiedades
      ================================================================== */
 
   /* Catálogo de propiedades, con el número que llevan en el apartado 03. */
   var PROP = {
     trans: {
-      n: 1, titulo: 'Property 1 · the determinant of transpose',
+      n: 1, titulo: 'Property 1 · the determinant of the transpose',
       tex: '\\left|A^{t}\\right| = \\left|A\\right|',
-      enun: 'The determinant of the transpose is equal to that of the matrix: therefore all that is worth ' +
+      enun: 'The determinant of the transpose equals that of the matrix: so everything that holds ' +
         'for rows is also valid for columns.'
     },
     ceros: {
-      n: 2, titulo: 'Property 2 · a line of zeros overrides the determinant',
+      n: 2, titulo: 'Property 2 · a line of zeros makes the determinant zero',
       tex: '\\det(A) = 0',
       enun: 'If a row or column is all zeros, the determinant is 0.'
     },
     cambio: {
-      n: 3, titulo: 'Property 3 · swap two lines change sign',
+      n: 3, titulo: 'Property 3 · swapping two lines changes the sign',
       tex: '\\det(A\') = -\\det(A)',
-      enun: 'When exchanging two rows (or two columns) the determinant changes sign and ' +
-        'it retains absolute value.'
+      enun: 'When you swap two rows (or two columns) the determinant changes sign but ' +
+        'keeps its absolute value.'
     },
     porK: {
-      n: 5, titulo: 'Property 5 · multiply a line by k multiply the determinant by k',
+      n: 5, titulo: 'Property 5 · multiplying a line by k multiplies the determinant by k',
       tex: '\\det(A\') = k\\cdot\\det(A)',
-      enun: 'If all the elements of a line are multiplied by k, the determinant remains ' +
-        'multiplied by K. Multiply the whole matrix by k and multiply it by kⁿ.'
+      enun: 'If all the elements of a line are multiplied by k, the determinant is ' +
+        'multiplied by k. Careful: multiplying the whole matrix by k multiplies it by kⁿ.'
     },
     comb: {
-      n: 8, titulo: 'Property 8 · a linear combination line of the others overrides the determinant',
+      n: 8, titulo: 'Property 8 · a line that is a combination of the others makes the determinant zero',
       tex: '\\det(A\') = 0',
       enun: 'If one line can be written as a linear combination of the others, the ' +
         'determinant is 0.'
@@ -662,8 +674,8 @@
     suma: {
       n: 9, titulo: 'Property 9 · adding to one line a multiple of another does not alter the determinant',
       tex: '\\det(A\') = \\det(A)',
-      enun: 'It is the property that supports the method of making zeros: as long as you only add to a ' +
-        'when one multiple of the other lines, the determinant does not move.'
+      enun: 'It is the property behind the method of creating zeros: as long as you only add to a ' +
+        'line a multiple of another one, the determinant does not change.'
     }
   };
 
@@ -681,17 +693,17 @@
     }
     if (o.op === 'cambiar') {
       i = leeIndice(o.i, n, tipo === 'fila' ? 'row Lᵢ' : 'column Lᵢ');
-      j = leeIndice(o.j, n, tipo === 'fila' ? 'second row Lⱼ' : 'second Column Lⱼ');
+      j = leeIndice(o.j, n, tipo === 'fila' ? 'second row Lⱼ' : 'second column Lⱼ');
       if (i === j) {
-        throw Error('to exchange two ' + (tipo === 'fila' ? 'rows' : 'columns') +
-          ' it has to be two different lines: you have chosen twice the ' +
+        throw Error('To swap two ' + (tipo === 'fila' ? 'rows' : 'columns') +
+          ' they must be two different lines: you have chosen twice the ' +
           nombreLinea(tipo, i + 1) + '.');
       }
       return {
         M: cambiaLineas(A, tipo, i, j), prop: PROP.cambio, efecto: 'signo', factor: new Frac(-1),
         txt: lin(tipo, i + 1) + ' \u2194 ' + lin(tipo, j + 1),
         tex: linTex(tipo, i + 1) + ' \\leftrightarrow ' + linTex(tipo, j + 1),
-        desc: 'We exchanged the ' + nombreLinea(tipo, i + 1) + ' and the ' +
+        desc: 'We have swapped the ' + nombreLinea(tipo, i + 1) + ' and the ' +
           nombreLinea(tipo, j + 1) + '.'
       };
     }
@@ -710,17 +722,17 @@
     }
     if (o.op === 'sumar') {
       i = leeIndice(o.i, n, tipo === 'fila' ? 'row Lᵢ' : 'column Lᵢ');
-      j = leeIndice(o.j, n, tipo === 'fila' ? 'second row Lⱼ' : 'second Column Lⱼ');
+      j = leeIndice(o.j, n, tipo === 'fila' ? 'second row Lⱼ' : 'second column Lⱼ');
       if (i === j) {
-        throw Error('You can\'t add to the ' + nombreLinea(tipo, i + 1) + ' a multiple of itself: ' +
-          'choose another line. The valid operation is Lᵢ → Lᵢ + k · Lⱼ with i other than j.');
+        throw Error('You cannot add to the ' + nombreLinea(tipo, i + 1) + ' a multiple of itself: ' +
+          'choose another line. The valid operation is Lᵢ → Lᵢ + k·Lⱼ with i different from j.');
       }
       k = FR(o.k);
       nueva = sumaV(lineaDe(A, tipo, i), porK(lineaDe(A, tipo, j), k));
       return {
         M: ponLinea(A, tipo, i, nueva), prop: PROP.suma, efecto: 'igual', factor: F1(),
-        txt: lin(tipo, i + 1) + ' \u2192 ' + lin(tipo, i + 1) + ' + ' + pt(k) + ' \u00b7 ' + lin(tipo, j + 1),
-        tex: linTex(tipo, i + 1) + ' \\to ' + linTex(tipo, i + 1) + ' + ' + S.parNegTex(FT(k)) +
+        txt: lin(tipo, i + 1) + ' \u2192 ' + lin(tipo, i + 1) + sumaCoefTxt(nt(k)) + lin(tipo, j + 1),
+        tex: linTex(tipo, i + 1) + ' \\to ' + linTex(tipo, i + 1) + sumaCoef(FT(k)) +
           linTex(tipo, j + 1),
         desc: 'To the ' + nombreLinea(tipo, i + 1) + ' we have added ' + nt(k) + ' times the ' +
           nombreLinea(tipo, j + 1) + '.'
@@ -728,10 +740,10 @@
     }
     if (o.op === 'combinar') {
       i = leeIndice(o.i, n, tipo === 'fila' ? 'row Lᵢ' : 'column Lᵢ');
-      j = leeIndice(o.j, n, tipo === 'fila' ? 'second row Lⱼ' : 'second Column Lⱼ');
+      j = leeIndice(o.j, n, tipo === 'fila' ? 'second row Lⱼ' : 'second column Lⱼ');
       if (i === j) {
-        throw Error('To substitute the ' + nombreLinea(tipo, i + 1) + ' by a linear combination ' +
-          'of the others, line Lⱼ has to be a different one.');
+        throw Error('To replace the ' + nombreLinea(tipo, i + 1) + ' by a linear combination ' +
+          'of the others, line Lⱼ must be a different one.');
       }
       k = FR(o.k);
       /* tercera línea: la primera que no sea ni Lᵢ ni Lⱼ */
@@ -750,31 +762,31 @@
       return {
         M: ponLinea(A, tipo, i, nueva), prop: PROP.comb, efecto: 'cero', factor: F0(),
         txt: txtOp, tex: texOp,
-        desc: 'We have substituted the ' + nombreLinea(tipo, i + 1) + ' by a linear combination of ' +
+        desc: 'We have replaced the ' + nombreLinea(tipo, i + 1) + ' by a linear combination of ' +
           'the other lines.'
       };
     }
-    throw Error('I don’t know that transformation. Choose one of five from the drop-down.');
+    throw Error('Unknown transformation. Choose one of the five in the drop-down list.');
   }
 
   /* Cómo queda afectado el determinante, dicho con palabras. */
   function frasesEfecto(op, dAntes, dDespues) {
     if (op.efecto === 'signo') {
-      return 'the Determinant <b>change of sign</b>: goes from ' + nt(dAntes) + ' to ' + nt(dDespues) + '.';
+      return 'the determinant <b>changes sign</b>: it goes from ' + nt(dAntes) + ' to ' + nt(dDespues) + '.';
     }
     if (op.efecto === 'factor') {
-      return 'the determinant remains <b>multiplied by ' + nt(op.factor) + '</b>: pass of ' +
+      return 'the determinant is <b>multiplied by ' + nt(op.factor) + '</b>: it goes from ' +
         nt(dAntes) + ' to ' + nt(dDespues) + '.';
     }
     if (op.efecto === 'cero') {
-      return 'the Determinant <b>is cancelled</b>: goes from ' + nt(dAntes) + ' a 0.';
+      return 'the determinant <b>becomes zero</b>: it goes from ' + nt(dAntes) + ' a 0.';
     }
-    return 'the Determinant <b>does not change</b>: still worth it ' + nt(dDespues) + '.';
+    return 'the determinant <b>does not change</b>: it is still ' + nt(dDespues) + '.';
   }
   function etiquetaEfecto(op) {
-    if (op.efecto === 'signo') return S.badge('change of sign', 'no');
+    if (op.efecto === 'signo') return S.badge('sign change', 'no');
     if (op.efecto === 'factor') return S.badge('is multiplied by ' + nt(op.factor), 'info');
-    if (op.efecto === 'cero') return S.badge('is cancelled', 'no');
+    if (op.efecto === 'cero') return S.badge('becomes zero', 'no');
     return S.badge('does not change', 'si');
   }
 
@@ -782,14 +794,14 @@
     var hist = [];
     function limpia() { hist.length = 0; }
 
-    return S.shell(node, 'Property laboratory',
-      'Part of a square matrix (2×2, 3×3 or 4×4) and apply transformations to see ' +
-      '<b>what Happens to Your Determinant</b>. ' + EJEMPLO + ' Choose the transformation, if it acts on ' +
-      '<b>rows</b> or above <b>columns</b>, line Numbers (counted <b>from 1</b>) and the ' +
-      'multiplicador ' + K('k') + ' (admits <code>3</code>, <code>-2</code>, <code>0.5</code> and ' +
-      '<code>3/4</code>). Press <b> Apply transformation</b> to string them together; you can <b>Undo</b> ' +
-      'the last or <b>Restart </b>. Above you will always see the starting matrix and the transformed one, with ' +
-      'two determinants, and below the property you have used at each step.',
+    return S.shell(node, 'Properties lab',
+      'Start from a square matrix (2×2, 3×3 or 4×4) and apply transformations to see ' +
+      '<b>what happens to its determinant</b>. ' + EJEMPLO + ' Choose the transformation, whether it acts on ' +
+      '<b>rows</b> or <b>columns</b>, the line numbers (counted <b>from 1</b>) and the ' +
+      'multiplier ' + K('k') + ' (accepts <code>3</code>, <code>-2</code>, <code>0.5</code> and ' +
+      '<code>3/4</code>). Press <b>Apply transformation</b> to chain them; you can <b>Undo</b> ' +
+      'the last one or <b>Restart</b>. At the top you will always see the starting matrix and the transformed one, with ' +
+      'their two determinants, and below, the property used at each step.',
       [
         {
           id: 'A', label: 'Starting matrix', type: 'textarea', rows: 4,
@@ -798,16 +810,16 @@
         {
           id: 'op', label: 'Transformation', type: 'select', value: 'cambiar', ancho: '22rem',
           options: [
-            { value: 'cambiar', label: 'Exchange two lines: Lᵢ ↔ Lⱼ' },
+            { value: 'cambiar', label: 'Swap two lines: Lᵢ ↔ Lⱼ' },
             { value: 'multiplicar', label: 'Multiply a line by k: Lᵢ → k·Lᵢ' },
-            { value: 'sumar', label: 'Add to one line another by k: Lᵢ → Lᵢ + k · L ⱼ' },
-            { value: 'transponer', label: 'Transpose matrix: A → Aᵗ' },
-            { value: 'combinar', label: 'Línea = combinaclinear ion of the others' }
+            { value: 'sumar', label: 'Add k times another line: Lᵢ → Lᵢ + k·Lⱼ' },
+            { value: 'transponer', label: 'Transpose the matrix: A → Aᵗ' },
+            { value: 'combinar', label: 'Line = linear combination of the others' }
           ]
         },
         {
-          id: 'tipo', label: 'Act on', type: 'select', value: 'fila', ancho: '11rem',
-          options: [{ value: 'fila', label: 'filas' }, { value: 'columna', label: 'columnas' }]
+          id: 'tipo', label: 'Apply to', type: 'select', value: 'fila', ancho: '11rem',
+          options: [{ value: 'fila', label: 'rows' }, { value: 'columna', label: 'columns' }]
         },
         { id: 'i', label: 'Line Lᵢ', type: 'number', min: 1, max: 4, value: 1, ancho: '8rem' },
         { id: 'j', label: 'Line Lⱼ', type: 'number', min: 1, max: 4, value: 2, ancho: '8rem' },
@@ -835,27 +847,27 @@
             extra: limpia
           },
           {
-            txt: 'Make a zero', tip: 'F₃ → F₃ + (−2)·F₁: the determinant does not change',
+            txt: 'Create a zero', tip: 'F₃ → F₃ + (−3)·F₁: the determinant does not change',
             set: { A: '1 2 3; 2 5 3; 3 8 4', op: 'sumar', tipo: 'fila', i: 3, j: 1, k: '-3' },
             extra: limpia
           },
           {
-            txt: 'Transpose', tip: 'The determinant of transpose is the same',
+            txt: 'Transpose', tip: 'The determinant of the transpose is the same',
             set: { A: '2 1 3; 0 4 1; 5 2 6', op: 'transponer', tipo: 'fila', i: 1, j: 2, k: '2' },
             extra: limpia
           },
           {
-            txt: 'Cancel with a combination', tip: 'F₃ → 2·F₁ + F₂: The determinant is nullified',
+            txt: 'Make it zero with a combination', tip: 'F₃ → 2·F₁ + F₂: the determinant becomes zero',
             set: { A: '2 1 3; 0 4 1; 5 2 6', op: 'combinar', tipo: 'fila', i: 3, j: 1, k: '2' },
             extra: limpia
           },
           {
-            txt: 'Work by columns', tip: 'C₁ ↔ C₂: columns behave the same as rows',
+            txt: 'Working with columns', tip: 'C₁ ↔ C₂: columns behave just like rows',
             set: { A: '2 1 3; 0 4 1; 5 2 6', op: 'cambiar', tipo: 'columna', i: 1, j: 2, k: '2' },
             extra: limpia
           },
           {
-            txt: 'Three-step chain', tip: 'Exchange, factor and sum: the effects accumulate',
+            txt: 'Three-step chain', tip: 'Swap, factor and addition: the effects accumulate',
             set: { A: '2 1 3; 0 4 1; 5 2 6', op: 'sumar', tipo: 'fila', i: 3, j: 1, k: '-2' },
             extra: function (ctl) {
               limpia();
@@ -866,17 +878,17 @@
             }
           },
           {
-            txt: 'Matrix 4×4', tip: 'A larger laboratory',
+            txt: '4×4 matrix', tip: 'A bigger lab',
             set: { A: '1 2 0 1; 3 1 2 0; 0 4 1 2; 2 0 3 1', op: 'sumar', tipo: 'fila', i: 2, j: 1, k: '-3' },
             extra: limpia
           },
           {
-            txt: 'Matrix 2×2 with fractions', tip: 'Arithmetic is accurate',
+            txt: '2×2 matrix with fractions', tip: 'Exact arithmetic',
             set: { A: '1/2 3; 2/3 -1', op: 'multiplicar', tipo: 'fila', i: 1, j: 2, k: '6' },
             extra: limpia
           },
           {
-            txt: 'Random Matrix 3×3', tip: 'Generates a new and empty history matrix',
+            txt: 'Random 3×3 matrix', tip: 'Generates a new matrix and clears the history',
             set: { op: 'cambiar', tipo: 'fila', i: 1, j: 2, k: '2' },
             extra: function (ctl) {
               limpia();
@@ -886,7 +898,7 @@
         ])
       ],
       safe(function (v) {
-        var A0 = leeCuad(v.A, 'the Starting Matrix', 4);
+        var A0 = leeCuad(v.A, 'the starting matrix', 4);
         var n = A0.f;
         var d0 = det(A0);
 
@@ -936,14 +948,14 @@
         });
         var xB = gA.x1 + 132;
         var gB = dibujaMat(xB, y0, actual, {
-          cw: cw, det: true, rotulo: 'transformed Matrix A′',
+          cw: cw, det: true, rotulo: 'transformed matrix A′',
           rotuloCol: COL.rojo, fill: marcaFill,
           pie: 'det(A\u2032) = ' + nt(dF), pieCol: COL.rojo
         });
         var body = '';
         body += S.txt(40, 48, 'What happens to the determinant when you transform the matrix',
           { size: 20, weight: '700', anchor: 'start', fill: COL.azulOsc });
-        body += S.txt(40, 78, 'Order Matrix ' + n + ' \u00b7 ' + nOk + ' transformation' +
+        body += S.txt(40, 78, 'Matrix of order ' + n + ' \u00b7 ' + nOk + ' transformation' +
           (nOk === 1 ? '' : 's') + ' applied',
           { size: 17, weight: '600', anchor: 'start', fill: COL.gris });
         body += gA.svg + gB.svg;
@@ -958,14 +970,14 @@
         if (cero(d0) && cero(dF)) relacion = 'det(A\u2032) = det(A) = 0';
         else if (igF(dF, d0)) relacion = 'det(A\u2032) = det(A) = ' + nt(dF);
         else if (igF(dF, d0.opuesto())) relacion = 'det(A\u2032) = \u2212det(A) = ' + nt(dF);
-        else if (cero(dF)) relacion = 'det(A\u2032) = 0  (y det(A) = ' + nt(d0) + ')';
+        else if (cero(dF)) relacion = 'det(A\u2032) = 0  (and det(A) = ' + nt(d0) + ')';
         else if (!cero(d0)) relacion = 'det(A\u2032) = ' + nt(dF.entre(d0)) + ' \u00b7 det(A) = ' + nt(dF);
-        else relacion = 'det(A) = 0 y det(A\u2032) = ' + nt(dF);
+        else relacion = 'det(A) = 0 and det(A\u2032) = ' + nt(dF);
         body += S.txt(40, yPie, relacion,
           { size: 22, weight: '700', anchor: 'start', fill: COL.azulOsc, family: FAM_OP });
         var W = gB.x1 + 48, H = yPie + 40;
         var h = figura(body, W, H, 'Starting matrix and transformed matrix with their determinants',
-          'On the left, the determinant of departure; on the right, that which remains after the ' +
+          'On the left, the starting determinant; on the right, the one left after the ' +
           'transformations applied.');
 
         /* --- avisos del último intento --- */
@@ -979,15 +991,15 @@
             KD(ultima.prop.tex) +
             parrafo(ultima.prop.enun));
         } else {
-          h += pista('You have not yet applied any transformations: choose one in the drop-down, ' +
-            'adjust the lines and press <b> Apply transformation </b>. Try to Exchange First ' +
-            'two rows and look at the sign of the determiner.');
+          h += pista('You have not applied any transformation yet: choose one in the drop-down list, ' +
+            'set the lines and press <b>Apply transformation</b>. First try swapping ' +
+            'two rows and look at the sign of the determinant.');
         }
 
         /* --- tabla con la cadena completa --- */
         if (filas.length) {
-          h += titulillo('Chain of transformations applied');
-          h += S.tabla(['paso', 'operation', 'propiedad', 'determinante', 'efecto'], filas);
+          h += titulillo('Chain of applied transformations');
+          h += S.tabla(['step', 'operation', 'property', 'determinant', 'effect'], filas);
           h += KD(acumTex.join('\\ ,\\quad '));
         }
 
@@ -997,7 +1009,7 @@
         cuentas.push('det(A) = <b>' + nt(d0) + '</b>');
         cuentas.push('det(A\u2032) = <b>' + nt(dF) + '</b>');
         if (!cero(d0)) cuentas.push('det(A\u2032) : det(A) = <b>' + nt(dF.entre(d0)) + '</b>');
-        cuentas.push('orden = <b>' + n + '</b>');
+        cuentas.push('order = <b>' + n + '</b>');
         h += S.kvs(cuentas);
 
         var factorTeorico = F1();
@@ -1008,41 +1020,41 @@
         });
         var previsto = d0.por(factorTeorico);
         h += parrafo(igF(previsto, dF)
-          ? S.badge('the properties are right', 'si') + ' The effects of the ' +
-            pasos.length + ' transformation' + (pasos.length === 1 ? '' : 'es') + 'The Determinant ' +
-            'should be multiplied by ' + K(FT(factorTeorico)) + 'I mean ' +
-            K(FT(d0) + '\\cdot' + FT(factorTeorico) + '=' + FT(previsto)) + 'and the direct calculation of the ' +
-            'determinant of ' + K('A\'') + ' give exactly ' + K(FT(dF)) + '. ' +
+          ? S.badge('the properties are right', 'si') + ' Chaining the effects of the ' +
+            pasos.length + ' transformation' + (pasos.length === 1 ? '' : 's') + ', the determinant ' +
+            'should be multiplied by ' + K(FT(factorTeorico)) + ', that is, ' +
+            K(FT(d0) + '\\cdot' + FT(factorTeorico) + '=' + FT(previsto)) + ', and the direct calculation of the ' +
+            'determinant of ' + K('A\'') + ' gives exactly ' + K(FT(dF)) + '. ' +
             'Properties are not a trick: they are an exact shortcut.'
-          : S.badge('attention', 'info') + ' The chain of properties provided ' + K(FT(previsto)) +
-            ' and the direct calculation gives ' + K(FT(dF)) + '. Review the history: some transformation ' +
-            'the determinant has been annulled and from there the value can no longer be recovered.');
+          : S.badge('warning', 'info') + ' The chain of properties predicted ' + K(FT(previsto)) +
+            ' and the direct calculation gives ' + K(FT(dF)) + '. Check the history: some transformation ' +
+            'has made the determinant zero, and from then on the value can no longer be recovered.');
 
         /* --- recordatorio de las tres reglas --- */
         h += titulillo('The three rules you should always keep in mind');
-        h += S.tabla(['operation', 'effect on the Determinant', 'propiedad'], [
-          [K('L_i \\leftrightarrow L_j'), 'change of <b>sign</b>', 'propiedad 3'],
-          [K('L_i \\to k\\,L_i'), 'is <b> multiplied by ' + K('k') + '</b>', 'propiedad 5'],
-          [K('L_i \\to L_i + k\\,L_j'), '<b>does not change</b>', 'propiedad 9']
+        h += S.tabla(['operation', 'effect on the determinant', 'property'], [
+          [K('L_i \\leftrightarrow L_j'), '<b>sign</b> change', 'property 3'],
+          [K('L_i \\to k\\,L_i'), 'is <b>multiplied by ' + K('k') + '</b>', 'property 5'],
+          [K('L_i \\to L_i + k\\,L_j'), '<b>does not change</b>', 'property 9']
         ]);
-        h += parrafo('And the two that cancel: a line of zeros (property 2) and a line that is ' +
-          'linear combination of the others (property 8), in particular two equal lines or ' +
-          'proportional (properties 4 and 6).');
+        h += parrafo('And the two that give zero: a line of zeros (property 2) and a line that is a ' +
+          'linear combination of the others (property 8), in particular two equal or ' +
+          'proportional lines (properties 4 and 6).');
         return h;
       }));
   };
 
   /* ==================================================================
-     3 · applet «triangular» · triangulares, diagonales y triangulación
+     3 · applet “triangular” · triangulares, diagonales y triangulación
      ================================================================== */
 
   /* Nombre de la matriz según su forma. */
   function formaDe(A) {
     var sup = S.esTriangularSup(A), inf = S.esTriangularInf(A);
-    if (S.esIdentidad(A)) return { clave: 'identidad', nombre: 'the Identity Matrix', tri: true };
-    if (sup && inf && S.esEscalar(A)) return { clave: 'escalar', nombre: 'a Scalar Matrix', tri: true };
-    if (sup && inf) return { clave: 'diagonal', nombre: 'a Diagonal Matrix', tri: true };
-    if (sup) return { clave: 'superior', nombre: 'a top triangular matrix', tri: true };
+    if (S.esIdentidad(A)) return { clave: 'identidad', nombre: 'the identity matrix', tri: true };
+    if (sup && inf && S.esEscalar(A)) return { clave: 'escalar', nombre: 'a scalar matrix', tri: true };
+    if (sup && inf) return { clave: 'diagonal', nombre: 'a diagonal matrix', tri: true };
+    if (sup) return { clave: 'superior', nombre: 'an upper triangular matrix', tri: true };
     if (inf) return { clave: 'inferior', nombre: 'a lower triangular matrix', tri: true };
     return { clave: 'ninguna', nombre: 'a matrix that is not triangular', tri: false };
   }
@@ -1062,9 +1074,9 @@
         pasos.push({
           txt: 'F' + sub(j + 1) + ' \u2194 F' + sub(r + 1),
           tex: 'F_{' + (j + 1) + '} \\leftrightarrow F_{' + (r + 1) + '}',
-          desc: 'The Pivot of the Column ' + (j + 1) + ' was 0, so we swapped the row ' +
-            (j + 1) + ' with the row ' + (r + 1) + '. This exchange <b> changes the sign</b> of the ' +
-            'that’s why it’s important, and that’s why it’s recorded.',
+          desc: 'The pivot of column ' + (j + 1) + ' was 0, so we swapped row ' +
+            (j + 1) + ' with row ' + (r + 1) + '. This swap <b>changes the sign</b> of the ' +
+            'determinant, and that is why it is written down.',
           matriz: M, cambiaSigno: true
         });
       }
@@ -1073,11 +1085,11 @@
         k = M.a[i][j].entre(M.a[j][j]).opuesto();
         M = ponLinea(M, 'fila', i, sumaV(lineaDe(M, 'fila', i), porK(lineaDe(M, 'fila', j), k)));
         pasos.push({
-          txt: 'F' + sub(i + 1) + ' \u2192 F' + sub(i + 1) + ' + ' + pt(k) + ' \u00b7 F' + sub(j + 1),
-          tex: 'F_{' + (i + 1) + '} \\to F_{' + (i + 1) + '} + ' + S.parNegTex(FT(k)) +
+          txt: 'F' + sub(i + 1) + ' \u2192 F' + sub(i + 1) + sumaCoefTxt(nt(k)) + 'F' + sub(j + 1),
+          tex: 'F_{' + (i + 1) + '} \\to F_{' + (i + 1) + '}' + sumaCoef(FT(k)) +
             'F_{' + (j + 1) + '}',
-          desc: 'We make a zero in the row ' + (i + 1) + ' of the column ' + (j + 1) +
-            ' adding it ' + nt(k) + ' sometimes the row ' + (j + 1) + '. The Determinant <b>does not change</b>.',
+          desc: 'We create a zero in row ' + (i + 1) + ' of column ' + (j + 1) +
+            ' by adding to it ' + nt(k) + ' times row ' + (j + 1) + '. The determinant <b>does not change</b>.',
           matriz: M, cambiaSigno: false
         });
       }
@@ -1093,70 +1105,70 @@
 
   R.triangular = function (node) {
     return S.shell(node, 'Determinant of a triangular matrix',
-      'The determinant of a matrix <b>triangular</b> (the diagonal is the <b>product of the elements ' +
-      'of the main diagonal</b>. ' + EJEMPLO + ' The applet recognizes if what you have written is ' +
-      'upper triangular, lower triangular, diagonal, scalar or identity, and highlights the ' +
-      'diagonal in the figure. If you choose <b>Triangular step by step</b>, take whatever matrix and ' +
-      'becomes triangular using only ' + K('F_i \\to F_i + k\\,F_j') + ', that <b>does not change</b> the ' +
-      'determinant: you will see how the value is maintained until in the end it is enough to multiply the value ' +
-      'diagonal. Copyable example of triangular matrix: <code>2 5 1; 0 3 4; 0 0 -1</code>.',
+      'The determinant of a <b>triangular</b> (or diagonal) matrix is the <b>product of the elements ' +
+      'on the main diagonal</b>. ' + EJEMPLO + ' The applet recognizes whether what you have written is ' +
+      'upper triangular, lower triangular, diagonal, scalar or the identity, and highlights the ' +
+      'diagonal in the figure. If you choose <b>Triangularize step by step</b>, it takes any matrix and ' +
+      'makes it triangular using only ' + K('F_i \\to F_i + k\\,F_j') + ', which <b>does not change</b> the ' +
+      'determinant: you will see that the value is preserved until, at the end, it is enough to multiply the ' +
+      'diagonal. Example of a triangular matrix to copy: <code>2 5 1; 0 3 4; 0 0 -1</code>.',
       [
         {
-          id: 'A', label: 'Square Matrix', type: 'textarea', rows: 4,
+          id: 'A', label: 'Square matrix', type: 'textarea', rows: 4,
           value: '2 5 1; 0 3 4; 0 0 -1', ancho: '260px'
         },
         {
           id: 'modo', label: 'What I want to see', type: 'select', value: 'detectar', ancho: '20rem',
           options: [
             { value: 'detectar', label: 'Analyze the matrix as it is' },
-            { value: 'triangular', label: 'Triangular step by step' }
+            { value: 'triangular', label: 'Triangularize step by step' }
           ]
         },
         chips([
           {
-            txt: 'Triangular top', tip: 'Zeros below the diagonal',
+            txt: 'Upper triangular', tip: 'Zeros below the diagonal',
             set: { A: '2 5 1; 0 3 4; 0 0 -1', modo: 'detectar' }
           },
           {
-            txt: 'Lower Triangular', tip: 'Zeros above the diagonal',
+            txt: 'Lower triangular', tip: 'Zeros above the diagonal',
             set: { A: '3 0 0; -2 4 0; 1 5 2', modo: 'detectar' }
           },
           {
-            txt: 'Diagonal', tip: 'There is only main diagonal',
+            txt: 'Diagonal', tip: 'Only the main diagonal',
             set: { A: '4 0 0; 0 -3 0; 0 0 5', modo: 'detectar' }
           },
           {
-            txt: 'Scale 3·I', tip: 'All diagonal elements are equal',
+            txt: 'Scalar 3·I', tip: 'All diagonal elements are equal',
             set: { A: '3 0 0; 0 3 0; 0 0 3', modo: 'detectar' }
           },
           {
-            txt: 'Identity', tip: 'The determinant of identity is 1',
+            txt: 'Identity', tip: 'The determinant of the identity is 1',
             set: { A: '1 0 0; 0 1 0; 0 0 1', modo: 'detectar' }
           },
           {
-            txt: 'A zero on the diagonal', tip: 'It takes a zero on the diagonal to override the determinant',
+            txt: 'A zero on the diagonal', tip: 'A single zero on the diagonal makes the determinant zero',
             set: { A: '2 7 1; 0 0 4; 0 0 -5', modo: 'detectar' }
           },
           {
-            txt: 'Triangular step by step', tip: 'Any matrix becomes triangular',
+            txt: 'Triangularize step by step', tip: 'Any matrix becomes triangular',
             set: { A: '2 1 3; 4 5 6; 1 0 8', modo: 'triangular' }
           },
           {
-            txt: 'Triangular one 4×4', tip: 'The method works in any order',
+            txt: 'Triangularize a 4×4', tip: 'The method works for any order',
             set: { A: '1 2 0 1; 3 1 2 0; 0 4 1 2; 2 0 3 1', modo: 'triangular' }
           },
           {
-            txt: 'Pivot null', tip: 'You have to exchange two rows: the sign changes',
+            txt: 'Zero pivot', tip: 'You have to swap two rows: the sign changes',
             set: { A: '0 2 1; 3 1 4; 1 5 2', modo: 'triangular' }
           },
           {
-            txt: 'Triangular 5×5', tip: 'A big determinant that comes out at a glance',
+            txt: 'Triangular 5×5', tip: 'A big determinant found at a glance',
             set: { A: '2 1 3 4 5; 0 3 1 2 6; 0 0 -1 7 1; 0 0 0 2 3; 0 0 0 0 4', modo: 'detectar' }
           }
         ])
       ],
       safe(function (v) {
-        var A = leeCuad(v.A, 'the Matrix', 5);
+        var A = leeCuad(v.A, 'the matrix', 5);
         var n = A.f, i;
         var forma = formaDe(A);
         var dA = det(A);
@@ -1169,7 +1181,7 @@
         var y0 = 128;
         var g = dibujaMat(48, y0, A, {
           cw: cw, det: true,
-          rotulo: 'order matrix ' + n + ' \u00b7 ' + forma.nombre,
+          rotulo: 'matrix of order ' + n + ' \u00b7 ' + forma.nombre,
           rotuloCol: forma.tri ? COL.verde : COL.gris,
           fill: function (r, c) {
             if (r === c) return HI.diag;
@@ -1195,57 +1207,86 @@
         body += S.txt(xTxt, g.cy(0) + 36, prodTxt(diag) + ' = ' + nt(prodDiag),
           { size: 22, weight: '700', anchor: 'start', fill: COL.texto, family: FAM_OP });
         body += S.txt(xTxt, g.cy(0) + 72, forma.tri
-          ? 'det(A) = ' + nt(dA) + '     just the product of the diagonal'
-          : 'det(A) = ' + nt(dA) + '  ≠ el product of the diagonal (' + nt(prodDiag) + ')',
+          ? 'det(A) = ' + nt(dA) + '     exactly the product of the diagonal'
+          : 'det(A) = ' + nt(dA) + '  ≠ the product of the diagonal (' + nt(prodDiag) + ')',
           { size: 20, weight: '700', anchor: 'start', fill: forma.tri ? COL.verde : COL.rojo, family: FAM_OP });
         var W = Math.max(g.x1 + 48, xTxt + 520), H = g.y1 + 80;
         var h = figura(body, W, H, 'Main diagonal of the matrix and its product',
-          'The main diagonal goes from the upper left to the lower right corner: these are the ' +
+          'The main diagonal goes from the top-left to the bottom-right corner: these are the ' +
           'elements ' + K('a_{ii}') + '.');
 
         /* --- lectura de lo detectado --- */
         h += S.kvs([
-          'orden = <b>' + n + '</b>',
-          'forma = <b>' + forma.nombre + '</b>',
+          'order = <b>' + n + '</b>',
+          'shape = <b>' + forma.nombre + '</b>',
           'product of the diagonal = <b>' + nt(prodDiag) + '</b>',
           'det(A) = <b>' + nt(dA) + '</b>'
         ]);
 
         if (forma.tri) {
           h += propBox('Property 11 · determinant of a triangular matrix',
-            parrafo('As the matrix is ' + forma.nombre + 'The determinant is directly the ' +
-              'product of the elements of the main diagonal, without developing anything:') +
+            parrafo('Since the matrix is ' + forma.nombre + ', the determinant is directly the ' +
+              'product of the elements on the main diagonal, without expanding anything:') +
             KD(S.detTex(A) + '=' + prodTex(diag) + '=' + FT(prodDiag)) +
             parrafo(cero(prodDiag)
-              ? 'Here is a <b>zero on the diagonal</b>, and a single zero suffices for the entire product to be ' +
-                '0: The determinant is null and the matrix is singular.'
-              : 'Therefore it is necessary to use triangles before calculating: as soon as the matrix is ' +
-                'triangular, the determinant comes out at a glance.'));
+              ? 'There is a <b>zero on the diagonal</b> here, and a single zero is enough for the whole product to be ' +
+                '0: the determinant is zero and the matrix is singular.'
+              : 'That is why it pays to triangularize before calculating: as soon as the matrix is ' +
+                'triangular, the determinant can be read at a glance.'));
+          if (n >= 2 && n <= 4) {
+            var perms = [];
+            (function rec(act) {
+              if (act.length === n) { perms.push(act.slice()); return; }
+              for (var j = 0; j < n; j++) {
+                if (act.indexOf(j) < 0) { act.push(j); rec(act); act.pop(); }
+              }
+            })([]);
+            var filasS = perms.map(function (p, q) {
+              var sg = 1, x, y, valor = F1(), nombres = [], cifras = [];
+              for (x = 0; x < n; x++) {
+                for (y = x + 1; y < n; y++) if (p[x] > p[y]) sg = -sg;
+                var f = A.a[x][p[x]];
+                valor = valor.por(f);
+                nombres.push('a_{' + (x + 1) + (p[x] + 1) + '}');
+                cifras.push(cero(f) ? '\\textcolor{#c0392b}{\\mathbf{0}}'
+                  : (x && f.n < 0n ? '\\left(' + FT(f) + '\\right)' : FT(f)));
+              }
+              return { clase: q === 0 ? 'detb-ok' : '', celdas: [
+                K((sg > 0 ? '+' : '-') + nombres.join('\\,')), K(cifras.join('\\cdot ')),
+                K(FT(sg > 0 ? valor : valor.opuesto()))] };
+            });
+            h += titulillo('The ' + n + '! = ' + perms.length + ' terms, one by one');
+            h += parrafo('Each term takes one entry from every row and every column. In <b style="color:#c0392b">red</b>, ' +
+              'the zero factors that make it vanish: only the diagonal term can survive.');
+            h += S.tabla(['term', 'factors', 'with its sign'], filasS);
+          } else if (n > 4) {
+            h += pista('With ' + n + '! = 120 terms they are no longer listed, but the same happens: every term except the diagonal one has a zero factor.');
+          }
           if (forma.clave === 'identidad') {
-            h += parrafo(S.badge('special Case', 'si') + ' The identity has some on the entire diagonal, ' +
-              'so ' + K('\\left|I_{' + n + '}\\right| = 1') + '. It is the easiest determinant of the subject.');
+            h += parrafo(S.badge('Special case', 'si') + ' The identity matrix has ones all along its diagonal, ' +
+              'so ' + K('\\left|I_{' + n + '}\\right| = 1') + '. It is the easiest determinant in the topic.');
           } else if (forma.clave === 'escalar') {
             h += parrafo(S.badge('scalar matrix', 'info') + ' A scalar matrix is ' + K('k\\cdot I') +
-              'and its determinant is ' + K('k^{' + n + '}') + ' because there is ' + n + ' equal factors in the ' +
+              ', and its determinant is ' + K('k^{' + n + '}') + ' because there are ' + n + ' equal factors on the ' +
               'diagonal: here ' + K(FT(A.a[0][0]) + '^{' + n + '} = ' + FT(prodDiag)) + '. ' +
-              'This is the particular case of ' + K('\\left|kA\\right| = k^{n}\\left|A\\right|') + '.');
+              'This is the special case of ' + K('\\left|kA\\right| = k^{n}\\left|A\\right|') + '.');
           }
         } else {
           h += parrafo(S.badge('it is not triangular yet', 'no') + ' The product of the diagonal is ' +
-            K(FT(prodDiag)) + ' the Determinant is ' + K(FT(dA)) + ': <b> do not match</b>. ' +
+            K(FT(prodDiag)) + ' and the determinant is ' + K(FT(dA)) + ': they <b>do not match</b>. ' +
             'Multiplying the diagonal is only valid when the matrix is already triangular. ' +
-            'Choose <b>Triangular step by step</b> to bring it into that shape without changing the determinant.');
+            'Choose <b>Triangularize step by step</b> to bring it into that form without changing the determinant.');
         }
 
         /* --- triangulación paso a paso --- */
         if (v.modo === 'triangular') {
           var T = triangula(A);
-          h += titulillo('Step by step triangulation');
-          h += parrafo('Only two operations are used: ' + K('F_i \\to F_i + k\\,F_j') + ', which <b>no ' +
-            'alters</b> the determinant, and, when the pivot is 0, an exchange of rows, which ' +
-            '<b>change the sign</b> and it is recorded.');
+          h += titulillo('Step-by-step triangularization');
+          h += parrafo('Only two operations are used: ' + K('F_i \\to F_i + k\\,F_j') + ', which <b>does not ' +
+            'change</b> the determinant, and, when the pivot is 0, a row swap, which ' +
+            '<b>changes the sign</b> and is noted.');
           if (!T.pasos.length) {
-            h += pista('No operation was needed: the matrix was already triangular superior.');
+            h += pista('No operation was needed: the matrix was already upper triangular.');
           }
           /* Los pasos se numeran DESDE 1, igual que las líneas y que el
               resto del tema: el paso 1 es la matriz de partida. */
@@ -1258,68 +1299,68 @@
             h += S.paso(String(q + 2),
               '<p>' + S.texifica(p.desc) + '</p>' + KD(p.tex) + KD(S.detTex(p.matriz)) +
               '<p>' + S.texifica('Determinant now: ' + K(FT(dAhora)) +
-                (igF(dAhora, dPaso) ? ' <b> The same as before </b>.'
-                  : '    has changed sign with respect to ' + K(FT(dPaso)) + '.')) + '</p>',
+                (igF(dAhora, dPaso) ? ' <b>The same as before</b>.'
+                  : '    its sign has changed with respect to ' + K(FT(dPaso)) + '.')) + '</p>',
               p.cambiaSigno ? 'detb-ko' : 'detb-ok');
             dPaso = dAhora;
           });
           var dFin = prodDe(T.diagonal);
-          h += titulillo('And here it is: the diagonal is multiplied');
+          h += titulillo('And there it is: multiply the diagonal');
           h += KD(S.detTex(T.matriz) + '=' + prodTex(T.diagonal) + '=' + FT(dFin));
           h += parrafo(T.signo < 0
-            ? 'There have been an odd number of row swaps, so <b> you have to change the ' +
+            ? 'There has been an odd number of row swaps, so you must <b>change the ' +
               'sign</b> at the end: ' + K('\\det(A) = -\\left(' + FT(dFin) + '\\right) = ' + FT(T.total)) + '.'
             : 'There have been no sign changes, so the determinant of the triangular matrix is ' +
               'directly from the starting matrix: ' + K('\\det(A) = ' + FT(T.total)) + '.');
           h += parrafo(igF(T.total, dA)
-            ? S.badge('comprobado', 'si') + ' The value obtained by triangulating, ' + K(FT(T.total)) +
+            ? S.badge('checked', 'si') + ' The value obtained by triangularizing, ' + K(FT(T.total)) +
               ', exactly matches the directly calculated determinant, ' + K(FT(dA)) + '.'
-            : S.badge('attention', 'no') + ' The two paths do not coincide: check the steps.');
-          h += S.tabla(['paso', 'operation', 'Does the determinant change?'],
+            : S.badge('attention', 'no') + ' The two methods do not agree: check the steps.');
+          h += S.tabla(['step', 'operation', 'Does the determinant change?'],
             [['1', 'starting matrix', S.badge('initial value', 'info')]].concat(
               T.pasos.map(function (p, q) {
                 return [String(q + 2), K(p.tex),
-                  p.cambiaSigno ? S.badge('yes: change of sign', 'no') : S.badge('no', 'si')];
+                  p.cambiaSigno ? S.badge('yes: sign change', 'no') : S.badge('no', 'si')];
               })));
         }
 
-        h += parrafo(S.badge('for the examination', 'info') + ' Two ideas to take away: the determinant of ' +
-          'a triangular is the product of the diagonal, and a triangular matrix with ' +
-          K('F_i \\to F_i + k\\,F_j') + ' is free, because that operation does not touch the determinant. ' +
-          'Together, they convert any determinant into a multiplication.');
+        h += parrafo(S.badge('for the exam', 'info') + ' Two ideas to take away: the determinant of ' +
+          'a triangular matrix is the product of its diagonal, and triangularizing a matrix with ' +
+          K('F_i \\to F_i + k\\,F_j') + ' costs nothing, because that operation does not change the determinant. ' +
+          'Together, they turn any determinant into a multiplication.');
         return h;
       }));
   };
 
   /* ==================================================================
-     4 · applet «productoDet» · |A·B| = |A|·|B|
+     4 · applet “productoDet” · |A·B| = |A|·|B|
      ================================================================== */
   R.productoDet = function (node) {
-    return S.shell(node, 'The Determinant of a Product',
-      'Write <b> two square matrices of the same order</b>, by rows and separating the rows with “;”: ' +
-      'for example ' + K('A') + ' = <code>2 1; 3 4</code> y ' + K('B') + ' = <code>1 0; -2 5</code>. ' +
-      'They are also valid fractions (<code>1/2 3; 0 -2</code>) and decimals with comma (<code>0.5 1; 2 3</code>). ' +
-      'The applet calculates ' + K('A\\cdot B') + ' and compare ' + K('\\left|A\\cdot B\\right|') + ' with ' +
-      K('\\left|A\\right|\\cdot\\left|B\\right|') + ': exit <b>always</b> equals. And just below it does ' +
+    return S.shell(node, 'The determinant of a product',
+      'Write <b>two square matrices of the same order</b>, by rows, separating the rows with “;”: ' +
+      'for example ' + K('A') + ' = <code>2 1; 3 4</code> and ' + K('B') + ' = <code>1 0; -2 5</code>. ' +
+      'Fractions (<code>1/2 3; 0 -2</code>) and decimals (<code>0.5 1; 2 3</code>) are also valid. ' +
+      'The applet calculates ' + K('A\\cdot B') + ' and compares ' + K('\\left|A\\cdot B\\right|') + ' with ' +
+      K('\\left|A\\right|\\cdot\\left|B\\right|') + ': they are <b>always</b> equal. And just below, it does ' +
       'the same test with the <b>sum</b>, where equality <b>fails</b>: ' +
-      K('\\left|A + B\\right| \\ne \\left|A\\right| + \\left|B\\right|') + '.',
+      K('\\left|A + B\\right| \\ne \\left|A\\right| + \\left|B\\right|') + '. The table also shows ' + K('B\\cdot A') + ' and ' + K('A^{3}') + '.',
       [
         { id: 'A', label: 'Matrix A', type: 'textarea', rows: 3, value: '2 1; 3 4', ancho: '220px' },
         { id: 'B', label: 'Matrix B', type: 'textarea', rows: 3, value: '1 0; -2 5', ancho: '220px' },
         chips([
-          { txt: 'Two matrices 2×2', tip: 'The basic case', set: { A: '2 1; 3 4', B: '1 0; -2 5' } },
-          { txt: 'Two matrices 3×3', tip: 'The property is worth in any order',
+          { txt: 'Two 2×2 matrices', tip: 'The basic case', set: { A: '2 1; 3 4', B: '1 0; -2 5' } },
+          { txt: 'Two 3×3 matrices', tip: 'The property holds for any order',
             set: { A: '1 2 0; 3 -1 2; 0 4 1', B: '2 0 1; 1 3 -1; 0 2 2' } },
-          { txt: 'B singular', tip: 'Si |B| = 0, the product also has determinant 0',
+          { txt: 'B singular', tip: 'If |B| = 0, the product also has determinant 0',
             set: { A: '2 1; 3 4', B: '2 4; 1 2' } },
-          { txt: 'B = identidad', tip: 'Multiplying by identity does not change anything',
+          { txt: 'B = identity', tip: 'Multiplying by the identity changes nothing',
             set: { A: '2 1 3; 0 4 1; 5 2 6', B: '1 0 0; 0 1 0; 0 0 1' } },
-          { txt: 'B = inversa a \'s', tip: 'The product is the identity and the determinants are inverse',
+          { txt: 'B = inverse of A', tip: 'The product is the identity and the determinants are reciprocals',
             set: { A: '2 1; 3 4', B: '4/5 -1/5; -3/5 2/5' } },
-          { txt: 'Counterexample of the sum', tip: 'Here you can clearly see that |A + B| is not |A| + |B|',
+          { txt: 'Counterexample for the sum', tip: 'Here you can clearly see that |A + B| is not |A| + |B|',
             set: { A: '1 0; 0 1', B: '1 0; 0 1' } },
-          { txt: 'With fractions', tip: 'Accurate arithmetic', set: { A: '1/2 1/3; 2 -1', B: '3 1/4; 1/5 2' } },
-          { txt: 'Random matrices 3×3', tip: 'Check it with new matrices', set: {},
+          { txt: 'With fractions', tip: 'Exact arithmetic', set: { A: '1/2 1/3; 2 -1', B: '3 1/4; 1/5 2' } },
+          { txt: 'Random 3×3 matrices', tip: 'Check it with new matrices', set: {},
             extra: function (ctl) {
               ctl.A.value = S.matTxt(S.matAleatoria(3, 3, { min: -4, max: 5 }));
               ctl.B.value = S.matTxt(S.matAleatoria(3, 3, { min: -4, max: 5 }));
@@ -1327,15 +1368,15 @@
         ])
       ],
       safe(function (v) {
-        var A = leeCuad(v.A, 'the A matrix', 4);
-        var B = leeCuad(v.B, 'the B matrix', 4);
+        var A = leeCuad(v.A, 'matrix A', 4);
+        var B = leeCuad(v.B, 'matrix B', 4);
         if (A.f !== B.f) {
-          throw Error('The matrix A is of order ' + A.f + ' and the matrix B is of order ' + B.f +
+          throw Error('Matrix A is of order ' + A.f + ' and matrix B is of order ' + B.f +
             '. To be able to multiply them and compare their determinants they have to be of the same order: ' +
             'write both with ' + A.f + ' rows and ' + A.f + ' columns.');
         }
         var n = A.f;
-        var AB = S.matProd(A, B);
+        var AB = S.matProd(A, B), BA = S.matProd(B, A), A3 = S.matProd(S.matProd(A, A), A);
         var dA = det(A), dB = det(B), dAB = det(AB);
         var producto = dA.por(dB);
 
@@ -1364,13 +1405,13 @@
         body += S.txt(40, yPie, 'det(A) \u00b7 det(B) = ' + pt(dA) + ' \u00b7 ' + pt(dB) + ' = ' + nt(producto),
           { size: 22, weight: '700', anchor: 'start', fill: COL.verde, family: FAM_OP });
         body += S.txt(40, yPie + 34, 'det(A \u00b7 B) = ' + nt(dAB) +
-          (igF(dAB, producto) ? '   \u2192 coinciden' : '   → DO NOT match'),
+          (igF(dAB, producto) ? '   \u2192 they match' : '   → they do NOT match'),
           { size: 22, weight: '700', anchor: 'start', fill: igF(dAB, producto) ? COL.verde : COL.rojo,
             family: FAM_OP });
         var W = gC.x1 + 46, H = yPie + 60;
         var h = figura(body, W, H, 'Product of two matrices and their three determinants',
           'The three determinants of the figure: that of ' + K('A') + ', that of ' + K('B') + ' and the ' +
-          'producto ' + K('A\\cdot B') + '.');
+          'product ' + K('A\\cdot B') + '.');
 
         h += propBox('Property 10 · determinant of a product',
           KD('\\left|A\\cdot B\\right| = \\left|A\\right|\\cdot\\left|B\\right|') +
@@ -1378,40 +1419,47 @@
           KD('\\left|A\\cdot B\\right| = ' + FT(dAB) + '\\qquad ' +
             '\\left|A\\right|\\cdot\\left|B\\right| = ' + FT(dA) + '\\cdot' + FT(dB) + ' = ' + FT(producto)) +
           parrafo(igF(dAB, producto)
-            ? S.badge('the property is fulfilled', 'si') + ' The two paths give ' + K(FT(dAB)) +
-              '. Look at the savings: calculate ' + K('A\\cdot B') + ' cuesta ' + (n * n * n) +
-              ' products and then a determinant of order ' + n + '; instead ' +
-              K('\\left|A\\right|\\cdot\\left|B\\right|') + ' there are two determinants and one multiplication.'
-            : S.badge('review the data', 'no') + ' These numbers do not match, which can only ' +
-              'this happens if the matrices are not squares of the same order.'));
+            ? S.badge('the property holds', 'si') + ' Both methods give ' + K(FT(dAB)) +
+              '. Look at the saving: calculating ' + K('A\\cdot B') + ' costs ' + (n * n * n) +
+              ' products and then one determinant of order ' + n + '; instead, ' +
+              K('\\left|A\\right|\\cdot\\left|B\\right|') + ' is just two determinants and one multiplication.'
+            : S.badge('check the data', 'no') + ' These numbers do not match, which can only ' +
+              'happen if the matrices are not square matrices of the same order.'));
 
-        h += titulillo('The three beads, side by side');
-        h += S.tabla(['what is calculated', 'matriz', 'determinante'], [
+        h += titulillo('The calculations, side by side');
+        h += S.tabla(['what is calculated', 'matrix', 'determinant'], [
           [K('A'), KD(S.matTex(A)), K(FT(dA))],
           [K('B'), KD(S.matTex(B)), K(FT(dB))],
-          [K('A\\cdot B'), KD(S.matTex(AB)), K(FT(dAB))]
+          [K('A\\cdot B'), KD(S.matTex(AB)), K(FT(dAB))],
+          [K('B\\cdot A'), KD(S.matTex(BA)), K(FT(det(BA)))],
+          [K('A^{3}'), KD(S.matTex(A3)), K(FT(det(A3)))]
         ]);
 
         /* --- consecuencias --- */
         var cons = [];
         if (cero(dA) || cero(dB)) {
-          cons.push('As ' + (cero(dA) ? K('\\left|A\\right| = 0') : K('\\left|B\\right| = 0')) +
-            ', the product has determinant 0 without needing to calculate it: it suffices that <b>one</b> ' +
-            'factors is unique for the product to be.');
+          cons.push('Since ' + (cero(dA) ? K('\\left|A\\right| = 0') : K('\\left|B\\right| = 0')) +
+            ', the product has determinant 0 with no need to calculate it: it is enough for <b>one</b> ' +
+            'factor to be singular for the product to be singular.');
         }
         if (S.esIdentidad(AB)) {
-          cons.push('The product has given the <b>identity</b>, so ' +
+          cons.push('The product is the <b>identity</b>, so ' +
             K('\\left|A\\right|\\cdot\\left|B\\right| = 1') + ': ' + K('B') + ' is the inverse of ' +
-            K('A') + ' and their determinants are inverse of each other.');
+            K('A') + ' and their determinants are reciprocals of each other.');
         }
         if (!cero(dA) && !cero(dB)) {
-          cons.push('Neither determinant is 0, so the two matrices are <b>regular</b> ' +
-            'and your product also: ' + K('\\left|A\\cdot B\\right| = ' + FT(dAB) + ' \\ne 0') + '.');
+          cons.push('Neither determinant is 0, so both matrices are <b>regular</b> ' +
+            'and so is their product: ' + K('\\left|A\\cdot B\\right| = ' + FT(dAB) + ' \\ne 0') + '.');
         }
-        cons.push('This property also comes out ' + K('\\left|A^{n}\\right| = \\left|A\\right|^{n}') +
+        cons.push(S.matIgual(AB, BA)
+          ? 'With these two matrices ' + K('B\\cdot A = A\\cdot B') + ', so their determinants also match.'
+          : 'Although ' + K('B\\cdot A \\ne A\\cdot B') + ', both products have the <b>same determinant</b>: ' +
+            K('\\left|B\\cdot A\\right| = ' + FT(det(BA))) + '.');
+        cons.push('With the third power: ' + K('\\left|A^{3}\\right| = ' + FT(det(A3)) + ' = \\left|A\\right|^{3}') + '.');
+        cons.push('From this property we also get ' + K('\\left|A^{n}\\right| = \\left|A\\right|^{n}') +
           ' when the inverse exists, ' +
           K('\\left|A^{-1}\\right| = \\dfrac{1}{\\left|A\\right|}') + '.');
-        h += titulillo('What follows from here');
+        h += titulillo('What follows from this');
         h += '<ul class="detb-avisos"><li>' + cons.join('</li><li>') + '</li></ul>';
 
         /* --- el contraejemplo de la suma --- */
@@ -1429,7 +1477,7 @@
           fill: function () { return HI.aviso; }
         });
         var b2 = '';
-        b2 += S.txt(40, 46, 'And now the catch: with the SUMA it doesn’t work',
+        b2 += S.txt(40, 46, 'And now the catch: it does NOT work with the SUM',
           { size: 20, weight: '700', anchor: 'start', fill: COL.rojo });
         b2 += hA.svg + hB.svg + hC.svg;
         var yM2 = y2 + hA.H / 2;
@@ -1447,83 +1495,83 @@
           'We must first add the matrices and then calculate a single determinant: ' +
           'the result does not have to be the sum of the two determinants.');
         h += (igF(dSU, sumaDets)
-          ? mal('<b>Watch this case.</b> With these two concrete matrices has come out ' +
+          ? mal('<b>Careful with this case.</b> With these two particular matrices we got ' +
               K('\\left|A + B\\right| = \\left|A\\right| + \\left|B\\right| = ' + FT(dSU)) +
-              ', but it\'s a <b>coincidence</b>, not a property. Change any number of ' +
-              K('B') + ' and you will see that equality is broken instantly.')
+              ', but it is a <b>coincidence</b>, not a property. Change any number in ' +
+              K('B') + ' and you will see the equality break immediately.')
           : mal('<b>' + K('\\left|A + B\\right| \\ne \\left|A\\right| + \\left|B\\right|') + '.</b> ' +
               'Here ' + K('\\left|A + B\\right| = ' + FT(dSU)) + ' while ' +
               K('\\left|A\\right| + \\left|B\\right| = ' + FT(sumaDets)) + '. There is no property ' +
-              'the sum of the sums is the sum of the sums ' +
-              'the most repeated error in the subject.'));
-        h += parrafo('What does exist is the <b>hotel 7</b>, it looks like it but says something else: yes ' +
-          '<b>a single line</b> of the matrix is the sum of two additions and <b>the rest of the matrix is ' +
-          'repeats the same</b>, then the determinant splits in two. You can see that in the applet ' +
-          'next, and it\'s not the same as adding two integer matrices.');
+              'that relates the determinant of a sum to the determinants of the terms: it is the ' +
+              'most repeated mistake in this topic.'));
+        h += parrafo('What does exist is <b>property 7</b>, which looks similar but says something else: if ' +
+          '<b>a single line</b> of the matrix is a sum of two terms and <b>the rest of the matrix ' +
+          'is repeated unchanged</b>, then the determinant does split in two. You can see this in the next ' +
+          'applet, and it is not the same as adding two whole matrices.');
         return h;
       }));
   };
 
   /* ==================================================================
-     5 · applet «sumaNoSuma» · descomposición de una línea en suma
+     5 · applet “sumaNoSuma” · descomposición de una línea en suma
      ================================================================== */
   R.sumaNoSuma = function (node) {
     return S.shell(node, 'A line that is the sum of two',
-      'The <b>hotel 7</b> if a line of a determinant is <b>sum of two sums</b>, ' +
-      'the determinant is part of the <b>the sum of two determinants</b> that only differ in that ' +
-      'line. ' + EJEMPLO + ' Choose if you share one <b>row</b> or one <b>column</b>, their number (if ' +
-      'account <b>from 1</b>) and writes the <b>first Summing</b> as a list of separate numbers ' +
+      '<b>Property 7</b> says that if a line of a determinant is a <b>sum of two terms</b>, ' +
+      'the determinant splits into the <b>sum of two determinants</b> that only differ in that ' +
+      'line. ' + EJEMPLO + ' line. Choose whether to split a <b>row</b> or a <b>column</b>, its number (it is ' +
+      'counted <b>from 1</b>) and write the <b>first term</b> as a list of numbers separated ' +
       'by spaces: for example, for row 2 of <code>3 1 2; 5 4 7; 1 0 6</code> you can type ' +
-      '<code>2 1 3</code>, and the second sum is calculated only (<code>3 3 4</code>). ' +
-      'Support negatives, decimals with commas and fractions.',
+      '<code>2 1 3</code>, and the second term is worked out automatically (<code>3 3 4</code>). ' +
+      'Negatives, decimals and fractions are accepted.',
       [
         {
-          id: 'A', label: 'Square Matrix', type: 'textarea', rows: 4,
+          id: 'A', label: 'Square matrix', type: 'textarea', rows: 4,
           value: '3 1 2; 5 4 7; 1 0 6', ancho: '250px'
         },
         {
-          id: 'tipo', label: 'Line to be distributed', type: 'select', value: 'fila', ancho: '11rem',
-          options: [{ value: 'fila', label: 'a row' }, { value: 'columna', label: 'a Column' }]
+          id: 'tipo', label: 'Line to split', type: 'select', value: 'fila', ancho: '11rem',
+          options: [{ value: 'fila', label: 'a row' }, { value: 'columna', label: 'a column' }]
         },
         { id: 'i', label: 'Line number', type: 'number', min: 1, max: 4, value: 2, ancho: '9rem' },
         {
-          id: 'u', label: 'First Summing', type: 'text', value: '2 1 3', ancho: '15rem',
+          id: 'u', label: 'First term', type: 'text', value: '2 1 3', ancho: '15rem',
           place: '2 1 3'
         },
         chips([
           { txt: 'Split row 2', tip: 'F₂ = (2 1 3) + (3 3 4)',
             set: { A: '3 1 2; 5 4 7; 1 0 6', tipo: 'fila', i: 2, u: '2 1 3' } },
-          { txt: 'Split column 1', tip: 'The property is worth the same for columns',
+          { txt: 'Split column 1', tip: 'The property also holds for columns',
             set: { A: '3 1 2; 5 4 7; 1 0 6', tipo: 'columna', i: 1, u: '1 2 0' } },
-          { txt: 'Dealing with zeros', tip: 'A summing with zeros leaves a very easy determinant',
+          { txt: 'Splitting with zeros', tip: 'A term with zeros leaves a very easy determinant',
             set: { A: '3 1 2; 5 4 7; 1 0 6', tipo: 'fila', i: 2, u: '5 0 0' } },
-          { txt: 'Dealing with negatives', tip: 'Negative summands are allowed',
+          { txt: 'Splitting with negatives', tip: 'Negative terms are allowed',
             set: { A: '3 1 2; 5 4 7; 1 0 6', tipo: 'fila', i: 3, u: '-1 2 4' } },
-          { txt: 'One of the pieces is cancelled', tip: 'The first addition repeats another row: that determinant is 0',
+          { txt: 'One of the pieces is zero', tip: 'The first term repeats another row: that determinant is 0',
             set: { A: '3 1 2; 5 4 7; 1 0 6', tipo: 'fila', i: 2, u: '3 1 2' } },
-          { txt: 'Matrix 2×2', tip: 'The smallest possible case',
+          { txt: '2×2 matrix', tip: 'The smallest possible case',
             set: { A: '4 7; 2 5', tipo: 'fila', i: 1, u: '1 3' } },
-          { txt: 'Matrix 4×4', tip: 'The property does not depend on the order',
+          { txt: '4×4 matrix', tip: 'The property does not depend on the order',
             set: { A: '2 1 0 3; 1 4 2 1; 0 2 5 1; 3 1 1 2', tipo: 'fila', i: 3, u: '0 1 2 0' } },
-          { txt: 'With fractions', tip: 'Precise distribution with fractions',
+          { txt: 'With fractions', tip: 'Exact split with fractions',
             set: { A: '1/2 3 1; 2 1 4; 0 5 2', tipo: 'fila', i: 1, u: '1/4 1 0' } }
         ])
       ],
       safe(function (v) {
-        var A = leeCuad(v.A, 'the Matrix', 4);
+        var A = leeCuad(v.A, 'the matrix', 4);
         var n = A.f;
         var tipo = v.tipo === 'columna' ? 'columna' : 'fila';
-        var i = leeIndice(v.i, n, tipo === 'fila' ? 'fila' : 'columna');
+        var i = leeIndice(v.i, n, tipo === 'fila' ? 'row' : 'column');
         var linea = lineaDe(A, tipo, i);
 
         var crudo = String(v.u === undefined ? '' : v.u).trim();
         if (crudo === '') {
-          throw Error('The first addition is missing: write ' + n + ' numbers separated by spaces, ' +
+          throw Error('The first term is missing: write ' + n + ' numbers separated by spaces, ' +
             'for example ' + linea.map(function () { return '1'; }).join(' ') + '.');
         }
         var trozos = crudo.replace(/[;,\t]+/g, ' ').split(/\s+/).filter(function (t) { return t !== ''; });
         /* las comas son separador decimal en castellano: si el alumno ha escrito
-           «0,5 1 2» hay que releerlo con el analizador de la capa */
+           “0,5 1 2” hay que releerlo con el analizador de la capa */
         if (/\d,\d/.test(crudo)) {
           trozos = crudo.trim().split(/\s+/).filter(function (t) { return t !== ''; });
         }
@@ -1546,7 +1594,7 @@
         var gA = dibujaCeldas(46, y0, n, n, function (r, c) {
           return nt(A.a[r][c]);
         }, {
-          cw: cw, ch: 66, det: true, rotulo: 'determinant of departure',
+          cw: cw, ch: 66, det: true, rotulo: 'starting determinant',
           fill: resaltaLinea(tipo, i, HI.celda),
           sub: function (r, c) {
             var dentro = (tipo === 'fila' && r === i) || (tipo === 'columna' && c === i);
@@ -1554,23 +1602,23 @@
             var q = tipo === 'fila' ? c : r;
             return nt(u[q]) + ' + ' + pt(w[q]);
           },
-          pie: 'vale ' + nt(dA)
+          pie: 'value = ' + nt(dA)
         });
         var x1 = gA.x1 + 76;
         var g1 = dibujaCeldas(x1, y0, n, n, function (r, c) { return nt(A1.a[r][c]); }, {
-          cw: cw, ch: 66, det: true, rotulo: 'first adding on the line', rotuloCol: COL.verde,
-          fill: resaltaLinea(tipo, i, HI.ok), pie: 'vale ' + nt(d1), pieCol: COL.verde
+          cw: cw, ch: 66, det: true, rotulo: 'first term on the line', rotuloCol: COL.verde,
+          fill: resaltaLinea(tipo, i, HI.ok), pie: 'value = ' + nt(d1), pieCol: COL.verde
         });
         var x2 = g1.x1 + 76;
         var g2 = dibujaCeldas(x2, y0, n, n, function (r, c) { return nt(A2.a[r][c]); }, {
-          cw: cw, ch: 66, det: true, rotulo: 'adding to the line', rotuloCol: COL.morado,
-          fill: resaltaLinea(tipo, i, HI.fila), pie: 'vale ' + nt(d2), pieCol: COL.morado
+          cw: cw, ch: 66, det: true, rotulo: 'second term on the line', rotuloCol: COL.morado,
+          fill: resaltaLinea(tipo, i, HI.fila), pie: 'value = ' + nt(d2), pieCol: COL.morado
         });
         var body = '';
-        body += S.txt(40, 48, 'A determinant with a split line is divided into two determinants',
+        body += S.txt(40, 48, 'A determinant with a split line breaks into two determinants',
           { size: 20, weight: '700', anchor: 'start', fill: COL.azulOsc });
-        body += S.txt(40, 80, 'It is distributed ' + nombreLinea(tipo, i + 1) +
-          '; the other lines are copied as in the two determinants',
+        body += S.txt(40, 80, 'We split ' + nombreLinea(tipo, i + 1) +
+          '; the other lines are copied unchanged into both determinants',
           { size: 17, weight: '600', anchor: 'start', fill: COL.gris });
         body += gA.svg + g1.svg + g2.svg;
         var yMed = y0 + gA.H / 2;
@@ -1582,49 +1630,49 @@
           { size: 24, weight: '700', anchor: 'start',
             fill: igF(dA, suma) ? COL.verde : COL.rojo, family: FAM_OP });
         var W = g2.x1 + 46, H = yPie + 60;
-        var h = figura(body, W, H, 'The three determinants of decomposition',
-          'The one on the left is the starting point; the other two differ from it only in the ' +
+        var h = figura(body, W, H, 'The three determinants of the decomposition',
+          'The one on the left is the starting one; the other two differ from it only in the ' +
           nombreLinea(tipo, i + 1) + '.');
 
-        h += propBox('Property 7 · a line sum of two commands',
+        h += propBox('Property 7 · a line that is a sum of two terms',
           KD('\\det(A) = \\det(A_1) + \\det(A_2)') +
-          parrafo('We have distributed the ' + nombreLinea(tipo, i + 1) + ' like this:') +
+          parrafo('We have split the ' + nombreLinea(tipo, i + 1) + ' like this:') +
           KD(linTex(tipo, i + 1) + ' = \\left(' + u.map(function (f) { return FT(f); }).join(',\\ ') +
             '\\right) + \\left(' + w.map(function (f) { return FT(f); }).join(',\\ ') + '\\right)') +
-          parrafo('The rest of the matrix <b> is not touched</b>: the two new determinants are copies ' +
-            'they are exact from the starting line and only change on that line. That\'s why the sum works.'));
+          parrafo('The rest of the matrix <b>is not touched</b>: the two new determinants are exact ' +
+            'copies of the starting one and only differ on that line. That is why the addition works.'));
 
         h += KD(S.detTex(A) + '=' + S.detTex(A1) + '+' + S.detTex(A2));
         h += titulillo('Numerical check');
-        h += S.tabla(['determinante', 'valor'], [
+        h += S.tabla(['determinant', 'value'], [
           ['the starting line ' + K('\\det(A)'), K(FT(dA))],
-          ['with the first addition ' + K('\\det(A_1)'), K(FT(d1))],
-          ['with the second adding ' + K('\\det(A_2)'), K(FT(d2))],
+          ['with the first term ' + K('\\det(A_1)'), K(FT(d1))],
+          ['with the second term ' + K('\\det(A_2)'), K(FT(d2))],
           [K('\\det(A_1) + \\det(A_2)'), K(FT(suma))]
         ]);
         h += (igF(dA, suma)
-          ? bien('<b>Equality is fulfilled exactly:</b> ' +
-              K('\\det(A) = ' + FT(dA) + ' = ' + FT(d1) + ' + \\left(' + FT(d2) + '\\right) = ' + FT(suma)) +
-              '. And it is no coincidence: it always happens, with any distribution of any line.')
-          : mal('Something doesn\'t add up in the cast; check out the first addition.'));
+          ? bien('<b>Equality holds exactly:</b> ' +
+              K('\\det(A) = ' + FT(dA) + ' = ' + FT(d1) + ' + ' + S.parNegTex(FT(d2)) + ' = ' + FT(suma)) +
+              '. And it is no coincidence: it always happens, however you split any line.')
+          : mal('Something does not add up in the split; check the first term.'));
 
         if (cero(d1) || cero(d2)) {
-          h += parrafo(S.badge('distribution ready', 'si') + ' One of the two determinants has come out <b>0</b>, ' +
-            'so all the value is concentrated on the other. That\'s exactly the smart use of ' +
-            'property: divide a line so that one of the pieces repeats another line (i.e ' +
-            'it is proportional to it) and annuls.');
+          h += parrafo(S.badge('split ready', 'si') + ' One of the two determinants has come out <b>0</b>, ' +
+            'so all the value is concentrated in the other one. That is exactly the clever use of the ' +
+            'property: split a line so that one of the pieces repeats another line (that is, ' +
+            'it is proportional to it) and vanishes.');
         } else {
-          h += pista('Try splitting the line so that one of the summations is <b> proportional to ' +
-            'another line</b> of the matrix: that determinant will be worth 0 and you will save half of the work.');
+          h += pista('Try splitting the line so that one of the terms is <b>proportional to ' +
+            'another line</b> of the matrix: that determinant will be 0 and you will save half the work.');
         }
 
         /* --- el contraste con |A + B| --- */
         var SU = S.matSuma(A1, A2);
         var dSU = det(SU);
         h += titulillo('This is not the same as adding two matrices');
-        h += parrafo('If instead of dividing <b>a single line</b> sum the two matrices ' +
-          K('A_1') + ' and ' + K('A_2') + ' <b>whole</b>, there is a different matrix, because all ' +
-          'other lines are also added to themselves and duplicated:');
+        h += parrafo('If instead of splitting <b>a single line</b> you add the two <b>whole</b> matrices ' +
+          K('A_1') + ' and ' + K('A_2') + ', you get a different matrix, because all the ' +
+          'other lines are also added to themselves and doubled:');
         h += KD('A_1 + A_2 = ' + S.matTex(SU));
         h += S.kvs([
           K('\\det(A_1) + \\det(A_2)') + ' = <b>' + nt(suma) + '</b>',
@@ -1632,23 +1680,23 @@
           K('\\det(A)') + ' = <b>' + nt(dA) + '</b>'
         ]);
         h += (igF(dSU, suma)
-          ? parrafo(S.badge('casualidad', 'info') + ' With these concrete numbers ' +
-              K('\\det(A_1 + A_2)') + ' has coincided with ' + K('\\det(A_1) + \\det(A_2)') + 'but no ' +
-              'there is no property behind it: it changes a number and breaks.')
-          : mal('<b>' + K('\\det(A_1 + A_2) = ' + FT(dSU)) + '</b> in front of <b>' +
+          ? parrafo(S.badge('coincidence', 'info') + ' With these particular numbers ' +
+              K('\\det(A_1 + A_2)') + ' has happened to equal ' + K('\\det(A_1) + \\det(A_2)') + ', but there is ' +
+              'no property behind it: change one number and it breaks.')
+          : mal('<b>' + K('\\det(A_1 + A_2) = ' + FT(dSU)) + '</b> versus <b>' +
               K('\\det(A_1) + \\det(A_2) = ' + FT(suma)) + '</b>. These are different values: ' +
               K('\\left|A + B\\right| \\ne \\left|A\\right| + \\left|B\\right|') + '. ' +
-              'Property 7 only deals <b> one line</b>, leaving the rest of the matrix intact.'));
-        h += parrafo('Summary to never be confused again: ' +
+              'Property 7 splits only <b>one line</b>, leaving the rest of the matrix intact.'));
+        h += parrafo('Summary so you never mix them up again: ' +
           K('\\left|A\\cdot B\\right| = \\left|A\\right|\\cdot\\left|B\\right|') + ' <b>yes</b>; ' +
-          K('\\left|A + B\\right| = \\left|A\\right| + \\left|B\\right|') + ' <b>no</b>; and the ' +
-          'decomposition <b>a Line</b> in sum <b>yes</b>, because the rest of the matrix repeats.');
+          K('\\left|A + B\\right| = \\left|A\\right| + \\left|B\\right|') + ' <b>no</b>; and ' +
+          'splitting <b>one line</b> into a sum <b>yes</b>, because the rest of the matrix is repeated.');
         return h;
       }));
   };
 
   /* ==================================================================
-     6 · applet «factorComun» · sacar factor común de una línea
+     6 · applet “factorComun” · sacar factor común de una línea
      ================================================================== */
 
   /* Factores comunes disponibles ahora mismo, leídos de la capa. */
@@ -1675,31 +1723,31 @@
     var hist = [];
     function limpia() { hist.length = 0; }
 
-    return S.shell(node, 'Take common factor out of a line',
-      'If all elements of a line are multiples of the same number ' + K('k') + ', ese ' +
-      'number <b>come out</b> of the determinant and within the line divided by ' + K('k') + ': ' +
-      'is property 5 read in reverse. ' + EJEMPLO + ' Applet detects only the biggest common factor ' +
-      'of each row and column and offers them to you. Choose the line, tap <b>Remove the factor</b> ' +
-      'and repeat: the factors are chained out of the determinant. <b>Remove them all</b> ' +
-      'do it at once, and with <b>Undo</b> or <b>Restart</b> you go back. ' +
-      'Copyable example: <code>4 8 12; 3 6 9; 5 10 15</code>.',
+    return S.shell(node, 'Take a common factor out of a line',
+      'If all elements of a line are multiples of the same number ' + K('k') + ', that ' +
+      'number <b>comes out</b> of the determinant, leaving inside the line divided by ' + K('k') + ': ' +
+      'this is property 5 read backwards. ' + EJEMPLO + ' The applet automatically detects the greatest common factor ' +
+      'of each row and column and offers them to you. Choose the line, press <b>Extract the factor</b> ' +
+      'and repeat: the factors pile up outside the determinant. With <b>Extract all</b> you ' +
+      'do it all at once, and with <b>Undo</b> or <b>Restart</b> you go back. ' +
+      'Example to copy: <code>4 8 12; 3 6 9; 5 10 15</code>.',
       [
         {
-          id: 'A', label: 'Square Matrix', type: 'textarea', rows: 4,
+          id: 'A', label: 'Square matrix', type: 'textarea', rows: 4,
           value: '4 8 12; 3 6 9; 5 10 20', ancho: '260px'
         },
         {
           id: 'tipo', label: 'Line', type: 'select', value: 'fila', ancho: '11rem',
-          options: [{ value: 'fila', label: 'fila' }, { value: 'columna', label: 'columna' }]
+          options: [{ value: 'fila', label: 'row' }, { value: 'columna', label: 'column' }]
         },
         { id: 'i', label: 'Line number', type: 'number', min: 1, max: 5, value: 1, ancho: '9rem' },
         {
-          id: 'extraer', label: 'Extracting the Factor', type: 'button',
+          id: 'extraer', label: 'Extract the factor', type: 'button',
           click: function (ctl) {
             hist.push({ tipo: String(ctl.tipo.value), i: Number(ctl.i.value) });
           }
         },
-        { id: 'todos', label: 'Extract All', type: 'button', click: function () { hist.push({ todos: true }); } },
+        { id: 'todos', label: 'Extract all', type: 'button', click: function () { hist.push({ todos: true }); } },
         { id: 'deshacer', label: 'Undo', type: 'button', click: function () { hist.pop(); } },
         { id: 'reiniciar', label: 'Reset', type: 'button', click: function () { limpia(); } },
         chips([
@@ -1707,7 +1755,7 @@
             set: { A: '4 8 12; 3 6 9; 5 10 20', tipo: 'fila', i: 1 }, extra: limpia },
           { txt: 'Factor in a column', tip: 'Column 2 is a multiple of 5',
             set: { A: '2 5 1; 3 10 4; 1 15 2', tipo: 'columna', i: 2 }, extra: limpia },
-          { txt: 'Chain of three extractions', tip: 'The three rows are extracted at once',
+          { txt: 'Chain of three extractions', tip: 'All three rows are factored at once',
             set: { A: '4 8 12; 3 6 9; 5 10 20', tipo: 'fila', i: 1 },
             extra: function () {
               limpia();
@@ -1715,13 +1763,13 @@
               hist.push({ tipo: 'fila', i: 2 });
               hist.push({ tipo: 'fila', i: 3 });
             } },
-          { txt: 'Until it is minimal', tip: 'Extract everything you can, rows and columns',
+          { txt: 'Until it is as small as possible', tip: 'Extract everything you can, rows and columns',
             set: { A: '6 12 18; 4 8 12; 10 20 30', tipo: 'fila', i: 1 },
             extra: function () { limpia(); hist.push({ todos: true }); } },
-          { txt: 'Determinant that is nullified', tip: 'When you extract, you see two equal rows',
+          { txt: 'A determinant that becomes zero', tip: 'When you factor, two equal rows appear',
             set: { A: '2 4 6; 3 6 9; 1 5 2', tipo: 'fila', i: 1 },
             extra: function () { limpia(); hist.push({ todos: true }); } },
-          { txt: 'Matrix 4×4', tip: 'Common Factors in a Major Order',
+          { txt: '4×4 matrix', tip: 'Common factors in a larger order',
             set: { A: '2 4 6 8; 3 3 9 6; 5 10 5 15; 4 8 12 4', tipo: 'fila', i: 1 },
             extra: function () { limpia(); hist.push({ todos: true }); } },
           { txt: 'With fractions', tip: 'The common factor can also be a fraction',
@@ -1731,7 +1779,7 @@
         ])
       ],
       safe(function (v) {
-        var A = leeCuad(v.A, 'the Matrix', 5);
+        var A = leeCuad(v.A, 'the matrix', 5);
         var n = A.f;
         var dA = det(A);
 
@@ -1758,12 +1806,12 @@
             return;
           }
           var i;
-          try { i = leeIndice(o.i, n, o.tipo === 'fila' ? 'fila' : 'columna'); }
+          try { i = leeIndice(o.i, n, o.tipo === 'fila' ? 'row' : 'column'); }
           catch (e) { anota(idx, e.message); return; }
           var disponible = buscaFactor(factoresDe(actual), o.tipo, i);
           if (!disponible) {
-            anota(idx, 'La ' + nombreLinea(o.tipo, i + 1) + ' has no common factor greater than 1: ' +
-              'there\'s nothing to get out of there. Try another line or look at the list of factors ' +
+            anota(idx, nombreLinea(o.tipo, i + 1).replace(/^r/, 'R').replace(/^c/, 'C') + ' has no common factor greater than 1: ' +
+              'there is nothing to take out of it. Try another line or look at the list of factors ' +
               'that the applet has detected.');
             return;
           }
@@ -1784,7 +1832,7 @@
         var disponibles = factoresDe(actual);
         var g = dibujaMat(xDet, y0, actual, {
           cw: cw, det: true,
-          rotulo: factores.length ? 'determining what’s inside' : 'determinant of departure',
+          rotulo: factores.length ? 'determinant left inside' : 'starting determinant',
           fill: function (r, c) {
             var hit = null;
             disponibles.forEach(function (f) {
@@ -1793,13 +1841,13 @@
             });
             return hit;
           },
-          pie: 'vale ' + nt(dActual)
+          pie: 'value = ' + nt(dActual)
         });
         var body = '';
-        body += S.txt(40, 48, 'The common factors go out and the determinant stays cleaner',
+        body += S.txt(40, 48, 'The common factors come out and the determinant gets simpler',
           { size: 20, weight: '700', anchor: 'start', fill: COL.azulOsc });
         body += S.txt(40, 78, factores.length
-          ? factores.length + ' factor' + (factores.length === 1 ? '' : 'es') + ' extracted' +
+          ? factores.length + ' factor' + (factores.length === 1 ? '' : 's') + ' extracted' +
             (factores.length === 1 ? '' : 's') + ' \u00b7 ' + disponibles.length + ' left to extract'
           : 'You have not yet extracted any factors · there are ' + disponibles.length +
             ' available',
@@ -1815,14 +1863,14 @@
             fill: igF(reconstruido, dA) ? COL.verde : COL.rojo, family: FAM_OP });
         var W = Math.max(g.x1 + 60, 780), H = yPie + 40;
         var h = figura(body, W, H, 'Common factors extracted and remaining determinant',
-          'Each factor that comes out multiplies the determinant that is inside.');
+          'Each factor that comes out multiplies the determinant left inside.');
 
         h += avisos(avs);
 
         /* --- lo que se ha detectado ahora mismo --- */
         h += titulillo('Common factors detected in the current matrix');
         if (disponibles.length) {
-          h += S.tabla(['line', 'the most common factor', 'how the line would be'],
+          h += S.tabla(['line', 'greatest common factor', 'what the line would become'],
             disponibles.map(function (f) {
               var vals = lineaDe(actual, f.tipo, f.indice);
               return [
@@ -1831,24 +1879,24 @@
                 K('\\left(' + vals.map(function (x) { return FT(x.entre(f.factor)); }).join(',\\ ') + '\\right)')
               ];
             }));
-          h += pista('Choose one of those lines on the controls and tap <b>Extracting the Factor</b>, ' +
-            'or use <b>Extract all </b> to chain them.');
+          h += pista('Choose one of those lines in the controls and press <b>Extract the factor</b>, ' +
+            'or use <b>Extract all</b> to chain them.');
         } else {
           h += parrafo(S.badge('there is nothing left to extract', 'info') + ' No row or column ' +
-            'the current matrix has a common factor greater than 1: this determinant is already in its ' +
-            'simpler way to this shortcut.');
+            'of the current matrix has a common factor greater than 1: this determinant is already in its ' +
+            'simplest form for this shortcut.');
         }
 
         /* --- la cadena de extracciones --- */
         if (factores.length) {
-          h += titulillo('Chain of Extractions');
+          h += titulillo('Chain of extractions');
           var texto = S.detTex(A);
           factores.forEach(function (f, q) {
             var acumulado = factores.slice(0, q + 1).map(function (g2) { return FT(g2.factor); }).join('\\cdot ');
             pasosHtml += S.paso(String(q + 1),
               '<p>' + S.texifica('We take out the factor ' + K(FT(f.factor)) + ' of the ' +
-                nombreLinea(f.tipo, f.indice1) + 'All of the elements were multiples of ' +
-                K(FT(f.factor)) + ', so they divide between it and the factor comes out.') + '</p>' +
+                nombreLinea(f.tipo, f.indice1) + ': all the elements were multiples of ' +
+                K(FT(f.factor)) + ', so they are divided by it and the factor comes out.') + '</p>' +
               KD(acumulado + '\\cdot' + S.detTex(f.matriz)),
               'detb-ok');
             filas.push([String(q + 1), K(linTex(f.tipo, f.indice1)), K(FT(f.factor)),
@@ -1857,16 +1905,16 @@
           h += pasosHtml;
           h += KD(texto + '=' + factores.map(function (f) { return FT(f.factor); }).join('\\cdot ') +
             '\\cdot' + S.detTex(actual) + '=' + FT(fuera) + '\\cdot' + FT(dActual) + '=' + FT(reconstruido));
-          h += S.tabla(['paso', 'line', 'extracted factor', 'determining what remains'], filas);
+          h += S.tabla(['step', 'line', 'extracted factor', 'remaining determinant'], filas);
           h += (igF(reconstruido, dA)
-            ? bien('<b>Checked:</b> the product of the factors extracted by the determinant that ' +
-                'it is inside, ' + K(FT(fuera) + '\\cdot' + FT(dActual) + '=' + FT(reconstruido)) +
-                'coincides with the starting determinant ' + K(FT(dA)) + '. Take out common factor no ' +
-                'they lose information; they only distribute the work.')
-            : mal('The product of the factors by the remaining determinant does not coincide with that of ' +
+            ? bien('<b>Checked:</b> the product of the extracted factors and the determinant ' +
+                'left inside, ' + K(FT(fuera) + '\\cdot' + FT(dActual) + '=' + FT(reconstruido)) +
+                ', which equals the starting determinant ' + K(FT(dA)) + '. Taking out a common factor does not ' +
+                'lose information: it only shares out the work.')
+            : mal('The product of the factors and the remaining determinant does not equal that of ' +
                 'check the extractions.'));
         } else {
-          h += pista('You haven’t extracted any factors yet. The starting point is worth ' +
+          h += pista('You have not extracted any factor yet. The starting determinant equals ' +
             K(FT(dA)) + '.');
         }
 
@@ -1874,26 +1922,26 @@
         var props = capa().detPropiedades(actual);
         var anulan = props.filter(function (p) { return p.anula; });
         if (anulan.length) {
-          h += propBox('See what has appeared by simplifying!',
+          h += propBox('Look at what has appeared after simplifying.',
             parrafo(anulan[0].descripcion) +
-            parrafo('That\'s what the determinant inside is worth <b>0</b>, and therefore the whole ' +
-              'the starting determinant is 0 without having to calculate anything else.'));
+            parrafo('With this, the determinant left inside equals <b>0</b>, so the whole ' +
+              'starting determinant is 0 with nothing else to calculate.'));
         }
-        h += parrafo(S.badge('cuidado', 'info') + ' Removing common factor from <b>a line</b> is not the same ' +
-          'what to get out of it <b>the entire matrix</b>. If you multiply by ' + K('k') + ' the ' + n +
+        h += parrafo(S.badge('careful', 'info') + ' Taking a common factor out of <b>one line</b> is not the same ' +
+          'as taking it out of <b>the whole matrix</b>. If you multiply by ' + K('k') + ' the ' + n +
           ' the determinant is multiplied by ' + K('k^{' + n + '}') + ', not by ' + K('k') +
-          ': that\'s the formula ' + K('\\left|kA\\right| = k^{n}\\left|A\\right|') + '.');
+          ': that is the formula ' + K('\\left|kA\\right| = k^{n}\\left|A\\right|') + '.');
         return h;
       }));
   };
 
   /* ==================================================================
-     7 · applet «atajos» · detector de atajos
+     7 · applet “atajos” · detector de atajos
      ================================================================== */
 
   /* Etiqueta corta para cada clave de detPropiedades. */
   var ETIQ = {
-    nula: 'null matrix',
+    nula: 'zero matrix',
     filaNula: 'a row of zeros',
     columnaNula: 'a column of zeros',
     filasIguales: 'two equal rows',
@@ -1904,7 +1952,7 @@
     factorFila: 'common factor in a row',
     factorColumna: 'common factor in a column',
     combinacionLineal: 'one line is a linear combination of the others',
-    lineaConCeros: 'one line with many zeros'
+    lineaConCeros: 'a line with many zeros'
   };
 
   /* Elige la estrategia más económica a partir de lo detectado. */
@@ -1926,14 +1974,14 @@
 
   R.atajos = function (node) {
     return S.shell(node, 'Shortcut detector',
-      'Here is an example and, <b>before you calculate anything</b>, the applet examines it and tells you ' +
-      'what can be used: a line of zeros, two equal lines, two proportional lines, one that ' +
+      'Paste a determinant here and, <b>before calculating anything</b>, the applet examines it and tells you ' +
+      'what can be exploited: a line of zeros, two equal lines, two proportional lines, one that ' +
       'is a linear combination of the others, that the matrix is triangular or that there are common factors. ' +
-      'Then he proposes the <b>more economical strategy</b> and executes it to the end. ' +
+      'Then it proposes the <b>cheapest strategy</b> and carries it out to the end. ' +
       'If there is no shortcut, it says so and calculates by the general method. ' + EJEMPLO,
       [
         {
-          id: 'A', label: 'Square Matrix', type: 'textarea', rows: 5,
+          id: 'A', label: 'Square matrix', type: 'textarea', rows: 5,
           value: '2 4 6; 1 2 3; 5 0 7', ancho: '270px'
         },
         {
@@ -1945,22 +1993,22 @@
           { txt: 'A row of zeros', tip: 'The fastest shortcut of all',
             set: { A: '3 1 4; 0 0 0; 2 5 1' } },
           { txt: 'Two equal columns', tip: 'C₁ = C₃', set: { A: '2 1 2; 5 3 5; 4 0 4' } },
-          { txt: 'Triangular top', tip: 'Product of diagonal',
+          { txt: 'Upper triangular', tip: 'Product of the diagonal',
             set: { A: '3 7 2; 0 -1 5; 0 0 4' } },
-          { txt: 'Common factors', tip: 'Take them out before you calculate',
+          { txt: 'Common factors', tip: 'Take them out before calculating',
             set: { A: '4 8 12; 3 6 9; 5 10 20' } },
-          { txt: 'Linear Combination', tip: 'F₃ = F₁ + F₂', set: { A: '1 2 3; 4 5 6; 5 7 9' } },
-          { txt: 'Line with many zeros', tip: 'It is important to develop there',
+          { txt: 'Linear combination', tip: 'F₃ = F₁ + F₂', set: { A: '1 2 3; 4 5 6; 5 7 9' } },
+          { txt: 'Line with many zeros', tip: 'It pays to expand along it',
             set: { A: '2 0 0 1; 3 1 4 2; 1 5 2 0; 4 1 1 3' } },
-          { txt: 'Without any shortcut', tip: 'Tap the general method', set: { A: '2 3 5; 7 1 4; 3 8 6' } },
-          { txt: 'Matrix 4×4 with shortcut', tip: 'Two proportional columns in order 4',
+          { txt: 'No shortcut at all', tip: 'Time for the general method', set: { A: '2 3 5; 7 1 4; 3 8 6' } },
+          { txt: '4×4 matrix with a shortcut', tip: 'Two proportional columns in order 4',
             set: { A: '1 2 3 4; 2 4 1 0; 5 10 2 3; 1 2 0 6' } },
-          { txt: 'Random Matrix', tip: 'See what you find', set: {},
+          { txt: 'Random matrix', tip: 'See what it finds', set: {},
             extra: function (ctl) { ctl.A.value = S.matTxt(S.matAleatoria(3, 3, { min: -5, max: 6 })); } }
         ])
       ],
       safe(function (v) {
-        var A = leeCuad(v.A, 'the Matrix', 5);
+        var A = leeCuad(v.A, 'the matrix', 5);
         var n = A.f;
         var props = capa().detPropiedades(A);
         var est = eligeEstrategia(A, props);
@@ -1993,18 +2041,18 @@
         });
         var body = '';
         body += S.txt(40, 48, props.length
-          ? 'Before calculating: this determinant has shortcut'
+          ? 'Before calculating: this determinant has a shortcut'
           : 'Before calculating: there is no shortcut here',
           { size: 21, weight: '700', anchor: 'start', fill: props.length ? COL.verde : COL.naranja });
         body += S.txt(40, 80, props.length
           ? 'Chosen strategy: ' + ({
-              anula: 'a property overrides the determinant',
+              anula: 'a property makes the determinant zero',
               triangular: 'product of the main diagonal',
-              factores: 'take common factors and then calculate',
-              ceros: 'develop by the line with more zeros',
-              general: 'general Method'
+              factores: 'take out common factors and then calculate',
+              ceros: 'expand along the line with the most zeros',
+              general: 'general method'
             })[est.clave]
-          : 'It is calculated by the general method of order ' + n,
+          : 'It is calculated with the general method for order ' + n,
           { size: 17, weight: '600', anchor: 'start', fill: COL.gris });
         body += g.svg;
         var xTxt = g.x1 + 40;
@@ -2020,57 +2068,57 @@
             { size: 17, weight: '600', anchor: 'start', fill: COL.gris });
           body += S.txt(xTxt, yL + 28, 'no equal or proportional pair',
             { size: 17, weight: '600', anchor: 'start', fill: COL.gris });
-          body += S.txt(xTxt, yL + 56, 'no Common Factor',
+          body += S.txt(xTxt, yL + 56, 'no common factor',
             { size: 17, weight: '600', anchor: 'start', fill: COL.gris });
-          body += S.txt(xTxt, yL + 84, 'is not triangular',
+          body += S.txt(xTxt, yL + 84, 'not triangular',
             { size: 17, weight: '600', anchor: 'start', fill: COL.gris });
         }
         var yPie = g.y1 + 84;
-        body += S.txt(40, yPie, 'the final value of the determinant: ' + nt(dA),
+        body += S.txt(40, yPie, 'final value of the determinant: ' + nt(dA),
           { size: 22, weight: '700', anchor: 'start', fill: COL.azulOsc, family: FAM_OP });
         var W = Math.max(xTxt + 400, g.x1 + 60), H = yPie + 40;
         var h = figura(body, W, H, 'Shortcuts detected in the determinant',
-          'The highlighted lines are those that intervene in the proposed shortcut.');
+          'The highlighted lines are the ones used in the proposed shortcut.');
 
         /* --- informe de lo detectado --- */
         h += titulillo('What the applet saw before calculating');
         if (props.length) {
-          h += S.tabla(['atajo', 'what does it mean', 'efecto'],
+          h += S.tabla(['shortcut', 'what it means', 'effect'],
             props.map(function (p) {
               return [
                 '<b>' + S.esc(ETIQ[p.clave] || p.clave) + '</b>',
                 S.texifica(p.descripcion),
-                p.anula ? '<span class="detb-ko">annul the determinant</span>'
+                p.anula ? '<span class=\"detb-ko\">makes the determinant zero</span>'
                   : (p.tipo === 'simplifica' ? 'simplifies the calculation' : 'useful information')
               ];
             }));
         } else {
-          h += parrafo(S.badge('without shortcuts', 'no') + ' No line is zero, no two lines ' +
+          h += parrafo(S.badge('no shortcuts', 'no') + ' No line is zero, no two lines are ' +
             'equal or proportional, there are no common factors, the matrix is not triangular and no ' +
-            'the line is a linear combination of the others. It\'s time to calculate.');
+            'line is a linear combination of the others. Time to calculate.');
         }
 
         /* --- ejecución de la estrategia --- */
-        h += titulillo('More economical strategy and its execution');
+        h += titulillo('Cheapest strategy and how it is carried out');
         var pasos = '', resumen = '';
         if (est.clave === 'anula') {
           var p0 = est.prop;
           pasos += S.paso('1', '<p>' + S.texifica(p0.descripcion) + '</p>' +
             (p0.tex ? KD(p0.tex) : ''), 'detb-ok');
-          pasos += S.paso('2', '<p>' + S.texifica('This property is determined by <b>0</b> ' +
-            'directly: no Sarrus or cofactor development required.') + '</p>' +
+          pasos += S.paso('2', '<p>' + S.texifica('By that property the determinant equals <b>0</b> ' +
+            'directly: no Sarrus rule or cofactor expansion needed.') + '</p>' +
             KD(S.detTex(A) + '= 0'), 'detb-ok');
-          resumen = 'Zero operations. The property «' + (ETIQ[p0.clave] || p0.clave) +
-            '» solve the determinant at a glance.';
+          resumen = 'Zero operations. The property “' + (ETIQ[p0.clave] || p0.clave) +
+            '” solves the determinant at a glance.';
         } else if (est.clave === 'triangular') {
           var diag = [], q1;
           for (q1 = 0; q1 < n; q1++) diag.push(A.a[q1][q1]);
           var pr = prodDe(diag);
           pasos += S.paso('1', '<p>' + S.texifica(est.prop.descripcion) + '</p>', 'detb-ok');
-          pasos += S.paso('2', '<p>' + S.texifica('In a triangular matrix, the determinant is ' +
+          pasos += S.paso('2', '<p>' + S.texifica('In a triangular matrix the determinant is the ' +
             '<b>product of the main diagonal</b>.') + '</p>' +
             KD(S.detTex(A) + '=' + prodTex(diag) + '=' + FT(pr)), 'detb-ok');
-          resumen = 'Only ' + (n - 1) + ' multiplication' + (n - 1 === 1 ? '' : 'es') +
+          resumen = 'Only ' + (n - 1) + ' multiplication' + (n - 1 === 1 ? '' : 's') +
             ', compared to the dozens of products of the general method.';
         } else if (est.clave === 'factores') {
           var actual = A.copia(), sacados = [], vueltas = 0;
@@ -2097,43 +2145,43 @@
           propsFin.forEach(function (p) { if (p.anula && !anulaFin) anulaFin = p; });
           pasos += S.paso(String(sacados.length + 1),
             '<p>' + S.texifica(anulaFin
-              ? 'And now it is seen with the naked eye: ' + anulaFin.descripcion + ' The determinant that ' +
-                'is inside 0, so anything is 0.'
-              : 'The determinant that remains inside is worth ' + K(FT(dRest)) + '.') + '</p>' +
+              ? 'And now it can be seen at a glance: ' + anulaFin.descripcion + ' The determinant left ' +
+                'inside is 0, so the whole thing is 0.'
+              : 'The determinant left inside equals ' + K(FT(dRest)) + '.') + '</p>' +
             KD(S.detTex(A) + '=' + FT(fuera) + '\\cdot' + FT(dRest) + '=' + FT(dA)), 'detb-ok');
-          resumen = 'have been removed ' + sacados.length + ' factor' + (sacados.length === 1 ? '' : 'es') +
-            ' outside: The numbers inside are much smaller and the final count is immediate.';
+          resumen = 'We have taken ' + sacados.length + ' factor' + (sacados.length === 1 ? '' : 's') +
+            ' outside: the numbers inside are much smaller and the final calculation is immediate.';
         } else if (est.clave === 'ceros') {
           var mej = capa().mejorLinea(A);
           var des = capa().desarrollo(A, mej.tipo, mej.indice);
           pasos += S.paso('1', '<p>' + S.texifica(mej.descripcion) + '</p>', 'detb-ok');
-          pasos += S.paso('2', '<p>' + S.texifica('We developed for the ' +
-            nombreLinea(mej.tipo, mej.indice1) + ': addends with element 0 disappear, so ' +
-            'you just have to calculate ' + (n - des.ceros) + ' smaller' + (n - des.ceros === 1 ? '' : 'es') +
+          pasos += S.paso('2', '<p>' + S.texifica('We expand along the ' +
+            nombreLinea(mej.tipo, mej.indice1) + ': terms with element 0 vanish, so ' +
+            'you only need to calculate ' + (n - des.ceros) + ' minor' + (n - des.ceros === 1 ? '' : 's') +
             ' instead of ' + n + '.') + '</p>' + KD(des.tex), 'detb-ok');
           pasos += S.paso('3', '<p>' + S.texifica('Adding the remaining terms:') + '</p>' +
             KD(S.detTex(A) + '=' + FT(des.total)), 'detb-ok');
           resumen = 'The chosen line has ' + des.ceros + ' zero' + (des.ceros === 1 ? '' : 's') +
-            ': each zero is a minor order ' + (n - 1) + ' that you don\'t have to calculate.';
+            ': each zero is a minor of order ' + (n - 1) + ' that you do not need to calculate.';
         } else {
           if (n === 1) {
-            pasos += S.paso('1', '<p>' + S.texifica('A determinant of order 1 is itself ' +
+            pasos += S.paso('1', '<p>' + S.texifica('A determinant of order 1 is the number itself ' +
               'element.') + '</p>' + KD(S.detTex(A) + '=' + FT(dA)), 'detb-paso0');
           } else if (n === 2) {
-            pasos += S.paso('1', '<p>' + S.texifica('Order 2: Product of the main diagonal ' +
-              'less high school product.') + '</p>' +
+            pasos += S.paso('1', '<p>' + S.texifica('Order 2: product of the main diagonal ' +
+              'minus the product of the secondary diagonal.') + '</p>' +
               KD(S.detTex(A) + '=' + S.parNegTex(FT(A.a[0][0])) + '\\cdot' +
                 S.parNegTex(FT(A.a[1][1])) + '-' + S.parNegTex(FT(A.a[0][1])) + '\\cdot' +
                 S.parNegTex(FT(A.a[1][0])) + '=' + FT(dA)), 'detb-paso0');
           } else if (n === 3) {
             var sa = capa().sarrus(A);
-            pasos += S.paso('1', '<p>' + S.texifica('Order 3 without shortcuts: Sarrus rule.') + '</p>' +
+            pasos += S.paso('1', '<p>' + S.texifica('Order 3 with no shortcuts: Sarrus\' rule.') + '</p>' +
               KD(sa.tex), 'detb-paso0');
             pasos += S.paso('2', '<p>' + S.texifica('Positive products: ' + K(FT(sa.sumaPositivos)) +
-              '; productos negativos: ' + K(FT(sa.sumaNegativos)) + '.') + '</p>' +
+              '; negative products: ' + K(FT(sa.sumaNegativos)) + '.') + '</p>' +
               KD(S.detTex(A) + '=' + FT(sa.sumaPositivos) + '-\\left(' + FT(sa.sumaNegativos) +
                 '\\right)=' + FT(dA)), 'detb-paso0');
-            resumen = 'Six three-factor products and one subtraction: That’s what an order 3 costs ' +
+            resumen = 'Six products of three factors and one subtraction: that is what an order-3 determinant costs ' +
               'when there is nothing to take advantage of.';
           } else {
             var hc = capa().hacerCeros(A);
@@ -2144,19 +2192,19 @@
             });
             pasos += S.paso('final', '<p>' + S.texifica('Value of the determinant:') + '</p>' +
               KD(S.detTex(A) + '=' + FT(hc.total)), 'detb-paso0');
-            resumen = 'No shortcuts, in order ' + n + ' the cheapest is to make zeros in a column ' +
-              'with operations ' + K('F_i \\to F_i + k\\cdot F_j') + ' and get out of order.';
+            resumen = 'With no shortcuts, in order ' + n + ' the cheapest is to create zeros in a column ' +
+              'with operations ' + K('F_i \\to F_i + k\\cdot F_j') + ' and reduce the order.';
           }
-          if (!resumen) resumen = 'The direct calculation is so short that it does not make up for looking for shortcuts.';
+          if (!resumen) resumen = 'The direct calculation is so short that looking for shortcuts is not worth it.';
         }
         h += pasos;
         h += parrafo('<b>Why this strategy:</b> ' + S.texifica(resumen));
-        h += S.resultado(nt(dA), 'value of the Determinant');
+        h += S.resultado(nt(dA), 'value of the determinant');
 
         /* --- comprobación y método general opcional --- */
         var comprobado = est.clave === 'anula' ? cero(dA) : true;
         h += (comprobado
-          ? bien('The shortcut and the exact calculation of the layer match: ' +
+          ? bien('The shortcut and the exact calculation by the algebra layer agree: ' +
               K(S.detTex(A) + '=' + FT(dA)) + '.')
           : mal('The shortcut and the exact calculation do not match; check the data.'));
 
@@ -2164,27 +2212,27 @@
           h += titulillo('The same determinant by the general method');
           if (n === 3) {
             h += KD(capa().sarrus(A).tex);
-            h += parrafo('Compare: For Sarrus you have to make <b>six three-factor products</b> ' +
-              'and a little while, with the short cut ' +
-              (est.clave === 'anula' ? '<b>no account</b>.' : 'much less.'));
+            h += parrafo('Compare: with Sarrus you have to compute <b>six products of three factors</b> ' +
+              'and one subtraction; with the shortcut, ' +
+              (est.clave === 'anula' ? '<b>no calculation at all</b>.' : 'much less.'));
           } else {
             var mj = capa().mejorLinea(A);
             var dg = capa().desarrollo(A, mj.tipo, mj.indice);
             h += KD(dg.tex);
             h += KD(S.detTex(A) + '=' + FT(dg.total));
-            h += parrafo('For the development by cofactors you have to calculate until <b>' + n +
+            h += parrafo('Cofactor expansion requires calculating up to <b>' + n +
               ' minors of order ' + (n - 1) + '</b>. The shortcut avoids much of that work.');
           }
         } else {
-          h += pista('Mark <b>See also the general calculation</b> to compare the shortcut with the ' +
-            'i walk a long way and check that they do the same.');
+          h += pista('Tick <b>See also the general calculation</b> to compare the shortcut with the ' +
+            'long way and check that they give the same result.');
         }
         return h;
       }));
   };
 
   /* ==================================================================
-     8 · applet «retoPropiedades» · reto autocorregido
+     8 · applet “retoPropiedades” · reto autocorregido
      ================================================================== */
 
   /* Generador pseudoaleatorio determinista: la misma semilla da el mismo
@@ -2208,10 +2256,10 @@
     { clave: 'iguales', nombre: 'two equal lines' },
     { clave: 'proporcionales', nombre: 'two proportional lines' },
     { clave: 'colProporcionales', nombre: 'two proportional columns' },
-    { clave: 'combinacion', nombre: 'line Combination Line' },
-    { clave: 'triangular', nombre: 'triangular Matrix' },
-    { clave: 'diagonal', nombre: 'diagonal Matrix' },
-    { clave: 'factorTriangular', nombre: 'common and triangular factor' }
+    { clave: 'combinacion', nombre: 'linear combination' },
+    { clave: 'triangular', nombre: 'triangular matrix' },
+    { clave: 'diagonal', nombre: 'diagonal matrix' },
+    { clave: 'factorTriangular', nombre: 'common factor and triangular' }
   ];
 
   /* Construye un reto a partir de la semilla y del número de reto. */
@@ -2238,9 +2286,9 @@
       ponFila(iz, fila(iz).map(function () { return F0(); }));
       titulo = 'A line of zeros';
       cadena = [
-        'La ' + nombreLinea('fila', iz + 1) + ' is <b>all of zeros</b>.',
-        'Property 2: If a line of a determinant is all zeros, the determinant is worth <b>0</b>.',
-        'No account is needed: the value is 0.'
+        nombreLinea('fila', iz + 1).replace(/^r/, 'R').replace(/^c/, 'C') + ' is <b>all zeros</b>.',
+        'Property 2: if a line of a determinant is all zeros, the determinant equals <b>0</b>.',
+        'No calculation is needed: the value is 0.'
       ];
       pistaTxt = 'See if any rows or columns are all zeros.';
     } else if (tipo === 'iguales') {
@@ -2248,58 +2296,58 @@
       ponFila(i2b, fila(i1));
       titulo = 'Two equal lines';
       cadena = [
-        'La ' + nombreLinea('fila', i1 + 1) + ' and the ' + nombreLinea('fila', i2b + 1) +
-          ' son <b>identical</b>.',
-        'Property 4: A determinant with two equal lines is worth <b>0</b>.',
-        'It is immediately seen with the property 3: when exchanging them the determinant changes sign, ' +
-          'but the matrix does not change; the only number that is equal to its opposite is 0.'
+        nombreLinea('fila', i1 + 1).replace(/^r/, 'R').replace(/^c/, 'C') + ' and the ' + nombreLinea('fila', i2b + 1) +
+          ' are <b>identical</b>.',
+        'Property 4: a determinant with two equal lines equals <b>0</b>.',
+        'You can see it at once with property 3: swapping them changes the sign of the determinant, ' +
+          'but the matrix does not change; the only number equal to its opposite is 0.'
       ];
-      pistaTxt = 'Compare rows two by two: are there two exactly the same?';
+      pistaTxt = 'Compare the rows two at a time: are any two exactly equal?';
     } else if (tipo === 'proporcionales') {
       var f1 = d(0, n - 1), f2 = (f1 + 1 + d(0, n - 2)) % n, k1 = noNulo(d, -4, 5);
       if (k1 === 1) k1 = 3;
       ponFila(f2, porK(fila(f1), new Frac(k1)));
       titulo = 'Two proportional lines';
       cadena = [
-        lin('fila', f2 + 1) + ' = ' + k1 + ' \u00b7 ' + lin('fila', f1 + 1) + 'The two rows are ' +
-          '<b>proporcionales</b>.',
-        'Property 5: the factor is taken out ' + k1 + ' out of the ' + nombreLinea('fila', f2 + 1) + '.',
-        'There are two equal rows <b>,</b> and for property 4 that determinant is 0.',
+        lin('fila', f2 + 1) + ' = ' + k1 + ' \u00b7 ' + lin('fila', f1 + 1) + ': the two rows are ' +
+          '<b>proportional</b>.',
+        'Property 5: we take the factor ' + k1 + ' out of ' + nombreLinea('fila', f2 + 1) + '.',
+        'Two <b>equal</b> rows remain inside, and by property 4 that determinant is 0.',
         'Total: ' + k1 + ' · 0 = <b>0</b>.'
       ];
-      pistaTxt = 'Divides a row by another element by element: if the same number always comes out, ' +
+      pistaTxt = 'Divide one row by another element by element: if you always get the same number, ' +
         'they are proportional.';
     } else if (tipo === 'colProporcionales') {
       var c1 = d(0, n - 1), c2 = (c1 + 1 + d(0, n - 2)) % n, k2 = noNulo(d, -3, 4);
       if (k2 === 1) k2 = 2;
       ponCol(c2, porK(col(c1), new Frac(k2)));
-      titulo = 'Two Proportional Columns';
+      titulo = 'Two proportional columns';
       cadena = [
         lin('columna', c2 + 1) + ' = ' + k2 + ' \u00b7 ' + lin('columna', c1 + 1) + '.',
-        'Property 1: What is valid for rows is valid for columns, because ' +
+        'Property 1: what holds for rows holds for columns, because ' +
           '|Aᵗ| = |A|.',
-        'He takes out the ' + k2 + ' there are two equal columns: the determinant is <b>0</b>.'
+        'Take the ' + k2 + ' out and two equal columns remain: the determinant is <b>0</b>.'
       ];
-      pistaTxt = 'Don’t just look at the rows: columns count too.';
+      pistaTxt = 'Do not look only at rows: columns count too.';
     } else if (tipo === 'combinacion') {
       var kk = noNulo(d, 1, 3);
       ponFila(n - 1, fila(0).map(function (x, q) { return x.por(new Frac(kk)).mas(a[1][q]); }));
-      titulo = 'A linear combination line of the others';
+      titulo = 'A line that is a linear combination of the others';
       cadena = [
         lin('fila', n) + ' = ' + kk + ' \u00b7 ' + lin('fila', 1) + ' + ' + lin('fila', 2) + '.',
-        'Property 8: If one line is a linear combination of the others, the determinant is worth <b>0</b>.',
-        'You can also see it like this: subtracting that combination (property 9, which does not ' +
-          'change the determinant) there remains a row of zeros.'
+        'Property 8: if one line is a linear combination of the others, the determinant equals <b>0</b>.',
+        'You can also see it this way: subtracting that combination from the last row (property 9, which does not ' +
+          'change the determinant) leaves a row of zeros.'
       ];
-      pistaTxt = 'Try adding or subtracting two rows from each other: does the third come out?';
+      pistaTxt = 'Try adding or subtracting two rows: do you get the third one?';
     } else if (tipo === 'triangular') {
       for (i = 1; i < n; i++) for (j = 0; j < i; j++) a[i][j] = F0();
       for (i = 0; i < n; i++) a[i][i] = new Frac(noNulo(d, -4, 5));
       titulo = 'Triangular matrix';
       cadena = [
-        'All there is <b>below the main diagonal</b> are zeros: the matrix is ' +
-          'triangular top.',
-        'The determinant of a triangular matrix is <b>product of the main diagonal</b>.',
+        'Everything <b>below the main diagonal</b> is zero: the matrix is ' +
+          'upper triangular.',
+        'The determinant of a triangular matrix is the <b>product of the main diagonal</b>.',
         'Product: ' + prodTxt([a[0][0], a[1][1]].concat(n > 2 ? [a[2][2]] : [])
           .concat(n > 3 ? [a[3][3]] : [])) + '.'
       ];
@@ -2308,7 +2356,7 @@
       for (i = 0; i < n; i++) for (j = 0; j < n; j++) a[i][j] = (i === j) ? new Frac(noNulo(d, -5, 6)) : F0();
       titulo = 'Diagonal matrix';
       cadena = [
-        'Outside the main diagonal <b>all are zeros</b>: the matrix is diagonal.',
+        'Outside the main diagonal <b>everything is zero</b>: the matrix is diagonal.',
         'A diagonal matrix is both upper and lower triangular, so its determinant ' +
           'is the product of the diagonal.'
       ];
@@ -2321,13 +2369,13 @@
       ponFila(0, porK(fila0, new Frac(kf)));
       titulo = 'Common factor and triangular matrix';
       cadena = [
-        'All elements of the ' + nombreLinea('fila', 1) + ' they are multiples of ' + kf + '.',
-        'Property 5 upside down: we take out the factor ' + kf + ' outside the determinant.',
-        'What\'s inside is a matrix <b>triangular Top</b>, its determinant is ' +
+        'All elements of the ' + nombreLinea('fila', 1) + ' are multiples of ' + kf + '.',
+        'Property 5 backwards: we take the factor ' + kf + ' outside the determinant.',
+        'What is left inside is an <b>upper triangular</b> matrix, so its determinant is ' +
           'the product of the diagonal.',
-        'The final value is ' + kf + ' for that product.'
+        'The final value is ' + kf + ' times that product.'
       ];
-      pistaTxt = 'First take common factor out of the first row; then look at the zeros.';
+      pistaTxt = 'First take a common factor out of the first row; then look at the zeros.';
     }
 
     var A = capa().matDe(a);
@@ -2346,13 +2394,13 @@
       if (c && c.resp) c.resp.value = '';
     }
 
-    return S.shell(node, 'Property Challenge',
-      'The applet generates a determinant that <b> can be solved with properties</b>, without ' +
-      'do not apply Sarrus. Look at it well, decide which property solves it and write your ' +
-      '<b>Your answer</b>: corrects itself. It is an integer (<code>-12</code>), a ' +
-      'decimal with comma (<code>0.5</code>) or a fraction (<code>3/4</code>). ' +
-      'With <b>New challenge</b> you move on to the next one and with <b>See the solution</b> the chain appears ' +
-      'full of properties. The bookmark is counting your hits.',
+    return S.shell(node, 'Properties challenge',
+      'The applet generates a determinant that <b>can be solved using properties</b>, without ' +
+      'expanding it or applying Sarrus. Look at it carefully, decide which property solves it and write its ' +
+      'value in <b>Your answer</b>: it is corrected automatically. It may be an integer (<code>-12</code>), a ' +
+      'decimal (<code>0.5</code>) or a fraction (<code>3/4</code>). ' +
+      'With <b>New challenge</b> you move on to the next one, and with <b>See the solution</b> the full chain ' +
+      'of properties appears. The score counts your correct answers.',
       [
         {
           id: 'tipo', label: 'Type of challenge', type: 'select', value: 'aleatorio', ancho: '17rem',
@@ -2363,7 +2411,7 @@
         { id: 'n', label: 'Challenge number', type: 'number', min: 1, max: 500, value: 1, ancho: '9rem' },
         { id: 'resp', label: 'Your answer', type: 'text', value: '', ancho: '13rem', place: '0' },
         {
-          id: 'sig', label: 'New Challenge', type: 'button',
+          id: 'sig', label: 'New challenge', type: 'button',
           click: function (c) { c.n.value = String(Number(c.n.value || 1) + 1); limpia(c); }
         },
         {
@@ -2372,25 +2420,25 @@
         },
         { id: 'ver', label: 'See the solution', type: 'button', click: function () { verSol = true; } },
         {
-          id: 'cero', label: 'Restart the bookmark', type: 'button',
+          id: 'cero', label: 'Reset the score', type: 'button',
           click: function (c) { marcador = { intentos: 0, aciertos: 0, hechos: {} }; limpia(c); }
         },
         chips([
-          { txt: 'Full batch', tip: 'Challenges of all properties',
+          { txt: 'Full set', tip: 'Challenges on all properties',
             set: { tipo: 'aleatorio', semilla: 5, n: 1 }, extra: limpia },
           { txt: 'Lines of zeros only', tip: 'The most direct shortcut',
             set: { tipo: 'filaNula', semilla: 11, n: 1 }, extra: limpia },
-          { txt: 'Only equal lines', tip: 'Property 4',
+          { txt: 'Equal lines only', tip: 'Property 4',
             set: { tipo: 'iguales', semilla: 21, n: 1 }, extra: limpia },
-          { txt: 'Proportional only', tip: 'Property 5 plus property 4',
+          { txt: 'Proportional lines only', tip: 'Property 5 plus property 4',
             set: { tipo: 'proporcionales', semilla: 31, n: 1 }, extra: limpia },
           { txt: 'Linear combinations only', tip: 'Property 8',
             set: { tipo: 'combinacion', semilla: 41, n: 1 }, extra: limpia },
-          { txt: 'Triangular only', tip: 'Product of diagonal',
+          { txt: 'Triangular only', tip: 'Product of the diagonal',
             set: { tipo: 'triangular', semilla: 51, n: 1 }, extra: limpia },
-          { txt: 'Common and triangular factor', tip: 'Two properties chained',
+          { txt: 'Common factor and triangular', tip: 'Two chained properties',
             set: { tipo: 'factorTriangular', semilla: 61, n: 1 }, extra: limpia },
-          { txt: 'Random seed', tip: 'Another different batch', set: { n: 1 },
+          { txt: 'Random seed', tip: 'A different set', set: { n: 1 },
             extra: function (c) {
               c.semilla.value = String(1 + Math.floor(Math.random() * 9000));
               limpia(c);
@@ -2405,20 +2453,20 @@
         var cw = anchoCelda(Q.n + 2);
         var y0 = 128;
         var g = dibujaMat(60, y0, Q.A, {
-          cw: cw, det: true, rotulo: 'reto ' + Q.numero + ' · order ' + Q.n,
-          pie: 'How much is this determinant worth?'
+          cw: cw, det: true, rotulo: 'challenge ' + Q.numero + ' · order ' + Q.n,
+          pie: 'What is the value of this determinant?'
         });
         var body = '';
-        body += S.txt(40, 48, 'Resolve it with properties, undeveloped',
+        body += S.txt(40, 48, 'Solve it using properties, without expanding',
           { size: 21, weight: '700', anchor: 'start', fill: COL.azulOsc });
-        body += S.txt(40, 80, 'semilla ' + Q.semilla + ' \u00b7 reto ' + Q.numero +
+        body += S.txt(40, 80, 'seed ' + Q.semilla + ' \u00b7 challenge ' + Q.numero +
           ' \u00b7 correct: ' + marcador.aciertos + ' of ' + marcador.intentos,
           { size: 17, weight: '600', anchor: 'start', fill: COL.gris });
         body += g.svg;
         var xT = g.x1 + 44, yT = y0 + 16;
-        body += S.txt(xT, yT, 'Search for:', { size: 18, weight: '700', anchor: 'start', fill: COL.azulOsc });
-        ['a line of zeros', 'two equal lines', 'two Proportions',
-          'a Linear Combination', 'a triangular shape', 'a common factor'
+        body += S.txt(xT, yT, 'Look for:', { size: 18, weight: '700', anchor: 'start', fill: COL.azulOsc });
+        ['a line of zeros', 'two equal lines', 'two proportional lines',
+          'a linear combination', 'a triangular shape', 'a common factor'
         ].forEach(function (t, q) {
           body += S.txt(xT, yT + 30 + q * 27, '\u2022 ' + t,
             { size: 16, weight: '600', anchor: 'start', fill: COL.gris, family: FAM_OP });
@@ -2428,12 +2476,12 @@
           body += S.txt(40, yPie, 'solution: ' + nt(Q.valor),
             { size: 22, weight: '700', anchor: 'start', fill: COL.verde, family: FAM_OP });
         } else {
-          body += S.txt(40, yPie, 'write your answer in the “Your Answer” control',
+          body += S.txt(40, yPie, 'type your answer in the “Your answer” box',
             { size: 18, weight: '600', anchor: 'start', fill: COL.gris });
         }
         var h = figura(body, Math.max(xT + 340, g.x1 + 60), yPie + 40,
-          'Determinant of the challenge', 'Determinant of order ' + Q.n +
-          ' this is solved by applying properties.');
+          'Challenge determinant', 'Determinant of order ' + Q.n +
+          ' This is solved by applying properties.');
 
         /* --- corrección --- */
         var crudo = String(v.resp === undefined ? '' : v.resp).trim();
@@ -2443,11 +2491,11 @@
           var leido = null, err = null;
           try { leido = FR(crudo); }
           catch (e) {
-            err = 'I did not understand »' + crudo + '». Write an integer (for example 0), a decimal ' +
-              'with a comma (0.5) or fraction (3/4).';
+            err = 'I did not understand “' + crudo + '”. Write an integer (for example 0), a decimal ' +
+              '(0.5) or a fraction (3/4).';
           }
           if (err) {
-            h += mal('<b>Unreadable response.</b> ' + S.esc(err));
+            h += mal('<b>I could not read your answer.</b> ' + S.esc(err));
           } else {
             var ok = igF(leido, Q.valor);
             if (!marcador.hechos[clave]) {
@@ -2456,10 +2504,10 @@
               if (ok) marcador.aciertos++;
             }
             h += (ok
-              ? bien('<b>Right!</b> The determinant is worth ' + K(FT(Q.valor)) +
-                  '. And the important thing: it resolves with properties, without developing anything.')
-              : mal('<b>Not yet.</b> You have written ' + K(FT(leido)) + ' and it\'s not the right value. ' +
-                  S.esc(Q.pista) + ' Try again or tap <b>View the solution</b>.'));
+              ? bien('<b>Correct.</b> The determinant equals ' + K(FT(Q.valor)) +
+                  '. And the key point: it is solved with properties, without expanding anything.')
+              : mal('<b>Not yet.</b> You have written ' + K(FT(leido)) + ' and that is not the right value. ' +
+                  S.esc(Q.pista) + ' Try again or tap <b>See the solution</b>.'));
             if (!ok) verSol = true;
           }
         }
@@ -2473,14 +2521,14 @@
           h += parrafo('<b>Correct answer:</b> <code>' + S.esc(nt(Q.valor)) + '</code>');
         }
 
-        h += S.resultado(marcador.aciertos + ' / ' + marcador.intentos, 'successful Challenges');
+        h += S.resultado(marcador.aciertos + ' / ' + marcador.intentos, 'challenges solved');
         h += S.kvs([
           'attempted challenges: <b>' + marcador.intentos + '</b>',
-          'aciertos: <b>' + marcador.aciertos + '</b>',
-          'fallos: <b>' + (marcador.intentos - marcador.aciertos) + '</b>'
+          'correct: <b>' + marcador.aciertos + '</b>',
+          'wrong: <b>' + (marcador.intentos - marcador.aciertos) + '</b>'
         ]);
-        h += pista('Each challenge counts only once on the scoreboard, so you can correct yourself without ' +
-          'penalty. With <b>Restart the bookmark</b> you start from scratch again.');
+        h += pista('Each challenge counts only once in the score, so you can correct yourself with no ' +
+          'penalty. With <b>Reset the score</b> you start again from scratch.');
         return h;
       }));
   };

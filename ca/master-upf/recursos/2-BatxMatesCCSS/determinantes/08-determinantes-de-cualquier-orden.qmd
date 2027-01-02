@@ -22,9 +22,9 @@ format:
 
 ## De què va aquest apartat
 
-Fins a l'apartat anterior, tot el que sabies calcular tenia un límit molt clar: ordre $3$. La fórmula del producte creuat serveix per a l'ordre $2$ i la regla de Sarrus per a l'ordre $3$, i aquí s'acaba el catàleg de receptes directes. **La regla de Sarrus no admet cap extensió a l'ordre 4**: les diagonals que es dibuixen en un quadrat de $4\times 4$ produeixen vuit productes, i un determinant d'ordre $4$ té vint-i-quatre. Senzillament, no quadra.
+Fins a l'apartat anterior, tot el que sabies calcular tenia un límit molt clar: ordre $3$. La fórmula del producte creuat serveix per a l'ordre $2$ i la regla de Sarrus per a l'ordre $3$, i aquí s'acaba el catàleg de receptes directes. **La regla de Sarrus no admet cap extensió a l'ordre 4**: les diagonals que es dibuixen en un quadrat de $4\times 4$ produeixen vuit productes, i un determinant d'ordre $4$ en té vint-i-quatre. Senzillament, no quadra.
 
-El teorema del desenvolupament per adjunts trenca aquest límit. Si un determinant d'ordre $4$ s'escriu com a suma de quatre determinants d'ordre $3$, i aquests ja els sabem calcular, el problema està resolt. I si tinguéssim un determinant d'ordre $5$, l'escriuríem com a suma de cinc d'ordre $4$, cadascun dels quals es descompon en quatre d'ordre $3$. El procediment no té sostre: baixa d'ordre en ordre fins arribar a un terreny conegut.
+El teorema del desenvolupament per adjunts trenca aquest límit. Si un determinant d'ordre $4$ s'escriu com a suma de quatre determinants d'ordre $3$, i aquests ja els sabem calcular, el problema està resolt. I si tinguéssim un determinant d'ordre $5$, l'escriuríem com a suma de cinc d'ordre $4$, cadascun dels quals es descompon en quatre d'ordre $3$. El procediment no té sostre: baixa d'ordre en ordre fins a arribar a un terreny conegut.
 
 Això és el que es diu un **mètode recursiu**: un mètode que resol un problema reduint-lo a diversos problemes iguals però més petits, fins a arribar a un cas que se sap resoldre directament.
 
@@ -37,9 +37,9 @@ En aquest apartat aprendràs a aplicar-lo amb ordre i sense perdre't, veuràs qu
 
 Per a calcular un determinant d'ordre $n$ amb $n > 3$:
 
-1. **Trieu la línia** —fila o columna— amb més zeros.
-2. **Desenvolupar** pels adjunts d'aquesta línia, escrivint els $n$ sumants amb els seus signes i descartant d'entrada els que porten element nul.
-3. Cada sumant conté un determinant d'ordre $n-1$. Si $n-1 = 3$, es resol amb Sarrus; si $n - 1 = 2$, amb el producte creuat; si segueix sent més gran que $3$, **es torna al pas 1** amb ell.
+1. **Tria la línia** —fila o columna— amb més zeros.
+2. **Desenvolupar** pels adjunts d'aquesta línia, escrivint els $n$ sumands amb els seus signes i descartant d'entrada els que porten element nul.
+3. Cada sumand conté un determinant d'ordre $n-1$. Si $n-1 = 3$, es resol amb Sarrus; si $n - 1 = 2$, amb el producte creuat; si segueix sent més gran que $3$, **es torna al pas 1** amb ell.
 4. Multiplicar cada determinant pel seu element i pel seu signe, i sumar.
 :::
 
@@ -55,10 +55,10 @@ $$
 |A| = \begin{vmatrix} 2 & 0 & 5 & 1 \\ 3 & 4 & 2 & 0 \\ 6 & -1 & 3 & 2 \\ 4 & 0 & 2 & 1 \end{vmatrix}
 $$
 
-**Pas 1: escolliu la línia.** Comptem els zeros:
+**Pas 1: escull la línia.** Comptem els zeros:
 
 - files: la primera té $1$, la segona té $1$, la tercera cap, la quarta té $1$;
-- columnes: la primera cap, la segona té **dues**, la tercera cap, la quarta té $1$.
+- columnes: la primera cap, la segona en té **dues**, la tercera cap, la quarta té $1$.
 
 La guanyadora és la **segona columna**, amb dos zeros. Desenvolupant per ella ens estalviem dos determinants d'ordre $3$ sencers.
 
@@ -71,7 +71,7 @@ $$
 + 0\cdot\begin{vmatrix} 2 & 5 & 1 \\ 3 & 2 & 0 \\ 6 & 3 & 2 \end{vmatrix}
 $$
 
-El primer i l'últim sumant s'anul·len. Queden només dos determinants d'ordre $3$ per calcular.
+El primer i l'últim sumand s'anul·len. Queden només dos determinants d'ordre $3$ per calcular.
 
 **Pas 3: resoldre els determinants d'ordre 3.**
 
@@ -96,7 +96,7 @@ $$
 El determinant val $19$.
 
 ::: {.callout-warning}
-## El signe del tercer sumant
+## El signe del tercer sumand
 
 Fixa't bé en el terme $-(-1)\cdot D_2$. Hi ha dos signes negatius en joc i són de naturalesa diferent: un ve de la **posició** $(3,2)$, la suma d'índexs de la qual és senar, i l'altre és el **valor** de l'element $a_{32} = -1$. En multiplicar-los resulta $+1\cdot D_2$, és a dir, $+(-13)$.
 
@@ -105,7 +105,7 @@ Escriure'l amb parèntesis, $-(-1)$, i no com $--1$, costa un segon i evita l'er
 
 ### Applet · Determinant d'ordre 4 {.unnumbered}
 
-Escriu una matriu d'ordre $4$, trieu la línia per la qual voleu desenvolupar i segueix els quatre sumants amb el signe, l'element i el seu determinant d'ordre $3$ associat. Experimenta resolent la mateixa matriu per dues línies diferents —una amb zeros i una altra sense ells— i compara el nombre de determinants d'ordre $3$ que has hagut de calcular en cada cas.
+Escriu una matriu d'ordre $4$, tria la línia per la qual vols desenvolupar i segueix els quatre sumands amb el signe, l'element i el seu determinant d'ordre $3$ associat. Experimenta resolent la mateixa matriu per dues línies diferents —una amb zeros i una altra sense ells— i compara el nombre de determinants d'ordre $3$ que has hagut de calcular en cada cas.
 
 ::: {#panel-orden4 .applet-panel data-applet-det="orden4"}
 :::
@@ -190,7 +190,7 @@ La conclusió pràctica és la de l'apartat següent: si la matriu no porta zero
 
 ### Applet · Cost del càlcul {.unnumbered}
 
-Canvia l'ordre del determinant i el nombre de zeros de la línia triada i observa com evolucionen el nombre de productes de la definició, el de determinants intermedis i l'estalvi aconseguit. Experimenta sobretot amb el salt de l'ordre $4$ a l'ordre $5$ per fer-te una idea de per què el creixement factorial fa inviable el càlcul directe.
+Tria el tram d'ordres (de $2$ a $6$) i l'escala, i observa quantes multiplicacions exigeix cada camí: la definició general, el desenvolupament per adjunts sense cap zero i el desenvolupament després de fer zeros. Fixa't sobretot en el salt de l'ordre $4$ a l'ordre $5$ per fer-te una idea de per què el creixement factorial fa inviable el càlcul directe.
 
 ::: {#panel-coste .applet-panel data-applet-det="coste"}
 :::
@@ -205,7 +205,7 @@ $$
 |N| = \begin{vmatrix} 1 & 2 & 0 & 0 & 2 \\ -2 & 0 & 0 & 0 & 1 \\ 0 & 0 & 0 & 1 & -2 \\ 1 & 2 & 3 & 0 & 1 \\ -1 & 2 & -2 & 0 & 1 \end{vmatrix}
 $$
 
-**Primera reducció.** La quarta columna és $(0,\ 0,\ 1,\ 0,\ 0)$: té quatre zeros i un sol element no nul. És la millor línia possible. Desenvolupant per ella, només sobreviu el sumant corresponent a $a_{34} = 1$, el signe del qual és $(-1)^{3+4} = -1$:
+**Primera reducció.** La quarta columna és $(0,\ 0,\ 1,\ 0,\ 0)$: té quatre zeros i un sol element no nul. És la millor línia possible. Desenvolupant per ella, només sobreviu el sumand corresponent a $a_{34} = 1$, el signe del qual és $(-1)^{3+4} = -1$:
 
 $$
 |N| = -1\cdot\begin{vmatrix} 1 & 2 & 0 & 2 \\ -2 & 0 & 0 & 1 \\ 1 & 2 & 3 & 1 \\ -1 & 2 & -2 & 1 \end{vmatrix}
@@ -213,7 +213,7 @@ $$
 
 D'un cop hem passat de l'ordre $5$ a l'ordre $4$ sense calcular res.
 
-**Segona reducció.** En el determinant d'ordre $4$ que ha quedat, cridem-ho $K$, la tercera columna és $(0,\ 0,\ 3,\ -2)$ i té dos zeros. Desenvolupem per ella; els signes són $+,\,-,\,+,\,-$:
+**Segona reducció.** En el determinant d'ordre $4$ que ha quedat, anomenem-lo $K$, la tercera columna és $(0,\ 0,\ 3,\ -2)$ i té dos zeros. Desenvolupem per ella; els signes són $+,\,-,\,+,\,-$:
 
 $$
 K = +0 - 0 + 3\begin{vmatrix} 1 & 2 & 2 \\ -2 & 0 & 1 \\ -1 & 2 & 1 \end{vmatrix} - (-2)\begin{vmatrix} 1 & 2 & 2 \\ -2 & 0 & 1 \\ 1 & 2 & 1 \end{vmatrix}
@@ -225,13 +225,13 @@ $$
 E_1 = \begin{vmatrix} 1 & 2 & 2 \\ -2 & 0 & 1 \\ -1 & 2 & 1 \end{vmatrix}
 $$
 
-Productes positius: $1\cdot 0\cdot 1 = 0$, $2\cdot 1\cdot(-1) = -2$ i $2\cdot(-2)\cdot 2 = -8$; sumen $-10$. Productes negatius: $2\cdot 0\cdot(-1) = 0$, $1\cdot 1\cdot 2 = 2$ i $2\cdot(-2)\cdot 1 = -4$; sumen $-2$. Després $E_1 = -10 - (-2) = -8$.
+Productes positius: $1\cdot 0\cdot 1 = 0$, $2\cdot 1\cdot(-1) = -2$ i $2\cdot(-2)\cdot 2 = -8$; sumen $-10$. Productes negatius: $2\cdot 0\cdot(-1) = 0$, $1\cdot 1\cdot 2 = 2$ i $2\cdot(-2)\cdot 1 = -4$; sumen $-2$. Per tant, $E_1 = -10 - (-2) = -8$.
 
 $$
 E_2 = \begin{vmatrix} 1 & 2 & 2 \\ -2 & 0 & 1 \\ 1 & 2 & 1 \end{vmatrix}
 $$
 
-Productes positius: $1\cdot 0\cdot 1 = 0$, $2\cdot 1\cdot 1 = 2$ i $2\cdot(-2)\cdot 2 = -8$; sumen $-6$. Productes negatius: $2\cdot 0\cdot 1 = 0$, $1\cdot 1\cdot 2 = 2$ i $2\cdot(-2)\cdot 1 = -4$; sumen $-2$. Després $E_2 = -6 - (-2) = -4$.
+Productes positius: $1\cdot 0\cdot 1 = 0$, $2\cdot 1\cdot 1 = 2$ i $2\cdot(-2)\cdot 2 = -8$; sumen $-6$. Productes negatius: $2\cdot 0\cdot 1 = 0$, $1\cdot 1\cdot 2 = 2$ i $2\cdot(-2)\cdot 1 = -4$; sumen $-2$. Per tant, $E_2 = -6 - (-2) = -4$.
 
 **Acoblament.**
 
@@ -247,7 +247,7 @@ El determinant d'ordre $5$ val $32$, i per a obtenir-lo només hem calculat **do
 
 ### Applet · Càlcul recursiu {.unnumbered}
 
-Introdueix un determinant d'ordre $4$ o $5$ i desplega l'arbre complet de reduccions, veient en cada nivell quina línia s'ha triat i quins subdeterminants genera. Experimenta plegant i desplegant les branques per explicar quants determinants d'ordre $3$ i d'ordre $2$ acaben calculant-se, i comprova que cada element nul de la línia triada poda una branca sencera de l'arbre.
+Tria l'ordre (de $2$ a $5$) i observa l'arbre de la recursió: cada determinant es parteix en altres d'un ordre menor fins a arribar a l'ordre $2$, que es resol de cap. No hi ha cap matriu per escriure, perquè l'applet compta la **feina**, no calcula nombres. Comprova que en ordre $5$ apareixen $60$ determinants d'ordre $2$ i pensa quantes branques t'estalviaries a cada nivell si la línia triada tingués zeros: cada element nul poda una branca sencera.
 
 ::: {#panel-recursivo .applet-panel data-applet-det="recursivo"}
 :::
@@ -269,17 +269,17 @@ Aquests cinc controls resolen de cop una fracció sorprenent dels determinants d
 ::: {.callout-caution}
 ## Errors típics en ordres altes
 
-- **Perdre el fil dels signes.** Amb quatre o cinc sumants, cadascun amb el seu signe de posició i el seu element possiblement negatiu, és fàcil descol·locar-se. Solució: escriure els signes de la línia **abans** d'escriure res més, com una tira: $+\ -\ +\ -$.
-- **Copia la submatriu malament.** És l'error més car, perquè no es detecta fins al final i obliga a refer-ho tot. Taxa físicament la fila i la columna sobre l'enunciat abans de copiar.
+- **Perdre el fil dels signes.** Amb quatre o cinc sumands, cadascun amb el seu signe de posició i el seu element possiblement negatiu, és fàcil descol·locar-se. Solució: escriure els signes de la línia **abans** d'escriure res més, com una tira: $+\ -\ +\ -$.
+- **Copiar la submatriu malament.** És l'error més car, perquè no es detecta fins al final i obliga a refer-ho tot. Taxa físicament la fila i la columna sobre l'enunciat abans de copiar.
 - **Intentar aplicar Sarrus a l'ordre 4.** No existeix cap versió de la regla de Sarrus per a ordre $4$ o superior. Les diagonals d'un quadrat $4\times 4$ donen vuit productes i fan falta vint-i-quatre. Qualsevol resposta obtinguda així és incorrecta.
-- **Desenvolupar per una línia dolenta havent-hi una bona.** No dóna un resultat erroni, però multiplica el treball i les probabilitats d'error.
+- **Desenvolupar per una línia dolenta havent-hi una bona.** No dona un resultat erroni, però multiplica el treball i les probabilitats d'error.
 - **No comprova el resultat.** Si el determinant hauria de sortir sencer i surt amb fraccions, hi ha un error en algun pas; revisa abans de lliurar.
 :::
 
 ::: {.callout-tip}
 ## Com ho fa un ordinador
 
-Un programa de càlcul numèric **no** utilitza el desenvolupament per adjunts per a matrius grans. El motiu és exactament el que acabem de comptar: el nombre d'operacions creix com $n!$, i amb $n = 20$ això són més de dos trillons de productes, fora de l'abast de qualsevol màquina.
+Un programa de càlcul numèric **no** utilitza el desenvolupament per adjunts per a matrius grans. El motiu és exactament el que acabem de comptar: el nombre d'operacions creix com $n!$, i amb $n = 20$ això són més de dos trilions de productes: un ordinador domèstic trigaria anys a calcular-los tots.
 
 El que fa un ordinador és esglaonar la matriu amb transformacions elementals —el mètode de Gauss— i multiplicar després els elements de la diagonal, portant el compte dels canvis de signe produïts pels intercanvis de files. Aquest procediment té un cost proporcional a $n^3$: per a $n = 20$ són unes vuit mil operacions, un sospir.
 
@@ -332,7 +332,7 @@ $$
 |A| = -5\begin{vmatrix} 2 & 1 & 0 \\ 1 & 2 & 4 \\ 3 & 0 & 1 \end{vmatrix}
 $$
 
-Per Sarrus: positius $2\cdot 2\cdot 1 = 4$, $1\cdot 4\cdot 3 = 12$, $0$; sumen $16$. Negatius: $0$, $2\cdot 4\cdot 0 = 0$, $1\cdot 1\cdot 1 = 1$; sumen $1$. El determinant d'ordre $3$ val $15$, després
+Per Sarrus: positius $2\cdot 2\cdot 1 = 4$, $1\cdot 4\cdot 3 = 12$, $0$; sumen $16$. Negatius: $0$, $2\cdot 4\cdot 0 = 0$, $1\cdot 1\cdot 1 = 1$; sumen $1$. El determinant d'ordre $3$ val $15$, per tant
 
 $$
 |A| = -5\cdot 15 = -75
@@ -384,9 +384,9 @@ Val $0$, perquè la segona fila és el doble de la primera: $F_2 = 2F_1$. Un det
 ::: {.callout-note collapse="true"}
 ## Solucions
 
-En desenvolupar per aquesta columna només queda un sumant, amb un determinant d'ordre $4$. Si aquest determinant d'ordre $4$ no tingués cap zero, caldria calcular els seus **quatre** determinants d'ordre $3$.
+En desenvolupar per aquesta columna només queda un sumand, amb un determinant d'ordre $4$. Si aquest determinant d'ordre $4$ no tingués cap zero, caldria calcular els seus **quatre** determinants d'ordre $3$.
 
-Així que el màxim és $4$, davant dels $20$ que farien falta si la columna inicial no tingués zeros. En l'exemple resolt 3, gràcies als zeros del determinant d'ordre $4$, van bastar dos.
+Així que el màxim és $4$, davant dels $20$ que farien falta si la columna inicial no tingués zeros. En l'exemple resolt 3, gràcies als zeros del determinant d'ordre $4$, en van bastar dos.
 :::
 
 **7 (mitjà).** Calcula $\begin{vmatrix} 3 & 0 & 0 & 0 \\ 1 & 2 & 0 & 0 \\ 4 & 5 & 0 & 0 \\ 2 & 1 & 7 & 6 \end{vmatrix}$ i explica el resultat.
@@ -402,7 +402,7 @@ $$
 
 Aquest determinant té dues files proporcionals —la segona és $2{,}5$ vegades la primera—, de manera que val $0$. Per tant $|A| = 0$.
 
-Hi ha una drecera encara més ràpid: en la matriu original, les files segona i tercera són $(1,2,0,0)$ i $(4,5,0,0)$, i juntament amb la primera, $(3,0,0,0)$, formen tres files que només tenen dues posicions no nul·les. Tres línies que viuen en dues posicions no poden ser independents, de manera que el determinant és necessàriament nul.
+Hi ha una drecera encara més ràpida: en la matriu original, les files segona i tercera són $(1,2,0,0)$ i $(4,5,0,0)$, i juntament amb la primera, $(3,0,0,0)$, formen tres files que només tenen dues posicions no nul·les. Tres línies que viuen en dues posicions no poden ser independents, de manera que el determinant és necessàriament nul.
 :::
 
 **8 (avançat).** Un determinant d'ordre $6$ es calcula per la definició. Si una persona triga cinc segons a formar cada producte de sis factors i sumar-ho, quant temps li portaria? Compari-ho amb desenvolupar per una fila que tingui cinc zeros.

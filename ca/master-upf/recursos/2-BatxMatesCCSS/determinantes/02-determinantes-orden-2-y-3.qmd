@@ -5,7 +5,7 @@ filename: 02-determinantes-orden-2-y-3
 author: "Pedro Martínez Durán"
 date-modified: last-modified
 date-format: full
-description: "Càlcul efectiu del determinant en els dos casos que s'usen diàriament, la fórmula de l'ordre 2 com a producte de la diagonal principal menys el de la secundària i la seva lectura geomètrica com a àrea, els sis productes de l'ordre 3 amb la regla de Sarrus i l'esquema de les diagonals, l'avís que Sarrus només serveix en ordre 3, la resolució d'equacions amb la incògnita dins d'un determinant i el càlcul d'àrees de recintes manipulables."
+description: "Càlcul efectiu del determinant en els dos casos que s'usen diàriament, la fórmula de l'ordre 2 com a producte de la diagonal principal menys el de la secundària i la seva lectura geomètrica com a àrea, els sis productes de l'ordre 3 amb la regla de Sarrus i l'esquema de les diagonals, l'avís que Sarrus només serveix en ordre 3, la resolució d'equacions amb la incògnita dins d'un determinant i el càlcul d'àrees de triangles i de recintes irregulars per triangulació, amb applets manipulables."
 categories: [determinants, ordre 2, regla de Sarrus, equacions, àrea, 2 Batx, matemàtiques CCSS]
 toc: true
 number-sections: true
@@ -24,7 +24,7 @@ format:
 
 En la part anterior va quedar definit què és un determinant: la suma de tots els productes possibles d'un element de cada fila i de cada columna, la meitat amb el seu signe i l'altra meitat amb el contrari. La definició és impecable, però com a recepta de càlcul resulta poc amable. Ningú vol enumerar aparellaments i decidir signes cada vegada que li demanen un.
 
-Afortunadament, en els dos ordres que apareixen contínuament —el $2$ i el $3$— la definició es comprimeix en dues fórmules curtes que s'aprenen en una estona i s'usen durant tot el curs. Amb dos sumants en un cas i sis en l'altre, tot el treball es redueix a multiplicar i restar amb ordre.
+Afortunadament, en els dos ordres que apareixen contínuament —el $2$ i el $3$— la definició es comprimeix en dues fórmules curtes que s'aprenen en una estona i s'usen durant tot el curs. Amb dos sumands en un cas i sis en l'altre, tot el treball es redueix a multiplicar i restar amb ordre.
 
 Aquest apartat fa tres coses. Primer, dedueix i explica aquestes dues fórmules, inclosa la **regla de Sarrus**, que és la manera visual de recordar els sis productes de l'ordre 3 sense equivocar-se de signe. Segon, resol un tipus d'exercici molt habitual en les proves d'accés: les **equacions en què la incògnita està dins del determinant**, que ara podrem plantejar i resoldre sense cap teoria addicional. I tercer, tanca el problema amb el qual obrim el tema, el del **pati de l'institut**, calculant de veritat la superfície d'un recinte irregular a partir de les coordenades de les seves cantonades.
 
@@ -33,7 +33,7 @@ Aquest apartat fa tres coses. Primer, dedueix i explica aquestes dues fórmules,
 ::: {.callout-note}
 ## Determinant d'una matriu d'ordre 2
 
-Atesa la matriu quadrada d'ordre $2$
+Donada la matriu quadrada d'ordre $2$
 
 $$
 A = \begin{pmatrix} a_{11} & a_{12} \\ a_{21} & a_{22} \end{pmatrix}
@@ -75,7 +75,7 @@ $$
 = (-2)\cdot 12 - 1\cdot 7 = -24 - 7 = -31
 $$
 
-Els dos últims concentren gairebé tots els errors de l'ordre 2, i són errors de signe, no de multiplicació. En el tercer, el segon producte és $(-2)\cdot 0 = 0$ i es resta, de manera que queda $-5-0$; qui se salta el parèntesi escriu $-5-(-2)\cdot 0$ mal col·locat i acaba canviant el signe. En el quart hi ha un factor negatiu dins del primer producte: $(-2)\cdot 12 = -24$, i a això cal **restar-li** $7$, de manera que el resultat s'allunya del zero en lloc d'apropar-se.
+Els dos últims concentren gairebé tots els errors de l'ordre 2, i són errors de signe, no de multiplicació. En el tercer, el segon producte és $(-2)\cdot 0 = 0$ i es resta, de manera que queda $-5-0=-5$; qui se salta els parèntesis acaba escrivint $1\cdot -5 - -2\cdot 0$, que és il·legible i fa perdre signes. En el quart hi ha un factor negatiu dins del primer producte: $(-2)\cdot 12 = -24$, i a això cal **restar-li** $7$, de manera que el resultat s'allunya del zero en lloc d'acostar-s'hi.
 
 ::: {.callout-caution}
 ## El parèntesi obligatori
@@ -106,12 +106,24 @@ Aquesta lectura explica de cop diversos fets que, d'una altra manera, caldria me
 
 Aquest signe té sentit propi: és positiu quan $\vec u$ i $\vec v$ estan en sentit antihorari i negatiu en cas contrari. Per això, quan el que volem és una àrea, prenem valor absolut al final; i per això, quan el que volem és saber si tres punts estan alineats, ens n'hi ha prou amb mirar si el determinant val zero, sense preocupar-nos pel seu signe.
 
+### Exemple 2. Un determinant que és una àrea
+
+Calcula l'àrea del paral·lelogram generat pels vectors $\vec u = (4,\ 1)$ i $\vec v = (1,\ 3)$.
+
+Es col·loquen els dos vectors a les files i es calcula el determinant:
+
+$$
+\begin{vmatrix} 4 & 1 \\ 1 & 3 \end{vmatrix} = 4\cdot 3 - 1\cdot 1 = 12 - 1 = 11
+$$
+
+L'àrea és $|11| = 11$ unitats quadrades. Si s'escriuen les files en l'altre ordre, el determinant canvia de signe, $\begin{vmatrix} 1 & 3 \\ 4 & 1 \end{vmatrix} = 1 - 12 = -11$, però l'àrea continua sent $|-11| = 11$. I si els dos vectors són proporcionals, com $(2,\ 1)$ i $(4,\ 2)$, el determinant val $2\cdot 2 - 1\cdot 4 = 0$: no hi ha paral·lelogram, només un segment.
+
 ## Determinant d'ordre 3: la regla de Sarrus
 
 ::: {.callout-note}
 ## Determinant d'una matriu d'ordre 3
 
-Atesa la matriu quadrada d'ordre $3$
+Donada la matriu quadrada d'ordre $3$
 
 $$
 A = \begin{pmatrix}
@@ -129,7 +141,7 @@ $$
 $$
 :::
 
-Són els $3!=6$ sumants que anuncia la definició: tres positius i tres negatius, cadascun amb un factor de cada fila i de cada columna. Comprova el detall en el primer sumant negatiu, $a_{13}a_{22}a_{31}$: els primers subíndexs són $1$, $2$, $3$, una fila cadascun; els segons són $3$, $2$, $1$, una columna cadascuna. La condició es compleix, com en els altres cinc.
+Són els $3!=6$ sumands que anuncia la definició: tres positius i tres negatius, cadascun amb un factor de cada fila i de cada columna. Comprova el detall en el primer sumand negatiu, $a_{13}a_{22}a_{31}$: els primers subíndexs són $1$, $2$, $3$, una fila cadascun; els segons són $3$, $2$, $1$, una columna cadascuna. La condició es compleix, com en els altres cinc.
 
 Memoritzar aquesta fila de sis productes amb els seus signes és incòmode. La **regla de Sarrus** converteix la memorització en un dibuix.
 
@@ -147,14 +159,14 @@ a_{21} & a_{22} & a_{23}
 \end{array}
 $$
 
-En aquest rectangle hi ha tres diagonals completes que **descenden cap a la dreta** i tres que **descendeixen cap a l'esquerra**. Les primeres donen els sumands **positius** i les segones **negatius**:
+En aquest rectangle hi ha tres diagonals completes que **descendeixen cap a la dreta** i tres que **descendeixen cap a l'esquerra**. Les primeres donen els sumands **positius** i les segones **negatius**:
 
 - Diagonals descendents cap a la dreta: $a_{11}a_{22}a_{33}$, $a_{21}a_{32}a_{13}$, $a_{31}a_{12}a_{23}$. Reordenant els factors, són exactament $a_{11}a_{22}a_{33}$, $a_{13}a_{21}a_{32}$ i $a_{12}a_{23}a_{31}$: els tres positius.
 - Diagonals descendents cap a l'esquerra: $a_{13}a_{22}a_{31}$, $a_{23}a_{32}a_{11}$, $a_{33}a_{12}a_{21}$. És a dir, $a_{13}a_{22}a_{31}$, $a_{11}a_{23}a_{32}$ i $a_{12}a_{21}a_{33}$: els tres negatius.
 
 ### Applet · Regla de Sarrus {.unnumbered}
 
-En l'applet següent vas a veure la regla de Sarrus construïda terme a terme. Introdueix una matriu d'ordre 3 i recorre els sis productes un per un: en cada pas l'applet ressalta les tres caselles que intervenen, mostra el producte amb el seu signe i acumula el total parcial. Experimenta amb aquestes tres proves. Primera, introdueix una matriu amb una fila de zeros i observa que els sis productes s'anul·len alhora. Segona, intercanvia dues files i comprova que els productes són els mateixos però els signes s'han creuat, de manera que el resultat canvia de signe. I tercera, introdueix una matriu amb dues files iguals i localitza com els sis productes s'emparellen i es cancel·len de dos en dos. Intenta també teclejar una matriu d'ordre 4 i llegeix el missatge d'avís: és la limitació que s'explica més avall.
+En l'applet següent veuràs la regla de Sarrus construïda terme a terme. Introdueix una matriu d'ordre 3 i recorre els sis productes un per un: en cada pas l'applet ressalta les tres caselles que intervenen, mostra el producte amb el seu signe i acumula el total parcial. Experimenta amb aquestes tres proves. Primera, introdueix una matriu amb una fila de zeros i observa que els sis productes s'anul·len alhora. Segona, intercanvia dues files i comprova que els productes són els mateixos però els signes s'han creuat, de manera que el resultat canvia de signe. I tercera, introdueix una matriu amb dues files iguals i localitza com els sis productes s'emparellen i es cancel·len de dos en dos. Intenta també teclejar una matriu d'ordre 4 i llegeix el missatge d'avís: és la limitació que s'explica més avall. L'applet dibuixa la variant equivalent, que copia les dues primeres **columnes** a la dreta de la matriu: les tres diagonals descendents sumen i les tres ascendents resten.
 
 ::: {#panel-sarrus .applet-panel data-applet-det="sarrus"}
 :::
@@ -167,7 +179,7 @@ $$
 A = \begin{pmatrix} 2 & 0 & 1 \\ -1 & 3 & -2 \\ -3 & 4 & -4 \end{pmatrix}
 $$
 
-**Sumants positius.** Diagonal principal i les seves dues paral·leles:
+**Sumands positius.** Diagonal principal i les seves dues paral·leles:
 
 $$
 2\cdot 3\cdot(-4) = -24,
@@ -179,7 +191,7 @@ $$
 
 La suma és $-24 + 0 + (-4) = -28$.
 
-**Sumants negatius.** Diagonal secundària i les seves dues paral·leles:
+**Sumands negatius.** Diagonal secundària i les seves dues paral·leles:
 
 $$
 1\cdot 3\cdot(-3) = -9,
@@ -197,7 +209,7 @@ $$
 |A| = -28 - (-25) = -28 + 25 = -3
 $$
 
-Observa que els tres sumands «positius» han sortit negatius i els tres «negatius» també. No hi ha contradicció: positiu i negatiu es refereixen al **signe amb què entren en la suma**, no al signe del producte. Confondre ambdues coses és un altre clàssic.
+Observa que els tres sumands «positius» han sortit negatius o zero, i els tres «negatius» també. No hi ha contradicció: positiu i negatiu es refereixen al **signe amb què entren a la suma**, no al signe del producte. Confondre les dues coses és un altre clàssic.
 
 ### Exemple 4. Dos casos amb estructura
 
@@ -232,22 +244,22 @@ Aquí no hi ha files iguals ni proporcionals a simple vista, ni zeros cridaners,
 ::: {.callout-warning}
 ## La regla de Sarrus **només** val per a l'ordre 3
 
-Aquest advertiment és de les quals cal subratllar dues vegades. La regla de Sarrus no és un principi general: és un truc mnemotècnic que reprodueix els sis sumants de l'ordre 3 i **res més**.
+Aquest advertiment és de les quals cal subratllar dues vegades. La regla de Sarrus no és un principi general: és un truc mnemotècnic que reprodueix els sis sumands de l'ordre 3 i **res més**.
 
-Aplicant-la a una matriu d'ordre 4 produeix vuit productes, quan el determinant d'ordre 4 té $4!=24$ sumants. El resultat no és una aproximació ni un cas particular: és senzillament un número sense cap significat. Aplicar-la a una d'ordre 2 tampoc té sentit, perquè allí basta la fórmula de les dues diagonals.
+Aplicar-la a una matriu d'ordre 4 produeix vuit productes, quan el determinant d'ordre 4 té $4!=24$ sumands. El resultat no és una aproximació ni un cas particular: és senzillament un número sense cap significat. Aplicar-la a una d'ordre 2 tampoc té sentit, perquè allí basta la fórmula de les dues diagonals.
 
 Per a l'ordre 4 i superiors s'usarà el **desenvolupament per adjunts** (parts 7 i 8) combinat amb el mètode de **fer zeros** (part 9). Si en un examen et trobes un determinant d'ordre 4 i apliques Sarrus, l'exercici està perdut des de la primera línia.
 :::
 
 ## Equacions amb la incògnita dins d'un determinant
 
-Com un determinant és un nombre, es pot igualar a un altre nombre i plantejar una equació. És un tipus d'exercici molt freqüent perquè combina dues destreses: calcular el determinant amb soltesa i resoldre després l'equació que resulti.
+Com que un determinant és un nombre, es pot igualar a un altre nombre i plantejar una equació. És un tipus d'exercici molt freqüent perquè combina dues destreses: calcular el determinant amb soltesa i resoldre després l'equació que resulti.
 
-El procediment sempre és el mateix i té tres passos: **desenvolupar** el determinant amb la fórmula que correspon a l'ordre, **simplificar** agrupant els termes amb la incògnita, i **resolver** l'equació obtinguda, sense oblidar comprovar el resultat.
+El procediment sempre és el mateix i té tres passos: **desenvolupar** el determinant amb la fórmula que correspon a l'ordre, **simplificar** agrupant els termes amb la incògnita, i **resoldre** l'equació obtinguda, sense oblidar comprovar el resultat.
 
 ### Applet · Equacions amb determinants {.unnumbered}
 
-Practica amb l'applet abans de veure els exemples resolts. Escriu una matriu amb un paràmetre —per exemple amb $k$ o amb $x$ en alguna casella— i observa com l'applet desenvolupa el determinant i et retorna el **polinomi** en aquesta lletra, ja reduït, juntament amb les seves arrels. L'interessant és el següent: prova a col·locar el paràmetre en una sola casella i comprova que el polinomi surt de primer grau; posar-lo després en dues caselles de la mateixa fila i veuràs que segueix sent de primer grau; i col·local en dues caselles de files i columnes diferents per obtenir un polinomi de segon grau. Entendre de què depèn el grau et permetrà anticipar quantes solucions esperar.
+Practica amb l'applet abans de veure els exemples resolts. Escriu una matriu amb un paràmetre —per exemple amb $k$ o amb $x$ en alguna casella— i observa com l'applet desenvolupa el determinant i et retorna el **polinomi** en aquesta lletra, ja reduït, juntament amb les seves arrels. L'interessant és el següent: prova de col·locar el paràmetre en una sola casella i comprova que el polinomi surt, com a molt, de primer grau; posa'l després en dues caselles de la mateixa fila i veuràs que no passa de primer grau; i col·loca'l en dues caselles de files i columnes diferents: ara el polinomi pot ser de segon grau (mai de grau superior). Entendre de què depèn el grau et permetrà anticipar quantes solucions esperar.
 
 ::: {#panel-ecuacionDet .applet-panel data-applet-det="ecuacionDet"}
 :::
@@ -282,7 +294,7 @@ $$
 \begin{vmatrix} 4 & -2 \\ -2 & 4 \end{vmatrix} = 16 - 4 = 12
 $$
 
-Noteu el parèntesi en el segon producte: és imprescindible, perquè cal restar el desenvolupament complet de $(1-x)^2$, no només el seu primer terme. Suprimir-ho és l'error més comú d'aquest exercici.
+Nota el parèntesi en el segon producte: és imprescindible, perquè cal restar el desenvolupament complet de $(1-x)^2$, no només el seu primer terme. Suprimir-ho és l'error més comú d'aquest exercici.
 
 ### Exemple 7. Una equació de tercer grau
 
@@ -306,7 +318,7 @@ $$
 x^3 - x = 0
 $$
 
-Sacam factor comú $x$, que es pot perquè no hi ha terme independent:
+Traiem factor comú $x$, que es pot perquè no hi ha terme independent:
 
 $$
 x\,(x^2-1) = 0
@@ -332,9 +344,9 @@ $$
 |A| = (-3k + 4 + 5) - (5 - 3 + 4k) = -3k + 9 - 2 - 4k = -7k + 7
 $$
 
-Igualant a zero, $-7k+7=0$, és a dir, $k=1$, i és la **única** solució perquè l'equació és de primer grau. La intuïció estava ben encaminada i el càlcul la confirma.
+Igualant a zero, $-7k+7=0$, és a dir, $k=1$, i és l'**única** solució perquè l'equació és de primer grau. La intuïció estava ben encaminada i el càlcul la confirma.
 
-### Exemple 9. Un paràmetre que dóna equació de segon grau
+### Exemple 9. Un paràmetre que dona equació de segon grau
 
 Calcula els valors de $k$ que anul·len
 
@@ -342,7 +354,7 @@ $$
 \begin{vmatrix} 2 & 1 & -1 \\ 0 & k-6 & 3 \\ k+1 & 2 & 0 \end{vmatrix}
 $$
 
-Aquí la inspecció no suggereix res, així que apliquem Sarrus sense més.
+Aquí la inspecció no suggereix res, així que apliquem Sarrus i prou.
 
 Positius: $2\cdot(k-6)\cdot 0 = 0$; $1\cdot 3\cdot(k+1) = 3k+3$; $(-1)\cdot 0\cdot 2 = 0$.
 
@@ -366,9 +378,9 @@ $$
 $$
 
 ::: {.callout-tip}
-## Comprova sense refer l'exercici
+## Comprovar sense refer l'exercici
 
-Quan obtins un determinant que depèn d'un paràmetre, disposa d'una verificació gratuïta i rapidíssima: **substitueix un valor còmode del paràmetre**, normalment $k=0$ o $k=1$, en la matriu de partida i en el polinomi final, i comprova que els dos camins donen el mateix. Si coincideixen, és gairebé segur que el desenvolupament està bé; si no, heu localitzat l'error sense repassar línia per línia.
+Quan obtinguis un determinant que depèn d'un paràmetre, disposes d'una verificació gratuïta i rapidíssima: **substitueix un valor còmode del paràmetre**, normalment $k=0$ o $k=1$, en la matriu de partida i en el polinomi final, i comprova que els dos camins donen el mateix. Si coincideixen, és gairebé segur que el desenvolupament està bé; si no, has localitzat l'error sense repassar línia per línia.
 
 :::
 
@@ -391,12 +403,12 @@ $$
 S = \frac{1}{2}\left|\ \begin{vmatrix} x_1 & y_1 & 1 \\ x_2 & y_2 & 1 \\ x_3 & y_3 & 1 \end{vmatrix}\ \right|
 $$
 
-Un polígon de $k$ vèrtexs es descompon en $k-2$ triangles traçant diagonals des d'un mateix vèrtex, i la seva àrea és la suma de les àrees d'aquests triangles.
+Un polígon **convex** de $k$ vèrtexs es descompon en $k-2$ triangles traçant diagonals des d'un mateix vèrtex, i la seva àrea és la suma de les àrees d'aquests triangles. Si té entrants (no és convex), cal triar diagonals que quedin a dins del recinte.
 :::
 
 ### Applet · Àrea amb determinants {.unnumbered}
 
-Amb l'applet següent vas a veure la connexió entre àlgebra i geometria en directe. Arrossega els tres vèrtexs del triangle per la quadrícula i observa simultàniament el determinant i l'àrea. Fes tres experiments concrets. Primer, col·loca els tres punts sobre una mateixa recta i comprova que el determinant es fa exactament zero. Segon, intercanvia l'ordre de dos vèrtexs i veuràs que el determinant canvia de signe mentre l'àrea roman igual: aquí es toca amb el dit per què cal el valor absolut. I tercer, duplica les coordenades dels dos vectors i observa que l'àrea es multiplica per quatre, no per dos, que és el que cal esperar d'una magnitud de superfície.
+Amb l'applet següent veuràs la connexió entre àlgebra i geometria en directe. Canvia les coordenades dels tres vèrtexs del triangle i observa simultàniament el determinant i l'àrea. Fes tres experiments concrets. Primer, col·loca els tres punts sobre una mateixa recta i comprova que el determinant es fa exactament zero. Segon, intercanvia l'ordre de dos vèrtexs i veuràs que el determinant canvia de signe mentre l'àrea roman igual: aquí es toca amb el dit per què cal el valor absolut. I tercer, duplica les coordenades dels dos vectors i observa que l'àrea es multiplica per quatre, no per dos, que és el que cal esperar d'una magnitud de superfície.
 
 ::: {#panel-areaDet .applet-panel data-applet-det="areaDet"}
 :::
@@ -463,11 +475,11 @@ El pati mesura $641$ metres quadrats. Fixa't en el que ha fet falta: quatre pare
 
 **Restar malament el bloc negatiu.** A Sarrus cal restar la **suma completa** dels tres productes negatius. Si aquesta suma és negativa, en restar-la es converteix en positiva; oblidar el parèntesi en aquest punt és la fallada número u.
 
-**Comptar cinc productes, o set.** Els sumants són exactament sis, tres i tres. Compte sempre abans de sumar.
+**Comptar cinc productes, o set.** Els sumands són exactament sis, tres i tres. Compte sempre abans de sumar.
 
-**Usa Sarrus en ordre 4.** Està prohibit i dóna un nombre sense sentit.
+**Fer servir Sarrus en ordre 4.** Està prohibit i dona un nombre sense sentit.
 
-**Oblidar el valor absolut en una àrea **, o posar-ho quan el que es demana és el determinant. Una àrea mai és negativa; un determinant sí.
+**Oblidar el valor absolut en una àrea**, o posar-lo quan el que es demana és el determinant. Una àrea mai és negativa; un determinant sí.
 
 :::
 
@@ -478,9 +490,9 @@ El pati mesura $641$ metres quadrats. Fixa't en el que ha fet falta: quatre pare
 - **La regla de Sarrus només és vàlida en ordre 3.** Per a ordres superiors s'usen els adjunts i el mètode de fer zeros.
 - Escriu sempre els elements negatius entre parèntesis i resta el bloc negatiu complet.
 - Un determinant pot igualar-se a un nombre i donar lloc a una **equació**: es desenvolupa, s'agrupa la incògnita i es resol. El grau depèn d'en quantes files i columnes diferents apareix la incògnita.
-- Abans de desenvolupar un determinant amb paràmetre, **mireu-lo**: dues files que es tornen iguals per a cert valor donen una solució immediata.
+- Abans de desenvolupar un determinant amb paràmetre, **mira'l**: dues files que es tornen iguals per a cert valor donen una solució immediata.
 - El valor absolut d'un determinant d'ordre 2 és l'àrea del paral·lelogram format per les seves files vistes com a vectors; l'àrea d'un triangle és la seva meitat.
-- Un recinte poligonal es mesura **triangulant** des d'un vèrtex: un polígon de $k$ vèrtexs dóna $k-2$ triangles.
+- Un recinte poligonal es mesura **triangulant**: un polígon de $k$ vèrtexs es parteix en $k-2$ triangles (si és convex, n'hi ha prou de traçar les diagonals des d'un mateix vèrtex).
 
 ## Exercicis proposats
 
@@ -545,13 +557,13 @@ Segon: positius $2\cdot 0\cdot(-1) = 0$, $(-1)\cdot(-2)\cdot 4 = 8$, $3\cdot 1\c
 
 **4.** Desenvolupant per Sarrus: positius $x^3$, $1$ i $1$; negatius $x$, $x$ i $x$. Resta $x^3 - 3x + 2 = 0$. Es veu que $x=1$ és arrel, i dividint s'obté $x^3-3x+2 = (x-1)(x^2+x-2) = (x-1)(x-1)(x+2)$. Les solucions són $x=1$ (doble) i $x=-2$. La primera es podia anticipar: amb $x=1$ les tres files són iguals.
 
-**5.** $\overrightarrow{AB} = (3,\,1)$ i $\overrightarrow{AC} = (9,\,3)$. El determinant val $3\cdot 3 - 1\cdot 9 = 0$, després **sí** estan alineats: $\overrightarrow{AC} = 3\,\overrightarrow{AB}$.
+**5.** $\overrightarrow{AB} = (3,\,1)$ i $\overrightarrow{AC} = (9,\,3)$. El determinant val $3\cdot 3 - 1\cdot 9 = 0$, per tant **sí** estan alineats: $\overrightarrow{AC} = 3\,\overrightarrow{AB}$.
 
 **6.** $\overrightarrow{PQ} = (3,\,1)$ i $\overrightarrow{PR} = (1,\,4)$. El determinant és $3\cdot 4 - 1\cdot 1 = 11$ i l'àrea $\tfrac{11}{2} = 5{,}5$ unitats quadrades.
 
 **7.** Triangle $ABC$: $\overrightarrow{AB}=(8,\,2)$, $\overrightarrow{AC}=(10,\,9)$, determinant $8\cdot 9 - 2\cdot 10 = 52$, àrea $26$. Triangle $ACD$: $\overrightarrow{AC}=(10,\,9)$, $\overrightarrow{AD}=(1,\,6)$, determinant $10\cdot 6 - 9\cdot 1 = 51$, àrea $25{,}5$. Superfície total: $26 + 25{,}5 = 51{,}5$ unitats quadrades.
 
-**8.** Val **zero**. La tercera fila és el doble de la primera, és a dir, les files primera i tercera són proporcionals, i això anul·la el determinant. Si es prefereix, la primera fila té tots els seus elements iguals i la tercera també, de manera que en el desenvolupament cada producte positiu troba el seu bessó negatiu. Desenvolupant per Sarrus es confirma: $350 - 150 + 100 - 350 - 100 + 150 = 0$.
+**8.** Val **zero**. La tercera fila és el doble de la primera, és a dir, les files primera i tercera són proporcionals, i això anul·la el determinant. Desenvolupant per Sarrus es confirma: $350 - 150 + 100 - 350 - 100 + 150 = 0$.
 
 **9.** La matriu no té inversa quan el seu determinant s'anul·la. Per Sarrus, els positius són $k\cdot k\cdot 1 = k^2$, $1\cdot 1\cdot 0 = 0$ i $0\cdot 2\cdot 1 = 0$; els negatius són $0\cdot k\cdot 0 = 0$, $k\cdot 1\cdot 1 = k$ i $1\cdot 2\cdot 1 = 2$. Així doncs $|A| = k^2 - k - 2 = (k-2)(k+1)$, que s'anul·la per a $k=2$ i $k=-1$. Per a qualsevol altre valor de $k$ la matriu sí que té inversa.
 

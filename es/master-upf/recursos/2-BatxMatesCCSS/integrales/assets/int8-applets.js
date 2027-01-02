@@ -629,7 +629,7 @@
   }
   /* «= 34/3» si es exacto, «≈ 11,3333» si no */
   function igualA(ex, v) { return ex ? '=' + ft(ex) : '\\approx ' + k(v, 4); }
-  function conAprox(ex, v) { return ex ? ft(ex) + (ex.d > 1 ? '\\approx ' + k(v, 4) : '') : k(v, 4); }
+  function conAprox(ex, v) { return ex ? ft(ex) + (ex.d > 1 ? (Math.abs(v * 1e4 - Math.round(v * 1e4)) < 1e-7 ? '=' : '\\approx ') + k(v, 4) : '') : k(v, 4); }
 
   function simpson(f, a, b, n) {
     n = n || 2000;
@@ -1105,13 +1105,13 @@
   R.quizTipo = function (node) {
     quiz(node, t('¿De qué tipo es?', 'De quin tipus és?', 'Which type is it?'),
       t('No hace falta calcular: solo decide qué fórmula usarías.', 'No cal calcular: només decideix quina fórmula faries servir.', 'No need to calculate: just decide which formula you would use.'),
-      [t('Potencial', 'Potencial', 'Power'), t('Logarítmica', 'Logarítmica', 'Logarithmic'), t('Exponencial', 'Exponencial', 'Exponential'), t('Arco tangente', 'Arc tangent', 'Arc tangent'), t('Arco seno', 'Arc sinus', 'Arc sine')], [
+      [t('Potencial', 'Potencial', 'Power'), t('Logarítmica', 'Logarítmica', 'Logarithmic'), t('Exponencial', 'Exponencial', 'Exponential'), t('Arco tangente', 'Arctangent', 'Arc tangent'), t('Arco seno', 'Arc sinus', 'Arc sine')], [
         { q: K('\\displaystyle\\int\\dfrac{2x}{x^2+1}\\,dx'), ok: 1, por: t('Arriba está la derivada de abajo.', 'A dalt hi ha la derivada de sota.', 'The top is the derivative of the bottom.') },
         { q: K('\\displaystyle\\int\\dfrac{2x}{(x^2+1)^2}\\,dx'), ok: 0, por: t('El denominador está elevado a 2: es ', 'El denominador està elevat a 2: és ', 'The denominator is squared: it is ') + K('f^{-2}f\'') + '.' },
         { q: K('\\displaystyle\\int\\dfrac{1}{x^2+1}\\,dx'), ok: 3, por: t('No hay $x$ arriba, así que no es logarítmica.', 'No hi ha $x$ a dalt, així que no és logarítmica.', 'There is no $x$ on top, so it is not logarithmic.') },
         { q: K('\\displaystyle\\int x^2e^{x^3}\\,dx'), ok: 2, por: t('La derivada del exponente está delante, salvo un 3.', 'La derivada de l’exponent és al davant, llevat d’un 3.', 'The derivative of the exponent is in front, up to a 3.') },
         { q: K('\\displaystyle\\int\\dfrac{x}{\\sqrt{x^2+1}}\\,dx'), ok: 0, por: K('(x^2+1)^{-1/2}\\cdot x') + '.' },
-        { q: K('\\displaystyle\\int\\dfrac{dx}{\\sqrt{1-x^2}}'), ok: 4, por: t('Es la fórmula del arco seno.', 'És la fórmula de l’arc sinus.', 'It is the arc sine formula.') },
+        { q: K('\\displaystyle\\int\\dfrac{dx}{\\sqrt{1-x^2}}'), ok: 4, por: t('Es la fórmula del arco seno.', 'És la fórmula de l’arcsinus.', 'It is the arc sine formula.') },
         { q: K('\\displaystyle\\int\\dfrac{\\ln x}{x}\\,dx'), ok: 0, por: t('Es ', 'És ', 'It is ') + K('f\\cdot f\'') + t(' con ', ' amb ', ' with ') + K('f=\\ln x') + '.' },
         { q: K('\\displaystyle\\int\\dfrac{1}{x\\,\\ln x}\\,dx'), ok: 1, por: K('\\dfrac{1/x}{\\ln x}=\\dfrac{f\'}{f}') + '.' }
       ]);
@@ -1146,7 +1146,7 @@
   };
 
   R.arco = function (node) {
-    shell(node, t('Arco tangente y arco seno', 'Arc tangent i arc sinus', 'Arc tangent and arc sine'),
+    shell(node, t('Arco tangente y arco seno', 'Arctangent i arcsinus', 'Arc tangent and arc sine'),
       t('Lo primero es conseguir un «$1+$» o un «$1-$» en el denominador. Elige el tipo y los números ($r>0$).',
         'El primer és aconseguir un «$1+$» o un «$1-$» al denominador. Tria el tipus i els nombres ($r>0$).',
         'The first step is to get a “$1+$” or a “$1-$” in the denominator. Choose the type and the numbers ($r>0$).'), [

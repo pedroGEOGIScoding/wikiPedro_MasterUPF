@@ -1,5 +1,5 @@
 /* =====================================================================
-   mtx-applets-a.js · Módulo A del Tema 1 «Matrices»
+   mtx-applets-a.js · Módulo A del Tema 1 “Matrices”
    2.º de Bachillerato · Matemáticas Aplicadas a las Ciencias Sociales
    Ruta: 2-BatxMatesCCSS/matrices/assets/mtx-applets-a.js
 
@@ -8,7 +8,7 @@
    mtx-applets-alg.js, de la que toma TODO el motor exacto: lectura de
    matrices, clasificación, transposición, descomposición simétrica,
    suma, producto por un número, producto, rango y determinante. Aquí no
-   se calcula álgebra «a mano»: este módulo orquesta, explica y dibuja.
+   se calcula álgebra “a mano”: este módulo orquesta, explica y dibuja.
 
    ---------------------------------------------------------------------
    ÍNDICE DEL MÓDULO
@@ -56,7 +56,7 @@
 
    clasifica       Clasificador de matrices.
                    Matriz editable: lista todas las etiquetas que le
-                   corresponden y explica cada «sí» y cada «no» con la
+                   corresponden y explica cada “sí” y cada “no” con la
                    razón concreta (qué elemento estropea la propiedad).
                    Modo reto: el alumno marca sus respuestas antes de
                    destapar y obtiene su marcador.
@@ -101,7 +101,7 @@
      llano con S.textoPlano (coma decimal y signo menos U+2212). Las
      fórmulas bonitas van fuera del SVG, en el pie de figura o en el
      cuerpo del applet.
-   · Los títulos NUNCA se numeran: el armazón escribe «Applet · …».
+   · Los títulos NUNCA se numeran: el armazón escribe “Applet · …”.
    · Las instrucciones dicen siempre, con un ejemplo copiable, cómo se
      escribe cada campo.
 
@@ -139,7 +139,7 @@
 
   function cero(f) { return f.n === 0n; }
   function igualF(a, b) { return a.cmp(b) === 0; }
-  function llano(f) { return TP(f.txt()); }        /* «-3/4» -> «−3/4»    */
+  function llano(f) { return TP(f.txt()); }        /* “-3/4” -> “−3/4”    */
 
   function avisoHTML(e) {
     var m = (e && e.message) ? e.message : String(e);
@@ -150,7 +150,7 @@
       try {
         var h = f(v, ctl, out, api);
         if (h === undefined || h === null || h === '') {
-          return '<div class="mx-info">Adjust the data to see the development.</div>';
+          return '<div class="mx-info">Adjust the data to see the working.</div>';
         }
         return h;
       } catch (e) { return avisoHTML(e); }
@@ -169,7 +169,7 @@
   function escenarios(lista, etiqueta) {
     return {
       type: 'presets',
-      label: etiqueta || 'Stages',
+      label: etiqueta || 'Examples',
       list: lista.map(function (c) {
         return {
           label: c.txt,
@@ -193,20 +193,20 @@
 
   /* Texto compartido: cómo se escribe una matriz. */
   var COMO_MAT =
-    'Write the matrix <b> by rows</b>: the elements of a row separated by spaces and the ' +
-    'the lines are separated by <code>;</code> or by line breaks. For example <code>1 2 3; 4 5 6</code> ' +
-    'is a dimension matrix 2×3. Integers (<code>-2</code>), decimals with comma are allowed ' +
-    '(<code>0.5</code>) and fractions (<code>1/2 3; 0 -2</code>). All lines must have the ' +
+    'Write the matrix <b>by rows</b>: the elements of a row separated by spaces and the ' +
+    'rows separated by <code>;</code> or by line breaks. For example, <code>1 2 3; 4 5 6</code> ' +
+    'is a 2×3 matrix. Integers (<code>-2</code>), decimals ' +
+    '(<code>0.5</code>) and fractions (<code>1/2 3; 0 -2</code>) are allowed. All rows must have the ' +
     'same number of elements.';
 
   var COMO_NUM =
-    'Numbers are written as integer (<code>3</code>, <code>-2</code>), decimal with comma ' +
-    '(<code>0.5</code>) or fraction (<code>3/4</code>).';
+    'Numbers can be written as an integer (<code>3</code>, <code>-2</code>), a decimal ' +
+    '(<code>0.5</code>) or a fraction (<code>3/4</code>).';
 
   /* Lectura de una matriz con tope de tamaño para que quepa en la figura. */
   function leeMat(txt, nombre, opts) {
     opts = opts || {};
-    nombre = nombre || 'the Matrix';
+    nombre = nombre || 'the matrix';
     var t = String(txt === undefined || txt === null ? '' : txt).trim();
     if (t === '') {
       throw Error('Missing ' + nombre + '. ' + textoPlanoCorto());
@@ -214,18 +214,18 @@
     var A = S.parseMat(t);
     var tope = opts.max || MAXDIM;
     if (A.f > tope || A.c > tope) {
-      throw Error('To make the figure read well, ' + nombre + ' can have as much ' + tope +
-        ' rows and ' + tope + ' columns, and you\'ve written one of ' + A.f + '×' + A.c +
+      throw Error('To keep the figure readable, ' + nombre + ' can have at most ' + tope +
+        ' rows and ' + tope + ' columns, but yours is ' + A.f + '×' + A.c +
         '. Try something like 1 2 3; 4 5 6.');
     }
     if (opts.cuadrada && A.f !== A.c) {
       throw Error('Here you need a SQUARE matrix (same number of rows as columns) and ' +
-        nombre + '   s ' + A.f + '×' + A.c + '. Write for example 1 2; 3 4.');
+        nombre + ' is ' + A.f + '×' + A.c + '. Write for example 1 2; 3 4.');
     }
     return A;
   }
   function textoPlanoCorto() {
-    return 'Write the items in each row separated by spaces and separate rows ' +
+    return 'Write the elements of each row separated by spaces, with the rows separated ' +
       'by ‘;’, for example 1 2 3; 4 5 6.';
   }
 
@@ -304,7 +304,7 @@
     var ch = o.ch || 76;
     var izq = o.izq === undefined ? 132 : o.izq;
     /* La cabecera ocupa el título (y = 44), el subtítulo (y = 78) y el
-       nombre de cada bloque (y = arriba − 52). With «arriba = 154» la caja
+       nombre de cada bloque (y = arriba − 52). With “arriba = 154” la caja
        del subtítulo y la del nombre llegaban a tocarse. */
     var arriba = 168;
     var maxF = 1, i, j;
@@ -317,7 +317,7 @@
     /* Separación horizontal entre bloques.
        Cada bloque dibuja su corchete izquierdo 28 px a la izquierda de x
        y, si lleva rótulos de fila (F1, F2…), estos van todavía más a la
-       izquierda (anchor «end» en x − 40, así que ocupan hasta ~x − 66).
+       izquierda (anchor “end” en x − 40, así que ocupan hasta ~x − 66).
        El hueco fijo de 34 px que había antes hacía que los rótulos de
        fila del segundo bloque se pisaran con el corchete derecho del
        primero. Ahora se lleva la cuenta del borde derecho ya dibujado
@@ -449,37 +449,37 @@
      ================================================================== */
   R.dimension = function (node) {
 return S.shell(node, 'Dimension and elements of a matrix',
-      'Move the sliders of <b>rows</b> and <b>columns</b> and see how the matrix changes. ' +
-      'With the <i>positions</i> mode each element is written as <code>10i+j</code>, so ' +
-      '<code>23</code> this means “row 2, column 3” and you see at a glance where each one is. ' +
-      'With the mode <i>my matrix</i> you write yours: ' + COMO_MAT + ' ' +
-      'Then choose the position with the sliders <b>i</b> and <b>j</b> (or press directly ' +
-      'over a figure cell): its entire row will be highlighted in blue and its entire column ' +
+      'Move the <b>rows</b> and <b>columns</b> sliders and see how the matrix changes. ' +
+      'In <i>positions</i> mode each element is written as <code>10i+j</code>, so ' +
+      '<code>23</code> means “row 2, column 3” and you can see at a glance where each one is. ' +
+      'In <i>my matrix</i> mode you write your own: ' + COMO_MAT + ' ' +
+      'Then choose a position with the <b>i</b> and <b>j</b> sliders (or click directly ' +
+      'on a cell of the figure): its whole row will be highlighted in blue and its whole column ' +
       'in orange.',
       [
         { id: 'modo', label: 'Content', type: 'select', value: 'posicion', options: [
-          { value: 'posicion', label: 'posiciones (10i+j)' },
+          { value: 'posicion', label: 'positions (10i+j)' },
           { value: 'propia', label: 'my matrix' }
         ] },
         { id: 'f', label: 'Rows m', type: 'range', min: 1, max: MAXDIM, value: 3 },
         { id: 'c', label: 'Columns n', type: 'range', min: 1, max: MAXDIM, value: 4 },
-        { id: 'txt', label: 'My Matrix', type: 'text', value: '1 2 3; 4 5 6', ancho: '16rem' },
-        { id: 'i', label: 'Row I', type: 'range', min: 1, max: MAXDIM, value: 2 },
+        { id: 'txt', label: 'My matrix', type: 'text', value: '1 2 3; 4 5 6', ancho: '16rem' },
+        { id: 'i', label: 'Row i', type: 'range', min: 1, max: MAXDIM, value: 2 },
         { id: 'j', label: 'Column j', type: 'range', min: 1, max: MAXDIM, value: 3 },
-        { id: 'azar', label: 'Random Matrix', type: 'button', click: function (ctl) {
+        { id: 'azar', label: 'Random matrix', type: 'button', click: function (ctl) {
           var m = ent(ctl.f && ctl.f.value, 1, MAXDIM, 3);
           var n = ent(ctl.c && ctl.c.value, 1, MAXDIM, 4);
           pon(ctl, { modo: 'propia', txt: S.matTxt(S.matAleatoria(m, n, { min: -6, max: 9 })) });
         } },
         escenarios([
-          { txt: 'matriz 2×3', tit: 'The dimension reads “2 by 3”', set: { modo: 'posicion', f: 2, c: 3, i: 2, j: 3 } },
-          { txt: 'row Matrix 1×5', tit: 'Single row', set: { modo: 'posicion', f: 1, c: 5, i: 1, j: 4 } },
-          { txt: 'column Matrix 4×1', tit: 'A single column', set: { modo: 'posicion', f: 4, c: 1, i: 3, j: 1 } },
-          { txt: 'square of order 4', tit: 'As many rows as columns', set: { modo: 'posicion', f: 4, c: 4, i: 3, j: 3 } },
+          { txt: '2×3 matrix', tit: 'The dimension reads “2 by 3”', set: { modo: 'posicion', f: 2, c: 3, i: 2, j: 3 } },
+          { txt: '1×5 row matrix', tit: 'Single row', set: { modo: 'posicion', f: 1, c: 5, i: 1, j: 4 } },
+          { txt: '4×1 column matrix', tit: 'A single column', set: { modo: 'posicion', f: 4, c: 1, i: 3, j: 1 } },
+          { txt: 'square matrix of order 4', tit: 'As many rows as columns', set: { modo: 'posicion', f: 4, c: 4, i: 3, j: 3 } },
           { txt: 'rectangular 5×2', set: { modo: 'posicion', f: 5, c: 2, i: 4, j: 2 } },
           { txt: 'my matrix with fractions', tit: 'The elements do not have to be whole',
             set: { modo: 'propia', txt: '1/2 3 -2; 0 -1/4 5', i: 1, j: 3 } },
-          { txt: 'sales table 3×4', tit: 'A matrix is an ordered data table',
+          { txt: '3×4 sales table', tit: 'A matrix is an ordered table of data',
             set: { modo: 'propia', txt: '12 15 9 20; 8 11 14 6; 21 17 13 19', i: 2, j: 4 } }
         ])
       ],
@@ -493,46 +493,46 @@ return S.shell(node, 'Dimension and elements of a matrix',
         var m = A.f, n = A.c;
         var i = ent(v.i, 1, MAXDIM, 1), j = ent(v.j, 1, MAXDIM, 1);
         if (i > m) { avisos += avisoSuave('The matrix has only ' + m + (m === 1 ? ' row' : ' rows') +
-          'So it has been taken $i = ' + m + '$.'); i = m; }
+          ', so we used $i = ' + m + '$.'); i = m; }
         if (j > n) { avisos += avisoSuave('The matrix has only ' + n + (n === 1 ? ' column' : ' columns') +
-          'So it has been taken $j = ' + n + '$.'); j = n; }
+          ', so we used $j = ' + n + '$.'); j = n; }
         if (v.modo === 'propia') {
-          avisos += avisoSuave('In the <i>my matrix</i> mode, the dimension is marked by what you write: ' +
-            'this matrix is of $' + S.dimTex(A) + '$, and row and column sliders are not used.');
+          avisos += avisoSuave('In <i>my matrix</i> mode, the dimension is set by what you type: ' +
+            'this matrix is $' + S.dimTex(A) + '$, and the rows and columns sliders are not used.');
         }
         var val = A.a[i - 1][j - 1];
         var cl = S.clasifica(A);
 
-        var h = enun('A matrix is an <b>table of numbers sorted into rows and columns</b>. ' +
-          'Each element has a name, $a_{ij}$, in which the first index is the <b> row</b> and ' +
-          'the second one <b>column</b>. Never the other way around.');
+        var h = enun('A matrix is a <b>table of numbers arranged in rows and columns</b>. ' +
+          'Each element has a name, $a_{ij}$, in which the first index is the <b>row</b> and ' +
+          'the second the <b>column</b>. Never the other way around.');
         h += avisos;
 
         h += figuraMat(A, {
-          titulo: 'Dimension Matrix ' + m + ' × ' + n,
-          subtitulo: 'row ' + i + ' in blue, column ' + j + ' in orange; press a cell to move',
+          titulo: 'Matrix of dimension ' + m + ' × ' + n,
+          subtitulo: 'row ' + i + ' in blue, column ' + j + ' in orange; click a cell to move',
           filaHi: [i - 1], colHi: [j - 1],
           marcas: [{ i: i - 1, j: j - 1, col: COL.rojo, fondo: 'rgba(198,40,40,.10)', grosor: 3.4 }],
           nombre: 'A',
           pie: 'The marked element is a' + i + j + ' = ' + llano(val),
           label: 'Matrix with the row and column of the selected element highlighted',
           cap: 'The highlighted element is $a_{' + i + j + '} = ' + FT(val) +
-            '$: crossing the Row $' + i + '$ with the column $' + j + '$.'
+            '$: where row $' + i + '$ meets column $' + j + '$.'
         });
         celdasPulsables(api, 'i', 'j');
 
         h += S.resultado(K('a_{' + i + j + '} = ' + FT(val)),
-          'row element ' + i + ' and the column ' + j);
+          'element in row ' + i + ' and column ' + j);
 
         h += S.kvs([
           'dimension ' + K(S.dimTex(A)),
           'rows: ' + K(String(m)),
           'columns: ' + K(String(n)),
           'elements: ' + K(m + ' \\cdot ' + n + ' = ' + (m * n)),
-          cl.cuadrada ? S.badge('square Order ' + m, 'si') : S.badge('rectangular', 'info')
+          cl.cuadrada ? S.badge('square of order ' + m, 'si') : S.badge('rectangular', 'info')
         ]);
 
-        h += S.expr('Shortened notation',
+        h += S.expr('Compact notation',
           'A = (a_{ij})_{' + m + ' \\times ' + n + '} = ' +
           S.matTex(A, { marca: [[i - 1, j - 1]] }));
 
@@ -544,25 +544,25 @@ return S.shell(node, 'Dimension and elements of a matrix',
         for (k = 0; k < m; k++) colu.push('$a_{' + (k + 1) + j + '} = ' + FT(A.a[k][j - 1]) + '$');
 
         h += rejilla2([
-          tarjeta('Row ' + i + ' completa', '<p>' + fila + '</p>' +
-            nota('One row is traversed leaving the first index fixed and varying the second.')),
-          tarjeta('Column ' + j + ' completa', '<p>' + colu.join(', &nbsp; ') + '</p>' +
-            nota('One column runs leaving the second index fixed and varying the first.'))
+          tarjeta('Row ' + i + ' (complete)', '<p>' + fila + '</p>' +
+            nota('To run along a row, keep the first index fixed and vary the second.')),
+          tarjeta('Column ' + j + ' (complete)', '<p>' + colu.join(', &nbsp; ') + '</p>' +
+            nota('To run down a column, keep the second index fixed and vary the first.'))
         ]);
 
         h += S.tabla(['Question', 'Response'], [
-          ['How many rows do you have?', K(String(m))],
-          ['How many columns do you have?', K(String(n))],
+          ['How many rows does it have?', K(String(m))],
+          ['How many columns does it have?', K(String(n))],
           ['What is its dimension?', K(S.dimTex(A))],
           ['How many elements are there in total?', K(m + ' \\cdot ' + n + ' = ' + (m * n))],
-          ['Where is he? ' + K('a_{' + i + j + '}') + '?', 'in the row ' + i + ' and the column ' + j],
-          ['How much is it worth?', K(FT(val))],
+          ['Where is ' + K('a_{' + i + j + '}') + '?', 'in row ' + i + ' and column ' + j],
+          ['What is its value?', K(FT(val))],
           ['Is it square?', cl.cuadrada ? S.badge('yes, of order ' + m, 'si') : S.badge('no', 'no')]
         ], { thPrimera: true });
 
-        h += nota('Pay attention to the order of the indexes: $a_{23}$ and $a_{32}$ ' +
-          (m === n ? 'these are usually different elements' : 'they don\'t even exist in every matrix') +
-          '. The first always counts rows; the second, columns.');
+        h += nota('Watch the order of the indices: $a_{23}$ and $a_{32}$ ' +
+          (m === n ? 'are usually different elements' : 'do not even both exist in every matrix') +
+          '. The first index always counts rows; the second, columns.');
         return h;
       }));
   };
@@ -592,32 +592,32 @@ return S.shell(node, 'Dimension and elements of a matrix',
     { value: '(-1)^(i+j)', label: '(−1)^(i+j)' },
     { value: 'i^2-j', label: 'i² − j' },
     { value: 'i/j', label: 'i / j' },
-    { value: '10i+j', label: '10i + j (posiciones)' },
-    { value: 'otra', label: 'another formula (I write it)' }
+    { value: '10i+j', label: '10i + j (positions)' },
+    { value: 'otra', label: 'another formula (I will write it)' }
   ];
 
   R.constructor = function (node) {
-return S.shell(node, 'matrices defined by a formula',
-      'Many matrices are not given by writing their elements, but with a <b>formula of the element ' +
+return S.shell(node, 'Matrices defined by a formula',
+      'Many matrices are not given by writing their elements, but through a <b>formula for the element ' +
       'general</b>: $a_{ij} = i + j$, $a_{ij} = i \\cdot j$, $a_{ij} = (-1)^{i+j}$… ' +
-      'Choose the order with the sliders, choose a formula from the list (or mark ' +
-      '<i>another formula</i> and write it yourself using only <code>and</code>, <code>j</code>, numbers and ' +
+      'Choose the order with the sliders, pick a formula from the list (or tick ' +
+      '<i>another formula</i> and write it yourself using only <code>i</code>, <code>j</code>, numbers and ' +
       'the signs <code>+ - * / ^ ( )</code>, for example <code>2i-j</code> or <code>(-1)^(i+j)</code>) ' +
-      'and move the slider <b> uncovered</b> to see how the cell-to-cell matrix is constructed, ' +
-      'in the order of reading: first all row 1, then row 2, etc.',
+      'and move the <b>revealed cells</b> slider to see how the matrix is built cell by cell, ' +
+      'in reading order: first the whole of row 1, then row 2, etc.',
       [
         { id: 'f', label: 'Rows m', type: 'range', min: 1, max: 5, value: 3 },
         { id: 'c', label: 'Columns n', type: 'range', min: 1, max: 5, value: 3 },
         { id: 'sel', label: 'Formula for a_ij', type: 'select', value: 'i+j', options: FORMULAS },
         { id: 'fx', label: 'Another formula', type: 'text', value: 'i+2j', ancho: '10rem' },
-        { id: 'k', label: 'Uncapped cells', type: 'range', min: 0, max: 25, value: 25 },
+        { id: 'k', label: 'Revealed cells', type: 'range', min: 0, max: 25, value: 25 },
         escenarios([
-          { txt: 'a_ij = i + j (3×3)', tit: 'The matrix comes out symmetrical', set: { f: 3, c: 3, sel: 'i+j', k: 25 } },
-          { txt: 'a_ij = i · j (3×4)', tit: 'Multiplying table', set: { f: 3, c: 4, sel: 'i*j', k: 25 } },
-          { txt: 'a_ij = i − j (4×4)', tit: 'Antisymmetric Sale: Diagonal of Zeros', set: { f: 4, c: 4, sel: 'i-j', k: 25 } },
-          { txt: 'a_ij = (−1)^(i+j)', tit: 'The Chess Board', set: { f: 4, c: 4, sel: '(-1)^(i+j)', k: 25 } },
-          { txt: 'a_ij = i / j (fracciones)', tit: 'Elements are exact fractions', set: { f: 3, c: 3, sel: 'i/j', k: 25 } },
-          { txt: 'step by step (2 cells)', tit: 'Uncover the matrix slowly', set: { f: 3, c: 3, sel: '2i-j', k: 2 } },
+          { txt: 'a_ij = i + j (3×3)', tit: 'The matrix comes out symmetric', set: { f: 3, c: 3, sel: 'i+j', k: 25 } },
+          { txt: 'a_ij = i · j (3×4)', tit: 'Multiplication table', set: { f: 3, c: 4, sel: 'i*j', k: 25 } },
+          { txt: 'a_ij = i − j (4×4)', tit: 'It comes out antisymmetric: zeros on the diagonal', set: { f: 4, c: 4, sel: 'i-j', k: 25 } },
+          { txt: 'a_ij = (−1)^(i+j)', tit: 'The chessboard', set: { f: 4, c: 4, sel: '(-1)^(i+j)', k: 25 } },
+          { txt: 'a_ij = i / j (fractions)', tit: 'The elements are exact fractions', set: { f: 3, c: 3, sel: 'i/j', k: 25 } },
+          { txt: 'step by step (2 cells)', tit: 'Reveal the matrix slowly', set: { f: 3, c: 3, sel: '2i-j', k: 2 } },
           { txt: 'own formula i+2j', set: { f: 3, c: 4, sel: 'otra', fx: 'i+2j', k: 25 } }
         ])
       ],
@@ -640,11 +640,11 @@ return S.shell(node, 'matrices defined by a formula',
 
         var h = enun('Formula of the general element: ' + K('a_{ij} = ' + formulaSustituida(expr, 'i', 'j')) +
           ' with ' + K('i = 1, \\dots, ' + m) + ' (rows) and ' + K('j = 1, \\dots, ' + n) + ' (columns). ' +
-          'Each cell is obtained by substituting its two indices in the formula.');
+          'Each cell is obtained by substituting its two indices into the formula.');
 
         h += figuraMat(A, {
-          titulo: 'Construction of a' + 'ij' + ' = ' + TP(etiqueta),
-          subtitulo: 'uncovered ' + k + ' of ' + total + ' cells, in order of reading',
+          titulo: 'Building a' + 'ij' + ' = ' + TP(etiqueta),
+          subtitulo: 'revealed ' + k + ' of ' + total + ' cells, in reading order',
           nombre: 'A',
           celda: function (i, j) {
             var pos = i * n + j;
@@ -660,10 +660,10 @@ return S.shell(node, 'matrices defined by a formula',
             ? [{ i: Math.floor((k - 1) / n), j: (k - 1) % n, col: COL.rojo, fondo: 'rgba(198,40,40,.08)' }]
             : [],
           pulsable: false,
-          label: 'Matrix constructed cell by cell from the formula',
+          label: 'Matrix built cell by cell from the formula',
           cap: k < total
-            ? 'Remains ' + (total - k) + ' cells to calculate: move the slider to follow.'
-            : 'Full Dimension Matrix $' + S.dimTex(A) + '$.'
+            ? 'There are ' + (total - k) + ' cells still to be calculated: move the slider to continue.'
+            : 'Complete matrix of dimension $' + S.dimTex(A) + '$.'
         });
 
         /* pasos de las celdas ya destapadas (las 8 últimas, para no marear) */
@@ -678,25 +678,25 @@ return S.shell(node, 'matrices defined by a formula',
           ]);
         }
         if (filas.length) {
-          h += S.tabla(['Element', 'Position', 'It is substituted', 'Okay'], filas, { thPrimera: false });
-          if (desde > 0) h += nota('They are shown ' + filas.length + ' last calculations; the previous ones are the same.');
+          h += S.tabla(['Element', 'Position', 'Substitution', 'Value'], filas, { thPrimera: false });
+          if (desde > 0) h += nota('Showing the ' + filas.length + ' latest calculations; the earlier ones work the same way.');
         } else {
-          h += nota('Move the slider <b>opened cells</b> to start building the matrix.');
+          h += nota('Move the <b>revealed cells</b> slider to start building the matrix.');
         }
 
         if (k >= total) {
-          h += S.expr('Full Matrix', 'A = ' + S.matTex(A));
+          h += S.expr('Complete matrix', 'A = ' + S.matTex(A));
           var cl = S.clasifica(A);
-          var etiquetas = cl.nombres.length ? cl.nombres.join(', ') : 'without special labels';
+          var etiquetas = cl.nombres.length ? cl.nombres.join(', ') : 'no special labels';
           h += S.kvs([
             'dimension ' + K(S.dimTex(A)),
-            'tipo: ' + esc(etiquetas),
-            cl.cuadrada ? 'traza ' + K('\\operatorname{tr}(A) = ' + FT(cl.traza)) : 'not square: no trace'
+            'type: ' + esc(etiquetas),
+            cl.cuadrada ? 'trace ' + K('\\operatorname{tr}(A) = ' + FT(cl.traza)) : 'not square: no trace'
           ]);
-          if (cl.simetrica) h += nota('Note: the formula is <b>symmetrical in $i$ and $j$</b> (by swapping them ' +
-            'the same goes for the matrix $a_{ij} = a_{ji}$.');
-          if (cl.antisimetrica) h += nota('The formula changes sign by swapping $i$ and $j$, so ' +
-            'the matrix is <b> antisymmetric</b>:$a_{ij} = -a_{ji}$ and the diagonal is zeros.');
+          if (cl.simetrica) h += nota('Notice: the formula is <b>symmetric in $i$ and $j$</b> (swapping them ' +
+            'gives the same result), and that is why the matrix satisfies $a_{ij} = a_{ji}$.');
+          if (cl.antisimetrica) h += nota('The formula changes sign when $i$ and $j$ are swapped, so ' +
+            'the matrix is <b>antisymmetric</b>: $a_{ij} = -a_{ji}$ and the diagonal is all zeros.');
         }
         return h;
       }));
@@ -708,25 +708,25 @@ return S.shell(node, 'matrices defined by a formula',
 
   var INCOG = ['x', 'y', 'z', 't'];
 
-  /* Lee un elemento que puede llevar UNA incógnita: «3», «-1/2», «x»,
-     «2x», «x+1», «3z-2», «0,5t». Devuelve {k, b, v} con k·v + b. */
+  /* Lee un elemento que puede llevar UNA incógnita: “3”, “-1/2”, “x”,
+     “2x”, “x+1”, “3z-2”, “0,5t”. Devuelve {k, b, v} con k·v + b. */
   function leeElem(tok, fila, col) {
     var s = String(tok).trim().toLowerCase()
       .replace(/[−–—]/g, '-').replace(/\s+/g, '').replace(/·/g, '*');
-    if (s === '') throw Error('There is an empty box in the position (' + fila + ', ' + col + ').');
+    if (s === '') throw Error('There is an empty box at position (' + fila + ', ' + col + ').');
     var letras = s.replace(/[^a-z]/g, '').split('');
     var vistas = [], i;
     for (i = 0; i < letras.length; i++) {
       if (INCOG.indexOf(letras[i]) < 0) {
-        throw Error('In the position (' + fila + ', ' + col + ') the letter "' + letras[i] +
-          '», and only the unknowns x, y, z, t are allowed here. Write for example x, 2x, x+1 or a number.');
+        throw Error('At position (' + fila + ', ' + col + ') the letter “' + letras[i] +
+          '” appears, but only the unknowns x, y, z, t are allowed here. Write, for example, x, 2x, x+1 or a number.');
       }
       if (vistas.indexOf(letras[i]) < 0) vistas.push(letras[i]);
     }
     if (vistas.length > 1) {
-      throw Error('In the position (' + fila + ', ' + col + 'There are two distinct unknowns (' +
-        vistas.join(' and ') + '). In this applet each box carries at most one unknown: ' +
-        'write for example 2x-1.');
+      throw Error('At position (' + fila + ', ' + col + ') there are two different unknowns (' +
+        vistas.join(' and ') + '). In this applet each box can contain at most one unknown: ' +
+        'write, for example, 2x-1.');
     }
     /* troceamos en términos conservando el signo */
     var t = s.replace(/-/g, '+-').split('+').filter(function (u) { return u !== ''; });
@@ -734,7 +734,7 @@ return S.shell(node, 'matrices defined by a formula',
     t.forEach(function (u) {
       var neg = false;
       if (u.charAt(0) === '-') { neg = true; u = u.slice(1); }
-      if (u === '') throw Error('I don\'t understand the box."' + tok + 'of the position (' + fila +
+      if (u === '') throw Error('I don\'t understand the box “' + tok + '” at position (' + fila +
         ', ' + col + '). Write a number (3, -2, 0.5, 3/4) or something like 2x-1.');
       var tieneVar = /[a-z]/.test(u);
       var num = u.replace(/[a-z]/g, '').replace(/\*/g, '');
@@ -753,7 +753,7 @@ return S.shell(node, 'matrices defined by a formula',
   function rejillaTexto(txt, nombre) {
     var t = String(txt === undefined ? '' : txt).trim()
       .replace(/[\r\n]+/g, ';').replace(/[−–—]/g, '-');
-    if (t === '') throw Error('Missing ' + nombre + '. Write for example x2; 3y.');
+    if (t === '') throw Error('Missing ' + nombre + '. Write, for example, x 2; 3 y.');
     var filas = t.split(';').map(function (f) { return f.trim(); })
       .filter(function (f) { return f !== ''; });
     var g = filas.map(function (f) {
@@ -763,12 +763,12 @@ return S.shell(node, 'matrices defined by a formula',
     for (i = 1; i < g.length; i++) {
       if (g[i].length !== n) {
         throw Error('En ' + nombre + ' row 1 has ' + n + ' elements and row ' + (i + 1) +
-          ' tiene ' + g[i].length + '. All rows in a matrix must have the same number ' +
-          'of elements: write for example x 2; 3 y.');
+          ' has ' + g[i].length + '. All rows in a matrix must have the same number ' +
+          'of elements: write, for example, x 2; 3 y.');
       }
     }
     if (g.length > MAXDIM || n > MAXDIM) {
-      throw Error('To make the figure read well, ' + nombre + ' can have as much ' +
+      throw Error('To keep the figure readable, ' + nombre + ' can have at most ' +
         MAXDIM + ' rows and ' + MAXDIM + ' columns.');
     }
     return g;
@@ -783,50 +783,50 @@ return S.shell(node, 'matrices defined by a formula',
   function elemTxtIncog(e) { return TP(elemTexIncog(e).replace(/\\frac\{(-?\d+)\}\{(\d+)\}/g, '$1/$2')); }
 
   R.igualdad = function (node) {
-return S.shell(node, 'Equality of matrices',
-      'Two matrices are the same when they have <b>the same dimension</b> and <b>all their elements ' +
-      'match one by one</b>. Write each matrix in rows, separating the rows with <code>;</code>: ' +
-      '<code>x 2; 3 y</code> y <code>5 2; 3 -1</code>. Boxes can be numbers ' +
-      '(<code>3</code>, <code>-2</code>, <code>0.5</code>, <code>3/4</code>) or carry an unknown ' +
-      '<code>x</code>, <code>and</code>, <code>z</code>, <code>t</code>, single or with coefficient and term ' +
-      '<code>2x</code>, <code>x+1</code>, <code>3z-2</code>. The applet compares first ' +
-      'and then sets an equation for each position.',
+return S.shell(node, 'Matrix equality',
+      'Two matrices are equal when they have <b>the same dimension</b> and <b>all their elements ' +
+      'match one by one</b>. Write each matrix by rows, separating the rows with <code>;</code>: ' +
+      '<code>x 2; 3 y</code> and <code>5 2; 3 -1</code>. Boxes can be numbers ' +
+      '(<code>3</code>, <code>-2</code>, <code>0.5</code>, <code>3/4</code>) or contain an unknown ' +
+      '<code>x</code>, <code>y</code>, <code>z</code>, <code>t</code>, on its own or with a coefficient and a constant term ' +
+      '(<code>2x</code>, <code>x+1</code>, <code>3z-2</code>). The applet first compares ' +
+      'the dimensions and then sets up an equation for each position.',
       [
         { id: 'a', label: 'Matrix A', type: 'text', value: 'x 2; 3 y', ancho: '15rem' },
         { id: 'b', label: 'Matrix B', type: 'text', value: '5 2; 3 -1', ancho: '15rem' },
         escenarios([
-          { txt: 'single case', tit: 'Two direct unknowns', set: { a: 'x 2; 3 y', b: '5 2; 3 -1' } },
+          { txt: 'simple case', tit: 'Two direct unknowns', set: { a: 'x 2; 3 y', b: '5 2; 3 -1' } },
           { txt: 'four unknowns', tit: 'x, y, z and t at the same time', set: { a: 'x y; z t', b: '1 -2; 0 7' } },
-          { txt: 'with coefficients', tit: 'Equations of type 2x = 6', set: { a: '2x 3y; z-1 4', b: '6 -9; 2 4' } },
-          { txt: 'impossible: dimensions', tit: 'They can never be the same', set: { a: '1 2 3; 4 5 6', b: '1 2; 3 4' } },
-          { txt: 'impossible: contradiction', tit: 'Position (2,2) does not square', set: { a: 'x 1; 2 3', b: '4 1; 2 5' } },
-          { txt: 'contradiction in the unknown', tit: 'x should be worth two things', set: { a: 'x 1; x 3', b: '2 1; 5 3' } },
-          { txt: 'fractional Solutions', set: { a: '2x 1; 3 4y', b: '1 1; 3 -2' } },
-          { txt: 'they are already the same', tit: 'No questions and element to element', set: { a: '1 2; 3 4', b: '1 2; 3 4' } }
+          { txt: 'with coefficients', tit: 'Equations like 2x = 6', set: { a: '2x 3y; z-1 4', b: '6 -9; 2 4' } },
+          { txt: 'impossible: dimensions', tit: 'They can never be equal', set: { a: '1 2 3; 4 5 6', b: '1 2; 3 4' } },
+          { txt: 'impossible: contradiction', tit: 'Position (2,2) doesn\'t match', set: { a: 'x 1; 2 3', b: '4 1; 2 5' } },
+          { txt: 'contradiction in the unknown', tit: 'x would need two different values', set: { a: 'x 1; x 3', b: '2 1; 5 3' } },
+          { txt: 'Fractional solutions', set: { a: '2x 1; 3 4y', b: '1 1; 3 -2' } },
+          { txt: 'they are already equal', tit: 'No unknowns, element by element', set: { a: '1 2; 3 4', b: '1 2; 3 4' } }
         ])
       ],
       guarda(function (v) {
-        var GA = rejillaTexto(v.a, 'the A matrix');
-        var GB = rejillaTexto(v.b, 'the B matrix');
+        var GA = rejillaTexto(v.a, 'matrix A');
+        var GB = rejillaTexto(v.b, 'matrix B');
         var fa = GA.length, ca = GA[0].length, fb = GB.length, cb = GB[0].length;
 
         var h = enun('Two matrices are compared. First the dimension; only if it matches does it make sense ' +
-          'compare element to element.');
+          'to compare element by element.');
         h += S.kvs([
-          'A es ' + K(fa + ' \\times ' + ca),
-          'B is for ' + K(fb + ' \\times ' + cb),
+          'A is ' + K(fa + ' \\times ' + ca),
+          'B is ' + K(fb + ' \\times ' + cb),
           (fa === fb && ca === cb) ? S.badge('the same dimension', 'si') : S.badge('different dimensions', 'no')
         ]);
 
         if (fa !== fb || ca !== cb) {
           h += S.expr('Conclusion', 'A \\ne B');
-          h += S.paso(1, 'The matrix $A$ is of dimension $' + fa + ' \\times ' + ca + '$ and the matrix $B$ is of ' +
+          h += S.paso(1, 'Matrix $A$ has dimension $' + fa + ' \\times ' + ca + '$ and matrix $B$ has ' +
             'dimension $' + fb + ' \\times ' + cb + '$.', 'ap-paso-clave');
-          h += S.paso(2, 'Two matrices of <b> different dimensions are never equal</b>, by many numbers ' +
-            'there is not even a correspondence between their positions. ' +
+          h += S.paso(2, 'Two matrices with <b>different dimensions are never equal</b>, however many numbers ' +
+            'they share: there isn\'t even a correspondence between their positions. ' +
             'No need to look at any element.', 'ap-paso-clave');
           h += nota('For equality to make sense, write the two matrices with the same number ' +
-            'of rows and columns, for example <code>x 2; 3y</code> and <code>5 2; 3 -1</code>.');
+            'of rows and columns, for example <code>x 2; 3 y</code> and <code>5 2; 3 -1</code>.');
           return h;
         }
 
@@ -843,20 +843,20 @@ return S.shell(node, 'Equality of matrices',
             var b = EB.b.menos(EA.b);
             var res, clase = '';
             if (EA.v && EB.v && EA.v !== EB.v) {
-              throw Error('In the position ' + pos + ' two distinct unknowns are compared (' + EA.v +
-                ' and ' + EB.v + '). This applet resolves positions in which an unknown is compared ' +
-                'with a number or with itself: write for example 2x in A and 6 in B.');
+              throw Error('At position ' + pos + ' two different unknowns are compared (' + EA.v +
+                ' and ' + EB.v + '). This applet solves positions where an unknown is compared ' +
+                'with a number or with itself: write, for example, 2x in A and 6 in B.');
             }
             if (!incog) {
-              if (igualF(EA.b, EB.b)) { res = S.badge('is met', 'si'); clase = 'ap-ok-row'; }
+              if (igualF(EA.b, EB.b)) { res = S.badge('holds', 'si'); clase = 'ap-ok-row'; }
               else {
-                res = S.badge('imposible: ' + FT(EA.b) + ' ≠ ' + FT(EB.b), 'no');
+                res = S.badge('impossible: ' + FT(EA.b) + ' ≠ ' + FT(EB.b), 'no');
                 trivialesFalsas.push({ pos: pos, i: i, j: j, a: EA.b, b: EB.b });
               }
             } else if (cero(k)) {
-              if (cero(b)) { res = S.badge('it is always fulfilled', 'info'); libres.push(incog); }
+              if (cero(b)) { res = S.badge('it always holds', 'info'); libres.push(incog); }
               else {
-                res = S.badge('imposible', 'no');
+                res = S.badge('impossible', 'no');
                 trivialesFalsas.push({ pos: pos, i: i, j: j, a: EA.b, b: EB.b });
               }
             } else {
@@ -870,7 +870,7 @@ return S.shell(node, 'Equality of matrices',
           }
         }
 
-        h += S.tabla(['Position', 'The equation that arises', 'Consequence'], filas, { thPrimera: false });
+        h += S.tabla(['Position', 'The resulting equation', 'Consequence'], filas, { thPrimera: false });
 
         /* contradicciones entre valores de una misma incógnita */
         Object.keys(asign).forEach(function (u) {
@@ -889,25 +889,25 @@ return S.shell(node, 'Equality of matrices',
         if (!posibles) {
           h += S.expr('Conclusion', 'A \\ne B \\quad \\text{for any value of the unknowns}');
           trivialesFalsas.forEach(function (c, p) {
-            h += S.paso(p + 1, 'In the position ' + c.pos + ' we have to compare two fixed numbers ' +
-              'and do not match: $' + FT(c.a) + ' \\ne ' + FT(c.b) + '$. No question can fix it.',
+            h += S.paso(p + 1, 'At position ' + c.pos + ' we have to compare two fixed numbers, ' +
+              'and they don\'t match: $' + FT(c.a) + ' \\ne ' + FT(c.b) + '$. No value of the unknowns can fix it.',
               'ap-paso-avi');
           });
           choques.forEach(function (c, p) {
             h += S.paso(trivialesFalsas.length + p + 1,
-              'The unknown $' + c.u + '$ it should be worth $' + FT(c.a.val) + '$ by the position ' + c.a.pos +
-              ' y $' + FT(c.b.val) + '$ by the position ' + c.b.pos + ' at the same time, which is impossible.',
+              'The unknown $' + c.u + '$ would have to equal $' + FT(c.a.val) + '$ because of position ' + c.a.pos +
+              ' and $' + FT(c.b.val) + '$ because of position ' + c.b.pos + ' at the same time, which is impossible.',
               'ap-paso-avi');
           });
-          h += nota('Remember: matrix equality requires that <b> all</b> positions square. ' +
-            'It is enough that one fails for the matrices to be different.');
+          h += nota('Remember: matrix equality requires <b>all</b> positions to match. ' +
+            'If just one fails, the matrices are different.');
           return h;
         }
 
         if (!vars.length) {
           h += S.expr('Conclusion', 'A = B');
-          h += nota('All positions coincide y there is no question to be determined: ' +
-            'the two matrices are <b>equals</b>.');
+          h += nota('All positions match and there is no unknown to find: ' +
+            'the two matrices are <b>equal</b>.');
           return h;
         }
 
@@ -935,28 +935,28 @@ return S.shell(node, 'Equality of matrices',
         var dif = S.difIguales(MA, MB);
 
         h += figuraMats([
-          { A: MA, nombre: 'A (already substituted)', rot: true, pulsable: false },
+          { A: MA, nombre: 'A (after substituting)', rot: true, pulsable: false },
           { A: MB, nombre: 'B', op: '=', rot: false, pulsable: false,
             marcas: dif.map(function (d) { return { i: d[0], j: d[1], col: COL.rojo }; }) }
         ], {
-          titulo: 'The two matrices with the substituted unknowns',
-          subtitulo: dif.length ? 'remain ' + dif.length + ' positions not squared' : 'they are in all positions',
-          pie: dif.length ? 'They are not yet the same' : 'A = B, element to element',
-          label: 'Comparison of the two matrices after substituting unknowns',
-          cap: dif.length ? 'Check the marked positions.' : 'These values are met $A = B$.'
+          titulo: 'The two matrices with the unknowns substituted',
+          subtitulo: dif.length ? dif.length + (dif.length === 1 ? ' position still doesn\'t match' : ' positions still don\'t match') : 'they match in every position',
+          pie: dif.length ? 'They are still not equal' : 'A = B, element by element',
+          label: 'Comparison of the two matrices after substituting the unknowns',
+          cap: dif.length ? 'Check the marked positions.' : 'With these values, $A = B$.'
         });
 
         vars.forEach(function (u, p) {
-          h += S.paso(p + 1, 'The position ' + asign[u][0].pos + ' forces it to $' + u + ' = ' +
+          h += S.paso(p + 1, 'The position ' + asign[u][0].pos + ' forces it to be $' + u + ' = ' +
             FT(asign[u][0].val) + '$.', p === vars.length - 1 ? 'ap-paso-clave' : '');
         });
         if (libres.length) {
-          h += nota('Any position is held regardless of the value of the unknown (an identity) ' +
-            '$0 = 0$: These positions do not provide information.');
+          h += nota('Some position holds for any value of the unknown (an identity ' +
+            'like $0 = 0$): those positions give no information.');
         }
-        h += nota('Check: when substituting, the two matrices are left ' +
-          (dif.length === 0 ? 'the same, so the solution is correct.'
-            : 'they are still different; check the writing.'));
+        h += nota('Check: after substituting, the two matrices are ' +
+          (dif.length === 0 ? 'equal, so the solution is correct.'
+            : 'still different; check what you have typed.'));
         return h;
       }));
   };
@@ -966,62 +966,62 @@ return S.shell(node, 'Equality of matrices',
      ================================================================== */
 
   var PROPS = [
-    { id: 'cuadrada', nom: 'cuadrada', reto: 'gCuad' },
-    { id: 'fila', nom: 'row Matrix' },
-    { id: 'columna', nom: 'column Matrix' },
+    { id: 'cuadrada', nom: 'square', reto: 'gCuad' },
+    { id: 'fila', nom: 'row matrix' },
+    { id: 'columna', nom: 'column matrix' },
     { id: 'rectangular', nom: 'rectangular' },
-    { id: 'nula', nom: 'nula' },
+    { id: 'nula', nom: 'zero' },
     { id: 'diagonal', nom: 'diagonal', reto: 'gDiag' },
-    { id: 'escalar', nom: 'escalar' },
-    { id: 'identidad', nom: 'identidad' },
-    { id: 'triangularSup', nom: 'triangular Top', reto: 'gTsup' },
-    { id: 'triangularInf', nom: 'lower Triangular', reto: 'gTinf' },
+    { id: 'escalar', nom: 'scalar' },
+    { id: 'identidad', nom: 'identity' },
+    { id: 'triangularSup', nom: 'upper triangular', reto: 'gTsup' },
+    { id: 'triangularInf', nom: 'lower triangular', reto: 'gTinf' },
     { id: 'simetrica', nom: 'symmetric', reto: 'gSim' },
     { id: 'antisimetrica', nom: 'antisymmetric', reto: 'gAnti' },
-    { id: 'regular', nom: 'regular (has inverse)', reto: 'gReg' },
+    { id: 'regular', nom: 'regular (has an inverse)', reto: 'gReg' },
     { id: 'singular', nom: 'singular (has no inverse)' }
   ];
 
   R.clasifica = function (node) {
-return S.shell(node, 'Matrix Sorter',
-      COMO_MAT + ' The applet lists <b>all</b> the labels that correspond to the matrix ' +
-      '(row, column, rectangular, square, null, diagonal, scalar, identity, triangular top) ' +
-      'or lower, symmetrical, antisymmetric, regular or singular) and explains each “yes” and each “no”. ' +
-      'If you activate the <b>challenge Mode</b>, first you check the boxes that you think are met y ' +
-      'then tap <i>unstop</i> to see your bookmark.',
+return S.shell(node, 'Matrix classifier',
+      COMO_MAT + ' The applet lists <b>all</b> the labels that apply to the matrix ' +
+      '(row, column, rectangular, square, zero, diagonal, scalar, identity, upper triangular ' +
+      'or lower triangular, symmetric, antisymmetric, regular or singular) and explains each “yes” and each “no”. ' +
+      'If you switch on <b>challenge mode</b>, you first tick the boxes you think apply and ' +
+      'then click <i>Reveal</i> to see your score.',
       [
         { id: 'txt', label: 'Matrix', type: 'text', value: '2 0 0; 0 3 0; 0 0 -1', ancho: '18rem' },
-        { id: 'reto', label: 'Challenge Mode', type: 'check', value: false },
-        { id: 'gCuad', label: 'square?', type: 'check', value: false },
+        { id: 'reto', label: 'Challenge mode', type: 'check', value: false },
+        { id: 'gCuad', label: 'Square?', type: 'check', value: false },
         { id: 'gDiag', label: 'Diagonal?', type: 'check', value: false },
-        { id: 'gTsup', label: 'Triang. superior?', type: 'check', value: false },
-        { id: 'gTinf', label: 'Triang. inferior?', type: 'check', value: false },
+        { id: 'gTsup', label: 'Upper triang.?', type: 'check', value: false },
+        { id: 'gTinf', label: 'Lower triang.?', type: 'check', value: false },
         { id: 'gSim', label: 'Symmetric?', type: 'check', value: false },
         { id: 'gAnti', label: 'Antisymmetric?', type: 'check', value: false },
         { id: 'gReg', label: 'Regular?', type: 'check', value: false },
         { id: 'destapa', label: 'Uncover', type: 'check', value: false },
         escenarios([
-          { txt: 'diagonal', tit: 'Zeroes off the main diagonal', set: { txt: '2 0 0; 0 3 0; 0 0 -1', reto: false, destapa: false } },
-          { txt: 'order Identity 3', set: { txt: '1 0 0; 0 1 0; 0 0 1', reto: false, destapa: false } },
-          { txt: 'escalar 4I', tit: 'Diagonal with all the same elements', set: { txt: '4 0; 0 4', reto: false, destapa: false } },
-          { txt: 'triangular Top', set: { txt: '1 2 3; 0 4 5; 0 0 6', reto: false, destapa: false } },
-          { txt: 'lower Triangular', set: { txt: '1 0 0; 2 3 0; 4 5 6', reto: false, destapa: false } },
-          { txt: 'symmetric', tit: 'Matches your transpose', set: { txt: '1 2 3; 2 5 -1; 3 -1 0', reto: false, destapa: false } },
+          { txt: 'diagonal', tit: 'Zeros off the main diagonal', set: { txt: '2 0 0; 0 3 0; 0 0 -1', reto: false, destapa: false } },
+          { txt: 'identity of order 3', set: { txt: '1 0 0; 0 1 0; 0 0 1', reto: false, destapa: false } },
+          { txt: 'scalar 4I', tit: 'Diagonal with all elements equal', set: { txt: '4 0; 0 4', reto: false, destapa: false } },
+          { txt: 'upper triangular', set: { txt: '1 2 3; 0 4 5; 0 0 6', reto: false, destapa: false } },
+          { txt: 'lower triangular', set: { txt: '1 0 0; 2 3 0; 4 5 6', reto: false, destapa: false } },
+          { txt: 'symmetric', tit: 'Equals its transpose', set: { txt: '1 2 3; 2 5 -1; 3 -1 0', reto: false, destapa: false } },
           { txt: 'antisymmetric', tit: 'Diagonal of zeros and opposite signs', set: { txt: '0 2 -3; -2 0 5; 3 -5 0', reto: false, destapa: false } },
-          { txt: 'singular', tit: 'Null determinant: has no inverse', set: { txt: '1 2; 2 4', reto: false, destapa: false } },
-          { txt: 'row Matrix', set: { txt: '3 -1 0 5', reto: false, destapa: false } },
-          { txt: 'null matrix 2×3', set: { txt: '0 0 0; 0 0 0', reto: false, destapa: false } },
-          { txt: 'challenge: guess the labels', tit: 'Mark your answers and uncover',
+          { txt: 'singular', tit: 'Zero determinant: no inverse', set: { txt: '1 2; 2 4', reto: false, destapa: false } },
+          { txt: 'row matrix', set: { txt: '3 -1 0 5', reto: false, destapa: false } },
+          { txt: '2×3 zero matrix', set: { txt: '0 0 0; 0 0 0', reto: false, destapa: false } },
+          { txt: 'challenge: guess the labels', tit: 'Mark your answers and click Reveal',
             set: { txt: '0 3 -2; -3 0 1; 2 -1 0', reto: true, destapa: false, gCuad: false, gDiag: false, gTsup: false, gTinf: false, gSim: false, gAnti: false, gReg: false } }
         ])
       ],
       guarda(function (v) {
-        var A = leeMat(v.txt, 'the Matrix');
+        var A = leeMat(v.txt, 'the matrix');
         var cl = S.clasifica(A);
         var reto = !!v.reto, destapa = !!v.destapa;
 
-        var h = enun('Dimension Matrix ' + K(S.dimTex(A)) +
-          (cl.cuadrada ? ' (order square ' + cl.orden + ')' : ' (rectangular)') + '.');
+        var h = enun('Matrix of dimension ' + K(S.dimTex(A)) +
+          (cl.cuadrada ? ' (square, order ' + cl.orden + ')' : ' (rectangular)') + '.');
 
         var marcasDiag = [];
         if (cl.cuadrada) {
@@ -1032,17 +1032,17 @@ return S.shell(node, 'Matrix Sorter',
           titulo: 'Matrix to be classified',
           subtitulo: cl.cuadrada ? 'the main diagonal is marked in blue' : 'rectangular matrix: no main diagonal to study',
           nombre: 'A', marcas: marcasDiag, pulsable: false,
-          pie: 'Dimension ' + A.f + ' × ' + A.c + (cl.cuadrada ? ' · traza ' + llano(cl.traza) : ''),
-          label: 'Matrix to be sorted',
+          pie: 'Dimension ' + A.f + ' × ' + A.c + (cl.cuadrada ? ' · trace ' + llano(cl.traza) : ''),
+          label: 'Matrix to be classified',
           cap: 'Dimension $' + S.dimTex(A) + '$' + (cl.cuadrada
             ? ', determinant $\\det(A) = ' + FT(cl.det) + '$ and rank $\\operatorname{rg}(A) = ' + cl.rango + '$.'
             : ' and rank $\\operatorname{rg}(A) = ' + cl.rango + '$.')
         });
 
         if (reto && !destapa) {
-          h += tarjeta('Challenge Mode', '<p>Check the boxes above for the properties you think ' +
-            'this is the matrix and then it activates <b>Display</b>. Think of the usual order: ' +
-            'Is it square, does it have zeros outside the diagonal, what happens when transposing it? ' +
+          h += tarjeta('Challenge mode', '<p>Tick above the boxes for the properties you think ' +
+            'this matrix has, and then click <b>Reveal</b>. Think in the usual order: ' +
+            'Is it square? Does it have zeros outside the diagonal? What happens when you transpose it? ' +
             'Is its determinant zero?</p>' +
             nota('Hint: a diagonal matrix is both upper and lower triangular, ' +
               'and every diagonal matrix is symmetric.'), 'ap-card-ok');
@@ -1062,18 +1062,18 @@ return S.shell(node, 'Matrix Sorter',
                 p.nom,
                 tuya ? 'yes' : 'no',
                 real ? 'yes' : 'no',
-                tuya === real ? S.badge('acierto', 'si') : S.badge('fallo', 'no')
+                tuya === real ? S.badge('correct', 'si') : S.badge('wrong', 'no')
               ]
             });
           });
-          h += S.tabla(['Property', 'Your answer', 'The right one', 'Result'], filasR, { thPrimera: false });
-          h += S.resultado(K(aciertos + '/' + ptotal), 'success in Challenge Mode');
+          h += S.tabla(['Property', 'Your answer', 'Correct answer', 'Result'], filasR, { thPrimera: false });
+          h += S.resultado(K(aciertos + '/' + ptotal), 'correct in challenge mode');
         }
 
         /* etiquetas y explicaciones completas */
         h += S.kvs(cl.nombres.length
           ? cl.nombres.map(function (n) { return S.badge(n, 'si'); })
-          : [S.badge('without special labels', 'info')]);
+          : [S.badge('no special labels', 'info')]);
 
         var filas = PROPS.map(function (p) {
           var si = !!cl[p.id];
@@ -1083,7 +1083,7 @@ return S.shell(node, 'Matrix Sorter',
               cl.razones[p.id] || '—']
           };
         });
-        h += S.tabla(['Property', 'Is it true?', 'Why'], filas, { thPrimera: false });
+        h += S.tabla(['Property', 'Does it apply?', 'Why'], filas, { thPrimera: false });
 
         h += rejilla2([
           tarjeta('Dimension and elements', '<p>' + cl.razones.dimension + '</p>'),
@@ -1098,7 +1098,7 @@ return S.shell(node, 'Matrix Sorter',
               S.expr('Determinant', '\\det(A) = ' + FT(cl.det)))
           ]);
         }
-        h += S.expr('Transposed, to compare', 'A^t = ' + S.matTex(S.matTrans(A)));
+        h += S.expr('Transpose, to compare', 'A^t = ' + S.matTex(S.matTrans(A)));
         return h;
       }));
   };
@@ -1108,15 +1108,15 @@ return S.shell(node, 'Matrix Sorter',
      ================================================================== */
 
   var TIPOS = [
-    { value: 'identidad', nom: 'identidad', def: 'Diagonal with ones on the main diagonal: $I_n$.', prop: 'identidad' },
-    { value: 'escalar', nom: 'escalar', def: 'Diagonal with all diagonal elements equal: $kI_n$.', prop: 'escalar' },
+    { value: 'identidad', nom: 'identity', def: 'Diagonal with ones on the main diagonal: $I_n$.', prop: 'identidad' },
+    { value: 'escalar', nom: 'scalar', def: 'Diagonal with all its diagonal elements equal: $kI_n$.', prop: 'escalar' },
     { value: 'diagonal', nom: 'diagonal', def: 'All elements outside the main diagonal are zero.', prop: 'diagonal' },
-    { value: 'triangular', nom: 'triangular Top', def: 'All elements below the main diagonal are zero.', prop: 'triangularSup' },
-    { value: 'triangularInf', nom: 'lower Triangular', def: 'All elements above the main diagonal are zero.', prop: 'triangularInf' },
-    { value: 'simetrica', nom: 'symmetric', def: 'Matches your transpose: $a_{ij} = a_{ji}$.', prop: 'simetrica' },
-    { value: 'antisimetrica', nom: 'antisymmetric', def: 'Change sign when transposing: $a_{ij} = -a_{ji}$, with the diagonal of zeros.', prop: 'antisimetrica' },
-    { value: 'nula', nom: 'nula', def: 'All its elements are worth zero.', prop: 'nula' },
-    { value: 'regular', nom: 'regular', def: 'Its determinant is not zero, so it has inverse.', prop: 'regular' },
+    { value: 'triangular', nom: 'upper triangular', def: 'All elements below the main diagonal are zero.', prop: 'triangularSup' },
+    { value: 'triangularInf', nom: 'lower triangular', def: 'All elements above the main diagonal are zero.', prop: 'triangularInf' },
+    { value: 'simetrica', nom: 'symmetric', def: 'Equals its transpose: $a_{ij} = a_{ji}$.', prop: 'simetrica' },
+    { value: 'antisimetrica', nom: 'antisymmetric', def: 'Changes sign when transposed: $a_{ij} = -a_{ji}$, with zeros on the diagonal.', prop: 'antisimetrica' },
+    { value: 'nula', nom: 'zero', def: 'All its elements are zero.', prop: 'nula' },
+    { value: 'regular', nom: 'regular', def: 'Its determinant is not zero, so it has an inverse.', prop: 'regular' },
     { value: 'singular', nom: 'singular', def: 'Its determinant is zero: it has no inverse.', prop: 'singular' }
   ];
   function tipoDe(valor) {
@@ -1130,40 +1130,40 @@ return S.shell(node, 'Matrix Sorter',
   }
 
   R.cuadradas = function (node) {
-return S.shell(node, 'Notable square matrices',
-      'A matrix <b>square</b> has as many rows as columns, and then two objects appear ' +
-      'new: the <b>main Diagonal</b> (the Elements $a_{11}, a_{22}, \\dots, a_{nn}$) and the ' +
-      '<b>secondary Diagonal</b> (those that go from the top right to the bottom left). ' +
-      'Choose a type, tap <b>Generate example</b> and study the matrix that comes out, then edit it by hand ' +
-      'check to see if it’s still that type. ' + COMO_MAT,
+return S.shell(node, 'Special square matrices',
+      'A <b>square</b> matrix has as many rows as columns, and then two new objects ' +
+      'appear: the <b>main diagonal</b> (the elements $a_{11}, a_{22}, \\dots, a_{nn}$) and the ' +
+      '<b>secondary diagonal</b> (from the top right corner to the bottom left one). ' +
+      'Choose a type, click <b>Generate example</b> and study the matrix you get; then edit it by hand and ' +
+      'check whether it is still of that type. ' + COMO_MAT,
       [
         { id: 'tipo', label: 'Type', type: 'select', value: 'diagonal',
           options: TIPOS.map(function (t) { return { value: t.value, label: t.nom }; }) },
         { id: 'n', label: 'Order n', type: 'range', min: 2, max: 5, value: 3 },
         { id: 'txt', label: 'Matrix', type: 'text', value: '2 0 0; 0 -3 0; 0 0 5', ancho: '18rem' },
-        { id: 'dp', label: 'Main Diagonal', type: 'check', value: true },
-        { id: 'ds', label: 'Secondary Diagonal', type: 'check', value: true },
+        { id: 'dp', label: 'Main diagonal', type: 'check', value: true },
+        { id: 'ds', label: 'Secondary diagonal', type: 'check', value: true },
         { id: 'gen', label: 'Generate example', type: 'button', click: function (ctl) {
           var n = ent(ctl.n && ctl.n.value, 2, 5, 3);
           var tipo = (ctl.tipo && ctl.tipo.value) || 'diagonal';
           try { pon(ctl, { txt: S.matTxt(ejemploDe(tipo, n)) }); } catch (e) { /* se avisa al calcular */ }
         } },
         escenarios([
-          { txt: 'identity Order 4', set: { tipo: 'identidad', n: 4, txt: '1 0 0 0; 0 1 0 0; 0 0 1 0; 0 0 0 1', dp: true, ds: true } },
-          { txt: 'escalar 3I', set: { tipo: 'escalar', n: 3, txt: '3 0 0; 0 3 0; 0 0 3', dp: true, ds: true } },
+          { txt: 'identity of order 4', set: { tipo: 'identidad', n: 4, txt: '1 0 0 0; 0 1 0 0; 0 0 1 0; 0 0 0 1', dp: true, ds: true } },
+          { txt: 'scalar 3I', set: { tipo: 'escalar', n: 3, txt: '3 0 0; 0 3 0; 0 0 3', dp: true, ds: true } },
           { txt: 'diagonal', set: { tipo: 'diagonal', n: 3, txt: '2 0 0; 0 -3 0; 0 0 5', dp: true, ds: true } },
-          { txt: 'triangular Top', set: { tipo: 'triangular', n: 3, txt: '1 2 3; 0 4 5; 0 0 6', dp: true, ds: false } },
-          { txt: 'lower Triangular', set: { tipo: 'triangularInf', n: 3, txt: '1 0 0; 2 3 0; 4 5 6', dp: true, ds: false } },
+          { txt: 'upper triangular', set: { tipo: 'triangular', n: 3, txt: '1 2 3; 0 4 5; 0 0 6', dp: true, ds: false } },
+          { txt: 'lower triangular', set: { tipo: 'triangularInf', n: 3, txt: '1 0 0; 2 3 0; 4 5 6', dp: true, ds: false } },
           { txt: 'symmetric', set: { tipo: 'simetrica', n: 3, txt: '1 2 3; 2 0 -1; 3 -1 4', dp: true, ds: true } },
           { txt: 'antisymmetric', set: { tipo: 'antisimetrica', n: 3, txt: '0 2 -3; -2 0 1; 3 -1 0', dp: true, ds: true } },
-          { txt: 'null of order 3', set: { tipo: 'nula', n: 3, txt: '0 0 0; 0 0 0; 0 0 0', dp: true, ds: true } },
+          { txt: 'zero matrix of order 3', set: { tipo: 'nula', n: 3, txt: '0 0 0; 0 0 0; 0 0 0', dp: true, ds: true } },
           { txt: 'singular', tit: 'Proportional rows: determinant 0', set: { tipo: 'singular', n: 3, txt: '1 2 3; 2 4 6; 0 1 1', dp: true, ds: true } },
           { txt: 'it is no longer diagonal', tit: 'One element is out of place', set: { tipo: 'diagonal', n: 3, txt: '2 0 7; 0 -3 0; 0 0 5', dp: true, ds: true } }
         ])
       ],
       guarda(function (v) {
         var T = tipoDe(v.tipo);
-        var A = leeMat(v.txt, 'the Matrix', { cuadrada: true });
+        var A = leeMat(v.txt, 'the matrix', { cuadrada: true });
         var n = A.f;
         var cl = S.clasifica(A);
         var dp = S.diagPrincipal(A), ds = S.diagSecundaria(A);
@@ -1176,26 +1176,26 @@ return S.shell(node, 'Notable square matrices',
         var h = enun('Type chosen: <b>' + esc(T.nom) + '</b>. ' + T.def);
 
         h += figuraMat(A, {
-          titulo: 'Square Order Matrix ' + n,
+          titulo: 'Square matrix of order ' + n,
           subtitulo: (v.dp ? 'main diagonal in blue' : '') +
             (v.dp && v.ds ? ' · ' : '') + (v.ds ? 'secondary diagonal in purple' : ''),
           nombre: 'A', marcas: marcas, pulsable: false,
           pie: 'Trace (sum of main diagonal) = ' + llano(cl.traza),
           label: 'Square matrix with its two diagonals highlighted',
-          cap: 'The main diagonal is $a_{11}, a_{22}, \\dots, a_{' + n + n + '}$; high School is about ' +
-            '$a_{1' + n + '}$ a $a_{' + n + '1}$. Only the main one intervenes in the trace.'
+          cap: 'The main diagonal is $a_{11}, a_{22}, \\dots, a_{' + n + n + '}$; the secondary one goes from ' +
+            '$a_{1' + n + '}$ to $a_{' + n + '1}$. Only the main one intervenes in the trace.'
         });
         h += S.leyenda([
           [COL.azul, 'main diagonal: ' + K(dp.map(function (x) { return FT(x); }).join(',\\; '))],
-          [COL.morado, 'secondary Diagonal: ' + K(ds.map(function (x) { return FT(x); }).join(',\\; '))]
+          [COL.morado, 'secondary diagonal: ' + K(ds.map(function (x) { return FT(x); }).join(',\\; '))]
         ]);
 
         h += S.kvs([
-          'orden ' + K(String(n)),
-          'traza ' + K('\\operatorname{tr}(A) = ' + FT(cl.traza)),
-          'determinante ' + K('\\det(A) = ' + FT(cl.det)),
+          'order ' + K(String(n)),
+          'trace ' + K('\\operatorname{tr}(A) = ' + FT(cl.traza)),
+          'determinant ' + K('\\det(A) = ' + FT(cl.det)),
           'rank ' + K('\\operatorname{rg}(A) = ' + cl.rango),
-          cumple ? S.badge('yes it is ' + T.nom, 'si') : S.badge('it is no longer ' + T.nom, 'no')
+          cumple ? S.badge('yes, it is ' + T.nom, 'si') : S.badge('it is no longer ' + T.nom, 'no')
         ]);
 
         h += S.expr('Trace', '\\operatorname{tr}(A) = ' +
@@ -1206,22 +1206,22 @@ return S.shell(node, 'Notable square matrices',
             (cl.razones[T.prop] || '') + '</p>', 'ap-card-ok')
           : tarjeta('It\'s still ' + T.nom + '?', '<p>' + S.badge('no', 'no') + ' ' +
             (cl.razones[T.prop] || '') + '</p>' +
-            nota('Edit the matrix or press <b>Generate example</b> to get another of the chosen type.'),
+            nota('Edit the matrix or press <b>Generate example</b> to get another one of the chosen type.'),
             'ap-card-ko'));
 
         h += S.kvs(cl.nombres.length
           ? cl.nombres.map(function (x) { return S.badge(x, 'info'); })
-          : [S.badge('without special labels', 'info')]);
+          : [S.badge('no special labels', 'info')]);
 
-        h += S.tabla(['Element', 'Main Diagonal', 'Secondary Diagonal'],
+        h += S.tabla(['Element', 'Main diagonal', 'Secondary diagonal'],
           dp.map(function (x, k) {
             return ['position ' + (k + 1),
               K('a_{' + (k + 1) + (k + 1) + '} = ' + FT(x)),
               K('a_{' + (k + 1) + (n - k) + '} = ' + FT(ds[k]))];
           }), { thPrimera: true });
 
-        h += nota('The trace only adds to the <b>main Diagonal</b>: high school does not intervene. ' +
-          'And eye, the order of a square matrix is its number of rows (or columns), not its dimension ' +
+        h += nota('The trace only adds up the <b>main diagonal</b>: the secondary one plays no part. ' +
+          'And watch out: the order of a square matrix is its number of rows (or columns), not its dimension ' +
           'written as a product.');
         return h;
       }));
@@ -1231,16 +1231,16 @@ return S.shell(node, 'Notable square matrices',
      7 · transpuesta · Transposición de matrices
      ================================================================== */
   R.transpuesta = function (node) {
-return S.shell(node, 'Transposition of matrices',
-      'The <b>transpose</b> $A^t$ is obtained by changing rows by columns: row 1 of $A$ becomes ' +
-      'column 1 of $A^t$, row 2 of column 2, etc. Write the matrices by rows: ' +
+return S.shell(node, 'Matrix transposition',
+      'The <b>transpose</b> $A^t$ is obtained by swapping rows and columns: row 1 of $A$ becomes ' +
+      'column 1 of $A^t$, row 2 becomes column 2, etc. Write the matrices by rows: ' +
       '<code>1 2 3; 4 5 6</code> and <code>0 1 -1; 2 0 3</code> (fractions are allowed: ' +
-      '<code>1/2 3; 0 -2</code>). Move the slider <b> row i</b> to see the row $i$ of $A$ at once ' +
+      '<code>1/2 3; 0 -2</code>). Move the <b>row i</b> slider to see, at the same time, row $i$ of $A$ ' +
       'and column $i$ of $A^t$, and choose below which property you want to check with your own matrices.',
       [
         { id: 'a', label: 'Matrix A', type: 'text', value: '1 2 3; 4 5 6', ancho: '15rem' },
         { id: 'b', label: 'Matrix B', type: 'text', value: '0 1 -1; 2 0 3', ancho: '15rem' },
-        { id: 'i', label: 'Row and A', type: 'range', min: 1, max: MAXDIM, value: 1 },
+        { id: 'i', label: 'Row i of A', type: 'range', min: 1, max: MAXDIM, value: 1 },
         { id: 'prop', label: 'Property', type: 'select', value: 'doble', options: [
           { value: 'doble', label: '(Aᵗ)ᵗ = A' },
           { value: 'suma', label: '(A+B)ᵗ = Aᵗ + Bᵗ' },
@@ -1248,34 +1248,34 @@ return S.shell(node, 'Transposition of matrices',
         ] },
         escenarios([
           { txt: 'rectangular 2×3', tit: 'The transpose is 3×2', set: { a: '1 2 3; 4 5 6', b: '0 1 -1; 2 0 3', i: 1, prop: 'doble' } },
-          { txt: 'double transposition', set: { a: '1 2 3; 4 5 6', b: '0 1 -1; 2 0 3', i: 2, prop: 'doble' } },
+          { txt: 'double transpose', set: { a: '1 2 3; 4 5 6', b: '0 1 -1; 2 0 3', i: 2, prop: 'doble' } },
           { txt: 'transpose of the sum', set: { a: '1 2; 3 4', b: '5 -1; 0 2', i: 1, prop: 'suma' } },
-          { txt: 'product transpose', tit: 'Note: The order is reversed', set: { a: '1 2 3; 4 5 6', b: '1 0; 0 1; 2 -1', i: 1, prop: 'producto' } },
-          { txt: 'symmetric matrix', tit: 'It is true Aᵗ = A', set: { a: '1 2 3; 2 0 -1; 3 -1 4', b: '1 0 0; 0 1 0; 0 0 1', i: 2, prop: 'doble' } },
-          { txt: 'matrix row y its column', set: { a: '3 -1 0 5', b: '1 1 1 1', i: 1, prop: 'suma' } },
-          { txt: 'incompatible dimensions', tit: 'It cannot be added here', set: { a: '1 2 3; 4 5 6', b: '1 2; 3 4', i: 1, prop: 'suma' } }
+          { txt: 'transpose of a product', tit: 'Notice: the order is reversed', set: { a: '1 2 3; 4 5 6', b: '1 0; 0 1; 2 -1', i: 1, prop: 'producto' } },
+          { txt: 'symmetric matrix', tit: 'Aᵗ = A holds', set: { a: '1 2 3; 2 0 -1; 3 -1 4', b: '1 0 0; 0 1 0; 0 0 1', i: 2, prop: 'doble' } },
+          { txt: 'row matrix and its column', set: { a: '3 -1 0 5', b: '1 1 1 1', i: 1, prop: 'suma' } },
+          { txt: 'incompatible dimensions', tit: 'They cannot be added here', set: { a: '1 2 3; 4 5 6', b: '1 2; 3 4', i: 1, prop: 'suma' } }
         ])
       ],
       guarda(function (v, ctl, out, api) {
-        var A = leeMat(v.a, 'the A matrix');
+        var A = leeMat(v.a, 'matrix A');
         var At = S.matTrans(A);
         var i = ent(v.i, 1, MAXDIM, 1);
         if (i > A.f) i = A.f;
 
-        var h = enun('Transpose is <b> write the rows as columns </b>. If $A$ is of dimension ' +
-          K(S.dimTex(A)) + ', then $A^t$ is of dimension ' + K(S.dimTex(At)) + ': the dimensions ' +
-          'are exchanged.');
+        var h = enun('Transposing means <b>writing the rows as columns</b>. If $A$ has dimension ' +
+          K(S.dimTex(A)) + ', then $A^t$ has dimension ' + K(S.dimTex(At)) + ': the dimensions ' +
+          'are swapped.');
 
         h += figuraMats([
           { A: A, nombre: 'A', rot: true, filaHi: [i - 1], pulsable: true },
-          { A: At, nombre: 'At (transposed)', rot: true, colHi: [i - 1], pulsable: false }
+          { A: At, nombre: 'Aᵗ (transpose)', rot: true, colHi: [i - 1], pulsable: false }
         ], {
-          titulo: 'The Row ' + i + ' a is the column ' + i + ' at',
-          subtitulo: 'A es ' + A.f + ' × ' + A.c + ' and At is ' + At.f + ' × ' + At.c,
-          pie: 'Row ' + i + ' from A: ' + A.a[i - 1].map(function (x) { return llano(x); }).join('  '),
+          titulo: 'Row ' + i + ' of A is column ' + i + ' of Aᵗ',
+          subtitulo: 'A is ' + A.f + ' × ' + A.c + ' and Aᵗ is ' + At.f + ' × ' + At.c,
+          pie: 'Row ' + i + ' of A: ' + A.a[i - 1].map(function (x) { return llano(x); }).join('  '),
           label: 'A matrix and its transpose, with the corresponding row and column highlighted',
-          cap: 'The elements comply $(A^t)_{ji} = a_{ij}$: the one in the row $i$ and the column $j$ ' +
-            'go to row $j$ and column $i$.'
+          cap: 'The elements satisfy $(A^t)_{ji} = a_{ij}$: the one that was in row $i$ and column $j$ ' +
+            'goes to row $j$ and column $i$.'
         });
         /* Pulsando una celda de A se elige su fila: la columna gemela de
            A^t se resalta al instante. */
@@ -1284,69 +1284,69 @@ return S.shell(node, 'Transposition of matrices',
         h += rejilla2([
           tarjeta('Matrix A', S.expr('', 'A = ' + S.matTex(A), false) +
             nota('Dimension $' + S.dimTex(A) + '$.')),
-          tarjeta('Transposed Aᵗ', S.expr('', 'A^t = ' + S.matTex(At), false) +
+          tarjeta('Transpose Aᵗ', S.expr('', 'A^t = ' + S.matTex(At), false) +
             nota('Dimension $' + S.dimTex(At) + '$.'))
         ]);
 
         var fila = A.a[i - 1].map(function (x, k) { return '$a_{' + i + (k + 1) + '} = ' + FT(x) + '$'; });
-        h += nota('The Row ' + i + ' $A$ is ' + fila.join(', ') + ', and those same numbers form the ' +
-          'column ' + i + ' $A^t$ in the same order.');
+        h += nota('Row ' + i + ' of $A$ is ' + fila.join(', ') + ', and those same numbers form the ' +
+          'column ' + i + ' of $A^t$, in the same order.');
 
         /* propiedades */
         if (v.prop === 'doble') {
           var Att = S.matTrans(At);
           var ok = S.matIgual(Att, A);
-          h += tarjeta('Property: transpose of transpose',
+          h += tarjeta('Property: transpose of the transpose',
             S.expr('Calculation', '(A^t)^t = ' + S.matTex(Att)) +
-            '<p>' + (ok ? S.badge('is met (A^t)^t = A', 'si') : S.badge('something is missing', 'no')) +
-            ' Transposing twice returns you to the starting point: rows move to columns and ' +
-            'the columns again to rows.</p>', ok ? 'ap-card-ok' : 'ap-card-ko');
+            '<p>' + (ok ? S.badge('(A^t)^t = A holds', 'si') : S.badge('something is missing', 'no')) +
+            ' Transposing twice takes you back to the starting point: rows become columns and ' +
+            'the columns become rows again.</p>', ok ? 'ap-card-ok' : 'ap-card-ko');
         } else {
           var B;
-          try { B = leeMat(v.b, 'the B matrix'); }
+          try { B = leeMat(v.b, 'matrix B'); }
           catch (e) {
-            return h + avisoSuave('To check this property you also need the matrix $B$. ' +
+            return h + avisoSuave('To check this property you also need matrix $B$. ' +
               esc(e.message));
           }
           var Bt = S.matTrans(B);
           if (v.prop === 'suma') {
             if (A.f !== B.f || A.c !== B.c) {
-              h += tarjeta('Property: transposed from a sum',
-                '<p>' + S.badge('cannot be added', 'no') + ' The matrix $A$ is of $' + S.dimTex(A) +
-                '$ and the matrix $B$ is of $' + S.dimTex(B) + '$. Adding two matrices requires that ' +
-                'have the <b>the same dimension</b>, because the sum is made element by element. ' +
+              h += tarjeta('Property: transpose of a sum',
+                '<p>' + S.badge('cannot be added', 'no') + ' Matrix $A$ is $' + S.dimTex(A) +
+                '$ and matrix $B$ is $' + S.dimTex(B) + '$. To add two matrices they must ' +
+                'have <b>the same dimension</b>, because addition is done element by element. ' +
                 'Write $B$ with ' + A.f + ' rows and ' + A.c + ' columns, for example <code>' +
                 esc(S.matTxt(S.matNula(A.f, A.c))) + '</code>.</p>', 'ap-card-ko');
             } else {
               var Sm = S.matSuma(A, B), izq = S.matTrans(Sm), der = S.matSuma(S.matTrans(A), Bt);
               var ok2 = S.matIgual(izq, der);
-              h += tarjeta('Property: transposed from a sum',
-                S.expr('First it is added and then it is transposed', '(A + B)^t = ' + S.matTex(Sm) + '^t = ' + S.matTex(izq)) +
-                S.expr('First it transposes and then it adds', 'A^t + B^t = ' + S.matTex(S.matTrans(A)) +
+              h += tarjeta('Property: transpose of a sum',
+                S.expr('First add, then transpose', '(A + B)^t = ' + S.matTex(Sm) + '^t = ' + S.matTex(izq)) +
+                S.expr('First transpose, then add', 'A^t + B^t = ' + S.matTex(S.matTrans(A)) +
                   ' + ' + S.matTex(Bt) + ' = ' + S.matTex(der)) +
-                '<p>' + (ok2 ? S.badge('coinciden', 'si') + ' ' + K('(A+B)^t = A^t + B^t') : S.badge('do not match', 'no')) +
-                ' The order of the summands does not matter: transpose respects the sum.</p>',
+                '<p>' + (ok2 ? S.badge('they match', 'si') + ' ' + K('(A+B)^t = A^t + B^t') : S.badge('do not match', 'no')) +
+                ' The order of the operations does not matter: transposing respects sums.</p>',
                 ok2 ? 'ap-card-ok' : 'ap-card-ko');
             }
           } else {
             if (A.c !== B.f) {
-              h += tarjeta('Ownership: transposed of a product',
-                '<p>' + S.badge('it cannot be multiplied', 'no') + ' $A$   s $' + S.dimTex(A) +
-                '$ and $B$ is of $' + S.dimTex(B) + '$: to multiply $A \\cdot B$ the <b> columns of $A$</b> ' +
+              h += tarjeta('Property: transpose of a product',
+                '<p>' + S.badge('they cannot be multiplied', 'no') + ' $A$   s $' + S.dimTex(A) +
+                '$ and $B$ is $' + S.dimTex(B) + '$: to multiply $A \\cdot B$, the <b>columns of $A$</b> ' +
                 '(' + A.c + ') must match the <b>rows of $B$</b> (' + B.f + '). ' +
-                'Write one $B$ with ' + A.c + ' rows.</p>', 'ap-card-ko');
+                'Write a $B$ with ' + A.c + ' rows.</p>', 'ap-card-ko');
             } else {
               var P = S.matProd(A, B), izq2 = S.matTrans(P), der2 = S.matProd(Bt, S.matTrans(A));
               var ok3 = S.matIgual(izq2, der2);
               var mal = (Bt.c === S.matTrans(A).f) ? S.matProd(S.matTrans(A), Bt) : null;
-              h += tarjeta('Ownership: transposed of a product',
-                S.expr('Product and then transposition', '(A \\cdot B)^t = ' + S.matTex(P) + '^t = ' + S.matTex(izq2)) +
-                S.expr('Transpose and reverse order', 'B^t \\cdot A^t = ' + S.matTex(izq2)) +
-                '<p>' + (ok3 ? S.badge('coinciden', 'si') + ' ' + K('(A \\cdot B)^t = B^t \\cdot A^t') : S.badge('do not match', 'no')) +
-                ' Here the <b>order is reversed </b>: first $B^t$ and then $A^t$.</p>' +
-                (mal ? '<p>If it were done $A^t \\cdot B^t$ i would leave ' + K(S.matTex(mal)) +
+              h += tarjeta('Property: transpose of a product',
+                S.expr('Multiply, then transpose', '(A \\cdot B)^t = ' + S.matTex(P) + '^t = ' + S.matTex(izq2)) +
+                S.expr('Transpose and reverse the order', 'B^t \\cdot A^t = ' + S.matTex(izq2)) +
+                '<p>' + (ok3 ? S.badge('they match', 'si') + ' ' + K('(A \\cdot B)^t = B^t \\cdot A^t') : S.badge('do not match', 'no')) +
+                ' Here the <b>order is reversed</b>: first $B^t$ and then $A^t$.</p>' +
+                (mal ? '<p>If you computed $A^t \\cdot B^t$ you would get ' + K(S.matTex(mal)) +
                   ', which in general is not the same.</p>'
-                  : '<p>In fact, $A^t \\cdot B^t$ it can’t even be calculated: the dimensions don’t fit.</p>'),
+                  : '<p>In fact, $A^t \\cdot B^t$ cannot even be calculated: the dimensions don\'t fit.</p>'),
                 ok3 ? 'ap-card-ok' : 'ap-card-ko');
             }
           }
@@ -1357,8 +1357,8 @@ return S.shell(node, 'Transposition of matrices',
           h += nota(cl.simetrica
             ? 'This matrix is <b>symmetric</b>: it matches its transpose, $A^t = A$.'
             : (cl.antisimetrica
-              ? 'This matrix is <b> antisymmetric</b>: when transposing all signs change, $A^t = -A$.'
-              : 'Compare $A$ with $A^t$: if they match, the matrix would be symmetrical.'));
+              ? 'This matrix is <b>antisymmetric</b>: transposing it changes every sign, $A^t = -A$.'
+              : 'Compare $A$ with $A^t$: if they match, the matrix would be symmetric.'));
         }
         return h;
       }));
@@ -1369,7 +1369,7 @@ return S.shell(node, 'Transposition of matrices',
      ================================================================== */
 
   /* Construye una matriz de orden n reflejando el triángulo superior.
-     texto = «2 3 4; 5 6; 7» (la primera fila empieza en la diagonal). */
+     texto = “2 3 4; 5 6; 7” (la primera fila empieza en la diagonal). */
   function desdeTriangulo(txt, n, anti) {
     var t = String(txt === undefined ? '' : txt).trim().replace(/[\r\n]+/g, ';').replace(/[−–—]/g, '-');
     if (t === '') {
@@ -1387,9 +1387,9 @@ return S.shell(node, 'Transposition of matrices',
     for (i = 0; i < n; i++) {
       esperado = n - i;
       if (leidas[i].length !== esperado) {
-        throw Error('In the upper triangle of an order matrix ' + n + 'The Row ' + (i + 1) +
+        throw Error('In the upper triangle of a matrix of order ' + n + ', row ' + (i + 1) +
           ' must have ' + esperado + (esperado === 1 ? ' element' : ' elements') +
-          ' (from diagonal to the right) and you have written ' + leidas[i].length +
+          ' (from the diagonal to the right) and you have written ' + leidas[i].length +
           '. For order ' + n + ' you have to write, for example, ' + ejemploTriangulo(n) + '.');
       }
     }
@@ -1419,34 +1419,34 @@ return S.shell(node, 'Transposition of matrices',
 
   R.simetrica = function (node) {
 return S.shell(node, 'Symmetry and antisymmetry',
-      'A square matrix is <b>symmetric</b> if $a_{ij} = a_{ji}$ (matches its transpose) and ' +
+      'A square matrix is <b>symmetric</b> if $a_{ij} = a_{ji}$ (it equals its transpose) and ' +
       '<b>antisymmetric</b> if $a_{ij} = -a_{ji}$ (and then its main diagonal is necessarily ' +
-      'zeros). In the top <i> triangle</i> mode you write only the top half, one line per row ' +
+      'zeros). In <i>upper triangle</i> mode you type only the top half, one line per row ' +
       'starting at the diagonal and separating the rows with <code>;</code>: for order 3, ' +
-      '<code>1 2 3; 4 5; 6</code>, the applet reflects the rest. In the mode <i>complete matrix</i> ' +
-      'write the integer matrix (<code>1 2; 2 5</code>) and the applet marks the corresponding pairs ' +
-      'and those who fail. Fractions are allowed (<code>1/2 3; 0 -2</code>).',
+      '<code>1 2 3; 4 5; 6</code>, and the applet reflects the rest. In <i>complete matrix</i> mode ' +
+      'you type the whole matrix (<code>1 2; 2 5</code>) and the applet marks the pairs that match ' +
+      'and the ones that fail. Fractions are allowed (<code>1/2 3; 0 -2</code>).',
       [
         { id: 'modo', label: 'Type', type: 'select', value: 'sim', options: [
           { value: 'sim', label: 'symmetric (a_ij = a_ji)' },
           { value: 'anti', label: 'antisymmetric (a_ij = −a_ji)' }
         ] },
         { id: 'origen', label: 'Entry', type: 'select', value: 'triangulo', options: [
-          { value: 'triangulo', label: 'top Triangle' },
-          { value: 'completa', label: 'full Matrix' }
+          { value: 'triangulo', label: 'upper triangle' },
+          { value: 'completa', label: 'complete matrix' }
         ] },
         { id: 'n', label: 'Order n', type: 'range', min: 2, max: 5, value: 3 },
-        { id: 'tri', label: 'Upper Triangle', type: 'text', value: '1 2 3; 4 5; 6', ancho: '14rem' },
-        { id: 'txt', label: 'Full Matrix', type: 'text', value: '1 2 3; 2 4 -1; 3 -1 0', ancho: '16rem' },
+        { id: 'tri', label: 'Upper triangle', type: 'text', value: '1 2 3; 4 5; 6', ancho: '14rem' },
+        { id: 'txt', label: 'Complete matrix', type: 'text', value: '1 2 3; 2 4 -1; 3 -1 0', ancho: '16rem' },
         escenarios([
-          { txt: 'symmetrical order 3', set: { modo: 'sim', origen: 'triangulo', n: 3, tri: '1 2 3; 4 5; 6' } },
-          { txt: 'antisymmetric order 3', tit: 'The diagonal is forced to zero', set: { modo: 'anti', origen: 'triangulo', n: 3, tri: '0 2 -3; 0 5; 0' } },
-          { txt: 'symmetrical order 4', set: { modo: 'sim', origen: 'triangulo', n: 4, tri: '2 1 0 -1; 3 4 5; 6 7; 8' } },
+          { txt: 'symmetric of order 3', set: { modo: 'sim', origen: 'triangulo', n: 3, tri: '1 2 3; 4 5; 6' } },
+          { txt: 'antisymmetric of order 3', tit: 'The diagonal is forced to be zero', set: { modo: 'anti', origen: 'triangulo', n: 3, tri: '0 2 -3; 0 5; 0' } },
+          { txt: 'symmetric of order 4', set: { modo: 'sim', origen: 'triangulo', n: 4, tri: '2 1 0 -1; 3 4 5; 6 7; 8' } },
           { txt: 'with fractions', set: { modo: 'sim', origen: 'triangulo', n: 3, tri: '1/2 3 -1; 2/3 0; 5' } },
-          { txt: 'check a Symmetrical', set: { modo: 'sim', origen: 'completa', n: 3, txt: '1 2 3; 2 4 -1; 3 -1 0' } },
-          { txt: 'almost symmetrical: one pair fails', tit: 'Locate the guilty element', set: { modo: 'sim', origen: 'completa', n: 3, txt: '1 2 3; 2 4 -1; 7 -1 0' } },
-          { txt: 'antisymmetric with wrong diagonal', tit: 'The diagonal must be zeros', set: { modo: 'anti', origen: 'completa', n: 3, txt: '1 2 -3; -2 0 5; 3 -5 0' } },
-          { txt: 'antisymmetric correct', set: { modo: 'anti', origen: 'completa', n: 3, txt: '0 2 -3; -2 0 5; 3 -5 0' } }
+          { txt: 'checking a symmetric one', set: { modo: 'sim', origen: 'completa', n: 3, txt: '1 2 3; 2 4 -1; 3 -1 0' } },
+          { txt: 'almost symmetric: one pair fails', tit: 'Find the faulty element', set: { modo: 'sim', origen: 'completa', n: 3, txt: '1 2 3; 2 4 -1; 7 -1 0' } },
+          { txt: 'antisymmetric with wrong diagonal', tit: 'The diagonal must be all zeros', set: { modo: 'anti', origen: 'completa', n: 3, txt: '1 2 -3; -2 0 5; 3 -5 0' } },
+          { txt: 'a correct antisymmetric one', set: { modo: 'anti', origen: 'completa', n: 3, txt: '0 2 -3; -2 0 5; 3 -5 0' } }
         ])
       ],
       guarda(function (v) {
@@ -1454,11 +1454,11 @@ return S.shell(node, 'Symmetry and antisymmetry',
         var n = ent(v.n, 2, 5, 3);
         var A, avisos = '';
         if (v.origen === 'completa') {
-          A = leeMat(v.txt, 'the Matrix', { cuadrada: true });
+          A = leeMat(v.txt, 'the matrix', { cuadrada: true });
           n = A.f;
         } else {
           A = desdeTriangulo(v.tri, n, anti);
-          if (anti) avisos += avisoSuave('In antisymmetric mode the <b>the main diagonal is forced to ' +
+          if (anti) avisos += avisoSuave('In antisymmetric mode the <b>main diagonal is forced to be ' +
             'zero</b>: if $a_{ii} = -a_{ii}$, then $2a_{ii} = 0$ and therefore $a_{ii} = 0$.');
         }
 
@@ -1493,35 +1493,35 @@ return S.shell(node, 'Symmetry and antisymmetry',
         }
 
         var h = enun(anti
-          ? '<b> antisymmetric matrix</b>: each element and its reflection with respect to the main diagonal ' +
-            'they must be opposite, $a_{ij} = -a_{ji}$, and the diagonal must be zeros.'
-          : 'Matrix <b>symmetric</b>: each element and its reflection with respect to the main diagonal ' +
-            'they must be equal, $a_{ij} = a_{ji}$. It\'s like the diagonal is a mirror.');
+          ? '<b>Antisymmetric matrix</b>: each element and its mirror image in the main diagonal ' +
+            'must be opposites, $a_{ij} = -a_{ji}$, and the diagonal must be all zeros.'
+          : '<b>Symmetric matrix</b>: each element and its mirror image in the main diagonal ' +
+            'must be equal, $a_{ij} = a_{ji}$. It\'s as if the diagonal were a mirror.');
         h += avisos;
 
         h += figuraMats([
           { A: A, nombre: 'A', rot: true, marcas: marcas, pulsable: false },
           { A: S.matTrans(A), nombre: 'At', op: '·  ·  ·', rot: false, pulsable: false }
         ], {
-          titulo: (anti ? 'Antisymmetry' : 'Symmetry') + ': pairs reflected with respect to the diagonal',
+          titulo: (anti ? 'Antisymmetry' : 'Symmetry') + ': pairs mirrored in the diagonal',
           subtitulo: 'each color joins position (i, j) with position (j, i); in red, failing pairs',
-          pie: cumple ? (anti ? 'It is true At = −A' : 'It is true At = A')
-            : (anti ? 'Not met At = −A' : 'Not met At = A'),
-          label: 'Matrix and its transpose with the symmetrical pairs marked',
+          pie: cumple ? (anti ? 'Aᵗ = −A holds' : 'Aᵗ = A holds')
+            : (anti ? 'Aᵗ = −A does not hold' : 'Aᵗ = A does not hold'),
+          label: 'Matrix and its transpose with the symmetric pairs marked',
           cap: anti ? 'Comparison with $-A^t$: if the matrix is antisymmetric, $A^t = -A$.'
-            : 'Comparison with $A^t$: if the matrix is symmetrical, $A^t = A$.'
+            : 'Comparison with $A^t$: if the matrix is symmetric, $A^t = A$.'
         });
 
         h += S.kvs([
-          'orden ' + K(String(n)),
-          cumple ? S.badge(anti ? 'it is antisymmetric' : 'is symmetrical', 'si')
-            : S.badge(anti ? 'is not antisymmetric' : 'it is not symmetrical', 'no'),
+          'order ' + K(String(n)),
+          cumple ? S.badge(anti ? 'it is antisymmetric' : 'is symmetric', 'si')
+            : S.badge(anti ? 'is not antisymmetric' : 'it is not symmetric', 'no'),
           'pairs compared: ' + K(String(pares.length)),
-          fallos.length ? S.badge(fallos.length + (fallos.length === 1 ? ' failed Pair' : ' pairs Fail'), 'no')
-            : S.badge('all pairs square', 'si')
+          fallos.length ? S.badge(fallos.length + (fallos.length === 1 ? ' failing pair' : ' pairs fail'), 'no')
+            : S.badge('all pairs match', 'si')
         ]);
 
-        h += S.tabla(['Pair of positions', 'Values', anti ? 'Are they opposites?' : 'Are they the same?'],
+        h += S.tabla(['Pair of positions', 'Values', anti ? 'Are they opposites?' : 'Are they equal?'],
           pares.map(function (p) {
             return {
               clase: p.bien ? 'ap-ok-row' : '',
@@ -1536,28 +1536,28 @@ return S.shell(node, 'Symmetry and antisymmetry',
 
         if (anti) {
           h += (diagMal.length
-            ? tarjeta('Main Diagonal', '<p>' + S.badge('mal', 'no') +
+            ? tarjeta('Main diagonal', '<p>' + S.badge('mal', 'no') +
               ' In an antisymmetric matrix all elements of the diagonal must be zero, ' +
               'and here they are not: ' + diagMal.map(function (k) {
                 return '$a_{' + (k + 1) + (k + 1) + '} = ' + FT(A.a[k][k]) + '$';
               }).join(', ') + '.</p>', 'ap-card-ko')
-            : tarjeta('Main Diagonal', '<p>' + S.badge('correcta', 'si') +
-              ' All elements of the diagonal are zero, as antisymmetry demands: ' +
-              '$a_{ii} = -a_{ii}$ it follows $a_{ii} = 0$.</p>', 'ap-card-ok'));
+            : tarjeta('Main diagonal', '<p>' + S.badge('correct', 'si') +
+              ' All diagonal elements are zero, as antisymmetry requires: from ' +
+              '$a_{ii} = -a_{ii}$ it follows that $a_{ii} = 0$.</p>', 'ap-card-ok'));
         }
 
         h += rejilla2([
           tarjeta('Matrix A', S.expr('', 'A = ' + S.matTex(A), false)),
-          tarjeta(anti ? 'Its transpose and its opposite' : 'Your transpose',
+          tarjeta(anti ? 'Its transpose and its opposite' : 'Its transpose',
             S.expr('', 'A^t = ' + S.matTex(S.matTrans(A)), false) +
             (anti ? S.expr('', '-A = ' + S.matTex(S.opuesta(A)), false) : ''))
         ]);
 
         h += '<p>' + (anti ? cl.razones.antisimetrica : cl.razones.simetrica) + '</p>';
         h += nota(anti
-          ? 'An antisymmetric matrix always has zero because its diagonal is zero.'
+          ? 'An antisymmetric matrix always has zero trace, because its diagonal is all zeros.'
           : 'Any diagonal matrix is symmetric: if everything outside the diagonal is zero, ' +
-            'the reflection of one zero is another zero.');
+            'the mirror image of a zero is another zero.');
         return h;
       }));
   };
@@ -1566,19 +1566,19 @@ return S.shell(node, 'Symmetry and antisymmetry',
      9 · descomponSim · A = S + H
      ================================================================== */
   R.descomponSim = function (node) {
-return S.shell(node, 'Every square matrix is the sum of a symmetric and an antisymmetric',
-      'Write a matrix <b>square</b> in rows, separating the rows with <code>;</code>: ' +
-      '<code>1 2 3; 4 5 6; 7 8 9</code> (fractions are allowed <code>1/2 3; 0 -2</code>). ' +
-      'The applet calculates the <b>symmetric Part</b> $S = \\tfrac12(A + A^t)$ and the <b>part ' +
-      'antisymmetric</b> $H = \\tfrac12(A - A^t)$, check that $A = S + H$ and verify that $S$ is ' +
-      'symmetric and $H$ antisymmetric. With sliders <b>i</b> and <b>j</b> (or by pressing a cell) ' +
+return S.shell(node, 'Every square matrix is the sum of a symmetric matrix and an antisymmetric one',
+      'Write a <b>square</b> matrix by rows, separating the rows with <code>;</code>: ' +
+      '<code>1 2 3; 4 5 6; 7 8 9</code> (fractions are allowed: <code>1/2 3; 0 -2</code>). ' +
+      'The applet calculates the <b>symmetric part</b> $S = \\tfrac12(A + A^t)$ and the <b>antisymmetric ' +
+      'part</b> $H = \\tfrac12(A - A^t)$, checks that $A = S + H$ and verifies that $S$ is ' +
+      'symmetric and $H$ antisymmetric. With the <b>i</b> and <b>j</b> sliders (or by clicking a cell) ' +
       'you can see the check in a specific position.',
       [
         { id: 'txt', label: 'Matrix A', type: 'text', value: '1 2 3; 4 5 6; 7 8 9', ancho: '18rem' },
-        { id: 'i', label: 'Row I', type: 'range', min: 1, max: 5, value: 1 },
+        { id: 'i', label: 'Row i', type: 'range', min: 1, max: 5, value: 1 },
         { id: 'j', label: 'Column j', type: 'range', min: 1, max: 5, value: 2 },
         { id: 'pasos', label: 'See the steps', type: 'check', value: true },
-        { id: 'azar', label: 'Random Matrix', type: 'button', click: function (ctl) {
+        { id: 'azar', label: 'Random matrix', type: 'button', click: function (ctl) {
           var n = 3;
           try {
             var A0 = S.parseMat(String(ctl.txt.value || '1 2; 3 4'));
@@ -1589,15 +1589,15 @@ return S.shell(node, 'Every square matrix is the sum of a symmetric and an antis
         escenarios([
           { txt: 'classic 3×3', tit: 'The matrix of the first nine numbers', set: { txt: '1 2 3; 4 5 6; 7 8 9', i: 1, j: 2, pasos: true } },
           { txt: 'order 2', set: { txt: '1 2; 3 4', i: 1, j: 2, pasos: true } },
-          { txt: 'it is already symmetrical', tit: 'So H is the null matrix', set: { txt: '1 2 3; 2 0 -1; 3 -1 4', i: 1, j: 3, pasos: true } },
-          { txt: 'it is already antisymmetric', tit: 'So S is the null matrix', set: { txt: '0 2 -3; -2 0 5; 3 -5 0', i: 1, j: 2, pasos: true } },
-          { txt: 'fractions appear', tit: 'Stockings are not always whole', set: { txt: '0 1; 0 0', i: 1, j: 2, pasos: true } },
+          { txt: 'it is already symmetric', tit: 'so H is the zero matrix', set: { txt: '1 2 3; 2 0 -1; 3 -1 4', i: 1, j: 3, pasos: true } },
+          { txt: 'it is already antisymmetric', tit: 'so S is the zero matrix', set: { txt: '0 2 -3; -2 0 5; 3 -5 0', i: 1, j: 2, pasos: true } },
+          { txt: 'fractions appear', tit: 'The averages are not always whole numbers', set: { txt: '0 1; 0 0', i: 1, j: 2, pasos: true } },
           { txt: 'order 4', set: { txt: '1 2 3 4; 0 1 2 3; 0 0 1 2; 0 0 0 1', i: 2, j: 4, pasos: false } },
           { txt: 'with fractions', set: { txt: '1/2 3; -2 5/3', i: 1, j: 2, pasos: true } }
         ])
       ],
       guarda(function (v, ctl, out, api) {
-        var A = leeMat(v.txt, 'the A matrix', { max: 5, cuadrada: true });
+        var A = leeMat(v.txt, 'matrix A', { max: 5, cuadrada: true });
         var n = A.f;
         var D = S.descomponSim(A);
         var i = ent(v.i, 1, 5, 1), j = ent(v.j, 1, 5, 1);
@@ -1605,23 +1605,23 @@ return S.shell(node, 'Every square matrix is the sum of a symmetric and an antis
         if (j > n) j = n;
 
         var h = enun('Every square matrix can be written, and in only one way, as the sum of a ' +
-          '<b> symmetric matrix</b> and an <b> antisymmetric matrix</b>: ' + K('A = S + H') + '.');
+          '<b>symmetric matrix</b> and an <b>antisymmetric matrix</b>: ' + K('A = S + H') + '.');
 
         h += figuraMats([
           { A: A, nombre: 'A', rot: true, pulsable: true, sub: 'starting matrix',
             marcas: [{ i: i - 1, j: j - 1, col: COL.rojo }] },
-          { A: D.S, nombre: 'S (symmetrical)', op: '=', rot: false, pulsable: false,
+          { A: D.S, nombre: 'S (symmetric)', op: '=', rot: false, pulsable: false,
             sub: 'S = (A + At) / 2', marcas: [{ i: i - 1, j: j - 1, col: COL.rojo }] },
           { A: D.H, nombre: 'H (antisymmetric)', op: '+', rot: false, pulsable: false,
             sub: 'H = (A − At) / 2', marcas: [{ i: i - 1, j: j - 1, col: COL.rojo }] }
         ], {
           titulo: 'Decomposition A = S + H',
-          subtitulo: 'the marked cell meets a' + i + j + ' = s' + i + j + ' + h' + i + j,
+          subtitulo: 'the marked cell satisfies a' + i + j + ' = s' + i + j + ' + h' + i + j,
           cw: 96,
           pie: llano(A.a[i - 1][j - 1]) + ' = ' +
             S.sumandosTxt([llano(D.S.a[i - 1][j - 1]), llano(D.H.a[i - 1][j - 1])]),
           label: 'A matrix and its symmetric and antisymmetric parts',
-          cap: 'Check in the marked position: $a_{' + i + j + '} = ' + FT(A.a[i - 1][j - 1]) +
+          cap: 'Check at the marked position: $a_{' + i + j + '} = ' + FT(A.a[i - 1][j - 1]) +
             ' = ' + S.sumandosTex([FT(D.S.a[i - 1][j - 1]), FT(D.H.a[i - 1][j - 1])]) + '$.'
         });
         celdasPulsables(api, 'i', 'j');
@@ -1633,13 +1633,13 @@ return S.shell(node, 'Every square matrix is the sum of a symmetric and an antis
           });
         } else {
           h += rejilla2([
-            tarjeta('Symmetrical part', S.expr('', 'S = ' + S.matTex(D.S), false)),
+            tarjeta('Symmetric part', S.expr('', 'S = ' + S.matTex(D.S), false)),
             tarjeta('Antisymmetric part', S.expr('', 'H = ' + S.matTex(D.H), false))
           ]);
         }
 
         h += S.kvs([
-          D.simetricaOk ? S.badge('S is symmetric', 'si') : S.badge('S is not symmetrical', 'no'),
+          D.simetricaOk ? S.badge('S is symmetric', 'si') : S.badge('S is not symmetric', 'no'),
           D.antisimetricaOk ? S.badge('H is antisymmetric', 'si') : S.badge('H is not antisymmetric', 'no'),
           D.sumaOk ? S.badge('S + H = A', 'si') : S.badge('S + H ≠ A', 'no'),
           'trace of A: ' + K('\\operatorname{tr}(A) = ' + FT(S.traza(A)))
@@ -1663,23 +1663,23 @@ return S.shell(node, 'Every square matrix is the sum of a symmetric and an antis
 
         h += rejilla2([
           tarjeta('Why is S symmetric?',
-            '<p>$S^t = \\tfrac12 (A + A^t)^t = \\tfrac12 (A^t + A) = S$: when transposing a sum ' +
-            'the summands are transposed, and the sum does not change order.</p>' +
+            '<p>Because $S^t = \\tfrac12 (A + A^t)^t = \\tfrac12 (A^t + A) = S$: when you transpose a sum ' +
+            'you transpose each term, and addition does not depend on the order.</p>' +
             S.expr('', 'S^t = ' + S.matTex(S.matTrans(D.S)) + ' = S', false), 'ap-card-ok'),
           tarjeta('Why is H antisymmetric?',
-            '<p>$H^t = \\tfrac12 (A - A^t)^t = \\tfrac12 (A^t - A) = -H$: When transposing, the rest ' +
-            'change order y the minus sign appears.</p>' +
+            '<p>Because $H^t = \\tfrac12 (A - A^t)^t = \\tfrac12 (A^t - A) = -H$: when you transpose, the subtraction ' +
+            'changes order and a minus sign appears.</p>' +
             S.expr('', 'H^t = ' + S.matTex(S.matTrans(D.H)) + ' = -H', false), 'ap-card-ok')
         ]);
 
         var cl = S.clasifica(A);
-        if (cl.simetrica) h += nota('As $A$ it was already symmetrical, its antisymmetric part being the <b>null matrix</b>: ' +
-          '$H = 0$ y $S = A$.');
-        if (cl.antisimetrica) h += nota('As $A$ it was already antisymmetric, its symmetric part being the <b>null matrix</b>: ' +
-          '$S = 0$ y $H = A$.');
-        h += nota('This decomposition is <b> unique</b>: if $A = S\' + H\'$ with $S\'$ symmetrical and $H\'$ ' +
-          'antisymmetric, when transposing is obtained $A^t = S\' - H\'$, adding and subtracting the two ' +
-          'and the same goes for $S\' = \\tfrac12(A + A^t)$ and $H\' = \\tfrac12(A - A^t)$.');
+        if (cl.simetrica) h += nota('Since $A$ was already symmetric, its antisymmetric part is the <b>zero matrix</b>: ' +
+          '$H = 0$ and $S = A$.');
+        if (cl.antisimetrica) h += nota('Since $A$ was already antisymmetric, its symmetric part is the <b>zero matrix</b>: ' +
+          '$S = 0$ and $H = A$.');
+        h += nota('This decomposition is <b>unique</b>: if $A = S\' + H\'$ with $S\'$ symmetric and $H\'$ ' +
+          'antisymmetric, transposing gives $A^t = S\' - H\'$, and adding and subtracting the two ' +
+          'equalities gives exactly $S\' = \\tfrac12(A + A^t)$ and $H\' = \\tfrac12(A - A^t)$.');
         return h;
       }));
   };

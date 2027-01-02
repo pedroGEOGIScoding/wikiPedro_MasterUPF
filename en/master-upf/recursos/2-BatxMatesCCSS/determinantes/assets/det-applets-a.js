@@ -1,15 +1,15 @@
 /* =====================================================================
-   det-applets-a.js · Módulo A del Tema 2 «Determinantes»
+   det-applets-a.js · Módulo A del Tema 2 “Determinantes”
    2.º de Bachillerato · Matemáticas Aplicadas a las Ciencias Sociales
    Ruta: 2-BatxMatesCCSS/determinantes/assets/det-applets-a.js
 
-   Applets de los archivos 01 «Determinantes» y 02 «Determinantes de
-   orden 2 y 3». Se carga DESPUÉS del núcleo det-applets.js (window.DET),
+   Applets de los archivos 01 “Determinantes” y 02 “Determinantes de
+   orden 2 y 3”. Se carga DESPUÉS del núcleo det-applets.js (window.DET),
    de la capa de álgebra matricial det-applets-alg.js y de la capa propia
    del tema det-applets-det.js, de la que toma TODO el motor exacto:
    lectura de matrices, determinante, regla de Sarrus, polinomio del
    determinante con parámetro y resolución de la ecuación det = valor.
-   Aquí no se calcula álgebra «a mano»: este módulo orquesta, explica y
+   Aquí no se calcula álgebra “a mano”: este módulo orquesta, explica y
    dibuja.
 
    ---------------------------------------------------------------------
@@ -42,10 +42,10 @@
                  destacado de que esas barras NO son un valor absoluto:
                  como determinante |−5| = −5, no 5.
 
-   orden2        Matriz 2×2 editable. Modo «diagonales»: las dos
+   orden2        Matriz 2×2 editable. Modo “diagonales”: las dos
                  diagonales resaltadas en verde y en rojo sobre un SVG
                  grande, el producto de cada una y la resta final. Modo
-                 «área»: el determinante como área con signo del
+                 “área”: el determinante como área con signo del
                  paralelogramo que forman los dos vectores fila.
 
    sarrus        Matriz 3×3 editable. Usa DET.sarrus(A). Dibuja la matriz
@@ -79,9 +79,9 @@
      llano con S.textoPlano y S.numTxtDet (coma decimal, signo menos
      U+2212, subíndices ₁₂₃, punto de producto ·).
    · Los índices que ve el alumno son SIEMPRE base 1.
-   · Nunca se escribe «+ −3»: se escribe «+ (−3)» (S.parTxtDet,
+   · Nunca se escribe “+ −3”: se escribe “+ (−3)” (S.parTxtDet,
      S.sumandosTxt, S.sumandosTex).
-   · Los títulos no se numeran: el armazón escribe «Applet · …».
+   · Los títulos no se numeran: el armazón escribe “Applet · …”.
 
    Sin OJS, sin CDN, sin dependencias externas. ES5 (var/function) salvo
    BigInt, que ya usa el núcleo.
@@ -92,19 +92,19 @@
   var S = window.DET;
   if (!S) {
     if (window.console && console.error) {
-      console.error('[determinants] det-applets-a.js needs det-applets.js loaded before.');
+      console.error('[determinants] det-applets-a.js needs det-applets.js to be loaded first.');
     }
     return;
   }
   if (!S.parseMat || !S.det) {
     if (window.console && console.error) {
-      console.error('[determinants] det-applets-a.js needs det-applets-alg.js loaded before.');
+      console.error('[determinants] det-applets-a.js needs det-applets-alg.js to be loaded first.');
     }
     return;
   }
   if (!S.sarrus || !S.polDeMatriz) {
     if (window.console && console.error) {
-      console.error('[determinants] det-applets-a.js needs det-applets-det.js loaded before.');
+      console.error('[determinants] det-applets-a.js needs det-applets-det.js to be loaded first.');
     }
     return;
   }
@@ -149,7 +149,7 @@
       try {
         var h = f(v, ctl, out, api);
         if (h === undefined || h === null || h === '') {
-          return '<div class="mx-info">Adjust the data to see the development.</div>';
+          return '<div class="mx-info">Adjust the data to see the working.</div>';
         }
         return h;
       } catch (e) { return avisoHTML(e); }
@@ -168,7 +168,7 @@
   function escenarios(lista, etiqueta) {
     return {
       type: 'presets',
-      label: etiqueta || 'Stages',
+      label: etiqueta || 'Examples',
       list: lista.map(function (c) {
         return {
           label: c.txt,
@@ -192,47 +192,47 @@
 
   /* Texto compartido: cómo se escribe una matriz. */
   var COMO_MAT =
-    'Write the matrix <b> by rows</b>: the elements of a row separated by spaces and the ' +
-    'the lines are separated by <code>;</code> or by line breaks. For example <code>1 2 3; 4 5 6</code> ' +
-    'is a dimension matrix 2×3. Integers (<code>-2</code>), decimals with comma are allowed ' +
+    'Write the matrix <b>by rows</b>: the elements of a row separated by spaces and the ' +
+    'rows separated by <code>;</code> or by line breaks. For example, <code>1 2 3; 4 5 6</code> ' +
+    'is a 2×3 matrix. Integers (<code>-2</code>), decimals ' +
     '(<code>0.5</code>) and fractions (<code>1/2</code>). All rows must have the same ' +
     'number of elements.';
 
   var COMO_NUM =
-    'Numbers are written as integer (<code>3</code>, <code>-2</code>), decimal with comma ' +
-    '(<code>0.5</code>) or fraction (<code>3/4</code>).';
+    'Numbers can be written as an integer (<code>3</code>, <code>-2</code>), a decimal ' +
+    '(<code>0.5</code>) or a fraction (<code>3/4</code>).';
 
   function pista() {
-    return 'Write the items in each row separated by spaces and separate rows ' +
+    return 'Write the elements of each row separated by spaces, with the rows separated ' +
       'by ‘;’, for example 1 2 3; 4 5 6.';
   }
 
   /* Lectura de una matriz con tope de tamaño para que quepa en la figura. */
   function leeMat(txt, nombre, opts) {
     opts = opts || {};
-    nombre = nombre || 'the Matrix';
+    nombre = nombre || 'the matrix';
     var t = String(txt === undefined || txt === null ? '' : txt).trim();
     if (t === '') throw Error('Missing ' + nombre + '. ' + pista());
     var A = S.parseMat(t);
     if (opts.orden && (A.f !== opts.orden || A.c !== opts.orden)) {
-      throw Error('Here you need an order matrix ' + opts.orden + ' (i.e. from ' +
-        opts.orden + '×' + opts.orden + ') y ' + nombre + '   s ' + A.f + '×' + A.c + '. ' +
-        (opts.orden === 3 ? 'Write for example 1 2 3; 4 5 6; 7 8 10.' : 'Write for example 3 1; 2 4.'));
+      throw Error('Here you need a matrix of order ' + opts.orden + ' (that is, from ' +
+        opts.orden + '×' + opts.orden + ') and ' + nombre + ' is ' + A.f + '×' + A.c + '. ' +
+        (opts.orden === 3 ? 'For example, write 1 2 3; 4 5 6; 7 8 10.' : 'For example, write 3 1; 2 4.'));
     }
     var tope = opts.max || MAXDIM;
     if (A.f > tope || A.c > tope) {
-      throw Error('To make the figure read well, ' + nombre + ' can have as much ' + tope +
-        ' rows and ' + tope + ' columns, and you\'ve written one of ' + A.f + '×' + A.c +
+      throw Error('To keep the figure readable, ' + nombre + ' can have at most ' + tope +
+        ' rows and ' + tope + ' columns, but yours is ' + A.f + '×' + A.c +
         '. Try something like 1 2 3; 4 5 6.');
     }
     if (opts.cuadrada && A.f !== A.c) {
       throw Error('Here you need a SQUARE matrix (same number of rows as columns) and ' +
-        nombre + '   s ' + A.f + '×' + A.c + '. Write for example 1 2; 3 4.');
+        nombre + ' is ' + A.f + '×' + A.c + '. Write for example 1 2; 3 4.');
     }
     if (opts.orden && A.f !== opts.orden) {
-      throw Error('Here you need an order matrix ' + opts.orden + ' (i.e. from ' +
-        opts.orden + '×' + opts.orden + ') y ' + nombre + '   s ' + A.f + '×' + A.c + '. ' +
-        (opts.orden === 3 ? 'Write for example 1 2 3; 4 5 6; 7 8 10.' : 'Write for example 3 1; 2 4.'));
+      throw Error('Here you need a matrix of order ' + opts.orden + ' (that is, from ' +
+        opts.orden + '×' + opts.orden + ') and ' + nombre + ' is ' + A.f + '×' + A.c + '. ' +
+        (opts.orden === 3 ? 'For example, write 1 2 3; 4 5 6; 7 8 10.' : 'For example, write 3 1; 2 4.'));
     }
     return A;
   }
@@ -257,15 +257,15 @@
   function fact(n) { var r = 1, k; for (k = 2; k <= n; k++) r *= k; return r; }
 
   /* Número corriente escrito en la prosa con la coma decimal española:
-     6 -> «6», 0,5 -> «0,5». Nunca deja un punto decimal a la vista. */
+     6 -> “6”, 0,5 -> “0,5”. Nunca deja un punto decimal a la vista. */
   function numCom(x) {
     var t = String(x);
     if (t.indexOf('e') >= 0 || t.indexOf('E') >= 0) t = Number(x).toFixed(6).replace(/0+$/, '').replace(/\.$/, '');
-    return t.replace('.', ',').replace(/^-/, '\u2212');
+    return t.replace(/^-/, '\u2212');
   }
 
   /* ¿Es este trozo de texto un número admitido (entero, decimal con coma o
-     con punto, o fracción)? Sirve para avisar de que «hola» no es una
+     con punto, o fracción)? Sirve para avisar de que “hola” no es una
      coordenada ANTES de contar cuántas coordenadas hay. */
   function esNumTxt(t) {
     var s = String(t === undefined || t === null ? '' : t).trim().replace(/^\+/, '');
@@ -719,48 +719,48 @@
   }
 
   R.queEs = function (node) {
-    return S.shell(node, 'What is a Determinant',
-      'To each matrix <b>square</b> it is associated with a number, <b>determinant</b>. ' +
+    return S.shell(node, 'What is a determinant',
+      'Every <b>square</b> matrix has an associated number, its <b>determinant</b>. ' +
       'Rectangular matrices have no determinant. ' + COMO_MAT + ' ' +
-      'Test first with <code>3 1; 2 4</code> and then with <code>1 2 3; 4 5 6</code>, which is not ' +
-      'square. With the slider <b>featured Product</b> they are highlighted in the figure ' +
-      'elements of one of the summands of the definition: in each summand there is <b> an element ' +
-      'each row y one of each column</b>, and there are as many additions as there are ways to choose them, it\'s ' +
-      'decir n!.',
+      'Try first with <code>3 1; 2 4</code> and then with <code>1 2 3; 4 5 6</code>, which is not ' +
+      'square. Use the <b>highlighted product</b> slider to highlight in the figure the ' +
+      'elements of one of the terms of the definition: in each term there is <b>one element from ' +
+      'each row and one from each column</b>, and there are as many terms as ways of choosing them, that is, ' +
+      'n!.',
       [
         { id: 'txt', label: 'Matrix A', type: 'text', value: '3 1; 2 4', ancho: '18rem' },
-        { id: 'k', label: 'Featured product', type: 'range', min: 0, max: 6, value: 0 },
+        { id: 'k', label: 'Highlighted product', type: 'range', min: 0, max: 6, value: 0 },
         { id: 'sig', label: 'Next product', type: 'button', click: function (ctl) {
           var k = ent(ctl.k && ctl.k.value, 0, 6, 0);
           pon(ctl, { k: (k + 1) % 7 });
         } },
         escenarios([
-          { txt: 'order 2', tit: 'Dos sumandos: 2! = 2', set: { txt: '3 1; 2 4', k: 0 } },
-          { txt: 'order 3', tit: 'Six adding up: 3! = 6', set: { txt: '1 2 3; 4 5 6; 7 8 10', k: 0 } },
-          { txt: 'order 1', tit: 'One adding up: 1! = 1', set: { txt: '-5', k: 0 } },
-          { txt: 'not square 2×3', tit: 'A rectangular matrix has no determinant', set: { txt: '1 2 3; 4 5 6', k: 0 } },
-          { txt: 'not square 3×2', set: { txt: '1 2; 3 4; 5 6', k: 0 } },
-          { txt: 'zero Determinant', tit: 'The second row is twice the first', set: { txt: '1 2; 2 4', k: 0 } },
+          { txt: 'order 2', tit: 'Two terms: 2! = 2', set: { txt: '3 1; 2 4', k: 0 } },
+          { txt: 'order 3', tit: 'Six terms: 3! = 6', set: { txt: '1 2 3; 4 5 6; 7 8 10', k: 0 } },
+          { txt: 'order 1', tit: 'One term: 1! = 1', set: { txt: '-5', k: 0 } },
+          { txt: 'non-square 2×3', tit: 'A rectangular matrix has no determinant', set: { txt: '1 2 3; 4 5 6', k: 0 } },
+          { txt: 'non-square 3×2', set: { txt: '1 2; 3 4; 5 6', k: 0 } },
+          { txt: 'zero determinant', tit: 'The second row is twice the first', set: { txt: '1 2; 2 4', k: 0 } },
           { txt: 'with fractions', set: { txt: '1/2 3; -2 1/4', k: 0 } },
-          { txt: 'order 4 (number only)', tit: 'With 4! = 24 addons are no longer listed', set: { txt: '1 0 2 3; 0 1 4 5; 2 1 0 1; 3 0 1 2', k: 0 } }
+          { txt: 'order 4 (number only)', tit: 'With 4! = 24 terms they are no longer listed', set: { txt: '1 0 2 3; 0 1 4 5; 2 1 0 1; 3 0 1 2', k: 0 } }
         ])
       ],
       guarda(function (v) {
         var A = leeMat(v.txt, 'your matrix');
         var m = A.f, n = A.c;
-        var h = enun('A determinant is an <b>number</b> associated with a matrix <b>square</b>. ' +
+        var h = enun('A determinant is a <b>number</b> associated with a <b>square</b> matrix. ' +
           'It is written $|A|$ or $\\det(A)$. It is obtained by adding all the possible products of ' +
-          '$n$ elements taking <b>one from each row y one of each column</b>, half with his ' +
-          'sign and the other half with the opposite.');
+          '$n$ elements taking <b>one from each row and one from each column</b>, half of them with their ' +
+          'sign and the other half with the opposite sign.');
 
         if (m !== n) {
           h += figuraUna(A, {
-            titulo: 'Dimension Matrix ' + m + ' × ' + n,
+            titulo: 'Matrix of dimension ' + m + ' × ' + n,
             subtitulo: 'is not square: no determinant can be associated with it',
             nombre: 'A', barras: false,
-            pie: 'There is no way to take an item from every row and every column',
+            pie: 'There is no way to take one element from each row and each column',
             label: 'Rectangular matrix, which has no determinant',
-            cap: 'The matrix is of dimension $' + S.dimTex(A) + '$, so it\'s not square.'
+            cap: 'The matrix has size $' + S.dimTex(A) + '$, so it is not square.'
           });
           h += S.kvs([
             'dimension ' + K(S.dimTex(A)),
@@ -769,15 +769,15 @@
           ]);
           h += rejilla2([
             tarjeta('Why not?',
-              '<p>To form a summation you have to choose an element from each row y, at the same time, one ' +
-              'of each column. With ' + m + ' rows and ' + n + ' columns that\'s impossible: leftover ' +
+              '<p>To form a term you have to choose one element from each row and, at the same time, one ' +
+              'from each column. With ' + m + ' rows and ' + n + ' columns that is impossible: there are leftover ' +
               (m > n ? 'rows' : 'columns') + '.</p>'),
-            tarjeta('And then what can be done?',
-              '<p>From a rectangular matrix they can be extracted <b>minors</b>: determinants of ' +
-              'the square submatrices that are obtained by choosing the same number of rows that ' +
-              'of columns. This is what will be used to calculate the rank.</p>')
+            tarjeta('So what can be done?',
+              '<p>From a rectangular matrix we can extract <b>minors</b>: determinants of ' +
+              'the square submatrices obtained by choosing as many rows as ' +
+              'columns. This is what will be used to calculate the rank.</p>')
           ]);
-          h += nota('Change the matrix by a square, for example <code>3 1; 2 4</code>, ' +
+          h += nota('Replace the matrix with a square one, for example <code>3 1; 2 4</code>, ' +
             'and its determinant will appear.');
           return h;
         }
@@ -793,10 +793,10 @@
           titulo: 'Determinant of order ' + n,
           subtitulo: elegido
             ? 'term ' + k + ' of ' + lista.length + ': ' + elegido.nombreTxt +
-              ' (signo ' + (elegido.signo === 1 ? '+' : '\u2212') + ')'
-            : (n === 1 ? 'in order 1 there is only one summing, and it carries signo +'
-              : (n <= 3 ? 'move the slider to highlight each of the ' + nf + ' sumandos'
-                : 'in order ' + n + ' there are ' + nf + ' adding: too many to list')),
+              ' (sign ' + (elegido.signo === 1 ? '+' : '\u2212') + ')'
+            : (n === 1 ? 'in order 1 there is only one term, and it has a + sign'
+              : (n <= 3 ? 'move the slider to highlight each of the ' + nf + ' terms'
+                : 'in order ' + n + ' there are ' + nf + ' terms: too many to list')),
           nombre: 'A', barras: true,
           marcas: elegido ? elegido.indices.map(function (p) {
             return {
@@ -807,20 +807,20 @@
             };
           }) : [],
           pie: elegido
-            ? 'Adding featured: ' + elegido.nombreTxt + ' = ' + elegido.cuentaTxt
+            ? 'Highlighted term: ' + elegido.nombreTxt + ' = ' + elegido.cuentaTxt
             : 'Value of the determinant: |A| = ' + NT(D),
-          label: 'Determinant of order ' + n + ' with the elements of a highlighted summand',
-          cap: 'Each addition takes <b> one element from each row y one from each column </b>: therefore ' +
-            'never repeat a row or a column.'
+          label: 'Determinant of order ' + n + ' with the elements of one term highlighted',
+          cap: 'Each term takes <b>one element from each row and one from each column</b>: that is why ' +
+            'no row or column is ever repeated.'
         });
 
-        h += S.resultado(K('|A| = ' + FT(D)), 'determinant of the order matrix ' + n);
+        h += S.resultado(K('|A| = ' + FT(D)), 'determinant of the matrix of order ' + n);
         h += S.kvs([
-          'orden ' + K(String(n)),
+          'order ' + K(String(n)),
           S.badge('is square', 'si'),
-          'sumandos: ' + K(n + '! = ' + nf),
-          'with signo + : ' + K(String(nf / 2 >= 1 ? Math.max(1, nf / 2) : 1)),
-          cero(D) ? S.badge('zero Determinant', 'no') : S.badge('non-zero Determinant', 'si')
+          'terms: ' + K(n + '! = ' + nf),
+          'with a + sign: ' + K(String(nf / 2 >= 1 ? Math.max(1, nf / 2) : 1)),
+          cero(D) ? S.badge('zero determinant', 'no') : S.badge('non-zero determinant', 'si')
         ]);
 
         if (n <= 3) {
@@ -836,39 +836,41 @@
               ]
             };
           });
-          h += S.tabla(['#', 'Output', 'Sign', 'Account', 'Contribute'], filas, { thPrimera: false });
+          h += S.tabla(['#', 'Product', 'Sign', 'Calculation', 'Adds'], filas, { thPrimera: false });
 
           /* suma llana con los signos bien espaciados: a11·a22 - a12·a21 */
           var listaTxt = lista.map(function (t, idx) {
             if (idx === 0) return (t.signo === 1 ? '' : '\u2212 ') + t.nombreTxt;
             return (t.signo === 1 ? ' + ' : ' \u2212 ') + t.nombreTxt;
           });
-          h += S.expr('Definition developed for order ' + n,
+          h += S.expr('Expanded definition for order ' + n,
             '|A| = ' + lista.map(function (t, idx) {
               var s = t.nombres.map(function (s2, q) { return aijTex(q + 1, t.perm[q] + 1); }).join(' \\cdot ');
               if (idx === 0) return (t.signo === 1 ? '' : '-') + s;
               return (t.signo === 1 ? ' + ' : ' - ') + s;
             }).join(''));
-          h += S.expr('With the numbers in your matrix',
+          h += S.expr('With the numbers from your matrix',
             '|A| = ' + S.sumandosTex(lista.map(function (t) { return FT(t.aporta); })) +
             ' = ' + FT(D));
           h += nota(n === 1
-            ? 'In order 1 there are <b>a single summing</b> (' + K('1! = 1') + '), and bears a sign ' +
-              '<b>+</b>: there is nothing to divide between the two signs. In plain text: ' +
+            ? 'In order 1 there is <b>a single term</b> (' + K('1! = 1') + '), and it has a ' +
+              '<b>+</b> sign: there is nothing to split between the two signs. In plain text: ' +
               esc(listaTxt.join('')) + '.'
-            : 'The ' + nf + ' adding half and half: ' + numCom(nf / 2) +
-              ' llewellin signo + y ' + numCom(nf / 2) + ' llewellin signo −. In plain text: ' +
+            : nf === 2 ? 'Of the 2 terms, one carries a + sign and the other a \u2212 sign. In plain text: ' +
+              esc(listaTxt.join('')) + '.'
+            : 'The ' + nf + ' terms split half and half: ' + numCom(nf / 2) +
+              ' carry a + sign and ' + numCom(nf / 2) + ' carry a − sign. In plain text: ' +
               esc(listaTxt.join('')) + '.');
         } else {
           h += rejilla2([
-            tarjeta('Why aren\'t they listed?',
-              '<p>In order ' + n + ' would have $' + n + '! = ' + nf + '$ addendum ' + n +
-              ' factors each. The definition is still valid, but to calculate they are used ' +
-              'the <b>cofactors</b> or the method of <b>make Zeros</b>.</p>'),
-            tarjeta('How many add ups there are',
+            tarjeta('Why are they not listed?',
+              '<p>In order ' + n + ' there would be $' + n + '! = ' + nf + '$ terms of ' + n +
+              ' factors each. The definition is still valid, but to calculate them we use ' +
+              'the <b>cofactors</b> or the method of <b>creating zeros</b>.</p>'),
+            tarjeta('How many terms there are',
               S.expr('', n + '! = ' + nf, false) +
-              '<p>From them, ' + numCom(nf / 2) + ' llewellin signo + y ' + numCom(nf / 2) +
-              ' llewellin signo −.</p>')
+              '<p>Of these, ' + numCom(nf / 2) + ' carry a + sign and ' + numCom(nf / 2) +
+              ' carry a − sign.</p>')
           ]);
         }
 
@@ -877,7 +879,7 @@
             '<p>The determinant is written with <b>vertical bars</b>:</p>' +
             S.expr('', '|A| = ' + S.detTex(A) + ' = ' + FT(D), false)),
           tarjeta('Careful',
-            '<p>Those bars <b> are not an absolute value </b>. A determinant can be negative: ' +
+            '<p>Those bars <b>are not an absolute value</b>. A determinant can be negative: ' +
             'here it is $' + FT(D) + '$.</p>')
         ]);
         return h;
@@ -891,24 +893,24 @@
     return S.shell(node, 'Determinant of order 1',
       'A matrix of order 1 has a single element, $A = (a)$, and its determinant is ' +
       'exactly that number: $|A| = a$. Move the slider to change $a$, or choose the mode ' +
-      '<i>i write it myself</i> and type in the value. ' + COMO_NUM + ' For example <code>-5</code>, ' +
-      '<code>0,5</code> or <code>3/4</code>. Take note of the warning: these bars <b> are not a ' +
+      '<i>I type it myself</i> and enter the value. ' + COMO_NUM + ' For example <code>-5</code>, ' +
+      '<code>0.5</code> or <code>3/4</code>. Pay attention to the warning: these bars <b>are not an ' +
       'absolute value</b>.',
       [
         { id: 'modo', label: 'Value of a', type: 'select', value: 'desl', options: [
           { value: 'desl', label: 'with the slider' },
-          { value: 'escrito', label: 'i write it myself' }
+          { value: 'escrito', label: 'I type it myself' }
         ] },
         { id: 'a', label: 'a', type: 'range', min: -9, max: 9, value: -5 },
-        { id: 'av', label: 'a (written)', type: 'text', value: '3/4', ancho: '8rem' },
+        { id: 'av', label: 'a (typed)', type: 'text', value: '3/4', ancho: '8rem' },
         escenarios([
-          { txt: 'a = −5', tit: 'The case that most confuses', set: { modo: 'desl', a: -5 } },
+          { txt: 'a = −5', tit: 'The most confusing case', set: { modo: 'desl', a: -5 } },
           { txt: 'a = 5', set: { modo: 'desl', a: 5 } },
-          { txt: 'a = 0', tit: 'Null determinant', set: { modo: 'desl', a: 0 } },
-          { txt: 'a = 1', tit: 'Order identity 1', set: { modo: 'desl', a: 1 } },
+          { txt: 'a = 0', tit: 'Zero determinant', set: { modo: 'desl', a: 0 } },
+          { txt: 'a = 1', tit: 'Identity of order 1', set: { modo: 'desl', a: 1 } },
           { txt: 'a = −1', set: { modo: 'desl', a: -1 } },
-          { txt: 'a = 3/4', tit: 'It also applies to fractions', set: { modo: 'escrito', av: '3/4' } },
-          { txt: 'a = −0,5', set: { modo: 'escrito', av: '-0,5' } }
+          { txt: 'a = 3/4', tit: 'It also works with fractions', set: { modo: 'escrito', av: '3/4' } },
+          { txt: 'a = −0.5', set: { modo: 'escrito', av: '-0.5' } }
         ])
       ],
       guarda(function (v) {
@@ -941,7 +943,7 @@
 
         var y1 = by + bh + 84, y2 = y1 + 58;
         b += S.rect(72, y1 - 36, W - 144, 46, 'rgba(46,125,50,.10)', COL.verde, { r: 8, sw: 1.6 });
-        b += S.txt(96, y1 - 4, TP('como DETERMINANTE:   | ' + av + ' | = ' + av),
+        b += S.txt(96, y1 - 4, TP('as a DETERMINANT:   | ' + av + ' | = ' + av),
           { size: 22, weight: '700', fill: COL.verde, anchor: 'start' });
         b += S.rect(72, y2 - 36, W - 144, 46, 'rgba(198,40,40,.10)', COL.rojo, { r: 8, sw: 1.6 });
         b += S.txt(96, y2 - 4, TP('as ABSOLUTE VALUE:   | ' + av + ' | = ' + absA),
@@ -949,41 +951,43 @@
         b += S.txt(W / 2, y2 + 56,
           TP(neg(a)
             ? 'With a = ' + av + ' the two results are different: ' + av + ' and ' + absA
-            : 'With a = ' + av + ' they coincide by chance, but they don’t mean the same thing'),
+            : 'With a = ' + av + ' they coincide by chance, but they don\'t mean the same thing'),
           { size: 20, weight: '700', fill: COL.eje });
         var fondo = (S.altoDibujado || function () { return y2 + 60; })(b);
         h += S.svgWrap(b, W, Math.round(fondo + 24),
-          'Determinant of order 1 compared to absolute value',
-          'The same symbol, two different meanings: here the bars indicate determinant.');
+          'Determinant of order 1 compared with absolute value',
+          'The same symbol, two different meanings: here the bars mean determinant.');
 
         h += S.resultado(K('|A| = ' + FT(a)), 'determinant of the matrix of order 1');
         h += S.kvs([
-          'orden ' + K('1'),
+          'order ' + K('1'),
           'as a determinant: ' + K('|' + FT(a) + '| = ' + FT(a)),
           'as an absolute value: ' + K('|' + FT(a) + '| = ' + FT(abs(a))),
-          cero(a) ? S.badge('zero Determinant', 'no') : S.badge('non-zero Determinant', 'si')
+          cero(a) ? S.badge('zero determinant', 'no') : S.badge('non-zero determinant', 'si')
         ]);
 
-        h += S.tabla(['It is written', 'If it is determinative, then', 'If it is absolute value it is'], [
+        h += S.tabla(['It is written', 'As a determinant it is', 'As an absolute value it is'], [
           [K('|-5|'), K('-5'), K('5')],
           [K('|0|'), K('0'), K('0')],
           [K('|7|'), K('7'), K('7')],
           [K('|' + FT(a) + '|'), K(FT(a)), K(FT(abs(a)))]
-        ], { thPrimera: true });
+        ].filter(function (fila, i, todas) {
+          return todas.findIndex(function (f) { return f[0] === fila[0]; }) === i;
+        }), { thPrimera: true });
 
         h += rejilla2([
-          tarjeta('How it is distinguished',
-            '<p>It is said in <b>context</b>: if inside the bars there is a <b>matrix</b> ' +
-            '(or the name of a matrix), are determinative bars; if there is a <b>number or a ' +
-            'numerical expression</b>, are absolute value bars.</p>' +
-            '<p>For the avoidance of doubt it may be written $\\det(A)$ instead of $|A|$.</p>', 'ap-card-ok'),
-          tarjeta('Typical error',
-            '<p>Write $\\begin{vmatrix} -5 \\end{vmatrix} = 5$. <b>Fake.</b> The Determinant ' +
-            'of the matrix of order 1 formed by $-5$ okay $-5$: the determinants can be ' +
-            'negativos.</p>')
+          tarjeta('How to tell them apart',
+            '<p>The <b>context</b> tells you: if inside the bars there is a <b>matrix</b> ' +
+            '(or the name of a matrix), they are determinant bars; if there is a <b>number or a ' +
+            'numerical expression</b>, they are absolute value bars.</p>' +
+            '<p>To avoid doubt, you can write $\\det(A)$ instead of $|A|$.</p>', 'ap-card-ok'),
+          tarjeta('Typical mistake',
+            '<p>Writing $\\begin{vmatrix} -5 \\end{vmatrix} = 5$. <b>False.</b> The determinant ' +
+            'of the matrix of order 1 formed by $-5$ is $-5$: determinants can be ' +
+            'negative.</p>')
         ]);
-        h += nota('This case seems silly, but it is the basis of the definition: the ' +
-          'determinant of order $n$ it will eventually be reduced, step by step, to ' +
+        h += nota('This case may seem trivial, but it is the basis of the definition: the ' +
+          'determinant of order $n$ will eventually be reduced, step by step, to determinants of ' +
           'order 1.');
         return h;
       }));
@@ -994,30 +998,30 @@
      ================================================================== */
   R.orden2 = function (node) {
     return S.shell(node, 'Determinant of order 2',
-      'The determinant of order 2 is the product of the <b>main Diagonal</b> less than ' +
-      'product of the <b>secondary Diagonal</b>: $|A| = a_{11}a_{22} - a_{12}a_{21}$. ' +
-      COMO_MAT + ' Write here a matrix of 2×2, for example <code>3 1; 2 4 </code>. ' +
-      'With the mode <i>area</i> the determinant is interpreted as the <b>signed area</b> of the ' +
-      'parallelogram forming the two row vectors $F_1 = (a_{11}, a_{12})$ and ' +
+      'The determinant of order 2 is the product of the <b>main diagonal</b> minus the ' +
+      'product of the <b>secondary diagonal</b>: $|A| = a_{11}a_{22} - a_{12}a_{21}$. ' +
+      COMO_MAT + ' Write a 2×2 matrix here, for example <code>3 1; 2 4</code>. ' +
+      'In <i>area</i> mode the determinant is interpreted as the <b>signed area</b> of the ' +
+      'parallelogram formed by the two row vectors $F_1 = (a_{11}, a_{12})$ and ' +
       '$F_2 = (a_{21}, a_{22})$.',
       [
         { id: 'txt', label: 'Matrix A (2×2)', type: 'text', value: '3 1; 2 4', ancho: '16rem' },
         { id: 'modo', label: 'Mode', type: 'select', value: 'diag', options: [
-          { value: 'diag', label: 'diagonales' },
+          { value: 'diag', label: 'diagonals' },
           { value: 'area', label: 'area of the parallelogram' }
         ] },
-        { id: 'azar', label: 'Random Matrix', type: 'button', click: function (ctl) {
+        { id: 'azar', label: 'Random matrix', type: 'button', click: function (ctl) {
           pon(ctl, { txt: S.matTxt(S.matAleatoria(2, 2, { min: -5, max: 6 })) });
         } },
         escenarios([
           { txt: 'basic example', tit: '3·4 − 1·2 = 10', set: { txt: '3 1; 2 4', modo: 'diag' } },
-          { txt: 'negative Determinant', set: { txt: '1 4; 3 2', modo: 'diag' } },
-          { txt: 'zero Determinant', tit: 'Proportional rows', set: { txt: '2 3; 4 6', modo: 'diag' } },
-          { txt: 'with negatives', set: { txt: '-2 5; 3 -4', modo: 'diag' } },
+          { txt: 'negative determinant', set: { txt: '1 4; 3 2', modo: 'diag' } },
+          { txt: 'zero determinant', tit: 'Proportional rows', set: { txt: '2 3; 4 6', modo: 'diag' } },
+          { txt: 'with negative numbers', set: { txt: '-2 5; 3 -4', modo: 'diag' } },
           { txt: 'with fractions', set: { txt: '1/2 3; -2 1/4', modo: 'diag' } },
-          { txt: 'area: base and height', tit: 'A rectangle of 4 by 3', set: { txt: '4 0; 0 3', modo: 'area' } },
-          { txt: 'area with negative sign', tit: 'The two vectors in reverse order', set: { txt: '0 3; 4 0', modo: 'area' } },
-          { txt: 'null area: aligned vectors', set: { txt: '2 1; 4 2', modo: 'area' } }
+          { txt: 'area: base and height', tit: 'A 4 by 3 rectangle', set: { txt: '4 0; 0 3', modo: 'area' } },
+          { txt: 'area with a negative sign', tit: 'The two vectors in reverse order', set: { txt: '0 3; 4 0', modo: 'area' } },
+          { txt: 'zero area: aligned vectors', set: { txt: '2 1; 4 2', modo: 'area' } }
         ])
       ],
       guarda(function (v) {
@@ -1026,9 +1030,9 @@
         var pp = a.por(d), ps = b.por(c);
         var D = S.det(A);
 
-        var h = enun('In order 2 the determinant is a subtraction of two products: the ' +
-          '<b>main Diagonal</b> (from top to left down to right) minus the ' +
-          'of the <b>secondary Diagonal</b>.');
+        var h = enun('In order 2 the determinant is the difference of two products: the one on the ' +
+          '<b>main diagonal</b> (from top left to bottom right) minus the one ' +
+          'on the <b>secondary diagonal</b>.');
 
         /* --- figura de las dos diagonales --- */
         var lineas = [
@@ -1040,7 +1044,7 @@
         ];
         h += figuraUna(A, {
           titulo: 'The two diagonals of a determinant of order 2',
-          subtitulo: 'multiply each diagonal and subtract the two products',
+          subtitulo: 'we multiply each diagonal and subtract the two products',
           nombre: 'A', barras: true, cw: 132, ch: 96,
           lineas: lineas,
           dibujo: function (g) {
@@ -1055,22 +1059,22 @@
             return s;
           },
           label: 'Determinant of order 2 with its two diagonals highlighted',
-          cap: 'In green the main diagonal, in red the secondary. The determinant is the ' +
-            'the rest of their products.'
+          cap: 'In green, the main diagonal; in red, the secondary one. The determinant is the ' +
+            'difference of their products.'
         });
 
         h += S.resultado(K('|A| = ' + FT(D)), 'determinant of order 2');
-        h += S.expr('Rule of Order 2',
+        h += S.expr('Rule for order 2',
           '|A| = ' + S.detTex(A) + ' = ' + aijTex(1, 1) + aijTex(2, 2) + ' - ' +
           aijTex(1, 2) + aijTex(2, 1) + ' = ' +
           S.parNegTex(FT(a)) + ' \\cdot ' + S.parNegTex(FT(d)) + ' - ' +
           S.parNegTex(FT(b)) + ' \\cdot ' + S.parNegTex(FT(c)) + ' = ' +
           FT(pp) + ' - ' + S.parNegTex(FT(ps)) + ' = ' + FT(D));
 
-        h += S.tabla(['Step', 'What is done?', 'Result'], [
-          [S.paso(1, 'Main Diagonal'), K(aijTex(1, 1) + ' \\cdot ' + aijTex(2, 2)), K(FT(pp))],
-          [S.paso(2, 'Secondary Diagonal'), K(aijTex(1, 2) + ' \\cdot ' + aijTex(2, 1)), K(FT(ps))],
-          [S.paso(3, 'Remaining'), K(FT(pp) + ' - ' + S.parNegTex(FT(ps))), K(FT(D))]
+        h += S.tabla(['Step', 'What do we do?', 'Result'], [
+          [S.paso(1, 'Main diagonal'), K(aijTex(1, 1) + ' \\cdot ' + aijTex(2, 2)), K(FT(pp))],
+          [S.paso(2, 'Secondary diagonal'), K(aijTex(1, 2) + ' \\cdot ' + aijTex(2, 1)), K(FT(ps))],
+          [S.paso(3, 'Subtract'), K(FT(pp) + ' - ' + S.parNegTex(FT(ps))), K(FT(D))]
         ], { thPrimera: false });
 
         /* --- modo área --- */
@@ -1082,7 +1086,7 @@
           var mx = Math.max(1, (xmax - xmin) * 0.22), my = Math.max(1, (ymax - ymin) * 0.22);
           h += figEjes({
             xmin: xmin - mx, xmax: xmax + mx, ymin: ymin - my, ymax: ymax + my,
-            titulo: 'Determinant as a Signed Area',
+            titulo: 'Determinant as a signed area',
             subtitulo: 'parallelogram formed by the two row vectors',
             poligonos: cero(D) ? [] : [{
               pts: [[0, 0], [ux, uy], [ux + vx, uy + vy], [vx, vy]],
@@ -1094,40 +1098,40 @@
               { a: [0, 0], b: [vx, vy], col: COL.naranja, txt: 'F' + sub(2) }
             ],
             pie: cero(D)
-              ? 'Area 0: The two row vectors are aligned and do not form parallelogram'
-              : 'Área = |' + NT(D) + '| = ' + NT(abs(D)) + '   The sign of the determinant is ' +
+              ? 'Area 0: the two row vectors are aligned and do not form a parallelogram'
+              : 'Area = |' + NT(D) + '| = ' + NT(abs(D)) + '   The sign of the determinant is ' +
                 (neg(D) ? 'negative' : 'positive') + ')',
             label: 'Parallelogram formed by the two row vectors of the matrix',
-            cap: 'The absolute value of the determinant is the <b> area</b> of the parallelogram; the sign ' +
-              'indicates the <b>order</b> where the two vectors are traversed.'
+            cap: 'The absolute value of the determinant is the <b>area</b> of the parallelogram; the sign ' +
+              'indicates the <b>order</b> in which the two vectors are traversed.'
           });
           h += rejilla3([
-            tarjeta('Row Vectors',
+            tarjeta('Row vectors',
               S.expr('', 'F_1 = (' + FT(a) + ',\\ ' + FT(b) + ')', false) +
               S.expr('', 'F_2 = (' + FT(c) + ',\\ ' + FT(d) + ')', false)),
             tarjeta('Signed area', S.expr('', '|A| = ' + FT(D), false) +
-              '<p>' + (neg(D) ? 'Negative: from $F_1$ to $F_2$ is rotated clockwise.'
-                : (cero(D) ? 'Null: The two vectors have the same direction.'
-                  : 'Positive: from $F_1$ to $F_2$ turns counterclockwise.')) + '</p>'),
-            tarjeta('Area of truth', S.expr('', '\\text{area} = |\\,|A|\\,| = ' + FT(abs(D)), false) +
-              '<p>The area is never negative: the absolute value of the determinant is taken.</p>')
+              '<p>' + (neg(D) ? 'Negative: going from $F_1$ to $F_2$ you turn clockwise.'
+                : (cero(D) ? 'Zero: the two vectors lie on the same line.'
+                  : 'Positive: going from $F_1$ to $F_2$ you turn counterclockwise.')) + '</p>'),
+            tarjeta('The actual area', S.expr('', '\\text{area} = |\\,|A|\\,| = ' + FT(abs(D)), false) +
+              '<p>The area is never negative: we take the absolute value of the determinant.</p>')
           ]);
           h += nota('If you swap the two rows, the parallelogram is the same but the ' +
-            'determinant <b>change of sign</b>: the area does not change, the orientation changes.');
+            'determinant <b>changes sign</b>: the area does not change, the orientation does.');
         } else {
-          h += nota('Change the mode to <i> area of the parallelogram</i> to see what it means ' +
-            'geometrically this number.');
+          h += nota('Change the mode to <i>area of the parallelogram</i> to see what this number means ' +
+            'geometrically.');
         }
 
         h += rejilla2([
           tarjeta('What the sign says',
             '<p>' + (cero(D)
-              ? 'Here $|A| = 0$: the two rows are proportional (or some is null) and the matrix ' +
+              ? 'Here $|A| = 0$: the two rows are proportional (or one of them is zero) and the matrix ' +
                 '<b>has no inverse</b>.'
-              : 'Here $|A| = ' + FT(D) + ' \\neq 0$, so the matrix <b>it has inverse</b>.') + '</p>'),
-          tarjeta('Typical error',
-            '<p>Subtract upside down: $a_{12}a_{21} - a_{11}a_{22}$. Give it <b>opposite</b>, ' +
-            '$' + FT(D.opuesto()) + '$ instead of $' + FT(D) + '$. First the main diagonal.</p>')
+              : 'Here $|A| = ' + FT(D) + ' \\neq 0$, so the matrix <b>does have an inverse</b>.') + '</p>'),
+          tarjeta('Typical mistake',
+            '<p>Subtracting the other way round: $a_{12}a_{21} - a_{11}a_{22}$. This gives the <b>opposite</b>, ' +
+            '$' + FT(D.opuesto()) + '$ instead of $' + FT(D) + '$. The main diagonal goes first.</p>')
         ]);
         return h;
       }));
@@ -1137,31 +1141,31 @@
      5 · sarrus · Regla de Sarrus
      ================================================================== */
   R.sarrus = function (node) {
-    return S.shell(node, 'Rule of Sarrus',
-      'The Sarrus rule calculates a determinant of <b>order 3</b>  and only order 3  with six ' +
-      'products: the three of the diagonals <b>descending</b> with signo + y the three of the ' +
-      '<b>ascending</b> with signo −. ' + COMO_MAT + ' Here we need a matrix of 3×3, by ' +
-      'example <code>1 2 3; 4 5 6; 7 8 10 </code>. In the figure, the first two are repeated ' +
-      'columns so that the six diagonals look line. With the button <b>Next diagonal </b> ' +
-      'they go through the six of them one by one.',
+    return S.shell(node, 'Sarrus\' rule',
+      'Sarrus\' rule calculates a determinant of <b>order 3</b> (and only of order 3) with six ' +
+      'products: those of the three <b>descending</b> diagonals with a + sign and those of the three ' +
+      '<b>ascending</b> ones with a − sign. ' + COMO_MAT + ' Here we need a 3×3 matrix, for ' +
+      'example <code>1 2 3; 4 5 6; 7 8 10</code>. In the figure, the first two ' +
+      'columns are repeated on the right so that the six diagonals look straight. With the <b>Next diagonal</b> button ' +
+      'you go through all six one by one.',
       [
         { id: 'txt', label: 'Matrix A (3×3)', type: 'text', value: '1 2 3; 4 5 6; 7 8 10', ancho: '20rem' },
-        { id: 'd', label: 'Diagonal (0 = todas)', type: 'range', min: 0, max: 6, value: 0 },
-        { id: 'sig', label: 'The next diagonal', type: 'button', click: function (ctl) {
+        { id: 'd', label: 'Diagonal (0 = all)', type: 'range', min: 0, max: 6, value: 0 },
+        { id: 'sig', label: 'Next diagonal', type: 'button', click: function (ctl) {
           var k = ent(ctl.d && ctl.d.value, 0, 6, 0);
           pon(ctl, { d: (k + 1) % 7 });
         } },
-        { id: 'azar', label: 'Random Matrix', type: 'button', click: function (ctl) {
+        { id: 'azar', label: 'Random matrix', type: 'button', click: function (ctl) {
           pon(ctl, { txt: S.matTxt(S.matAleatoria(3, 3, { min: -4, max: 6 })), d: 0 });
         } },
         escenarios([
-          { txt: 'classic example', tit: 'Equal Determinant a −3', set: { txt: '1 2 3; 4 5 6; 7 8 10', d: 0 } },
-          { txt: 'with negatives', set: { txt: '-1 2 0; 3 -4 5; 0 1 -2', d: 0 } },
-          { txt: 'zero Determinant', tit: 'The third row is the sum of the other two', set: { txt: '1 2 3; 4 5 6; 5 7 9', d: 0 } },
-          { txt: 'triangular Top', tit: 'Product of the main diagonal', set: { txt: '2 5 1; 0 3 4; 0 0 -1', d: 0 } },
-          { txt: 'identity Matrix', set: { txt: '1 0 0; 0 1 0; 0 0 1', d: 0 } },
+          { txt: 'classic example', tit: 'Determinant equal to −3', set: { txt: '1 2 3; 4 5 6; 7 8 10', d: 0 } },
+          { txt: 'with negative numbers', set: { txt: '-1 2 0; 3 -4 5; 0 1 -2', d: 0 } },
+          { txt: 'zero determinant', tit: 'The third row is the sum of the other two', set: { txt: '1 2 3; 4 5 6; 5 7 9', d: 0 } },
+          { txt: 'upper triangular', tit: 'Product of the main diagonal', set: { txt: '2 5 1; 0 3 4; 0 0 -1', d: 0 } },
+          { txt: 'identity matrix', set: { txt: '1 0 0; 0 1 0; 0 0 1', d: 0 } },
           { txt: 'with fractions', set: { txt: '1/2 1 0; 2 1/3 1; 0 1 2', d: 0 } },
-          { txt: 'step by step: 1st diagonal', tit: 'Start the path of the six diagonal', set: { txt: '1 2 3; 4 5 6; 7 8 10', d: 1 } }
+          { txt: 'step by step: 1st diagonal', tit: 'Start going through the six diagonals', set: { txt: '1 2 3; 4 5 6; 7 8 10', d: 1 } }
         ])
       ],
       guarda(function (v) {
@@ -1173,29 +1177,29 @@
         if (d >= 1 && d <= 3) sel = { tipo: 'pos', t: d - 1, term: Rs.positivos[d - 1] };
         else if (d >= 4 && d <= 6) sel = { tipo: 'neg', t: d - 4, term: Rs.negativos[d - 4] };
 
-        var h = enun('The first two columns are copied next to the matrix. All three ' +
-          'diagonals <b>descending</b> (greens) add up; all three <b>ascending</b> (red) ' +
-          'they remain. In total, six three-factor products.');
+        var h = enun('The first two columns are copied next to the matrix. The three ' +
+          '<b>descending</b> diagonals (green) are added; the three <b>ascending</b> ones (red) ' +
+          'are subtracted. In total, six products of three factors.');
 
         var lineas = [];
         Rs.positivos.forEach(function (t, i) {
           lineas.push({
-            txt: (i + 1) + ')  descendente:  ' + nombresTxt(t) + ' = ' + t.txt,
+            txt: (i + 1) + ')  descending:  ' + nombresTxt(t) + ' = ' + t.txt,
             col: (sel && sel.tipo === 'pos' && sel.t === i) ? COL.azulOsc : COL.verde
           });
         });
         Rs.negativos.forEach(function (t, i) {
           lineas.push({
-            txt: (i + 4) + ')  ascendente:  ' + nombresTxt(t) + ' = ' + t.txt,
+            txt: (i + 4) + ')  ascending:  ' + nombresTxt(t) + ' = ' + t.txt,
             col: (sel && sel.tipo === 'neg' && sel.t === i) ? COL.azulOsc : COL.rojo
           });
         });
         lineas.push({
-          txt: 'suman: ' + S.sumandosTxt(Rs.positivos.map(function (t) { return NT(t.valor); })) +
+          txt: 'added: ' + S.sumandosTxt(Rs.positivos.map(function (t) { return NT(t.valor); })) +
             ' = ' + NT(Rs.sumaPositivos), col: COL.verde, size: 21
         });
         lineas.push({
-          txt: 'restan: ' + S.sumandosTxt(Rs.negativos.map(function (t) { return NT(t.valor); })) +
+          txt: 'subtracted: ' + S.sumandosTxt(Rs.negativos.map(function (t) { return NT(t.valor); })) +
             ' = ' + NT(Rs.sumaNegativos), col: COL.rojo, size: 21
         });
         lineas.push({
@@ -1213,9 +1217,9 @@
           colHi: [3, 4],
           nombre: 'A with columns C1 and C2 repeated', rot: false, barras: true
         }], {
-          titulo: 'Rule of Sarrus',
+          titulo: 'Sarrus\' rule',
           subtitulo: sel
-            ? 'diagonal ' + d + ' of 6: ' + (sel.tipo === 'pos' ? 'descending (sum)' : 'ascending (subtraction)')
+            ? 'diagonal ' + d + ' of 6: ' + (sel.tipo === 'pos' ? 'descending (add)' : 'ascending (subtract)')
             : 'three descending diagonals in green (+) and three ascending diagonals in red (−)',
           cw: 112, ch: 90, izq: 104,
           lineas: lineas,
@@ -1231,13 +1235,13 @@
             }
             return s;
           },
-          pie: 'Determinante: |A| = ' + NT(Rs.total),
+          pie: 'Determinant: |A| = ' + NT(Rs.total),
           label: 'Sarrus diagram with the six diagonals and their products',
-          cap: 'The green diagonals go down from left to right and bear a sign $+$; the red ones ' +
-            '   y carry a sign $-$.'
+          cap: 'The green diagonals go down from left to right and carry a $+$ sign; the red ones ' +
+            'go up and carry a $-$ sign.'
         });
 
-        h += S.resultado(K('|A| = ' + FT(Rs.total)), 'determinant of Order 3 by Sarrus Rule');
+        h += S.resultado(K('|A| = ' + FT(Rs.total)), 'determinant of order 3 by Sarrus\' rule');
 
         var filas = [];
         Rs.positivos.forEach(function (t, i) {
@@ -1252,12 +1256,12 @@
             celdas: [String(i + 4), S.badge('\u2212', 'no'), K(nombresTex(t)), esc(t.txt), K(FT(t.valor.opuesto()))]
           });
         });
-        h += S.tabla(['#', 'Sign', 'Output', 'Account', 'Contribute'], filas, { thPrimera: false });
+        h += S.tabla(['#', 'Sign', 'Product', 'Calculation', 'Adds'], filas, { thPrimera: false });
 
-        h += S.expr('Sarrus Formula',
+        h += S.expr('Sarrus\' formula',
           '|A| = ' + Rs.positivos.map(function (t) { return nombresTex(t); }).join(' + ') +
           ' - ' + Rs.negativos.map(function (t) { return nombresTex(t); }).join(' - '));
-        h += S.expr('With the numbers in your matrix',
+        h += S.expr('With the numbers from your matrix',
           '|A| = ' + S.sumandosTex(Rs.positivos.map(function (t) { return FT(t.valor); })) +
           ' - \\left(' + S.sumandosTex(Rs.negativos.map(function (t) { return FT(t.valor); })) +
           '\\right) = ' + FT(Rs.sumaPositivos) + ' - ' + S.parNegTex(FT(Rs.sumaNegativos)) +
@@ -1265,24 +1269,24 @@
 
         if (sel) {
           h += S.paso(d, '<b>Diagonal ' + d + '</b> (' +
-            (sel.tipo === 'pos' ? 'descending, signo +' : 'ascending, signo −') + '): ' +
-            K(nombresTex(sel.term)) + ' = ' + esc(sel.term.txt) + ', aporta ' +
+            (sel.tipo === 'pos' ? 'descending, + sign' : 'ascending, − sign') + '): ' +
+            K(nombresTex(sel.term)) + ' = ' + esc(sel.term.txt) + ', contributes ' +
             K(FT(sel.tipo === 'pos' ? sel.term.valor : sel.term.valor.opuesto())) + '.',
             sel.tipo === 'pos' ? 'ap-ok' : 'ap-ko');
-          h += nota('Click again <b>Next diagonal</b> to move on to the ' +
-            (d === 6 ? 'view with six at a time' : 'diagonal ' + (d + 1)) + '.');
+          h += nota('Click <b>Next diagonal</b> again to move on to the ' +
+            (d === 6 ? 'view with all six at once' : 'diagonal ' + (d + 1)) + '.');
         } else {
-          h += nota('Press <b>Next diagonal</b> to go through the six diagonals of a ' +
-            'in one and see where each product comes from.');
+          h += nota('Press <b>Next diagonal</b> to go through the six diagonals one ' +
+            'by one and see where each product comes from.');
         }
 
         h += rejilla2([
-          tarjeta('Check', '<p>The same determinant calculated by the algebra layer ' +
-            'general Vale ' + K(FT(S.det(A))) + ', which coincides with Sarrus\' result.</p>',
+          tarjeta('Check', '<p>The same determinant computed by the ' +
+            'general algebra layer is ' + K(FT(S.det(A))) + ', which matches the result of Sarrus\' rule.</p>',
             'ap-card-ok'),
-          tarjeta('Important Notice',
-            '<p>Sarrus\'s rule <b> only applies to order 3</b>. There is no Sarrus of ' +
-            'order 4»: from there you have to develop by the cofactors or make zeros.</p>')
+          tarjeta('Important warning',
+            '<p>Sarrus\' rule <b>is only valid for order 3</b>. There is no “Sarrus rule of ' +
+            'order 4”: from there on you must expand by cofactors or create zeros.</p>')
         ]);
         return h;
       }));
@@ -1326,33 +1330,50 @@
   function dec(x) {
     if (!isFinite(x)) return '\u2014';
     var t = (Math.round(x * 1000) / 1000).toFixed(3).replace(/0+$/, '').replace(/\.$/, '');
-    return t.replace('.', ',').replace(/^-/, '\u2212');
+    return t.replace(/^-/, '\u2212');
+  }
+
+  /* (x − r) con la raíz exacta en radicales */
+  function factorRaiz(letra, z) {
+    var rad = (Math.abs(z.q) === 1 ? '' : Math.abs(z.q)) + '\\sqrt{' + z.r + '}';
+    if (z.p === 0) {
+      return '\\left(' + letra + (z.q > 0 ? ' - ' : ' + ') +
+        (z.s === 1 ? rad : '\\dfrac{' + rad + '}{' + z.s + '}') + '\\right)';
+    }
+    return '\\left(' + letra + ' - ' +
+      (z.s === 1 ? '\\left(' + z.tex() + '\\right)' : z.tex()) + '\\right)';
+  }
+  /* factorización con los factores irracionales desarrollados */
+  function facRadicales(fac, irr, letra) {
+    var base = S.factorizaTexPol({ k: fac.k, xk: fac.xk, lineales: fac.lineales, cuads: [] }, letra);
+    if (!fac.xk && !fac.lineales.length) base = base.slice(0, -1);
+    return base + irr.map(function (r) { return factorRaiz(letra, r.raiz); }).join('');
   }
 
   R.ecuacionDet = function (node) {
-    return S.shell(node, 'Equations with the unknown within a determinant',
-      'Writes a matrix <b>square of order 2 or 3</b> whose entries can carry the ' +
-      'unknown. The rows are separated with <code>;</code> and the elements with spaces, just like ' +
-      'in each element, a polynomial is admitted in the chosen letter: <code>x</code>, ' +
-      '<code>x - 1</code>, <code>2x+3</code>, <code>x^2</code>, in addition to integers, decimals with ' +
-      'coma and fractions. A copyable example: <code>x2; 8 x</code>. Choose which number ' +
-      'the determinant (usually <code>0</code>) and the applet develops the polynomial, ' +
+    return S.shell(node, 'Equations with the unknown inside a determinant',
+      'Write a <b>square matrix of order 2 or 3</b> whose entries may contain the ' +
+      'unknown. Rows are separated with <code>;</code> and elements with spaces, as ' +
+      'usual; each element may be a polynomial in the chosen letter: <code>x</code>, ' +
+      '<code>x-1</code>, <code>2x+3</code>, <code>x^2</code>, as well as integers, decimals ' +
+      'and fractions. An example you can copy: <code>x 2; 8 x</code>. Choose which number ' +
+      'the determinant is set equal to (usually <code>0</code>) and the applet expands the polynomial, ' +
       'solves it and checks each solution by substituting it in the matrix.',
       [
-        { id: 'txt', label: 'Matrix with unknown', type: 'text', value: 'x 2; 8 x', ancho: '20rem' },
-        { id: 'letra', label: 'Incognita', type: 'select', value: 'x', options: [
+        { id: 'txt', label: 'Matrix with an unknown', type: 'text', value: 'x 2; 8 x', ancho: '20rem' },
+        { id: 'letra', label: 'Unknown', type: 'select', value: 'x', options: [
           { value: 'x', label: 'x' }, { value: 'k', label: 'k' }, { value: 'm', label: 'm' }
         ] },
-        { id: 'val', label: 'The determinant is worth', type: 'text', value: '0', ancho: '7rem' },
+        { id: 'val', label: 'The determinant equals', type: 'text', value: '0', ancho: '7rem' },
         escenarios([
-          { txt: 'x² − 16 = 0', tit: 'Two Whole Solutions', set: { txt: 'x 2; 8 x', letra: 'x', val: '0' } },
-          { txt: 'first degree equation', tit: 'The determinant is linear at x', set: { txt: 'x 1; 3 2', letra: 'x', val: '0' } },
-          { txt: 'equal to a number', tit: 'It does not always equal zero', set: { txt: 'x 1; 3 2', letra: 'x', val: '5' } },
+          { txt: 'x² − 16 = 0', tit: 'Two integer solutions', set: { txt: 'x 2; 8 x', letra: 'x', val: '0' } },
+          { txt: 'first-degree equation', tit: 'The determinant is linear in x', set: { txt: 'x 1; 3 2', letra: 'x', val: '0' } },
+          { txt: 'set equal to a number', tit: 'It is not always set equal to zero', set: { txt: 'x 1; 3 2', letra: 'x', val: '5' } },
           { txt: '3×3 with x on the diagonal', set: { txt: 'x 1 1; 1 x 1; 1 1 x', letra: 'x', val: '0' } },
-          { txt: '3×3, double Solution', set: { txt: '1 1 1; 1 x 1; 1 1 x', letra: 'x', val: '0' } },
+          { txt: '3×3, repeated solution', set: { txt: '1 1 1; 1 x 1; 1 1 x', letra: 'x', val: '0' } },
           { txt: 'parameter k', tit: 'The same technique with another letter', set: { txt: 'k-1 2; 3 k', letra: 'k', val: '0' } },
-          { txt: 'without a rational solution', tit: 'Roots are not rational numbers', set: { txt: 'x 1; 1 x', letra: 'x', val: '2' } },
-          { txt: 'it is always true', tit: 'The determinant does not depend on x', set: { txt: 'x x; 1 1', letra: 'x', val: '0' } }
+          { txt: 'no rational solution', tit: 'The roots are not rational numbers', set: { txt: 'x 1; 1 x', letra: 'x', val: '2' } },
+          { txt: 'always true', tit: 'The determinant does not depend on x', set: { txt: 'x x; 1 1', letra: 'x', val: '0' } }
         ])
       ],
       guarda(function (v) {
@@ -1364,97 +1385,105 @@
         }
         var Q = S.parseMatParam(t, letra);
         if (Q.f !== Q.c) {
-          throw Error('Only square matrices have determinants, and this is ' +
-            Q.f + '×' + Q.c + '. Write for example ' + letra + ' 2; 8 ' + letra + '.');
+          throw Error('Only square matrices have a determinant, and this one is ' +
+            Q.f + '×' + Q.c + '. Write, for example, ' + letra + ' 2; 8 ' + letra + '.');
         }
         if (Q.f < 2 || Q.f > 3) {
-          throw Error('This applet works with matrices of order 2 or order 3, and you have written ' +
-            'one of Order ' + Q.f + '. Write for example ' + letra + ' 1 1; 1 ' + letra +
+          throw Error('This applet works with matrices of order 2 or 3, and you have written ' +
+            'one of order ' + Q.f + '. Write, for example, ' + letra + ' 1 1; 1 ' + letra +
             ' 1; 1 1 ' + letra + '.');
         }
-        var b = leeNum(v.val, 'the value to which the determinant is equal');
+        var b = leeNum(v.val, 'the value the determinant is set equal to');
         var info = S.polDeMatriz(Q, letra);
         var pol = info.pol;
         var q = S.pResta(pol, S.pDe([b]));
         var grado = S.pGrado(q);
         var n = Q.f;
 
-        var h = enun('When there is an unknown, the determinant leaves ' +
-          'it is a number and becomes a number <b>polynomial</b>. The equation is solved in two ' +
-          'times: first se <b>developments</b> the determinant, and then it is resolved ' +
-          'polynomial equation that comes out.');
+        var h = enun('When there is an unknown inside a determinant, the determinant is no longer ' +
+          'just a number: it becomes a <b>polynomial</b>. The equation is solved in two ' +
+          'stages: first you <b>expand</b> the determinant, and then you solve the ' +
+          'resulting polynomial equation.');
 
         h += figuraDet([{
           f: n, c: n,
           celda: function (i, j) { return polTxt(Q.A[i][j], letra); },
           nombre: 'A(' + letra + ')', rot: true, barras: true
         }], {
-          titulo: 'Determinant with the unknown ' + letra + ' dentro',
-          subtitulo: 'orden ' + n + 'Each element can be a polynomial ' + letra,
+          titulo: 'Determinant with the unknown ' + letra + ' inside it',
+          subtitulo: 'order ' + n + ': each element can be a polynomial in ' + letra,
           pie: '|A| = ' + polTxt(pol, letra),
           label: 'Determinant of order ' + n + ' with the unknown inside',
-          cap: 'Unsubstituted polynomial remains $' +
+          cap: 'Expanding without substituting the unknown gives the polynomial $' +
             S.pTex(pol, letra) + '$.'
         });
 
-        h += S.paso(1, 'It develops the determinant leaving $' + letra + '$ not substituted: ' +
+        h += S.paso(1, 'Expand the determinant leaving $' + letra + '$ unsubstituted: ' +
           K('|A| = ' + S.pTex(pol, letra)) + '.');
-        h += S.paso(2, 'The equation is given: ' +
+        h += S.paso(2, 'Set up the equation: ' +
           K(S.pTex(pol, letra) + ' = ' + FT(b)) + '.');
-        h += S.paso(3, 'Everything is passed to one member: ' +
+        if (!cero(b)) h += S.paso(3, 'Move everything to one side: ' +
           K(S.pTex(q, letra) + ' = 0') + '.');
 
         if (S.pEsCero(q)) {
-          h += S.resultado(K('\\text{all } ' + letra), 'equality applies to any value');
-          h += avisoSuave('The determinant does not depend on $' + letra + '$ (Always $' +
-            FT(b) + '$), so the equality is fulfilled for <b>any</b> value of $' +
-            letra + '$. It\'s not a real equation.');
+          h += S.resultado(K('\\text{every } ' + letra), 'the equality holds for any value');
+          h += avisoSuave('The determinant does not depend on $' + letra + '$ (it always equals $' +
+            FT(b) + '$), so the equality holds for <b>every</b> value of $' +
+            letra + '$. It is not really an equation.');
           return h;
         }
         if (grado === 0) {
-          h += S.resultado(K('\\text{sin soluci\\acute{o}n}'), 'no value meets equality');
-          h += avisoSuave('The Determinant is Always Worth $' + FT(S.pIndep(pol)) +
-            '$, what is not $' + FT(b) + '$: <b>none</b> value of $' + letra +
-            '$ fulfill the equality.');
+          h += S.resultado(K('\\text{no solution}'), 'no value satisfies the equality');
+          h += avisoSuave('The determinant always equals $' + FT(S.pIndep(pol)) +
+            '$, which is not $' + FT(b) + '$: <b>no</b> value of $' + letra +
+            '$ satisfies the equality.');
           return h;
         }
 
-        var rr = S.raicesRacionales(q);
-        var raices = rr.raices;
+        var raices = S.raicesReales(q);
         var cuad = grado === 2 ? S.solCuadratica(q[2], q[1], q[0]) : null;
 
-        h += S.paso(4, 'The degree equation is solved ' + grado + '.' +
+        h += S.paso(cero(b) ? 3 : 4, 'Solve the equation of degree ' + grado + '.' +
+          (grado === 2 && cuad && cuad.enteriza
+            ? ' First simplify it to ' + K(S.pTex(S.pDe([F(cuad.c), F(cuad.b), F(cuad.a)]), letra) + ' = 0') +
+              ' (same solutions).'
+            : '') +
           (grado === 2 && cuad
-            ? ' With the formula of the second degree equation, the discriminant is ' +
+            ? ' With the quadratic formula, the discriminant is ' +
               K('\\Delta = ' + cuad.disc) + '.'
-            : ' Rational roots are sought with Ruffini.'));
+            : ' We look for rational roots with Ruffini\'s rule.'));
 
         if (raices.length) {
           var fac = S.factorizaPol(q);
-          h += S.expr('Factorization', S.pTex(q, letra) + ' = ' +
-            S.factorizaTexPol(fac, letra));
+          var irr = raices.filter(function (r) { return r.raiz.irracional; });
+          if (irr.some(function (r) { return !r.raiz.factor; })) {
+            h += avisoSuave('These roots have no simple radical form, so no factorization is shown: they are approximated.');
+          } else {
+            h += S.expr('Factorization', S.pTex(q, letra) + ' = ' +
+              (irr.length ? facRadicales(fac, irr, letra) : S.factorizaTexPol(fac, letra)));
+          }
           h += S.resultado(K(raices.map(function (r) {
             return letra + ' = ' + FT(r.raiz);
-          }).join(', \\quad ')), raices.length === 1 ? 'the only rational solution' : 'solutions');
+          }).join(', \\quad ')), raices.length === 1 ? 'the only real solution' : 'solutions');
 
           var filasC = raices.map(function (r) {
-            var Msus = S.evalParam(Q, r.raiz);
-            var dv = S.det(Msus);
+            var Msus = r.raiz.irracional ? S.matrizEn(Q, r.raiz) : S.evalParam(Q, r.raiz);
+            var dv = r.raiz.irracional ? b : S.det(Msus);
             return [
               K(letra + ' = ' + FT(r.raiz)),
-              r.mult > 1 ? 'multiplicidad ' + r.mult : 'simple',
+              r.mult > 1 ? 'multiplicity ' + r.mult : 'simple',
               K(S.detTex(Msus)),
               K(FT(dv)),
-              dv.cmp(b) === 0 ? S.badge('correcta', 'si') : S.badge('revisar', 'no')
+              dv.cmp(b) === 0 ? S.badge('correct', 'si') : S.badge('check', 'no')
             ];
           });
-          h += S.tabla(['Solution', 'Type', 'Substituted matrix', 'Its determinant', 'Check'],
+          h += S.tabla(['Solution', 'Type', 'Matrix after substitution', 'Its determinant', 'Check'],
             filasC, { thPrimera: true });
 
           /* figura con las matrices ya sustituidas (como mucho dos) */
           var muestra = raices.slice(0, 2);
           h += figuraDet(muestra.map(function (r, idx) {
-            var Msus = S.evalParam(Q, r.raiz);
+            var Msus = r.raiz.irracional ? S.matrizEn(Q, r.raiz) : S.evalParam(Q, r.raiz);
             return {
               f: n, c: n,
               celda: function (i, j) { return NT(Msus.a[i][j]); },
@@ -1462,43 +1491,42 @@
               rot: false, barras: true, op: idx === 0 ? null : '   '
             };
           }), {
-            titulo: 'Check: each solution is substituted',
+            titulo: 'Check: substitute each solution',
             subtitulo: 'the determinant of each substituted matrix is ' + NT(b),
             pie: muestra.map(function (r) {
               return letra + ' = ' + NT(r.raiz) + ' \u2192 |A| = ' +
-                NT(S.det(S.evalParam(Q, r.raiz)));
+                NT(r.raiz.irracional ? b : S.det(S.evalParam(Q, r.raiz)));
             }).join(' ; '),
             label: 'Matrices obtained by substituting each solution',
             cap: 'When substituting, the determinant is exactly $' + FT(b) + '$.'
           });
         } else if (cuad && cuad.disc > 0) {
-          h += avisoSuave('The equation has two solutions <b>real but not rational</b>. ' +
+          h += avisoSuave('The equation has two solutions that are <b>real but not rational</b>. ' +
             'Approximately $' + letra + ' \\approx ' + esc(dec(cuad.raices[0].val())) +
-            '$ y $' + letra + ' \\approx ' + esc(dec(cuad.raices[1].val())) + '$.');
+            '$ and $' + letra + ' \\approx ' + esc(dec(cuad.raices[1].val())) + '$.');
           h += S.resultado(K('\\Delta = ' + cuad.disc + ' > 0'), 'two real irrational solutions');
         } else if (cuad && cuad.disc === 0) {
           h += S.resultado(K(letra + ' = ' + dec(cuad.raices[0].val()).replace('\u2212', '-')),
-            'double Solution');
+            'repeated solution');
         } else if (cuad) {
           h += S.resultado(K('\\Delta = ' + cuad.disc + ' < 0'), 'there is no real solution');
           h += avisoSuave('The discriminant is negative: <b>no</b> real number makes the ' +
-            'valga $' + FT(b) + '$.');
+            'determinant equal $' + FT(b) + '$.');
         } else {
-          h += avisoSuave('This equation of degree ' + grado + ' it has no rational roots ' +
-            'so it can\'t be solved with Ruffini. Try another matrix, for example ' +
-            '<code>' + esc(letra) + ' 2; 8 ' + esc(letra) + '</code>.');
+          h += avisoSuave('This equation of degree ' + grado + ' has no real solutions: no value of ' +
+            '$' + letra + '$ makes the determinant equal $' + FT(b) + '$.');
         }
 
         h += rejilla2([
           tarjeta('The polynomial of the determinant',
             S.expr('', '|A(' + letra + ')| = ' + S.pTex(pol, letra), false) +
-            '<p>Grade ' + S.pGrado(pol) + '. In an order matrix ' + n +
-            ' the degree never goes beyond ' + n + 'because in each addition there are ' + n +
-            ' factors and each brings at most one degree.</p>'),
-          tarjeta('What it\'s for',
-            '<p>Solving $|A| = 0$ is exactly locating the parameter values for the ' +
-            'that the matrix <b>has no inverse</b> and its low rank. It is the central tool of ' +
-            'discussion of systems with parameter.</p>')
+            '<p>Degree ' + S.pGrado(pol) + '. In a matrix of order ' + n +
+            ' the degree never exceeds ' + n + ', because each term has ' + n +
+            ' factors and each one contributes at most one degree.</p>'),
+          tarjeta('What it is for',
+            '<p>Solving $|A| = 0$ means exactly finding the parameter values for ' +
+            'which the matrix <b>has no inverse</b> and its rank drops. It is the central tool for ' +
+            'analyzing systems with a parameter.</p>')
         ]);
         return h;
       }));
@@ -1515,30 +1543,30 @@
     }
     var p = t.replace(/[;()]/g, ' ').split(/\s+/).filter(function (s) { return s !== ''; });
     /* Primero el TIPO: lo que no es un número no cuenta como coordenada, y
-       decirlo evita el aviso absurdo de «has escrito 4 coordenadas». */
+       decirlo evita el aviso absurdo de “has escrito 4 coordenadas”. */
     var malos = noNumeros(p);
     if (malos.length) {
-      throw Error('At the point ' + nombre + ' there is something that is not a number: ' +
-        malos.map(function (s) { return '«' + s + '»'; }).join(', ') +
-        '. Each coordinate has to be a number: integer (2), decimal with comma (1,5) or ' +
+      throw Error('In point ' + nombre + ' there is something that is not a number: ' +
+        malos.map(function (s) { return '“' + s + '”'; }).join(', ') +
+        '. Each coordinate must be a number: an integer (2), a decimal (1.5) or a ' +
         'fraction (1/2). Write the two numbers separated by a space, for example 2 4.');
     }
     if (p.length !== 2) {
-      throw Error('The Point ' + nombre + ' it needs two coordinates separated by one ' +
+      throw Error('Point ' + nombre + ' needs two coordinates separated by a ' +
         'space, and you have written ' + p.length + ' number' + (p.length === 1 ? '' : 's') +
-        '. For example 2 4, or 1.5 -2 with comma decimals.');
+        '. For example 2 4, or 1.5 -2.');
     }
     return [F(p[0]), F(p[1])];
   }
 
   R.areaDet = function (node) {
-    return S.shell(node, 'Area of a triangle by determinants',
+    return S.shell(node, 'Area of a triangle using determinants',
       'Write the coordinates of three points, each with its two numbers separated by a ' +
-      '<b>space</b>: for example <code>2 4</code>, or <code>1,5 -2</code> with comma decimals, ' +
+      '<b>space</b>: for example <code>2 4</code>, or <code>1.5 -2</code> with decimals, ' +
       'or <code>1/2 3</code> with fractions. The applet draws the triangle and calculates its area with ' +
-      'the formula of <b>medium Determinant</b> of order 3 that is obtained by putting the ' +
-      'coordinates of the three points in the first two columns and a column of <b>a</b> ' +
-      'in the third. The sign of the determinant indicates the direction in which the three are traversed ' +
+      'the <b>half-determinant</b> formula of order 3, obtained by putting the ' +
+      'coordinates of the three points in the first two columns and a column of <b>ones</b> ' +
+      'in the third. The sign of the determinant tells you the direction in which you go through the three ' +
       'vertices.',
       [
         { id: 'p1', label: 'Point A', type: 'text', value: '0 0', ancho: '7rem' },
@@ -1549,13 +1577,13 @@
           pon(ctl, { p1: r() + ' ' + r(), p2: r() + ' ' + r(), p3: r() + ' ' + r() });
         } },
         escenarios([
-          { txt: 'basic triangle', tit: 'Anti-clockwise sense, positive determinant', set: { p1: '0 0', p2: '5 1', p3: '2 4' } },
+          { txt: 'basic triangle', tit: 'counterclockwise orientation, positive determinant', set: { p1: '0 0', p2: '5 1', p3: '2 4' } },
           { txt: 'negative orientation', tit: 'The same points in the opposite order', set: { p1: '0 0', p2: '2 4', p3: '5 1' } },
-          { txt: 'right Triangle', tit: 'Base 6 and Height 4', set: { p1: '0 0', p2: '6 0', p3: '0 4' } },
-          { txt: 'aligned Points', tit: 'Area 0: no triangle', set: { p1: '0 0', p2: '2 2', p3: '5 5' } },
+          { txt: 'right triangle', tit: 'base 6 and height 4', set: { p1: '0 0', p2: '6 0', p3: '0 4' } },
+          { txt: 'collinear points', tit: 'Area 0: no triangle', set: { p1: '0 0', p2: '2 2', p3: '5 5' } },
           { txt: 'with negative coordinates', set: { p1: '-4 -2', p2: '3 -3', p3: '1 4' } },
-          { txt: 'with decimals', set: { p1: '0,5 1', p2: '4 0,5', p3: '2 3,5' } },
-          { txt: 'big Triangle', set: { p1: '-8 -6', p2: '9 -4', p3: '0 8' } }
+          { txt: 'with decimals', set: { p1: '0.5 1', p2: '4 0.5', p3: '2 3.5' } },
+          { txt: 'big triangle', set: { p1: '-8 -6', p2: '9 -4', p3: '0 8' } }
         ])
       ],
       guarda(function (v) {
@@ -1569,8 +1597,8 @@
         var Rs = S.sarrus(M);
         var area = abs(D).entre(F(2));
 
-        var h = enun('The area of a triangle of vertices $A(x_1, y_1)$, $B(x_2, y_2)$ and ' +
-          '$C(x_3, y_3)$ is the <b> half of the absolute value</b> of a determinant of order 3 ' +
+        var h = enun('The area of a triangle with vertices $A(x_1, y_1)$, $B(x_2, y_2)$ and ' +
+          '$C(x_3, y_3)$ is <b>half the absolute value</b> of a determinant of order 3 ' +
           'whose third column is a column of ones.');
         h += S.expr('Formula',
           '\\text{area} = \\frac{1}{2} \\left| \\begin{vmatrix} x_1 & y_1 & 1 \\\\ ' +
@@ -1584,11 +1612,11 @@
 
         h += figEjes({
           xmin: xmin - mx, xmax: xmax + mx, ymin: ymin - my, ymax: ymax + my,
-          titulo: 'Triangle of vertices A, B and C',
+          titulo: 'Triangle with vertices A, B and C',
           subtitulo: cero(D)
-            ? 'the three points are aligned: the triangle is degenerate'
-            : 'route A → B → C in direction ' +
-              (neg(D) ? 'schedule (negative determinant)' : 'counterclockwise (positive determinant)'),
+            ? 'the three points are collinear: the triangle is degenerate'
+            : 'path A → B → C: ' +
+              (neg(D) ? 'clockwise (negative determinant)' : 'counterclockwise (positive determinant)'),
           poligonos: cero(D) ? [] : [{
             pts: [[xs[0], ys[0]], [xs[1], ys[1]], [xs[2], ys[2]]],
             fill: neg(D) ? 'rgba(198,40,40,.16)' : 'rgba(46,125,50,.16)',
@@ -1599,45 +1627,45 @@
             { x: xs[1], y: ys[1], col: COL.morado, txt: 'B', dy: -22 },
             { x: xs[2], y: ys[2], col: COL.teal, txt: 'C', dy: -22 }
           ],
-          pie: 'Área = |' + NT(D) + '| : 2 = ' + NT(area),
+          pie: 'Area = |' + NT(D) + '| : 2 = ' + NT(area),
           label: 'Triangle drawn on axes with its three vertices marked',
           cap: 'The area is half the absolute value of the determinant: $' + FT(area) + '$.'
         });
 
         h += figuraUna(M, {
-          titulo: 'The Determinant of Coordinates',
+          titulo: 'The determinant of the coordinates',
           subtitulo: 'one row per vertex and a third column of ones',
           nombre: 'coordenadas', barras: true, rot: false,
           colorCelda: function (i, j) { return j === 2 ? COL.naranja : COL.texto; },
           lineas: [
-            { txt: 'suman (descending diagonals): ' + NT(Rs.sumaPositivos), col: COL.verde },
-            { txt: 'remains (upward diagonals): ' + NT(Rs.sumaNegativos), col: COL.rojo },
-            { txt: 'determinante = ' + NT(Rs.sumaPositivos) + ' \u2212 ' + PT(Rs.sumaNegativos) +
+            { txt: 'added (descending diagonals): ' + NT(Rs.sumaPositivos), col: COL.verde },
+            { txt: 'subtracted (ascending diagonals): ' + NT(Rs.sumaNegativos), col: COL.rojo },
+            { txt: 'determinant = ' + NT(Rs.sumaPositivos) + ' \u2212 ' + PT(Rs.sumaNegativos) +
                 ' = ' + NT(D), col: COL.azulOsc, size: 22 },
-            { txt: 'área = |' + NT(D) + '| : 2 = ' + NT(area), col: COL.azulOsc, size: 22 }
+            { txt: 'area = |' + NT(D) + '| : 2 = ' + NT(area), col: COL.azulOsc, size: 22 }
           ],
-          pie: 'The column of some is always the same',
+          pie: 'The column of ones is always the same',
           label: 'Determinant of order 3 with the coordinates of the three vertices',
-          cap: 'It is calculated by the Sarrus rule, like any determinant of order 3.'
+          cap: 'It is computed with Sarrus\' rule, like any determinant of order 3.'
         });
 
-        h += S.resultado(K('\\text{area} = ' + FT(area)), 'surface units');
+        h += S.resultado(K('\\text{area} = ' + FT(area)), 'square units');
         h += S.kvs([
-          'determinante: ' + K(FT(D)),
+          'determinant: ' + K(FT(D)),
           'absolute value: ' + K(FT(abs(D))),
           'area: ' + K('\\frac{1}{2} \\cdot ' + FT(abs(D)) + ' = ' + FT(area)),
-          cero(D) ? S.badge('aligned Points', 'no')
-            : (neg(D) ? S.badge('time sense', 'info') : S.badge('anti-clockwise', 'si'))
+          cero(D) ? S.badge('collinear points', 'no')
+            : (neg(D) ? S.badge('clockwise', 'info') : S.badge('counterclockwise', 'si'))
         ]);
 
-        h += S.tabla(['Step', 'What is done?', 'Result'], [
-          [S.paso(1, 'The Determinant'), K(S.detTex(M)), ''],
-          [S.paso(2, 'It is calculated by Sarrus'),
+        h += S.tabla(['Step', 'What do we do?', 'Result'], [
+          [S.paso(1, 'The determinant'), K(S.detTex(M)), ''],
+          [S.paso(2, 'It is computed with Sarrus\' rule'),
             K(S.sumandosTex(Rs.positivos.map(function (t) { return FT(t.valor); })) +
               ' - \\left(' + S.sumandosTex(Rs.negativos.map(function (t) { return FT(t.valor); })) +
               '\\right)'), K(FT(D))],
           [S.paso(3, 'Take the absolute value'), K('|' + FT(D) + '|'), K(FT(abs(D)))],
-          [S.paso(4, 'It is divided by 2'), K('\\frac{' + FT(abs(D)) + '}{2}'), K(FT(area))]
+          [S.paso(4, 'Divide by 2'), K('\\frac{' + FT(abs(D)) + '}{2}'), K(FT(area))]
         ], { thPrimera: false });
 
         h += rejilla3([
@@ -1645,27 +1673,27 @@
             S.expr('', 'A(' + FT(P[0]) + ',\\ ' + FT(P[1]) + ')', false) +
             S.expr('', 'B(' + FT(Q[0]) + ',\\ ' + FT(Q[1]) + ')', false) +
             S.expr('', 'C(' + FT(T[0]) + ',\\ ' + FT(T[1]) + ')', false)),
-          tarjeta('What does the sign mean',
-            '<p>The determinant of the <b>double the area with sign</b>. It is good if when traveling ' +
-            '$A \\to B \\to C$ turn counterclockwise, and negative if ' +
-            'it turns in the direction of the needles. By exchanging two vertices, the determinant ' +
+          tarjeta('What the sign means',
+            '<p>The determinant gives <b>twice the signed area</b>. It is positive if, when you go ' +
+            '$A \\to B \\to C$, you turn counterclockwise, and negative if ' +
+            'you turn clockwise. Swapping two vertices, the determinant ' +
             'changes sign (property 3) but the area does not change.</p>',
             cero(D) ? '' : 'ap-card-ok'),
-          tarjeta('The Degenerate Case',
-            '<p>If the determinant is <b>zero</b>, the three points are <b>aligned</b>: there is no ' +
-            'triangle, the area is 0. It is the fastest way to know if three points are true ' +
-            'colineales.</p>' +
-            (cero(D) ? '<p><b>That\'s just what\'s going on here.</b></p>' : ''))
+          tarjeta('The degenerate case',
+            '<p>If the determinant is <b>zero</b>, the three points are <b>collinear</b>: there is no ' +
+            'triangle and the area is 0. It is the quickest test to know whether three points are ' +
+            'collinear.</p>' +
+            (cero(D) ? '<p><b>That is exactly what happens here.</b></p>' : ''))
         ]);
 
         if (cero(D)) {
-          h += avisoSuave('The three points you have written are <b> aligned</b>, so the ' +
-            'the determinant is 0 and the area is also 0. Move one of them to see a triangle of ' +
+          h += avisoSuave('The three points you have entered are <b>collinear</b>, so the ' +
+            'determinant is 0 and so is the area. Move one of them to see a triangle with ' +
             'verdad.');
         }
-        h += nota('The area is always measured in <b> units of surface</b> and is never negative: ' +
-          'this is why the formula has absolute value. Here the determinant is $' + FT(D) +
-          '$ and the area $' + FT(area) + '$.');
+        h += nota('Area is always measured in <b>square units</b> and is never negative: ' +
+          'that is why the formula takes the absolute value. Here the determinant is $' + FT(D) +
+          '$ and the area is $' + FT(area) + '$.');
         return h;
       }));
   };

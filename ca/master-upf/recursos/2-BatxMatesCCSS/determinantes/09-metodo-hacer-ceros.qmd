@@ -5,7 +5,7 @@ filename: 09-metodo-hacer-ceros
 author: "Pedro Martínez Durán"
 date-modified: last-modified
 date-format: full
-description: "Mètode per calcular determinants d'ordre alt fabricant zeros amb la transformació de sumar a una línia un múltiple d'una altra, elecció del pivot, reducció a un únic sumant en desenvolupar per la línia preparada, exemples complets d'ordre 4 i d'ordre 5, alternativa de triangular la matriu i avís detallat sobre quines transformacions alteren el determinant i quins no, amb errors típics i applets manipulables."
+description: "Mètode per calcular determinants d'ordre alt fabricant zeros amb la transformació de sumar a una línia un múltiple d'una altra, elecció del pivot, reducció a un únic sumand en desenvolupar per la línia preparada, exemples complets d'ordre 4 i d'ordre 5, alternativa de triangular la matriu i avís detallat sobre quines transformacions alteren el determinant i quines no, amb errors típics i applets manipulables."
 categories: [determinants, fer zeros, pivot, transformacions elementals, 2 Batx, matemàtiques CCSS]
 toc: true
 number-sections: true
@@ -30,11 +30,11 @@ Existeix una transformació que modifica els números d'una matriu sense tocar e
 
 1. Es tria un element còmode com **pivot**, preferiblement un $1$ o un $-1$.
 2. Amb aquesta transformació s'anul·len **tots els altres elements de la columna** (o de la fila).
-3. Es desenvolupa per aquesta columna: com només queda un element no nul, **el determinant es redueix a un únic sumant** d'ordre $n-1$.
+3. Es desenvolupa per aquesta columna: com només queda un element no nul, **el determinant es redueix a un únic sumand** d'ordre $n-1$.
 
-Repetint el procés es baixa d'ordre en ordre fins a arribar a un determinant d'ordre $3$ que es resol amb Sarrus. És el mètode que s'usa de veritat en els exercicis d'ordre $4$ i $5$, i el que convé dominar abans de la selectivitat.
+Repetint el procés es baixa d'ordre en ordre fins a arribar a un determinant d'ordre $3$ que es resol amb Sarrus. És el mètode que s'usa de veritat en els exercicis d'ordre $4$ i $5$, i el que convé dominar en aquest curs.
 
-Però hi ha un perill que cal assenyalar des de ja: **no totes les transformacions deixen el determinant igual**. Confondre-les és la fallada més car d'aquest apartat, perquè produeix resultats erronis que semblen perfectament raonables.
+Però hi ha un perill que cal assenyalar des d'ara: **no totes les transformacions deixen el determinant igual**. Confondre-les és la fallada més cara d'aquest apartat, perquè produeix resultats erronis que semblen perfectament raonables.
 
 ## La propietat que ho fa possible
 
@@ -64,14 +64,14 @@ $$
 = \begin{vmatrix} F_1 \\ F_2 \\ F_3 \end{vmatrix} + \begin{vmatrix} F_1 \\ kF_1 \\ F_3 \end{vmatrix}
 $$
 
-El primer sumant és el determinant original. En el segon, la segona fila és $k$ vegades la primera: hi ha **dues línies proporcionals**, i per la propietat 6 aquest determinant val $0$.
+El primer sumand és el determinant original. En el segon, la segona fila és $k$ vegades la primera: hi ha **dues línies proporcionals**, i per la propietat 6 aquest determinant val $0$.
 
 Per tant, la suma total coincideix amb el determinant de partida. La transformació és gratis: canvia els nombres però no el resultat.
 :::
 
 Aquesta propietat és la mateixa que s'usa en el mètode de Gauss per esglaonar matrius i calcular rangs. La diferència és que aquí, a més d'esglaonar, cal portar el compte del que passa amb el valor del determinant, i per això convé ser molt més estricte amb quines operacions es permeten.
 
-## Quines transformacions es poden usar i quins no
+## Quines transformacions es poden usar i quines no
 
 Aquest és el punt on més resultats es fan malbé. Convé tenir-ho escrit i revisar-ho abans de cada exercici.
 
@@ -82,17 +82,17 @@ Aquest és el punt on més resultats es fan malbé. Convé tenir-ho escrit i rev
 |---|---|---|
 | $F_i \to F_i + k\,F_j$ (amb $i \neq j$) | **No canvia** | Sí, és l'operació del mètode |
 | $C_i \to C_i + k\,C_j$ (amb $i \neq j$) | **No canvia** | Sí |
-| $F_i \leftrightarrow F_j$ | **Càrrega de signe** | Sí, s'està compensant amb un signe $-$ |
+| $F_i \leftrightarrow F_j$ | **Canvia de signe** | Sí, compensant amb un signe $-$ |
 | $F_i \to k\,F_i$ (amb $k \neq 0$) | **Queda multiplicat per $k$** | Sí, compensant amb un factor $1/k$ |
 | $F_i \to k\,F_j$ (substituir per una altra fila) | Destrueix la matriu | **No** |
 | $F_i \to F_i + k\,C_j$ (mesclar la fila i columna) | Sense sentit | **No** |
-| $F_i \to 0\cdot F_i$ | Anula el determinant | **No** |
+| $F_i \to 0\cdot F_i$ | Anul·la el determinant | **No** |
 
-Les tres primeres files de la taula són les eines del mètode. Les tres últimes no són «operacions perilloses»: són operacions **incorrectes**, que no tenen cap significat en aquest context.
+Les quatre primeres files de la taula són les eines del mètode. Les tres últimes no són «operacions perilloses»: són operacions **incorrectes**, que no tenen cap significat en aquest context.
 :::
 
 ::: {.callout-caution}
-## Multiplica una fila no és gratis
+## Multiplicar una fila no és gratis
 
 Aquí hi ha la diferència essencial entre calcular un **rang** i calcular un **determinant**.
 
@@ -114,7 +114,7 @@ $$
 ::: {.callout-caution}
 ## El parany del doble múltiple
 
-Cura amb les operacions que multipliquen **també la fila que es modifica**. Escriu
+Compte amb les operacions que multipliquen **també la fila que es modifica**. Escriu
 
 $$
 F_1 \to 2F_1 + 3F_2
@@ -124,7 +124,7 @@ $$
 
 Hi ha dues formes correctes de conducta:
 
-- **Usa fraccions:** fa $F_1 \to F_1 + \frac{3}{2}F_2$, que sí que és legítima. L'inconvenient són els denominadors.
+- **Fer servir fraccions:** fa $F_1 \to F_1 + \frac{3}{2}F_2$, que sí que és legítima. L'inconvenient són els denominadors.
 - **Compensar:** fer $F_1 \to 2F_1 + 3F_2$ i recordar que el determinant obtingut és el **doble** del cercat, de manera que al final cal dividir per $2$.
 
 Les dues són vàlides si es fan conscientment. El que no val és fer $F_1 \to 2F_1 + 3F_2$ i no acordar-se del factor: el resultat sortirà el doble de gran i semblarà perfectament creïble.
@@ -135,17 +135,17 @@ Les dues són vàlides si es fan conscientment. El que no val és fer $F_1 \to 2
 ::: {.callout-note}
 ## Càlcul d'un determinant fent zeros
 
-1. **Trieu la línia ** en la qual sigui més senzill fabricar zeros. Convé que contingui com a mínim un $1$ o un $-1$.
-2. **Trieu el pivot:** l'element $1$ o $-1$ d'aquesta línia. La seva fila (o columna) serà la que se sumi a les altres.
-3. **Fa zeros:** amb transformacions del tipus $F_i \to F_i + k F_p$, anul·la tots els elements de la línia triada excepte el pivot. Cada $k$ es tria de manera que la resta surti exactament zero.
-4. **Desenvolupar** per la línia preparada. Només sobreviu el sumant del pivot: el determinant queda igual al pivot pel seu adjunt.
-5. **Repetir ** amb el determinant d'ordre $n-1$ obtingut, fins a arribar a l'ordre $3$, que es resol per Sarrus.
+1. **Tria la línia** en la qual sigui més senzill fabricar zeros. Convé que contingui com a mínim un $1$ o un $-1$.
+2. **Tria el pivot:** l'element $1$ o $-1$ d'aquesta línia. La seva fila (o columna) serà la que se sumi a les altres.
+3. **Fes zeros:** amb transformacions del tipus $F_i \to F_i + k F_p$, anul·la tots els elements de la línia triada excepte el pivot. Cada $k$ es tria de manera que la resta surti exactament zero.
+4. **Desenvolupar** per la línia preparada. Només sobreviu el sumand del pivot: el determinant queda igual al pivot pel seu adjunt.
+5. **Repetir** amb el determinant d'ordre $n-1$ obtingut, fins a arribar a l'ordre $3$, que es resol per Sarrus.
 :::
 
 ::: {.callout-tip}
 ## Com es tria el pivot i per què importa tant
 
-Es busca un $1$ o un $-1$ perquè el multiplicador que s'ha d'aplicar és llavors un nombre sencer. Si el pivot fos, per exemple, un $4$ i voldríem anul·lar un $3$ de la seva columna, caldria el factor $-\frac{3}{4}$ i apareixerien fraccions en tota la matriu.
+Es busca un $1$ o un $-1$ perquè el multiplicador que s'ha d'aplicar és llavors un nombre sencer. Si el pivot fos, per exemple, un $4$ i volguéssim anul·lar un $3$ de la seva columna, caldria el factor $-\frac{3}{4}$ i apareixerien fraccions en tota la matriu.
 
 Si en tota la matriu no hi ha cap $1$ ni cap $-1$, hi ha dues sortides elegants:
 
@@ -157,7 +157,7 @@ I un advertiment pràctic: quan cal decidir entre pivotar sobre un $4$ o sobre u
 
 ### Applet · Elecció del pivot {.unnumbered}
 
-Carrega una matriu i prova a designar diferents elements com a pivot; l'applet et mostrarà els multiplicadors necessaris en cada cas. Experimenta comparant un pivot igual a $1$ amb un altre qualsevol i observa com apareixen fraccions quan el pivot deixa de ser $1$ o $-1$; usa aquesta comparació per decidir el pivot abans d'escriure res en el paper.
+Carrega una matriu i prova de designar diferents elements com a pivot; l'applet et mostrarà els multiplicadors necessaris en cada cas. Experimenta comparant un pivot igual a $1$ amb un altre qualsevol i observa com apareixen fraccions quan el pivot deixa de ser $1$ o $-1$; usa aquesta comparació per decidir el pivot abans d'escriure res en el paper.
 
 ::: {#panel-pivote .applet-panel data-applet-det="pivote"}
 :::
@@ -172,9 +172,9 @@ $$
 |A| = \begin{vmatrix} 1 & 2 & -1 & 3 \\ 2 & 1 & 0 & 4 \\ -1 & 3 & 2 & 1 \\ 0 & 2 & 1 & -2 \end{vmatrix}
 $$
 
-**Elecció del pivot.** L'element $a_{11} = 1$ és ideal: està en una cantonada i val exactament $1$. S'anul·larem la resta de la **primera columna**, els elements de la qual són $2$, $-1$ i $0$.
+**Elecció del pivot.** L'element $a_{11} = 1$ és ideal: està en una cantonada i val exactament $1$. Anul·larem la resta de la **primera columna**, els elements de la qual són $2$, $-1$ i $0$.
 
-**Fa zeros.**
+**Fer zeros.**
 
 - Per a anul·lar el $2$ de la segona fila: $F_2 \to F_2 - 2F_1$. La fila nova és $(2-2,\ 1-4,\ 0+2,\ 4-6) = (0,\ -3,\ 2,\ -2)$.
 - Per a anul·lar el $-1$ de la tercera fila: $F_3 \to F_3 + F_1$. La fila nova és $(-1+1,\ 3+2,\ 2-1,\ 1+3) = (0,\ 5,\ 1,\ 4)$.
@@ -212,7 +212,7 @@ $$
 
 **Elecció de la línia i del pivot.** La segona columna és $(0,\ 4,\ -1,\ 0)$: ja té dos zeros i només cal anul·lar el $4$. Com a pivot triem el $-1$ de la posició $(3,2)$, no el $4$. La raó és la de sempre: si pivotéssim sobre el $4$ caldria multiplicar la tercera fila per $\frac{1}{4}$ i apareixerien decimals.
 
-**Fa zeros.** Per a anul·lar el $4$ de la segona fila usant la tercera:
+**Fer zeros.** Per a anul·lar el $4$ de la segona fila usant la tercera:
 
 $$
 F_2 \to F_2 + 4F_3
@@ -224,7 +224,7 @@ $$
 |B| = \begin{vmatrix} 2 & 0 & 5 & 1 \\ 27 & 0 & 14 & 8 \\ 6 & -1 & 3 & 2 \\ 4 & 0 & 2 & 1 \end{vmatrix}
 $$
 
-**Desenvolupar per la segona columna,** que ara és $(0,\ 0,\ -1,\ 0)$. L'únic sumant viu correspon a l'element $-1$ a la posició $(3,2)$, el signe del qual és $(-1)^{3+2} = -1$:
+**Desenvolupar per la segona columna,** que ara és $(0,\ 0,\ -1,\ 0)$. L'únic sumand viu correspon a l'element $-1$ a la posició $(3,2)$, el signe del qual és $(-1)^{3+2} = -1$:
 
 $$
 |B| = -(-1)\cdot\begin{vmatrix} 2 & 5 & 1 \\ 27 & 14 & 8 \\ 4 & 2 & 1 \end{vmatrix} = \begin{vmatrix} 2 & 5 & 1 \\ 27 & 14 & 8 \\ 4 & 2 & 1 \end{vmatrix}
@@ -240,7 +240,7 @@ Coincideix amb el resultat de l'apartat anterior, com havia de ser. Els nombres 
 
 ### Applet · Fer zeros {.unnumbered}
 
-Introdueix una matriu, marca el pivot i executa les transformacions pas a pas veient el determinant recalculat després de cadascuna. Experimenta comprovant que el valor es manté constant quan l'operació és del tipus $F_i \to F_i + k F_j$, i observa què passa amb aquest valor si en canvi intercanvies dues files o multipliques una fila per un nombre.
+Introdueix una matriu d'ordre $3$, $4$ o $5$ i avança pas a pas. L'applet tria com a pivot un $1$ o un $-1$ si n'hi ha; si no, treu factor comú de la seva fila per aconseguir-lo, i aquest nombre queda a fora multiplicant. Després fa zeros a la columna del pivot amb $F_i \to F_i + k F_j$, que no canvia el valor del determinant, i desenvolupa per aquesta columna. Per triar tu el pivot o provar operacions que sí que alteren el valor, fes servir l'applet d'elecció del pivot i el laboratori de zeros.
 
 ::: {#panel-hacerCeros .applet-panel data-applet-det="hacerCeros"}
 :::
@@ -255,7 +255,7 @@ $$
 |C| = \begin{vmatrix} 1 & 0 & -1 & -1 & -2 \\ -1 & -1 & 1 & 3 & 3 \\ 3 & 0 & 0 & 0 & -1 \\ -2 & 3 & 3 & -1 & 2 \\ -1 & 0 & 0 & -1 & 3 \end{vmatrix}
 $$
 
-**Primera ronda.** El pivot natural és $c_{11} = 1$. Anulem la resta de la primera columna:
+**Primera ronda.** El pivot natural és $c_{11} = 1$. Anul·lem la resta de la primera columna:
 
 - $F_2 \to F_2 + F_1$: $(-1+1,\ -1+0,\ 1-1,\ 3-1,\ 3-2) = (0,\ -1,\ 0,\ 2,\ 1)$.
 - $F_3 \to F_3 - 3F_1$: $(3-3,\ 0-0,\ 0+3,\ 0+3,\ -1+6) = (0,\ 0,\ 3,\ 3,\ 5)$.
@@ -294,7 +294,7 @@ $$
 |C| = -1\cdot 14 = -14
 $$
 
-Un determinant d'ordre $5$ resolt amb **una sola** regla de Sarrus i vuit transformacions elementals. Per la definició haurien fet falta $120$ productes de cinc factors.
+Un determinant d'ordre $5$ resolt amb **una sola** regla de Sarrus i cinc transformacions elementals. Amb la definició haurien calgut $120$ productes de cinc factors.
 
 ::: {.callout-tip}
 ## La variant de triangular
@@ -306,7 +306,7 @@ En l'exemple 3, després de la primera ronda ja teníem zeros sota el $1$ de la 
 Quina de les dues variants convé? Depèn de l'exercici:
 
 - **Preparar una línia i desenvolupar** és preferible quan apareixen pivots còmodes en posicions disperses, perquè cada ronda redueix l'ordre en una unitat.
-- **Triangular** és preferible quan la matriu ja ve gairebé escalonada, perquè llavors no cal calcular cap determinant intermedi.
+- **Triangular** és preferible quan la matriu ja ve gairebé esglaonada, perquè llavors no cal calcular cap determinant intermedi.
 
 En qualsevol de les dues, les regles sobre quines transformacions alteren el determinant són exactament les mateixes.
 :::
@@ -314,7 +314,7 @@ En qualsevol de les dues, les regles sobre quines transformacions alteren el det
 ::: {.callout-tip}
 ## Un mètode clàssic amb nom propi
 
-La idea de pivotar per a reduir l'ordre d'un determinant està a la base d'un procediment clàssic conegut com a **regla de Chío**, que sistematitza el pas d'un determinant d'ordre $n$ a un altre d'ordre $n-1$ quan hi ha un $1$ a la cantonada superior esquerra.
+La idea de pivotar per a reduir l'ordre d'un determinant està a la base d'un procediment clàssic conegut com a **regla de Chio**, que sistematitza el pas d'un determinant d'ordre $n$ a un altre d'ordre $n-1$ quan hi ha un $1$ a la cantonada superior esquerra.
 
 Amb aquesta regla, cada element del nou determinant s'obté amb un petit determinant d'ordre $2$ format pel pivot, l'element, i els dos que completen el rectangle. En el fons és el mateix compte que hem fet fila per fila, escrita de forma més compacta. Val la pena conèixer la seva existència: si alguna vegada veus un procediment així, ja saps d'on surt i per què funciona.
 :::
@@ -329,11 +329,11 @@ Dissenya la teva pròpia seqüència de transformacions sobre una matriu i compr
 ::: {.callout-caution}
 ## Errors típics del mètode
 
-- **Oblidar compensar un intercanvi de files.** Si en algun moment fas $F_1 \leftrightarrow F_3$ per a col·locar un $1$ a dalt, el determinant canvia de signe. Anòtal en el marge en el moment de fer-lo, no al final.
-- **Oblidar compensar un factor.** Si treu un $2$ d'una fila, aquest $2$ multiplica al determinant i haureu de reaparèixer en el resultat.
-- **Modifica la fila del pivot.** La fila que s'utilitza per a fer zeros **no es toca**: és la que se suma a les altres. Si la modifiquen a meitat del procés, les transformacions següents ja no anul·len el que devien.
-- **Fa dues transformacions encadenades malament.** Si feu $F_2 \to F_2 + F_1$ i a continuació $F_3 \to F_3 + F_2$, la segona useu la **nova** $F_2$, no l'original. És vàlid, però cal ser conscient d'això. El més segur és fer totes les operacions d'una ronda prenent sempre com a referència la fila del pivot, que no canvia.
-- **Errors d'aritmètica amb els negatius.** El $80\,\%$ de les fallades d'aquest mètode són sumes mal fetes amb signes, no errors de concepte. Escriu cada nova fila completa abans de passar a la següent i comprova que l'element que s'havia d'anul·lar ha quedat efectivament en zero.
+- **Oblidar compensar un intercanvi de files.** Si en algun moment fas $F_1 \leftrightarrow F_3$ per a col·locar un $1$ a dalt, el determinant canvia de signe. Anota-ho al marge en el moment de fer-lo, no al final.
+- **Oblidar compensar un factor.** Si treus un $2$ d'una fila, aquest $2$ multiplica al determinant i ha de reaparèixer en el resultat.
+- **Modificar la fila del pivot.** La fila que s'utilitza per a fer zeros **no es toca**: és la que se suma a les altres. Si la modifiques a mig procés, les transformacions següents ja no anul·len el que devien.
+- **Fer dues transformacions encadenades malament.** Si fas $F_2 \to F_2 + F_1$ i a continuació $F_3 \to F_3 + F_2$, la segona fa servir la **nova** $F_2$, no l'original. És vàlid, però cal ser conscient d'això. El més segur és fer totes les operacions d'una ronda prenent sempre com a referència la fila del pivot, que no canvia.
+- **Errors d'aritmètica amb els negatius.** La majoria de les errades d'aquest mètode són sumes mal fetes amb signes, no errors de concepte. Escriu cada nova fila completa abans de passar a la següent i comprova que l'element que s'havia d'anul·lar ha quedat efectivament en zero.
 - **No verificar el resultat.** Si el determinant havia de sortir sencer i surt fraccionari, hi ha un error. I si tens temps, calcula el mateix determinant desenvolupant per una altra línia: és la millor comprovació possible.
 :::
 
@@ -343,7 +343,7 @@ Dissenya la teva pròpia seqüència de transformacions sobre una matriu i compr
 - $F_i \leftrightarrow F_j$ **canvia el signe**; $F_i \to k F_i$ **multiplica el determinant per $k$**. Ambdues són utilitzables si es compensen.
 - $F_i \to 2F_1 + 3F_2$ no és la transformació permesa: multiplica el determinant per $2$.
 - Substituir una fila per un múltiple d'una altra, o barrejar files amb columnes, són operacions **incorrectes**.
-- **Mètode:** escolliu un pivot $1$ o $-1$, anul·leu la resta de la columna (o fila) i desenvolupeu per ella, amb el que queda un únic sumant d'ordre $n-1$.
+- **Mètode:** escull un pivot $1$ o $-1$, anul·la la resta de la columna (o fila) i desenvolupa per ella, amb la qual cosa queda un únic sumand d'ordre $n-1$.
 - El procés es repeteix fins a arribar a l'ordre $3$, que es resol amb Sarrus.
 - La variant **triangular** la matriu també és vàlida: el determinant és llavors el producte de la diagonal principal.
 - Amb aquest mètode, un determinant d'ordre $5$ es resol amb una o dues regles de Sarrus, enfront dels $120$ productes de la definició.
@@ -410,7 +410,7 @@ $$
 ::: {.callout-note collapse="true"}
 ## Solucions
 
-Un bon pivot és el $1$ de la posició $(2,1)$, perquè la seva fila conté a més un zero. Anulem la resta de la primera columna:
+Un bon pivot és el $1$ de la posició $(2,1)$, perquè la seva fila conté a més un zero. Anul·lem la resta de la primera columna:
 
 - $F_1 \to F_1 - 2F_2$: $(0,\ 1,\ -1,\ -3)$.
 - $F_3 \to F_3 - 3F_2$: $(0,\ 1,\ -5,\ -6)$.
@@ -422,14 +422,14 @@ $$
 |A| = -1\cdot\begin{vmatrix} 1 & -1 & -3 \\ 1 & -5 & -6 \\ 2 & -2 & -1 \end{vmatrix}
 $$
 
-Per Sarrus: positius $1\cdot(-5)\cdot(-1) = 5$, $(-1)(-6)(2) = 12$ i $(-3)(1)(-2) = 6$, que sumen $23$. Negatius: $(-3)(-5)(2) = 30$, $1\cdot(-6)\cdot(-2) = 12$ i $(-1)(1)(-1) = 1$, que sumen $43$. El determinant d'ordre $3$ val $23 - 43 = -20$, després
+Per Sarrus: positius $1\cdot(-5)\cdot(-1) = 5$, $(-1)(-6)(2) = 12$ i $(-3)(1)(-2) = 6$, que sumen $23$. Negatius: $(-3)(-5)(2) = 30$, $1\cdot(-6)\cdot(-2) = 12$ i $(-1)(1)(-1) = 1$, que sumen $43$. El determinant d'ordre $3$ val $23 - 43 = -20$, per tant
 
 $$
 |A| = -1\cdot(-20) = 20
 $$
 :::
 
-**6 (mitjà).** Calcula $\begin{vmatrix} 3 & 6 & 9 \\ 1 & 2 & 4 \\ 2 & 1 & 0 \end{vmatrix}$ s'està traient primer el factor comú.
+**6 (mitjà).** Calcula $\begin{vmatrix} 3 & 6 & 9 \\ 1 & 2 & 4 \\ 2 & 1 & 0 \end{vmatrix}$ traient primer factor comú.
 
 ::: {.callout-note collapse="true"}
 ## Solucions
@@ -508,7 +508,7 @@ $$
 (\lambda F_1 + \mu F_2) - \lambda F_1 - \mu F_2 = (0,\ 0,\ \dots,\ 0)
 $$
 
-El determinant resultant té una fila de zeros, després val $0$. Com les transformacions no ho han modificat, el determinant original també era $0$.
+El determinant resultant té una fila de zeros, per tant val $0$. Com que les transformacions no ho han modificat, el determinant original també era $0$.
 
 Aquest argument demostra de cop les propietats sobre línies iguals, proporcionals i combinació lineal de les altres: totes són casos particulars del mateix raonament.
 :::

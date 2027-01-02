@@ -26,7 +26,7 @@ En la part anterior separem les matrius en rectangulars i quadrades i vam dir qu
 
 La collita és abundant: matrius triangulars, diagonals, escalars i la matriu identitat, que és a les matrius el que el nombre $1$ és als nombres. I totes elles tenen alguna cosa en comú: els càlculs amb elles són molt més ràpids que amb una matriu qualsevol. Multiplicar dues matrius diagonals d'ordre $3$ costa tres multiplicacions en lloc de vint-i-set. Eleva una matriu diagonal a la potència $100$ és immediat. Per això, en la pràctica, bona part del treball de l'àlgebra lineal consisteix a transformar matrius complicades en matrius d'aquests tipus.
 
-En aquest apartat es defineix a més la **traça**, un nombre associat a cada matriu quadrada, i s'avançen quatre etiquetes més —simètrica, antisimètrica, regular i singular— que es desenvoluparan en les parts 6 i 14. Convé tenir el mapa complet des del principi, encara que alguns territoris es visitin més endavant.
+En aquest apartat es defineix a més la **traça**, un nombre associat a cada matriu quadrada, i s'avancen quatre etiquetes més —simètrica, antisimètrica, regular i singular— que es desenvoluparan en les parts 6 i 14. Convé tenir el mapa complet des del principi, encara que alguns territoris es visitin més endavant.
 
 ## Les dues diagonals
 
@@ -220,7 +220,7 @@ $$
 
 per a qualsevol matriu $A$ de dimensió $m\times n$. És a dir, multiplicar per la identitat **no canvia res**, exactament igual que multiplicar un nombre per $1$.
 
-Per aquest motiu la identitat sigui el **element neutre del producte de matrius**, mentre que la matriu nul·la és l'element neutre de la suma. I d'aquí també la definició de matriu inversa que veurem en la part 14: $A^{-1}$ és la matriu que compleix $A\cdot A^{-1}=A^{-1}\cdot A=I$, de la mateixa manera que l'invers d'un nombre és aquell pel qual cal multiplicar-lo per obtenir $1$.
+Per aquest motiu la identitat sigui l'**element neutre del producte de matrius**, mentre que la matriu nul·la és l'element neutre de la suma. I d'aquí també la definició de matriu inversa que veurem en la part 14: $A^{-1}$ és la matriu que compleix $A\cdot A^{-1}=A^{-1}\cdot A=I$, de la mateixa manera que l'invers d'un nombre és aquell pel qual cal multiplicar-lo per obtenir $1$.
 
 En les proves d'accés, mitja dotzena d'equacions matricials es resolen usant únicament aquesta propietat. Convé tenir-la completament automatitzada.
 :::
@@ -248,12 +248,12 @@ C=\begin{pmatrix} -1 & 0 & 0 \\ 2 & 3 & 0 \\ 4 & 6 & 9 \end{pmatrix},\quad
 D=\begin{pmatrix} 3 & 5 & -2 \\ 0 & 1 & 7 \\ 0 & 0 & 0 \end{pmatrix}
 $$
 
-- $A$ té zeros en totes les posicions fora de la diagonal, després és **diagonal** (i per tant triangular superior i triangular inferior). No és escalar, perquè $2$, $-7$ i $1$ no són iguals. La vostra traça és $2-7+1=-4$.
-- $B$ és diagonal amb tots els elements de la diagonal iguals a $1$: és la **matriu identitat** d'ordre $3$, i en conseqüència escalar i diagonal. La vostra traça és $3$.
-- $C$ té zeros en tota la zona de damunt de la diagonal, després és **triangular inferior**. No és diagonal, perquè $c_{21}=2\ne 0$. La vostra traça és $-1+3+9=11$.
-- $D$ té zeros en tota la zona de sota la diagonal: és **triangular superior**. Que $d_{33}=0$ no ho impedeix, perquè la definició no posa condicions sobre la diagonal. La vostra traça és $3+1+0=4$.
+- $A$ té zeros en totes les posicions fora de la diagonal, així que és **diagonal** (i per tant triangular superior i triangular inferior). No és escalar, perquè $2$, $-7$ i $1$ no són iguals. La seva traça és $2-7+1=-4$.
+- $B$ és diagonal amb tots els elements de la diagonal iguals a $1$: és la **matriu identitat** d'ordre $3$, i en conseqüència escalar i diagonal. La seva traça és $3$.
+- $C$ té zeros en tota la zona de damunt de la diagonal, per tant és **triangular inferior**. No és diagonal, perquè $c_{21}=2\ne 0$. La seva traça és $-1+3+9=11$.
+- $D$ té zeros en tota la zona de sota la diagonal: és **triangular superior**. Que $d_{33}=0$ no ho impedeix, perquè la definició no posa condicions sobre la diagonal. La seva traça és $3+1+0=4$.
 
-### Exemple 2. Construeix matrius amb condicions
+### Exemple 2. Construir matrius amb condicions
 
 **a)** Escriu una matriu diagonal d'ordre $4$ que compleixi $a_{22}=7$.
 
@@ -292,13 +292,13 @@ Per completar el mapa, quatre etiquetes més que es desenvoluparan en apartats p
 ::: {.callout-note}
 ## Quatre tipus que s'estudien més endavant
 
-- **Matriu simètrica**: matriu quadrada que coincideix amb la vostra transposada, $A=A^{t}$, el qual equival al fet que $a_{ij}=a_{ji}$ per a tots els índexs. Els elements col·locats en posicions simètriques respecte de la diagonal principal són iguals, de manera que la matriu «es reflecteix» en la seva diagonal. Exemple: $\begin{pmatrix} 1 & 4 \\ 4 & 3 \end{pmatrix}$. S'estudia en la part 6.
+- **Matriu simètrica**: matriu quadrada que coincideix amb la seva transposada, $A=A^{t}$, el qual equival al fet que $a_{ij}=a_{ji}$ per a tots els índexs. Els elements col·locats en posicions simètriques respecte de la diagonal principal són iguals, de manera que la matriu «es reflecteix» en la seva diagonal. Exemple: $\begin{pmatrix} 1 & 4 \\ 4 & 3 \end{pmatrix}$. S'estudia en la part 6.
 - **Matriu antisimètrica**: matriu quadrada la transposada de la qual coincideix amb la seva oposada, $A^{t}=-A$, és a dir, $a_{ij}=-a_{ji}$. Com a conseqüència, **tots els elements de la diagonal principal són zero**, ja que $a_{ii}=-a_{ii}$ obliga a $a_{ii}=0$; en particular la seva traça és sempre $0$. Exemple: $\begin{pmatrix} 0 & 5 \\ -5 & 0 \end{pmatrix}$. S'estudia en la part 6.
-- **Matriu regular** (o inversible): matriu quadrada que té **matriu inversa**, és a dir, per a la qual existeix una altra matriu $B$ amb $A\cdot B=B\cdot A=I$. S'estudia en la part 14.
+- **Matriu regular** (o invertible): matriu quadrada que té **matriu inversa**, és a dir, per a la qual existeix una altra matriu $B$ amb $A\cdot B=B\cdot A=I$. S'estudia en la part 14.
 - **Matriu singular**: matriu quadrada que **no** té inversa. Tota matriu quadrada és regular o singular, i no hi ha terme mitjà.
 :::
 
-Aquestes dues últimes etiquetes són de naturalesa diferent a les anteriors. Que una matriu sigui triangular o diagonal es veu d'un cop d'ull: basta mirar on estan els zeros. Que sigui regular o singular **no es veu**: cal calcular alguna cosa, o bé el rang (part 12) o bé el determinant, i només llavors es pot decidir. Per exemple, $\begin{pmatrix} 1 & 2 \\ 2 & 4 \end{pmatrix}$ sembla perfectament normal i no obstant això és singular, perquè la seva segona fila és el doble de la primera i no aporta informació nova.
+Aquestes dues últimes etiquetes són de naturalesa diferent de les anteriors. Que una matriu sigui triangular o diagonal es veu d'un cop d'ull: basta mirar on estan els zeros. Que sigui regular o singular **no es veu**: cal calcular alguna cosa, o bé el rang (part 12) o bé el determinant, i només llavors es pot decidir. Per exemple, $\begin{pmatrix} 1 & 2 \\ 2 & 4 \end{pmatrix}$ sembla perfectament normal i no obstant això és singular, perquè la seva segona fila és el doble de la primera i no aporta informació nova.
 
 Un avís útil per a més endavant: en les matrius **triangulars i diagonals** sí que hi ha un criteri ràpid, que justificarem quan toqui. Una matriu triangular és regular si i només si **cap** element de la seva diagonal principal és zero. Per això la matriu $D$ de l'exemple 1, amb un zero en la diagonal, serà singular.
 
@@ -314,9 +314,9 @@ Tria un tipus de matriu quadrada a la galeria i l'applet genera un exemple, ress
 ::: {.callout-caution}
 ## Cinc confusions freqüents
 
-**Canvia la «superior» per «inferior».** Es diu triangular **superior** a la qual té els nombres a dalt i els zeros a baix. Pensa sempre on està el triangle de nombres, no on estan els zeros.
+**Canviar la «superior» per «inferior».** Es diu triangular **superior** a la qual té els nombres a dalt i els zeros a baix. Pensa sempre on està el triangle de nombres, no on estan els zeros.
 
-**Exigeix que la diagonal sigui no nul·la.** Ni les triangulars ni les diagonals demanen res sobre la diagonal principal. Una matriu amb zeros en la diagonal pot ser perfectament triangular o diagonal; el que passa és que llavors serà singular.
+**Exigir que la diagonal sigui no nul·la.** Ni les triangulars ni les diagonals demanen res sobre la diagonal principal. Una matriu amb zeros en la diagonal pot ser perfectament triangular o diagonal; el que passa és que llavors serà singular.
 
 **Confondre diagonal amb escalar.** Diagonal significa «zeros fora de la diagonal». Escalar significa a més «tots els de la diagonal iguals». La segona és un cas particular de la primera.
 
@@ -344,8 +344,8 @@ Finalment, la traça i el determinant són els dos nombres que resumeixen una ma
 - Una matriu és **triangular superior** si $a_{ij}=0$ per a $i>j$ i **triangular inferior** si $a_{ij}=0$ per a $i<j$.
 - Una matriu és **diagonal** si $a_{ij}=0$ per a $i\ne j$, és a dir, si és alhora triangular superior i inferior. És **escalar** si tots els elements de la diagonal són iguals, i **identitat** si aquests elements van tots $1$.
 - Es compleix la cadena identitat $\subset$ escalar $\subset$ diagonal $\subset$ triangular $\subset$ quadrada, i cap implicació és reversible.
-- La matriu identitat és el **element neutre del producte**: $I\cdot A=A\cdot I=A$. La matriu nul·la ho és de la suma.
-- S'anomenen **simètrica** si $A=A^{t}$, **antisimètrica** si $A^{t}=-A$ (amb diagonal de zeros i traça nul·la), **regular** si teniu inversa i **singular** si no la teniu. Les dues últimes no es reconeixen a simple vista: cal calcular.
+- La matriu identitat és l'**element neutre del producte**: $I\cdot A=A\cdot I=A$. La matriu nul·la ho és de la suma.
+- S'anomenen **simètrica** si $A=A^{t}$, **antisimètrica** si $A^{t}=-A$ (amb diagonal de zeros i traça nul·la), **regular** si té inversa i **singular** si no en té. Les dues últimes no es reconeixen a simple vista: cal calcular.
 
 ## Exercicis proposats
 
@@ -371,14 +371,14 @@ i calcula la seva traça.
 
 6. Raona si són veritables o falses les següents afirmacions: a) tota matriu triangular superior és diagonal; b) tota matriu diagonal és triangular superior; c) la matriu nul·la d'ordre $3$ és escalar; d) una matriu antisimètrica pot tenir traça $5$; e) la traça de $I_5$ és $1$.
 
-7. Escriu una matriu quadrada d'ordre $3$, amb $a_{12}=1$, $a_{22}=0$, $a_{23}=-3$ i $a_{31}=2$, que sigui antisimètrica. Comproveu que la vostra traça és zero.
+7. Escriu una matriu quadrada d'ordre $3$, amb $a_{12}=1$, $a_{22}=0$, $a_{23}=-3$ i $a_{31}=2$, que sigui antisimètrica. Comprova que la seva traça és zero.
 
-8. Sigui $T$ una matriu triangular superior d'ordre $3$ la diagonal principal de la qual és $(2,\,k,\,5)$. Per a quins valors de $k$ podeu assegurar que $T$ és regular? Què ocorre si $k=0$?
+8. Sigui $T$ una matriu triangular superior d'ordre $3$ la diagonal principal de la qual és $(2,\,k,\,5)$. Per a quins valors de $k$ pots assegurar que $T$ és regular? Què ocorre si $k=0$?
 
 ::: {.callout-note collapse="true"}
 ## Solucions
 
-**1.** $A$ és quadrada d'ordre $3$ i **diagonal**, després també triangular superior i inferior; no és escalar perquè els elements de la diagonal són diferents. $\operatorname{tr}(A)=2-7+1=-4$.
+**1.** $A$ és quadrada d'ordre $3$ i **diagonal**, per tant també triangular superior i inferior; no és escalar perquè els elements de la diagonal són diferents. $\operatorname{tr}(A)=2-7+1=-4$.
 
 $B$ és quadrada d'ordre $2$, diagonal i a més **escalar**, ja que tots dos elements diagonals valen $5$; es pot escriure $B=5I_2$. No és la identitat. $\operatorname{tr}(B)=10$.
 
@@ -406,15 +406,15 @@ i aquesta vegada sí que és **única**: la condició de ser escalar fixa tots e
 - $\operatorname{tr}(A^{t})=\operatorname{tr}(A)=6$, perquè en transposar la diagonal principal no s'altera.
 - $\operatorname{tr}(A+I_3)=\operatorname{tr}(A)+\operatorname{tr}(I_3)=6+3=9$, ja que la traça de la suma és la suma de les traces i la identitat d'ordre $3$ té traça $3$.
 
-**6.** a) **Falsa**: $\begin{pmatrix} 1 & 2 \\ 0 & 3 \end{pmatrix}$ és triangular superior i no és diagonal. b) **Veritable**: si tots els elements fora de la diagonal són zero, en particular ho són els de sota. c) **Veritable**: és diagonal amb tots els elements de la diagonal iguals a $0$, després és escalar amb $k=0$. d) **Falsa**: en una matriu antisimètrica la diagonal és de zeros, així que la seva traça val sempre $0$. e) **Falsa**: $\operatorname{tr}(I_5)=1+1+1+1+1=5$; en general $\operatorname{tr}(I_n)=n$.
+**6.** a) **Falsa**: $\begin{pmatrix} 1 & 2 \\ 0 & 3 \end{pmatrix}$ és triangular superior i no és diagonal. b) **Veritable**: si tots els elements fora de la diagonal són zero, en particular ho són els de sota. c) **Veritable**: és diagonal amb tots els elements de la diagonal iguals a $0$, per tant és escalar amb $k=0$. d) **Falsa**: en una matriu antisimètrica la diagonal és de zeros, així que la seva traça val sempre $0$. e) **Falsa**: $\operatorname{tr}(I_5)=1+1+1+1+1=5$; en general $\operatorname{tr}(I_n)=n$.
 
-**7.** Com és antisimètrica, la diagonal és de zeros i les posicions simètriques són oposades. De $a_{12}=1$ surt $a_{21}=-1$; de $a_{23}=-3$ surt $a_{32}=3$; de $a_{31}=2$ surt $a_{13}=-2$. La dada $a_{22}=0$ és coherent amb la diagonal nul·la:
+**7.** Com que és antisimètrica, la diagonal és de zeros i les posicions simètriques són oposades. De $a_{12}=1$ surt $a_{21}=-1$; de $a_{23}=-3$ surt $a_{32}=3$; de $a_{31}=2$ surt $a_{13}=-2$. La dada $a_{22}=0$ és coherent amb la diagonal nul·la:
 $$
 \begin{pmatrix} 0 & 1 & -2 \\ -1 & 0 & -3 \\ 2 & 3 & 0 \end{pmatrix}
 $$
 La seva traça és $0+0+0=0$, com havia de passar.
 
-**8.** Una matriu triangular és regular exactament quan **cap** element de la seva diagonal principal és zero. Aquí els elements són $2$, $k$ i $5$; els dos primers i l'últim ja són no nuls, de manera que la condició es redueix a $k\ne 0$.
+**8.** Una matriu triangular és regular exactament quan **cap** element de la seva diagonal principal és zero. Aquí els elements són $2$, $k$ i $5$; el primer i l'últim ja són no nuls, de manera que la condició es redueix a $k\ne 0$.
 
 Si $k=0$, la matriu té un zero a la diagonal i és **singular**: no té inversa. En la part 12 veuràs la raó de fons, que és que en aquest cas el seu rang és menor que $3$, és a dir, alguna de les seves files no aporta informació nova.
 :::

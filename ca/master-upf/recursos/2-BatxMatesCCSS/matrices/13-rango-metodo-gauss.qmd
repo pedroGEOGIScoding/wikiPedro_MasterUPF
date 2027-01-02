@@ -5,8 +5,8 @@ filename: 13-rango-metodo-gauss
 author: "Pedro Martínez Durán"
 date-modified: last-modified
 date-format: full
-description: "Transformacions elementals per files i per columnes i demostració que conserven el rang, forma escalonada d'una matriu, pivots i files nul·les, algorisme complet del mètode de Gauss amb la notació d'operacions, exemples resolts de matrius quadrades d'ordre tres i de matrius rectangulars, el truc de la transposada, i estudi del rang d'una matriu que depèn d'un paràmetre amb valors crítics i taula de casos, amb applets manipulables."
-categories: [matrius, Àlgebra, 2 Batx, matemàtiques CCSS, rang, mètode de Gauss, transformacions elementals, forma escalonada, PARÀMETRES]
+description: "Transformacions elementals per files i per columnes i demostració que conserven el rang, forma esglaonada d'una matriu, pivots i files nul·les, algorisme complet del mètode de Gauss amb la notació d'operacions, exemples resolts de matrius quadrades d'ordre tres i de matrius rectangulars, el truc de la transposada, i estudi del rang d'una matriu que depèn d'un paràmetre amb valors crítics i taula de casos, amb applets manipulables."
+categories: [matrius, Àlgebra, 2 Batx, matemàtiques CCSS, rang, mètode de Gauss, transformacions elementals, forma esglaonada, PARÀMETRES]
 toc: true
 number-sections: true
 lightbox:
@@ -22,11 +22,11 @@ format:
 
 ## De la definició al procediment
 
-En l'apartat anterior va quedar clar què és el rang d'una matriu: el nombre de files —o de columnes, que dóna el mateix— linealment independents. La definició és impecable, però com **mètode de càlcul** resulta desastrosa. Per esbrinar el rang d'una matriu $4\times 5$ caldria plantejar, una després de l'altra, totes les combinacions lineals possibles entre les seves files i comprovar si alguna d'elles s'anul·la. Amb matrius petites es pot fer a ull; quan la matriu creix, el treball es torna inabordable i, sobretot, poc fiable: és facilíssim passar per alt una dependència amagada.
+En l'apartat anterior va quedar clar què és el rang d'una matriu: el nombre de files —o de columnes, que dona el mateix— linealment independents. La definició és impecable, però com **mètode de càlcul** resulta desastrosa. Per esbrinar el rang d'una matriu $4\times 5$ caldria plantejar, una després de l'altra, totes les combinacions lineals possibles entre les seves files i comprovar si alguna d'elles s'anul·la. Amb matrius petites es pot fer a ull; quan la matriu creix, el treball es torna inabordable i, sobretot, poc fiable: és facilíssim passar per alt una dependència amagada.
 
-Cal un **algoritme**: una llista de passos que s'apliquin sempre igual, que no depengui de la inspiració del moment i que acabi donant el rang amb certesa. Aquest algorisme és el **mètode de Gauss**, i consisteix en una idea d'una senzillesa gairebé decebedora: si no puc llegir l'interval en la matriu que tinc, la transformo en una altra matriu **amb el mateix rang** però en la qual el rang es llegeixi d'un cop d'ull.
+Cal un **algoritme**: una llista de passos que s'apliquin sempre igual, que no depengui de la inspiració del moment i que acabi donant el rang amb certesa. Aquest algorisme és el **mètode de Gauss**, i consisteix en una idea d'una senzillesa gairebé decebedora: si no puc llegir el rang en la matriu que tinc, la transformo en una altra matriu **amb el mateix rang** però en la qual el rang es llegeixi d'un cop d'ull.
 
-Les matrius en les quals l'interval es llegeix d'un cop d'ull són les **esglaonades**, aquestes que van deixant un triangle de zeros a baix a l'esquerra. En elles basta comptar files no nul·les. Tot l'apartat es redueix, llavors, a dues preguntes: quines transformacions puc fer sense malmetre el rang?, i en quin ordre cal fer-les per a arribar sempre a la forma escalonada? I no és una tècnica d'usar i tirar: el mateix esglaonament serveix per calcular la matriu inversa, per simplificar determinants en el tema següent i per resoldre i discutir sistemes d'equacions lineals.
+Les matrius en les quals el rang es llegeix d'un cop d'ull són les **esglaonades**, aquestes que van deixant un triangle de zeros a baix a l'esquerra. En aquestes matrius n'hi ha prou de comptar files no nul·les. Tot l'apartat es redueix, llavors, a dues preguntes: quines transformacions puc fer sense malmetre el rang?, i en quin ordre cal fer-les per a arribar sempre a la forma esglaonada? I no és una tècnica d'un sol ús: el mateix esglaonament serveix per calcular la matriu inversa, per simplificar determinants en el tema següent i per resoldre i discutir sistemes d'equacions lineals.
 
 ## Les transformacions elementals
 
@@ -35,9 +35,9 @@ Les matrius en les quals l'interval es llegeix d'un cop d'ull són les **esglaon
 
 Donada una matriu $A$, s'anomenen  **transformacions elementals per files** a aquestes tres operacions:
 
-1. **Intercanvia dues files** entre si. S'escriu $F_i \leftrightarrow F_j$.
-2. **Multiplica una fila per un número $k \neq 0$**. S'escriu $F_i \to k F_i$.
-3. **Suma a una fila un múltiple d'una altra fila**. S'escriu $F_i \to F_i + k F_j$, amb $i \neq j$.
+1. **Intercanviar dues files** entre si. S'escriu $F_i \leftrightarrow F_j$.
+2. **Multiplicar una fila per un número $k \neq 0$**. S'escriu $F_i \to k F_i$.
+3. **Sumar a una fila un múltiple d'una altra fila**. S'escriu $F_i \to F_i + k F_j$, amb $i \neq j$.
 
 Les tres tenen la seva versió per columnes, amb la lletra $C$ en lloc de $F$: $C_i \leftrightarrow C_j$, $C_i \to kC_i$ i $C_i \to C_i + kC_j$.
 :::
@@ -49,11 +49,11 @@ La tercera operació és la veritable protagonista: és la que fabrica zeros. Qu
 
 Que aquestes operacions conservin el rang no és un capritx de la notació: es pot raonar.
 
-**Intercanvia dues files.** El rang compta quantes files són linealment independents, i aquest nombre no depèn de l'ordre en què les escriguem. Si $F_1$ i $F_2$ són independents, seguiu sent després de canviar-les de lloc. El rang, per tant, és el mateix.
+**Intercanviar dues files.** El rang compta quantes files són linealment independents, i aquest nombre no depèn de l'ordre en què les escriguem. Si $F_1$ i $F_2$ són independents, ho continuen sent després de canviar-les de lloc. El rang, per tant, és el mateix.
 
-**Multiplica una fila per $k\neq 0$.** Qualsevol combinació lineal que abans es feia amb $F_i$ ara es pot fer amb $kF_i$ dividint el coeficient entre $k$: on abans escrivim $\alpha F_i$, ara escrivim $\tfrac{\alpha}{k}(kF_i)$. La informació del conjunt de files és la mateixa, així que també ho és el nombre de files independents. **La condició $k\neq 0$ és imprescindible**: multiplica per $0$ destrueix la fila i pot baixar l'interval.
+**Multiplicar una fila per $k\neq 0$.** Qualsevol combinació lineal que abans es feia amb $F_i$ ara es pot fer amb $kF_i$ dividint el coeficient entre $k$: on abans escrivim $\alpha F_i$, ara escrivim $\tfrac{\alpha}{k}(kF_i)$. La informació del conjunt de files és la mateixa, així que també ho és el nombre de files independents. **La condició $k\neq 0$ és imprescindible**: multiplica per $0$ destrueix la fila i pot baixar el rang.
 
-**Suma a una fila un múltiple d'una altra.** Aquí està l'argument fi, i convé entendre-ho bé. L'operació $F_i \to F_i + kF_j$ substitueix $F_i$ per una combinació lineal de $F_i$ i $F_j$ en la qual $F_i$ apareix amb coeficient $1$. L'important és que l'operació és **reversible**: aplicant després $F_i \to F_i - kF_j$ recuperem la matriu de partida. Com la nova fila s'obté combinant files antigues, cap informació nova apareix, i com l'operació es pot desfer, cap informació es perd. Si dues files eren dependents, continuen sent-ho; si eren independents, continuen sent-ho. El nombre de files independents es conserva.
+**Sumar a una fila un múltiple d'una altra.** Aquí està l'argument fi, i convé entendre-ho bé. L'operació $F_i \to F_i + kF_j$ substitueix $F_i$ per una combinació lineal de $F_i$ i $F_j$ en la qual $F_i$ apareix amb coeficient $1$. L'important és que l'operació és **reversible**: aplicant després $F_i \to F_i - kF_j$ recuperem la matriu de partida. Com que la nova fila s'obté combinant files antigues, cap informació nova apareix, i com l'operació es pot desfer, cap informació es perd. Tot el que es podia formar combinant les files antigues es pot formar combinant les noves, i a l'inrevés; per això el nombre de files independents es conserva. (Compte: el que es conserva és aquest nombre; una parella concreta de files sí que pot passar d'independent a dependent.)
 
 D'aquí surt la paraula clau de tot l'apartat: dues matrius que s'obtenen una d'una altra mitjançant transformacions elementals es diuen **equivalents**, i **les matrius equivalents tenen el mateix rang**.
 :::
@@ -61,22 +61,22 @@ D'aquí surt la paraula clau de tot l'apartat: dues matrius que s'obtenen una d'
 ::: {.callout-caution}
 ## Operacions que sí que espatllen el rang
 
-- **Multiplica una fila per $0$**: $F_2 \to 0\cdot F_2$ converteix la fila en nul·la i pot reduir l'interval. Està prohibit.
+- **Multiplicar una fila per $0$**: $F_2 \to 0\cdot F_2$ converteix la fila en nul·la i pot reduir el rang. Està prohibit.
 - **Substituir una fila per un múltiple d'una altra** , del tipus $F_2 \to 3F_1$: això no és una transformació elemental, és eliminar $F_2$ i duplicar $F_1$. Es perd informació.
-- **Combina files amb columnes** en la mateixa operació, com $2F_1 + C_2$: no té sentit, perquè els elements que se sumarien no ocupen posicions corresponents.
-- **Opera dues files i desa el resultat en les dues**  alhora, de l'estil «$F_1$ passa a ser $F_1+F_2$ i $F_2$ passa a ser $F_1-F_2$». Cada operació afecta **una sola** fila.
+- **Combinar files amb columnes** en la mateixa operació, com $2F_1 + C_2$: no té sentit, perquè els elements que se sumarien no ocupen posicions corresponents.
+- **Calcular dues files noves «alhora» fent servir les antigues** sense comprovar que el pas es pugui desfer. Per exemple, $F_1 \to F_1 - F_2$ i $F_2 \to F_2 - F_1$ amb les files antigues deixen la nova $F_2$ igual a la nova $F_1$ canviada de signe, i es perd informació. La manera segura és aplicar les transformacions **una darrere l'altra**, canviant una sola fila cada vegada.
 
 I un avís de gestió: l'operació $F_i \to aF_i + bF_j$ amb $a\neq 0$ també és vàlida (és la composició de multiplicar per $a$ i sumar $bF_j$), i de vegades evita fraccions. Però si $a=0$ es destrueix la fila $i$, així que cal vigilar-lo.
 :::
 
-## Forma escalonada, pivots i files nul·les
+## Forma esglaonada, pivots i files nul·les
 
 ::: {.callout-note}
-## Matriu escalonada
+## Matriu esglaonada
 
-Una matriu està a **forma escalonada** (per files) quan:
+Una matriu està a **forma esglaonada** (per files) quan:
 
-- totes les files nul·les, si hi ha alguna, estan **al final**;
+- totes les files nul·les, si n'hi ha alguna, estan **al final**;
 - en cada fila no nul·la, el primer element diferent de zero —anomenat **pivot**— està **estrictament més a la dreta** que el pivot de la fila anterior.
 
 El resultat és una escala de zeros per sota dels pivots:
@@ -88,41 +88,41 @@ $$
 0 & 0 & 0 & 0
 \end{pmatrix}
 $$
-Els tres elements requadrats són els pivots. Fixa't en què els pivots **no han d'estar en la diagonal**: en l'exemple, el tercer pivot està en la quarta columna perquè en la tercera no quedava res a salvar.
+Els tres elements requadrats són els pivots. Fixa't que els pivots **no han d'estar en la diagonal**: en l'exemple, el tercer pivot està en la quarta columna perquè en la tercera no quedava res a salvar.
 :::
 
 ::: {.callout-important}
 ## El teorema que fa funcionar el mètode
 
-**En una matriu escalonada, el rang és igual al nombre de files no nul·les, és a dir, al nombre de pivots.**
+**En una matriu esglaonada, el rang és igual al nombre de files no nul·les, és a dir, al nombre de pivots.**
 
-La raó és la que ja es va veure amb les matrius triangulars. Suposem que una fila escalonada no nul·la fos combinació lineal de les quals estan per sota d'ella. El vostre pivot ocupa una columna en la qual **totes** les files inferiors tenen un zero, perquè els pivots d'aquestes files estan més a la dreta. Qualsevol combinació lineal d'aquestes files inferiors tindria, per tant, un zero en aquesta columna, i no pot reproduir un pivot diferent de zero. Contradicció: cap fila no nul·la depèn de les següents, així que totes les files no nul·les són linealment independents. I les files nul·les no aporten res, perquè la fila de zeros és combinació lineal de qualsevol cosa (amb tots els coeficients iguals a zero).
+La raó és la que ja es va veure amb les matrius triangulars. Suposem que una fila esglaonada no nul·la fos combinació lineal de les quals estan per sota d'ella. El seu pivot ocupa una columna en la qual **totes** les files inferiors tenen un zero, perquè els pivots d'aquestes files estan més a la dreta. Qualsevol combinació lineal d'aquestes files inferiors tindria, per tant, un zero en aquesta columna, i no pot reproduir un pivot diferent de zero. Contradicció: cap fila no nul·la depèn de les següents, així que totes les files no nul·les són linealment independents. I les files nul·les no aporten res, perquè la fila de zeros és combinació lineal de qualsevol cosa (amb tots els coeficients iguals a zero).
 
-Unint les dues peces —les transformacions conserven el rang i en l'escalonada el rang es compta— tenim el mètode:
+Unint les dues peces —les transformacions conserven el rang i en l'esglaonada el rang es compta— tenim el mètode:
 $$
-\operatorname{rg}(A) = \text{nombre de files no nul·les de qualsevol forma escalonada de } A .
+\operatorname{rg}(A) = \text{nombre de files no nul·les de qualsevol forma esglaonada de } A .
 $$
 :::
 
 ## L'algorisme, pas a pas
 
 ::: {.callout-note}
-## Mètode de Gauss per a l'interval
+## Mètode de Gauss per al rang
 
 1. **Cerca el primer pivot.** Mira la primera columna. Si $a_{11}=0$ intercanvia la primera fila amb una altra el primer element de la qual no sigui zero. Si tota la primera columna és de zeros, passa a la columna següent i repeteix.
 2. **Fes zeros sota el pivot.** Per a cada fila $i$ per sota de la primera, aplica
 $$
 F_i \to F_i - \frac{a_{i1}}{a_{11}}\,F_1 ,
 $$
-que anul·la l'element $a_{i1}$. Si preferiu evitar fraccions, utilitzeu la versió $F_i \to a_{11}F_i - a_{i1}F_1$, recordant que $a_{11}\neq 0$.
-3. **Repeteix amb la submatriu que queda.** Oblidat de la primera fila i de la primera columna i torna al pas 1 amb el que sobra: busca el segon pivot, feix zeros per sota, i així successivament.
+que anul·la l'element $a_{i1}$. Si prefereixes evitar fraccions, fes servir la versió $F_i \to a_{11}F_i - a_{i1}F_1$, recordant que $a_{11}\neq 0$.
+3. **Repeteix amb la submatriu que queda.** Oblida't de la primera fila i de la primera columna i torna al pas 1 amb el que sobra: busca el segon pivot, feix zeros per sota, i així successivament.
 4. **Quan ja no quedin files** per sota de l'últim pivot o quan tot el que quedi sigui zeros.
 5. **Compte les files no nul·les.** Aquest número és $\operatorname{rg}(A)$.
 :::
 
-Tres observacions pràctiques que estalvien molt de temps. **L'ordre importa**: cal anul·lar la primera columna cap avall, després la segona, després la tercera...; si comences per la tercera, els zeros que guanyen es perdran en operar amb la primera. **Anota sempre l'operació**  al costat de la fletxa, amb la notació $F_i \to F_i - kF_j$: És el que permet repassar l'exercici i trobar l'error sense repetir-lo tot, i en les proves una resposta sense operacions indicades es considera sense justificar. I **no cal arribar a l'escalonada reduïda**: per al rang n'hi ha prou amb l'esglaonada, sense exigir que els pivots valguin $1$ ni fer zeros per sobre d'ells.
+Tres observacions pràctiques que estalvien molt de temps. **L'ordre importa**: cal anul·lar la primera columna cap avall, després la segona, després la tercera...; si comences per la tercera, els zeros que guanyen es perdran en operar amb la primera. **Anota sempre l'operació**  al costat de la fletxa, amb la notació $F_i \to F_i - kF_j$: És el que permet repassar l'exercici i trobar l'error sense repetir-lo tot, i en les proves una resposta sense operacions indicades es considera sense justificar. I **no cal arribar a l'esglaonada reduïda**: per al rang n'hi ha prou amb l'esglaonada, sense exigir que els pivots valguin $1$ ni fer zeros per sobre d'ells.
 
-A més, per a l'interval —i només per a l'interval— es poden **mesclar operacions per files i per columnes**, perquè el rang per files coincideix amb el rang per columnes. En el càlcul de la inversa aquest permís desapareix.
+A més, per al rang es poden **mesclar operacions per files i per columnes**, perquè el rang per files coincideix amb el rang per columnes. Aquest permís no val per calcular la inversa per Gauss-Jordan ni per resoldre sistemes d'equacions.
 
 ## Exemple resolt 1 · Una matriu $3\times 3$ amb una dependència amagada
 
@@ -131,7 +131,7 @@ $$
 A = \begin{pmatrix} 1 & 2 & -1 \\ 2 & 5 & 1 \\ 3 & 7 & 0 \end{pmatrix}.
 $$
 
-**Pas 1.** El pivot de la primera columna és $a_{11}=1$, el millor pivot possible, perquè les operacions sortiran sense fraccions. Anulem els dos elements que queden sota:
+**Pas 1.** El pivot de la primera columna és $a_{11}=1$, el millor pivot possible, perquè les operacions sortiran sense fraccions. Anul·lem els dos elements que queden sota:
 $$
 \begin{pmatrix} 1 & 2 & -1 \\ 2 & 5 & 1 \\ 3 & 7 & 0 \end{pmatrix}
 \begin{array}{l} \\ F_2 \to F_2 - 2F_1 \\ F_3 \to F_3 - 3F_1 \end{array}
@@ -148,9 +148,9 @@ $$
 \begin{pmatrix} 1 & 2 & -1 \\ 0 & 1 & 3 \\ 0 & 0 & 0 \end{pmatrix}.
 $$
 
-**Pas 3.** La matriu ja està escalonada: hi ha dos pivots i una fila nul·la al final. Per tant $\operatorname{rg}(A) = 2$.
+**Pas 3.** La matriu ja està esglaonada: hi ha dos pivots i una fila nul·la al final. Per tant $\operatorname{rg}(A) = 2$.
 
-**Lectura del resultat.** La fila nul·la no significa que la tercera fila de $A$ fos zero: vol dir que **era combinació lineal de les anteriors**. De fet, desfent les operacions, $F_3 - 3F_1 - (F_2-2F_1) = 0$, és a dir $F_3 = F_1 + F_2$. Comproveu-ho: $(1,2,-1)+(2,5,1) = (3,7,0)$. Efectivament. En ser $A$ una matriu quadrada d'ordre $3$ amb rang $2 < 3$, avancem alguna cosa que s'usarà en els apartats següents: $A$ és **singular** i no tindrà inversa.
+**Lectura del resultat.** La fila nul·la no significa que la tercera fila de $A$ fos zero: vol dir que **era combinació lineal de les anteriors**. De fet, desfent les operacions, $F_3 - 3F_1 - (F_2-2F_1) = 0$, és a dir $F_3 = F_1 + F_2$. Comprova-ho: $(1,2,-1)+(2,5,1) = (3,7,0)$. Efectivament. En ser $A$ una matriu quadrada d'ordre $3$ amb rang $2 < 3$, avancem alguna cosa que s'usarà en els apartats següents: $A$ és **singular** i no tindrà inversa.
 
 ## Exemple resolt 2 · Una matriu $3\times 3$ de rang màxim
 
@@ -210,20 +210,20 @@ El càlcul: $2(0,-1,1,2) - (0,-2,2,4) = (0,-2,2,4)-(0,-2,2,4) = (0,0,0,0)$.
 ::: {.callout-tip}
 ## El truc de la transposada
 
-Com $\operatorname{rg}(A) = \operatorname{rg}(A^t)$, si una matriu té **moltes més files que columnes** convé esglaonar la transposada: hi haurà menys files que arreglar i moltes menys operacions. Per exemple, per
+Com que $\operatorname{rg}(A) = \operatorname{rg}(A^t)$, si una matriu té **moltes més files que columnes** convé esglaonar la transposada: hi haurà menys files que arreglar i moltes menys operacions. Per exemple, per
 $$
 D = \begin{pmatrix} 2 & 1 \\ 0 & 3 \\ 1 & -3 \\ 4 & 5 \end{pmatrix}
 $$
-escalonar $D$ exigeix anul·lar tres elements en la primera columna; escalonar
+esglaonar $D$ exigeix quatre operacions (dues per a la primera columna, on una entrada ja és zero, i dues per a la segona); esglaonar
 $$
 D^t = \begin{pmatrix} 2 & 0 & 1 & 4 \\ 1 & 3 & -3 & 5 \end{pmatrix}
 $$
-exigeix una sola operació, $F_2 \to 2F_2 - F_1$, que dóna $\begin{pmatrix} 2 & 0 & 1 & 4 \\ 0 & 6 & -7 & 6 \end{pmatrix}$ i el rang $2$ immediatament. Mateix resultat, la quarta part del treball.
+exigeix una sola operació, $F_2 \to 2F_2 - F_1$, que dona $\begin{pmatrix} 2 & 0 & 1 & 4 \\ 0 & 6 & -7 & 6 \end{pmatrix}$ i el rang $2$ immediatament. Mateix resultat, la quarta part del treball.
 :::
 
 ### Applet · Mètode de Gauss per al rang {.unnumbered}
 
-Escriu una matriu qualsevol i trieu el mode. A **mode automàtic** la subfinestra escalona mostrant tots els passos amb la notació $F_i \to F_i - kF_j$, marca els pivots, assenyala les files que s'anul·len i dóna l'interval; observa com cada fila nul·la correspon a una dependència lineal entre les files originals. A **mode manual** proposem tu cada operació: l'applet la valida, l'executa i t'avisa si el pas no acosta la matriu a la forma escalonada, a més de rebutjar les operacions prohibides com multiplicar una fila per zero.
+Escriu una matriu qualsevol i tria el mode. En **mode automàtic** la subfinestra esglaona mostrant tots els passos amb la notació $F_i \to F_i - kF_j$, marca els pivots, assenyala les files que s'anul·len i dona el rang; observa com cada fila nul·la correspon a una dependència lineal entre les files originals. En **mode manual** proposes tu cada operació: l'applet la valida, l'executa i t'avisa si el pas no acosta la matriu a la forma esglaonada, a més de rebutjar les operacions prohibides com multiplicar una fila per zero.
 
 ::: {#panel-gaussRango .applet-panel data-applet-mtx="gaussRango"}
 :::
@@ -235,15 +235,15 @@ Aquest és el tipus d'exercici que apareix amb més freqüència en les proves, 
 ::: {.callout-important}
 ## La regla d'or: no divideix pel que pot valer zero
 
-En esglaonar una matriu amb un paràmetre, cada vegada que utilitzeu una expressió com a pivot estarà implícitament **dividint** per ella. Si aquesta expressió conté el paràmetre, pot anul·lar-se per a algun valor concret, i aquest cas quedaria fora del raonament sense que et donés compte.
+En esglaonar una matriu amb un paràmetre, cada vegada que fas servir una expressió com a pivot estarà implícitament **dividint** per ella. Si aquesta expressió conté el paràmetre, pot anul·lar-se per a algun valor concret, i aquest cas quedaria fora del raonament sense que et donés compte.
 
 L'estratègia correcta té tres fases:
 
-1. **Col·loca com a pivots, sempre que pugueu, elements numèrics** que no depenguin del paràmetre. Un intercanvi de files o de columnes sol bastar per aconseguir-ho.
-2. **Escalona** fins que el paràmetre quedi acorralat en l'últim pivot (o en els últims).
-3. **Iguala a zero** cada pivot que depengui del paràmetre: les seves solucions són els **valors crítics**. Estudia per separat el cas general (paràmetre diferent de tots els valors crítics) i cada valor crític, substituint-lo en la matriu **des del principi** o en l'última matriu escalonada vàlida.
+1. **Col·loca com a pivots, sempre que puguis, elements numèrics** que no depenguin del paràmetre. Un intercanvi de files o de columnes sol bastar per aconseguir-ho.
+2. **Esglaona** fins que el paràmetre quedi acorralat en l'últim pivot (o en els últims).
+3. **Iguala a zero** cada pivot que depengui del paràmetre: les seves solucions són els **valors crítics**. Estudia per separat el cas general (paràmetre diferent de tots els valors crítics) i cada valor crític, substituint-lo en la matriu **des del principi** o en l'última matriu esglaonada vàlida.
 
-I quan no hi hagi manera d'evitar dividir per una expressió amb el paràmetre, feu-ho, però **escriu la condició**: «suposant $k\neq 1$...», i tracta el cas $k=1$ a part.
+I quan no hi hagi manera d'evitar dividir per una expressió amb el paràmetre, fes-ho, però **escriu la condició**: «suposant $k\neq 1$...», i tracta el cas $k=1$ a part.
 :::
 
 ## Exemple resolt 4 · Un paràmetre amb un únic valor crític
@@ -268,7 +268,7 @@ Observa que en cap moment hem dividit per res que contingui $k$: els dos pivots 
 
 Ara la discussió és transparent: si $k-5\neq 0$, és a dir **si $k \neq 5$**, hi ha tres pivots i $\operatorname{rg}(M) = 3$; si $k = 5$, la tercera fila s'anul·la, queden dos pivots i $\operatorname{rg}(M) = 2$.
 
-El rang mai val $1$ ni $0$: els dos primers pivots són numèrics i no depenen de $k$, així que l'interval és **almenys** $2$ per a qualsevol valor del paràmetre. Aquesta observació —acotar el rang per baix mirant els pivots numèrics— és una comprovació ràpida que la discussió té sentit.
+El rang mai val $1$ ni $0$: els dos primers pivots són numèrics i no depenen de $k$, així que el rang és **almenys** $2$ per a qualsevol valor del paràmetre. Aquesta observació —acotar el rang per baix mirant els pivots numèrics— és una comprovació ràpida que la discussió té sentit.
 
 ## Exemple resolt 5 · Dos valors crítics
 
@@ -293,11 +293,11 @@ $$
 \longrightarrow
 \begin{pmatrix} 1 & 1 & k \\ 0 & k-1 & 1-k \\ 0 & 1-k & 1-k^2 \end{pmatrix}.
 $$
-Aquí sí que hem multiplicat per $k$, però **multiplicar** pel paràmetre és lícit; el prohibit és dividir. El coeficient $F_1$ pot ser qualsevol nombre, inclòs el zero.
+Aquí sí que hem multiplicat per $k$, i és lícit perquè **multiplica** la fila que fa d'eina ($F_1$), no la fila que canviem: el coeficient de $F_1$ pot ser qualsevol nombre, inclòs el zero. El que no es pot fer és dividir entre una expressió que pugui valer zero, ni multiplicar per ella la fila que es modifica.
 
 **Pas 2. Detecta el primer valor crític.** El següent pivot seria $k-1$, que s'anul·la si $k=1$. Abans de dividir, parem i analitzem aquest cas.
 
-**Cas $k=1$.** S'està substituint a la matriu original,
+**Cas $k=1$.** Substituint a la matriu original,
 $$
 N = \begin{pmatrix} 1 & 1 & 1 \\ 1 & 1 & 1 \\ 1 & 1 & 1 \end{pmatrix},
 $$
@@ -305,13 +305,15 @@ les tres files són idèntiques: amb $F_2\to F_2-F_1$ i $F_3\to F_3-F_1$ queden 
 
 **Cas $k \neq 1$.** Ara sí que podem dividir. Simplifiquem $F_2$ entre $k-1$ i $F_3$ entre $1-k$, recordant que $1-k^2 = (1-k)(1+k)$:
 $$
-\begin{pmatrix} 1 & 1 & k \\ 0 & k-1 & 1-k \\ 0 & 1-k & 1-k^2 \end{pmatrix}
-\begin{array}{l} \\ F_2 \to \frac{1}{k-1}F_2 \\ F_3 \to \frac{1}{1-k}F_3 \end{array}
-\longrightarrow
+\begin{aligned}
+&\begin{pmatrix} 1 & 1 & k \\ 0 & k-1 & 1-k \\ 0 & 1-k & 1-k^2 \end{pmatrix}
+\begin{array}{l} \\ F_2 \to \frac{1}{k-1}F_2 \\ F_3 \to \frac{1}{1-k}F_3 \end{array}\\[6pt]
+&\longrightarrow
 \begin{pmatrix} 1 & 1 & k \\ 0 & 1 & -1 \\ 0 & 1 & 1+k \end{pmatrix}
 \begin{array}{l} \\ \\ F_3 \to F_3 - F_2 \end{array}
 \longrightarrow
 \begin{pmatrix} 1 & 1 & k \\ 0 & 1 & -1 \\ 0 & 0 & k+2 \end{pmatrix}.
+\end{aligned}
 $$
 L'últim pivot és $k+2$, que s'anul·la si $k=-2$. Segon valor crític.
 
@@ -327,7 +329,7 @@ L'últim pivot és $k+2$, que s'anul·la si $k=-2$. Segon valor crític.
 
 ### Applet · Rang d'una matriu amb un paràmetre {.unnumbered}
 
-Introdueix una matriu els elements de la qual poden contenir la lletra `k` i el plafó escalona tractant el paràmetre de forma simbòlica, sense dividir mai per expressions que puguin anul·lar-se. Fixa't en com es localitzen els **valors crítics** igualar a zero l'últim pivot i en la taula de casos que resumeix el rang en cada situació; després mou el lliscador del paràmetre i observa el **salt** del rang exactament en els valors crítics, mentre que entre ells el rang es manté constant.
+Introdueix una matriu els elements de la qual poden contenir la lletra `k` i el plafó esglaona tractant el paràmetre de forma simbòlica, sense dividir mai per expressions que puguin anul·lar-se. Fixa't en com es localitzen els **valors crítics** igualar a zero l'últim pivot i en la taula de casos que resumeix el rang en cada situació; després mou el lliscador del paràmetre i observa el **salt** del rang exactament en els valors crítics, mentre que entre ells el rang es manté constant.
 
 ::: {#panel-rangoParam .applet-panel data-applet-mtx="rangoParam"}
 :::
@@ -335,12 +337,12 @@ Introdueix una matriu els elements de la qual poden contenir la lletra `k` i el 
 ::: {.callout-caution}
 ## Errors típics
 
-1. **Divideix entre una expressió amb el paràmetre sense avisar.** És l'error que més casos es porta per davant: si uses $k-1$ com a pivot i no estudies $k=1$ a part, la discussió està incompleta i l'exercici es considera mal resolt.
+1. **Dividir entre una expressió amb el paràmetre sense avisar.** És l'error que fa perdre més casos: si uses $k-1$ com a pivot i no estudies $k=1$ a part, la discussió està incompleta i l'exercici es considera mal resolt.
 2. **Donar un nombre com a resposta** en un exercici amb paràmetre. La resposta és una taula de casos, no un rang únic.
 3. **Confondre «fila nul·la» amb «rang zero».** Una fila nul·la resta un al recompte, no l'anul·la tot.
-4. **Opera sobre una fila que ja s'està usant com a pivot** i desfer els zeros assolits. Si el pivot està a $F_2$, no modifiqueu $F_2$ mentre l'utilitzeu.
-5. **Canvia dues files alhora**  usant valors ja modificats. Anota una operació per línia.
-6. **Oblida la cota $\operatorname{rg}(A)\le\min(m,n)$** i conclou que una matriu $2\times 5$ té un rang $5$ perquè surten cinc columnes no nul·les.
+4. **Operar sobre una fila que ja fa de pivot** i desfer els zeros assolits. Si el pivot està a $F_2$, no modifiquis $F_2$ mentre el facis servir.
+5. **Canviar dues files alhora**  usant valors ja modificats. Anota una operació per línia.
+6. **Oblidar la cota $\operatorname{rg}(A)\le\min(m,n)$** i conclou que una matriu $2\times 5$ té un rang $5$ perquè surten cinc columnes no nul·les.
 7. **No escriure les operacions.** Sense elles no hi ha justificació, i en les proves es demana justificar cada pas.
 8. **Perdre un signe en restar files amb nombres negatius.** Escriu el càlcul element a element brut quan la fila tingui diversos signes menys.
 :::
@@ -348,14 +350,14 @@ Introdueix una matriu els elements de la qual poden contenir la lletra `k` i el 
 ::: {.callout-tip}
 ## Un algorisme amb més de dos mil anys
 
-L'eliminació per files s'atribueix a Gauss, que la va utilitzar al començament del segle XIX per ajustar les observacions astronòmiques de l'asteroide Ceres, però el procediment és moltíssim més antic: apareix descrit en el clàssic xinès *Els nou capítols sobre l'art matemàtic*, escrit cap al segle I, on es resolen sistemes col·locant els coeficients en un tauler i restant columnes fins triangularitzar-lo. És, en essència, la qual cosa acaben de fer.
+L'eliminació per files s'atribueix a Gauss, que la va descriure el 1810 en calcular l'òrbita de l'asteroide Pal·les, però el procediment és moltíssim més antic: apareix en el clàssic xinès *Els nou capítols sobre l'art matemàtic*, escrit cap al segle I, on es resolen sistemes col·locant els coeficients en un tauler i restant columnes fins a triangularitzar-lo. És, en essència, el que acabes de fer.
 
-Avui l'esglaonament segueix sent el cavall de batalla del càlcul numèric. El seu cost creix aproximadament com $n^3$: esglaonar una matriu d'ordre $1000$ exigeix de l'ordre de mil milions d'operacions, una mica trivial per a un ordinador i impossible a mà. Per això els programes de càlcul no usen la definició de rang ni desenvolupen determinants: escalonen.
+Avui l'esglaonament continua sent el cavall de batalla del càlcul numèric. El seu cost creix aproximadament com $n^3$: esglaonar una matriu d'ordre $1000$ exigeix de l'ordre de mil milions d'operacions, cosa trivial per a un ordinador i impossible a mà. Per això els programes de càlcul resolen els sistemes per eliminació (una versió del mètode de Gauss) i no desenvolupant determinants; per al rang fan servir mètodes més elaborats que controlen els errors d'arrodoniment.
 :::
 
 ## Resum de l'apartat
 
-El **mètode de Gauss** converteix el càlcul del rang en un procediment mecànic i fiable. Es basa en dos fets: les **transformacions elementals** —intercanviar files, multiplicar una fila per un número no nul i sumar a una fila un múltiple d'una altra— **no alteren el rang**, perquè no afegeixen ni destrueixen informació i són reversibles; i en una matriu **escalonada** el rang és simplement el **nombre de files no nul·les**, és a dir, el número de **pivots**.
+El **mètode de Gauss** converteix el càlcul del rang en un procediment mecànic i fiable. Es basa en dos fets: les **transformacions elementals** —intercanviar files, multiplicar una fila per un número no nul i sumar a una fila un múltiple d'una altra— **no alteren el rang**, perquè no afegeixen ni destrueixen informació i són reversibles; i en una matriu **esglaonada** el rang és simplement el **nombre de files no nul·les**, és a dir, el nombre de **pivots**.
 
 L'algorisme consisteix a buscar un pivot en la primera columna (intercanviant files si cal), fer zeros per sota amb operacions del tipus $F_i \to F_i - kF_j$, i repetir el procés amb la submatriu restant, columna a columna i en aquest ordre. Cada fila que s'anul·la delata una **dependència lineal** entre les files originals. Sempre es compleix $\operatorname{rg}(A)\le\min(m,n)$, i com $\operatorname{rg}(A)=\operatorname{rg}(A^t)$, quan hi ha més files que columnes convé esglaonar la transposada.
 
@@ -372,10 +374,10 @@ Tot això es reutilitzarà immediatament: el rang decideix si una matriu quadrad
 
 Vàlides: $F_2 \to 3F_2$ (multiplica per $3\neq 0$), $F_3 \to F_3 - 4F_1$ (suma un múltiple d'una altra fila) i $F_1 \leftrightarrow F_3$ (intercanvi).
 
-No vàlides: $F_1 \to 0\cdot F_1$, perquè el factor ha de ser diferent de zero i aquesta operació pot baixar l'interval; $F_2 \to 2F_1$, perquè substitueix la fila $F_2$ per un múltiple d'una altra fila i destrueix la informació de $F_2$; i $F_2 \to 2F_2 + C_1$, perquè barreja una fila amb una columna, els elements de la qual no ocupen posicions corresponents.
+No vàlides: $F_1 \to 0\cdot F_1$, perquè el factor ha de ser diferent de zero i aquesta operació pot baixar el rang; $F_2 \to 2F_1$, perquè substitueix la fila $F_2$ per un múltiple d'una altra fila i destrueix la informació de $F_2$; i $F_2 \to 2F_2 + C_1$, perquè barreja una fila amb una columna, els elements de la qual no ocupen posicions corresponents.
 :::
 
-**2 (bàsic).** Escalona i dóna el rang de $\begin{pmatrix} 2 & 4 & 6 \\ 1 & 1 & 1 \\ 3 & 5 & 7 \end{pmatrix}$.
+**2 (bàsic).** Esglaona i dona el rang de $\begin{pmatrix} 2 & 4 & 6 \\ 1 & 1 & 1 \\ 3 & 5 & 7 \end{pmatrix}$.
 
 ::: {.callout-note collapse="true"}
 ## Solució
@@ -389,7 +391,7 @@ $$
 $\operatorname{rg} = 2$. La tercera fila de la matriu original era la suma de les altres dues.
 :::
 
-**3 (mitjà).** Calcula l'interval de $\begin{pmatrix} 1 & -1 & 2 & 0 \\ 2 & 1 & 1 & 3 \\ 3 & 0 & 3 & 3 \end{pmatrix}$ i interpreta el resultat.
+**3 (mitjà).** Calcula el rang de $\begin{pmatrix} 1 & -1 & 2 & 0 \\ 2 & 1 & 1 & 3 \\ 3 & 0 & 3 & 3 \end{pmatrix}$ i interpreta el resultat.
 
 ::: {.callout-note collapse="true"}
 ## Solució
@@ -403,7 +405,7 @@ $$
 $\operatorname{rg} = 2$: la tercera fila era $F_1+F_2$, és a dir, no aportava informació nova. De les quatre columnes, només dues són linealment independents.
 :::
 
-**4 (mitjà).** Calcula l'interval de $\begin{pmatrix} 1 & 2 \\ -1 & 0 \\ 3 & 1 \\ 0 & 5 \end{pmatrix}$ usant el truc de la transposada.
+**4 (mitjà).** Calcula el rang de $\begin{pmatrix} 1 & 2 \\ -1 & 0 \\ 3 & 1 \\ 0 & 5 \end{pmatrix}$ usant el truc de la transposada.
 
 ::: {.callout-note collapse="true"}
 ## Solució
@@ -413,10 +415,10 @@ A^t = \begin{pmatrix} 1 & -1 & 3 & 0 \\ 2 & 0 & 1 & 5 \end{pmatrix}
 \xrightarrow{\ F_2 \to F_2 - 2F_1\ }
 \begin{pmatrix} 1 & -1 & 3 & 0 \\ 0 & 2 & -5 & 5 \end{pmatrix}.
 $$
-Dos pivots, $\operatorname{rg}(A^t) = 2$, i per tant $\operatorname{rg}(A) = 2$. Era previsible: amb només dues columnes, el rang no podia passar de $2$, i com hi ha dues files no proporcionals, és exactament $2$.
+Dos pivots, $\operatorname{rg}(A^t) = 2$, i per tant $\operatorname{rg}(A) = 2$. Era previsible: amb només dues columnes, el rang no podia passar de $2$, i com que hi ha dues files no proporcionals, és exactament $2$.
 :::
 
-**5 (mitjà).** Estudia l'interval de $\begin{pmatrix} 1 & 2 & 1 \\ 2 & 4 & k \\ 1 & 1 & 1 \end{pmatrix}$ segons els valors de $k$.
+**5 (mitjà).** Estudia el rang de $\begin{pmatrix} 1 & 2 & 1 \\ 2 & 4 & k \\ 1 & 1 & 1 \end{pmatrix}$ segons els valors de $k$.
 
 ::: {.callout-note collapse="true"}
 ## Solució
@@ -427,13 +429,13 @@ $$
 \xrightarrow{\ F_2 \leftrightarrow F_3\ }
 \begin{pmatrix} 1 & 2 & 1 \\ 0 & -1 & 0 \\ 0 & 0 & k-2 \end{pmatrix}.
 $$
-Ja està escalonada, i no s'ha dividit per res que contingui $k$.
+Ja està esglaonada, i no s'ha dividit per res que contingui $k$.
 
 - Si $k \neq 2$: tres pivots, $\operatorname{rg} = 3$.
 - Si $k = 2$: la tercera fila s'anul·la, $\operatorname{rg} = 2$ (i en efecte, amb $k=2$ la segona fila de la matriu original és el doble de la primera).
 :::
 
-**6 (mitjà).** Estudia l'interval de $\begin{pmatrix} k & 2 \\ 2 & k \end{pmatrix}$ segons els valors de $k$, evitant dividir pel paràmetre.
+**6 (mitjà).** Estudia el rang de $\begin{pmatrix} k & 2 \\ 2 & k \end{pmatrix}$ segons els valors de $k$, evitant dividir pel paràmetre.
 
 ::: {.callout-note collapse="true"}
 ## Solució
@@ -454,9 +456,9 @@ El rang mai és $0$, perquè la matriu no és nul·la per a cap valor de $k$ (se
 ::: {.callout-note collapse="true"}
 ## Solució
 
-Com $F_3$ és una combinació lineal de $F_1$ i $F_2$, en esglaonar s'anul·larà i l'interval no pot ser $3$: $\operatorname{rg}(A) \le 2$.
+Com que $F_3$ és una combinació lineal de $F_1$ i $F_2$, en esglaonar s'anul·larà i el rang no pot ser $3$: $\operatorname{rg}(A) \le 2$.
 
-Si $F_1$ i $F_2$ són linealment independents, $\operatorname{rg}(A) = 2$. Si són proporcionals però no nul·les, $\operatorname{rg}(A) = 1$. I si $F_1 = F_2 = (0,0,0)$, llavors també $F_3 = (0,0,0)$ i $\operatorname{rg}(A) = 0$.
+Si $F_1$ i $F_2$ són linealment independents, $\operatorname{rg}(A) = 2$. Si són proporcionals i almenys una no és nul·la, $\operatorname{rg}(A) = 1$. I si $F_1 = F_2 = (0,0,0)$, llavors també $F_3 = (0,0,0)$ i $\operatorname{rg}(A) = 0$.
 
 Per tant $\operatorname{rg}(A) \in \{0, 1, 2\}$, i en particular $A$ és sempre singular.
 :::

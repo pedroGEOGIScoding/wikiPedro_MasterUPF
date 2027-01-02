@@ -5,7 +5,7 @@ filename: 08-producto-por-un-numero
 author: "Pedro Martínez Durán"
 date-modified: last-modified
 date-format: full
-description: "Definició del producte d'un nombre real o escalar per una matriu, càlcul element a element, casos particulars del zero, de l'u i del menys un, propietats distributiva respecte de la suma de matrius i respecte de la suma d'escalars, propietat associativa mixta, element unitat, extracció de factor comú, la matriu escalar com a múltiple de la identitat, combinacions lineals de matrius i sistemes d'equacions matricials, exemples resolts pas a pas, exercicis típics, errors i solució."
+description: "Definició del producte d'un nombre real o escalar per una matriu, càlcul element a element, casos particulars del zero, de l'u i del menys un, propietats distributives respecte de la suma de matrius i respecte de la suma d'escalars, propietat associativa mixta, element unitat, extracció de factor comú, la matriu escalar com a múltiple de la identitat, combinacions lineals de matrius i sistemes d'equacions matricials, exemples resolts pas a pas, errors típics i exercicis amb solució."
 categories: [matrius, producte per escalar, combinació lineal, operacions, propietats, 2 Batx, matemàtiques CCSS]
 toc: true
 number-sections: true
@@ -20,18 +20,18 @@ format:
     html-math-method: katex
 ---
 
-## Duplica una taula sencera
+## Duplicar una taula sencera
 
-Supon que una matriu $A$ recull els preus dels articles d'un catàleg, amb una fila per proveïdor i una columna per article, i que s'aplica una pujada del $10\,\%$ a tots ells. La taula nova no exigeix recalcular gens complicat: cada preu es multiplica per $1{,}1$ i ja està. L'operació afecta totes les caselles per igual.
+Suposa que una matriu $A$ recull els preus dels articles d'un catàleg, amb una fila per proveïdor i una columna per article, i que s'aplica una pujada del $10\,\%$ a tots ells. La taula nova no exigeix recalcular gens complicat: cada preu es multiplica per $1{,}1$ i ja està. L'operació afecta totes les caselles per igual.
 
-Aquesta és exactament la idea del **producte d'un nombre per una matriu**. És la segona operació del tema i, com la suma, es realitza element a element, així que tampoc reserva sorpreses. Però convé estudiar-la amb detall per dos motius: perquè les seves propietats s'usen constantment en manipular expressions matricials, i perquè combinada amb la suma dóna lloc a les **combinacions lineals**, un concepte que serà central quan estudiem les combinacions lineals de files i el rang d'una matriu.
+Aquesta és exactament la idea del **producte d'un nombre per una matriu**. És la segona operació del tema i, com la suma, es realitza element a element, així que tampoc reserva sorpreses. Però convé estudiar-la amb detall per dos motius: perquè les seves propietats s'usen constantment en manipular expressions matricials, i perquè combinada amb la suma dona lloc a les **combinacions lineals**, un concepte que serà central quan estudiem les combinacions lineals de files i el rang d'una matriu.
 
-Comencem per observar que l'operació no és realment nova. Ja sabem sumar matrius, i per tant sabem calcular $A+A$. El resultat és una matriu de la mateixa dimensió en la qual cada casella conté l'element corresponent de $A$ dues vegades, és a dir, multiplicat per $2$. De la mateixa manera, $A+A+A$ té en cada posició l'element de $A$ multiplicat per $3$. La definició que ve a continuació és, senzillament, l'extensió natural d'aquesta idea a qualsevol número real, inclosos els negatius i els fraccionaris.
+Comencem per observar que l'operació no és realment nova. Ja sabem sumar matrius, i per tant sabem calcular $A+A$. El resultat és una matriu de la mateixa dimensió en la qual cada casella conté l'element corresponent de $A$ dues vegades, és a dir, multiplicat per $2$. De la mateixa manera, $A+A+A$ té en cada posició l'element de $A$ multiplicat per $3$. La definició que ve a continuació és, senzillament, l'extensió natural d'aquesta idea a qualsevol nombre real, inclosos els negatius i els fraccionaris.
 
 ::: {.callout-note}
 ## Definició: producte d'un nombre per una matriu
 
-Donada una matriu $A=(a_{ij})$ de dimensió $m\times n$ i un nombre real $k$ —al que en aquest context se l'anomena **escalar**—, es defineix el producte $k\cdot A$ com la matriu de la **misma dimensió** $m\times n$ els elements de la qual s'obtenen multiplicant cada element de $A$ per $k$:
+Donada una matriu $A=(a_{ij})$ de dimensió $m\times n$ i un nombre real $k$ —al que en aquest context se l'anomena **escalar**—, es defineix el producte $k\cdot A$ com la matriu de la **mateixa dimensió** $m\times n$ els elements de la qual s'obtenen multiplicant cada element de $A$ per $k$:
 
 $$
 k\cdot A = C, \qquad \text{on}\qquad c_{ij} = k\cdot a_{ij}
@@ -58,9 +58,9 @@ $$
 A diferència de la suma, aquí **no hi ha cap condició prèvia**: qualsevol nombre es pot multiplicar per qualsevol matriu, sigui quina sigui la seva dimensió. El producte està sempre definit i el resultat mai canvia de grandària.
 
 ::: {.callout-warning}
-## Escala no significa «petit»
+## Escalar no significa «petit»
 
-La paraula *escalar* s'usa en àlgebra per a distingir els nombres dels objectes amb què s'està treballant —en aquest cas, les matrius—. Un escalar pot ser qualsevol nombre real: $5$, $-\tfrac{2}{3}$, $0{,}25$ o $\sqrt{2}$. El nom al·ludeix que multiplicar per ell «escala» l'objecte, és a dir, l'engrandeix o l'empenyeix mantenint la seva forma.
+La paraula *escalar* s'usa en àlgebra per a distingir els nombres dels objectes amb què s'està treballant —en aquest cas, les matrius—. Un escalar pot ser qualsevol nombre real: $5$, $-\tfrac{2}{3}$, $0{,}25$ o $\sqrt{2}$. El nom al·ludeix al fet que multiplicar per ell «escala» l'objecte, és a dir, l'engrandeix o l'empetiteix mantenint la seva forma.
 :::
 
 ### Exemples immediats
@@ -85,8 +85,8 @@ En el segon exemple cal vigilar els signes: en multiplicar per un nombre negatiu
 ### Casos particulars que convé tenir memoritzats
 
 - $\;1\cdot A = A$. Multiplicar per un no canvia res.
-- $\;0\cdot A = O$. Multiplica per zero dóna la matriu nul·la de la mateixa dimensió que $A$.
-- $\;(-1)\cdot A = -A$. Multiplicar per menys un dóna la matriu oposada, la que definim en l'apartat anterior. Per això la resta $A-B$ també es pot escriure com a $A + (-1)\cdot B$.
+- $\;0\cdot A = O$. Multiplica per zero dona la matriu nul·la de la mateixa dimensió que $A$.
+- $\;(-1)\cdot A = -A$. Multiplicar per menys un dona la matriu oposada, la que definim en l'apartat anterior. Per això la resta $A-B$ també es pot escriure com a $A + (-1)\cdot B$.
 - $\;k\cdot O = O$ per a qualsevol escalar $k$.
 
 ::: {.callout-important}
@@ -101,7 +101,7 @@ Retén-ho, perquè quan estudiem el producte de dues matrius veurem que allà **
 
 ### Applet · Producte d'una matriu per un nombre {.unnumbered}
 
-Mou el control lliscant de l'escalar $k$ —admet valors negatius i fraccionaris— i observa com cada element de la matriu es multiplica alhora. Pareu esment al que passa quan $k$ val $0$, $1$ o $-1$, i usa els botons de comprovació per a verificar les propietats que estudiem a continuació amb les teves pròpies matrius.
+Mou el control lliscant de l'escalar $k$ —admet valors negatius i fraccionaris— i observa com cada element de la matriu es multiplica alhora. Para esment al que passa quan $k$ val $0$, $1$ o $-1$, i usa els botons de comprovació per a verificar les propietats que estudiem a continuació amb les teves pròpies matrius.
 
 ::: {#panel-escalar .applet-panel data-applet-mtx="escalar"}
 :::
@@ -125,7 +125,7 @@ $$
 (k+h)\,A = k\,A + h\,A
 $$
 
-**Asociativa mixta (o pseudoasociativa).**
+**Associativa mixta (o pseudoassociativa).**
 
 $$
 k\,(h\,A) = (k\,h)\,A
@@ -147,14 +147,14 @@ Com en l'apartat anterior, totes les demostracions consisteixen a comprovar la i
 
 **Distributiva respecte de la suma d'escalars.** L'element $(i,j)$ del primer membre és $(k+h)\,a_{ij}$ i el segon és $k\,a_{ij}+h\,a_{ij}$; de nou la distributiva dels nombres reals.
 
-**Asociativa mixta.** L'element $(i,j)$ del primer membre és $k\,(h\,a_{ij})$ i el del segon, $(k\,h)\,a_{ij}$; coincideixen per l'associativa del producte de nombres reals.
+**Associativa mixta.** L'element $(i,j)$ del primer membre és $k\,(h\,a_{ij})$ i el del segon, $(k\,h)\,a_{ij}$; coincideixen per l'associativa del producte de nombres reals.
 
 **Element unitat.** L'element $(i,j)$ de $1\cdot A$ és $1\cdot a_{ij} = a_{ij}$.
 
 I les dimensions coincideixen en tots els casos, perquè cap de les dues operacions altera la grandària de les matrius.
 :::
 
-Aquestes quatre propietats, juntament amb les quatre de la suma de l'apartat anterior, es resumeixen dient que el conjunt de les matrius d'una dimensió fixa té **estructura d'espai vectorial**. No cal manejar aquesta expressió en Batxillerat; el que sí que cal és entendre el seu significat pràctic, que és molt concret: **les expressions amb matrius, sumes i escalars es manipulen amb les mateixes regles que les expressions algebraiques de sempre**. Es poden llevar parèntesis, treure factor comú, agrupar termes semblants i aïllar. Tot el que apreneu a fer amb $2(x+y)-3x$ val igual amb $2(A+B)-3A$.
+Aquestes quatre propietats, juntament amb les quatre de la suma de l'apartat anterior, es resumeixen dient que el conjunt de les matrius d'una dimensió fixa té **estructura d'espai vectorial**. No cal manejar aquesta expressió en Batxillerat; el que sí que cal és entendre el seu significat pràctic, que és molt concret: **les expressions amb matrius, sumes i escalars es manipulen amb les mateixes regles que les expressions algebraiques de sempre**. Es poden llevar parèntesis, treure factor comú, agrupar termes semblants i aïllar. Tot el que aprens a fer amb $2(x+y)-3x$ val igual amb $2(A+B)-3A$.
 
 ### Treure factor comú
 
@@ -185,11 +185,11 @@ D'aquí els ve el nom: es comporten igual que l'escala $k$. Aquesta observació 
 ::: {.callout-caution}
 ## Errors típics
 
-- **Multiplica només la primera fila o només la diagonal.** L'escala afecta **tots** els elements, sense excepció. És l'error número u de l'apartat, i convé desactivar-lo ara, perquè en el tema de determinants apareixerà una regla que se li sembla però que diu una cosa molt diferent: allí es treu factor comú de **una sola fila**, i no de la matriu sencera. Confondre ambdues coses és un clàssic. Per a les matrius, la regla és senzilla: si multipliqueu per $k$ una matriu $3\times 3$, queden multiplicats els nou elements.
-- **Oblida el signe en distribuir un escalar negatiu.** A $-2(A-B)$ el resultat és $-2A+2B$, no $-2A-2B$.
+- **Multiplicar només la primera fila o només la diagonal.** L'escala afecta **tots** els elements, sense excepció. És l'error número u de l'apartat, i convé desactivar-lo ara, perquè en el tema de determinants apareixerà una regla que se li sembla però que diu una cosa molt diferent: allí es treu factor comú d'**una sola fila**, i no de la matriu sencera. Confondre ambdues coses és un clàssic. Per a les matrius, la regla és senzilla: si multipliques per $k$ una matriu $3\times 3$, queden multiplicats els nou elements.
+- **Oblidar el signe en distribuir un escalar negatiu.** A $-2(A-B)$ el resultat és $-2A+2B$, no $-2A-2B$.
 - **Escriure $k(A+B) = kA + B$.** L'escalar entra en els dos sumands.
 - **Pensar que $2A$ significa posar un $2$ en algun lloc de la matriu.** $2A$ és $A+A$: tots els elements duplicats.
-- **Confon $kA$ amb $A^k$.** El primer és un producte per un nombre i existeix sempre; el segon és una potència, només té sentit per a matrius quadrades i es calcula amb el producte de matrius, que veurem més endavant.
+- **Confondre $kA$ amb $A^k$.** El primer és un producte per un nombre i existeix sempre; el segon és una potència, només té sentit per a matrius quadrades i es calcula amb el producte de matrius, que veurem més endavant.
 :::
 
 ## Exemples resolts
@@ -257,7 +257,7 @@ $$
 3A+3B = \begin{pmatrix} 15 & -3 \\ -3 & 15 \end{pmatrix}
 $$
 
-**Segona: $(k+h)A = kA+hA$.** Aquí $k+h = 3+(-1) = 2$, després
+**Segona: $(k+h)A = kA+hA$.** Aquí $k+h = 3+(-1) = 2$, per tant
 
 $$
 2A = \begin{pmatrix} 2 & -4 \\ 0 & 6 \end{pmatrix}
@@ -365,7 +365,7 @@ De la segona equació surt $\alpha=2$ i de la tercera $\beta=3$. Comprovem que a
 
 Val la pena observar que un sistema amb més equacions que incògnites **pot no tenir solució**. Si en la matriu objectiu canviéssim un sol nombre, per exemple el $4$ de baix a la dreta per un $7$, l'última equació passaria a ser $-\alpha+2\beta=7$, incompatible amb $\alpha=2$ i $\beta=3$: llavors aquesta matriu **no** seria combinació lineal de $A$ i $B$.
 
-### Exemple 5: anul·la una combinació lineal
+### Exemple 5: anul·lar una combinació lineal
 
 Existeixen escalars $\alpha$ i $\beta$, no tots dos nuls, com ara $\alpha A + \beta B = O$ amb les matrius anteriors?
 
@@ -384,7 +384,7 @@ La segona dona $\alpha = 0$ i la tercera $\beta=0$, valors que satisfan totes le
 
 ### Applet · Combinacions lineals de matrius {.unnumbered}
 
-Ajusta els dos coeficients $\alpha$ i $\beta$ amb els controls lliscants i observa com canvia en directe la matriu $\alpha A+\beta B$. Proveu els escenaris preparats per a anul·lar la combinació i per a assolir una matriu objectiu, i configureu-vos que moltes matrius de la mateixa mida **no** es poden obtenir per més que moveu els coeficients.
+Ajusta els dos coeficients $\alpha$ i $\beta$ amb els controls lliscants i observa com canvia en directe la matriu $\alpha A+\beta B$. Prova els escenaris preparats per a anul·lar la combinació i per a assolir una matriu objectiu, i fixa't que moltes matrius de la mateixa mida **no** es poden obtenir per més que moguis els coeficients.
 
 ::: {#panel-combinaLineal .applet-panel data-applet-mtx="combinaLineal"}
 :::
@@ -417,7 +417,7 @@ A+B = \begin{pmatrix} 6 & 3 \\ 3 & 6 \end{pmatrix}
 X = \frac{1}{3}\begin{pmatrix} 6 & 3 \\ 3 & 6 \end{pmatrix} = \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}
 $$
 
-Fixa't en què dividir entre $3$ és multiplicar per l'escalar $\tfrac13$, operació que sí que està permesa.
+Fixa't que dividir entre $3$ és multiplicar per l'escalar $\tfrac13$, operació que sí que està permesa.
 
 **Pas 2: substitueix per a trobar $Y$.** De la segona equació, $Y = X - B$:
 
@@ -444,11 +444,11 @@ Aquest sistema s'ha resolt exactament com un de nombres perquè en ell només ap
 :::
 
 ::: {.callout-tip}
-## Escala amunt, escala avall
+## Escalar amunt, escalar avall
 
 La multiplicació per un escalar té una lectura geomètrica molt visual quan les matrius representen punts o transformacions del pla. Si una matriu columna $\begin{pmatrix} x \\ y \end{pmatrix}$ representa un punt, multiplicar-la per $k$ produeix el punt situat en la mateixa adreça des de l'origen, però a $k$ vegades la distància: si $k>1$ el punt s'allunya, si $0<k<1$ s'acosta i si $k<0$ salta a l'altre costat de l'origen.
 
-Aquesta imatge —estirar, encongir o donar la volta sense canviar de direcció— és la que justifica el nom de *escalar*, i explica per què aquesta operació és tan important en informàtica gràfica: canviar la grandària d'una imatge és, literalment, multiplicar una matriu per un nombre.
+Aquesta imatge —estirar, encongir o donar la volta sense canviar de direcció— és la que justifica el nom d'*escalar*, i explica per què aquesta operació és tan important en informàtica gràfica: canviar la grandària d'una imatge és, literalment, multiplicar una matriu per un nombre.
 :::
 
 ## Resum de l'apartat
@@ -479,13 +479,13 @@ $$
 
 calcula $\;(-2)(A-C) - 3(B+2C)$.
 
-**3.** Saca factor comú a la matriu $\begin{pmatrix} -15 & 25 \\ 10 & -5 \end{pmatrix}$ i escríbela com un escalar per una matriu d'elements sencers el més petits possible.
+**3.** Treu factor comú a la matriu $\begin{pmatrix} -15 & 25 \\ 10 & -5 \end{pmatrix}$ i escriu-la com un escalar per una matriu d'elements sencers tan petits com sigui possible.
 
 **4.** Escriu com a múltiple de la identitat la matriu $\begin{pmatrix} -4 & 0 & 0 \\ 0 & -4 & 0 \\ 0 & 0 & -4 \end{pmatrix}$.
 
 **5.** Comprova amb $k=5$, $h=-2$ i la matriu $A = \begin{pmatrix} 1 & -1 \\ 2 & 0 \end{pmatrix}$ que es compleixen $(k+h)A = kA+hA$ i $k(hA) = (kh)A$.
 
-**6.** Torna l'equació matricial $3X - A = 2X + B$, essent
+**6.** Resol l'equació matricial $3X - A = 2X + B$, essent
 
 $$
 A = \begin{pmatrix} 1 & 0 \\ 4 & -2 \end{pmatrix}, \qquad
@@ -550,7 +550,7 @@ $$
 X = \begin{pmatrix} 1-3 & 0+5 \\ 4+0 & -2+1 \end{pmatrix} = \begin{pmatrix} -2 & 5 \\ 4 & -1 \end{pmatrix}
 $$
 
-**7.** Sumant les dues equacions, $2X = \begin{pmatrix} 6 & -2 \\ 4 & 8 \end{pmatrix}$, després
+**7.** Sumant les dues equacions, $2X = \begin{pmatrix} 6 & -2 \\ 4 & 8 \end{pmatrix}$, per tant
 
 $$
 X = \tfrac12\begin{pmatrix} 6 & -2 \\ 4 & 8 \end{pmatrix} = \begin{pmatrix} 3 & -1 \\ 2 & 4 \end{pmatrix}
@@ -571,7 +571,7 @@ $$
 
 La segona equació exigeix $\alpha = 4$ i la quarta exigeix $\alpha = 1$. Són incompatibles, de manera que la matriu **no** és combinació lineal de $A$ i $B$.
 
-**9. Cert.** De $kA = kB$ se segueix $kA - kB = O$, és a dir $k(A-B) = O$ per la distributiva. Com el producte per un escalar no té divisors de zero i $k\neq 0$, ha de ser $A-B = O$, o sigui $A=B$. La hipòtesi $k\neq 0$ és imprescindible: si $k=0$, la igualtat $0\cdot A = 0\cdot B$ es compleix per a qualssevol $A$ i $B$ de la mateixa dimensió i no permet concloure res.
+**9. Cert.** De $kA = kB$ se segueix $kA - kB = O$, és a dir $k(A-B) = O$ per la distributiva. Com que el producte per un escalar no té divisors de zero i $k\neq 0$, ha de ser $A-B = O$, o sigui $A=B$. La hipòtesi $k\neq 0$ és imprescindible: si $k=0$, la igualtat $0\cdot A = 0\cdot B$ es compleix per a qualssevol $A$ i $B$ de la mateixa dimensió i no permet concloure res.
 
 **10.** Si $A^t = A$, llavors, usant la propietat de la transposada d'un múltiple,
 
@@ -579,9 +579,9 @@ $$
 (kA)^t = k\,A^t = k\,A
 $$
 
-després $kA$ coincideix amb la seva transposada i és simètrica. Si $A$ és antisimètrica, $A^t=-A$ i llavors $(kA)^t = kA^t = -kA = -(kA)$, de manera que $kA$ és antisimètrica. Multiplicar per un nombre **conserva** ambdós tipus de simetria, i també conserva la propietat de ser diagonal o triangular. L'únic cas degenerat és $k=0$, que converteix qualsevol matriu en la nul·la, la qual, com vam veure, és alhora simètrica i antisimètrica.
+per tant $kA$ coincideix amb la seva transposada i és simètrica. Si $A$ és antisimètrica, $A^t=-A$ i llavors $(kA)^t = kA^t = -kA = -(kA)$, de manera que $kA$ és antisimètrica. Multiplicar per un nombre **conserva** ambdós tipus de simetria, i també conserva la propietat de ser diagonal o triangular. L'únic cas degenerat és $k=0$, que converteix qualsevol matriu en la nul·la, la qual, com vam veure, és alhora simètrica i antisimètrica.
 :::
 
 ## Continua
 
-Amb la suma i el producte per un nombre dominats, arriba el moment de l'operació gran del tema. En l'apartat següent començarem pel cas més simple —el producte d'una matriu fila per una matriu columna— per construir després, sobre ell, el **producte de dues matrius**, l'operació que dóna a les matrius tota la seva potència i que trenca amb diverses de les regles de l'àlgebra que fins ara donàvem per segures.
+Amb la suma i el producte per un nombre dominats, arriba el moment de l'operació gran del tema. En l'apartat següent començarem pel cas més simple —el producte d'una matriu fila per una matriu columna— per construir després, sobre ell, el **producte de dues matrius**, l'operació que dona a les matrius tota la seva potència i que trenca amb diverses de les regles de l'àlgebra que fins ara donàvem per segures.

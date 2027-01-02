@@ -24,7 +24,7 @@ format:
 
 Pensa en el navegador del mòbil. Quan escrius una adreça, l'aplicació del navegador del mòbil consulta una base de dades de carrers i carreteres, mira quins trams connecten cada punt amb cada punt i calcula la ruta més curta, la més ràpida o la més ecològica. Aquesta base de dades no és una llista: és una **taula de doble entrada** en la qual les files són llocs, les columnes són llocs i en cada casella està la informació que relaciona el lloc de la fila amb el de la columna, com el sentit de la circulació d'aquest encreuament de carrers, etc. I tota aquesta informació geogràfica emmagatzemada en un format de **taula de doble entrada** és exactament el que en matemàtiques s'anomena una **matriu**.
 
-I no fa falta anar-se tan lluny. La classificació d'una lliga esportiva és una **taula de dobre entrada** on les files són els equips i les columnes els partits jugats, guanyats, empatats i perduts. Un altre exemple és la taula de preus d'una fleca que ven pa de dues farines i en dues grandàries: files les farines, columnes les mides. Consulta les notes d'un grup: files els alumnes, columnes les assignatures. Observa la recollida solidària de joguines d'un institut durant tres setmanes, separant joguines tradicionals, jocs de taula i jocs electrònics: files les setmanes, columnes els tipus de joguina.
+I no cal anar tan lluny. La classificació d'una lliga esportiva és una **taula de doble entrada** on les files són els equips i les columnes els partits jugats, guanyats, empatats i perduts. Un altre exemple és la taula de preus d'una fleca que ven pa de dues farines i en dues grandàries: files les farines, columnes les mides. Consulta les notes d'un grup: files els alumnes, columnes les assignatures. Observa la recollida solidària de joguines d'un institut durant tres setmanes, separant joguines tradicionals, jocs de taula i jocs electrònics: files les setmanes, columnes els tipus de joguina.
 
 | Col·lecta | Joguines tradicionals | Jocs de taula | Jocs electrònics |
 |---|---|---|---|
@@ -34,7 +34,7 @@ I no fa falta anar-se tan lluny. La classificació d'una lliga esportiva és una
 
 En tots els casos el patró és el mateix: **hi ha dos criteris de classificació actuant alhora**, i cada dada queda determinada per un parell de coordenades, la del criteri de les files i la del criteri de les columnes. Quan això passa, la llista es queda curta i la taula és l'única forma raonable d'escriure la informació.
 
-L'interessant ve després. Si preguntem quantes joguines de cada tipus es van recollir en total, o quants caramels cal comprar sabent que es premia amb quatre dolços cada joguina tradicional, o quant costa tot, veurem que les respostes s'obtenen **operant amb taules senceres**: sumant-les setmana a setmana, combinant la taula de joguines amb la de premis, combinant el resultat amb la de preus. Aquestes operacions existeixen, tenen nom i regles precises, i són el contingut de les parts 3 i següents d'aquest tema. Abans d'operar, però, cal fixar el vocabulari amb una precisió gairebé obsessiva, perquè gairebé tots els errors del tema són errors de lectura de subíndexs, no de càlcul.
+L'interessant ve després. Si preguntem quantes joguines de cada tipus es van recollir en total, o quants caramels cal comprar sabent que es premia amb quatre dolços cada joguina tradicional, o quant costa tot, veurem que les respostes s'obtenen **operant amb taules senceres**: sumant-les setmana a setmana, combinant la taula de joguines amb la de premis, combinant el resultat amb la de preus. Aquestes operacions existeixen, tenen nom i regles precises, i són el contingut de les parts 7 i següents d'aquest tema. Abans d'operar, però, cal fixar el vocabulari amb una precisió gairebé obsessiva, perquè gairebé tots els errors del tema són errors de lectura de subíndexs, no de càlcul.
 
 Aquest primer apartat fa exactament això: defineix què és una matriu, com es nomena, com es mesura la seva grandària, com es localitza cadascun dels seus números i com es construeix una matriu quan en lloc de donar-la escrita et donen una regla per fabricar-la.
 
@@ -77,16 +77,16 @@ $$
 Al parell $m\times n$ s'anomena **dimensió**, **ordre** o **mida** de la matriu. **No és una multiplicació**: el primer nombre diu quantes files hi ha i el segon quantes columnes. Això sí, si s'efectua el producte $m\cdot n$ s'obté el nombre total d'elements.
 :::
 
-Convé entendre bé la diferència entre les tres notacions que veurà tot el curs. Escriure $A$ és referir-se a la matriu completa com un objecte únic. Escriure $(a_{ij})$, amb parèntesis, també és referir-se a la matriu sencera, però descrivint-la pel seu element genèric. I escriviu $a_{ij}$, sense parèntesi, es referirà a **un** nombre concret de la taula, el qual és a la fila $i$ i la columna $j$. Aquesta distinció, que ara sembla un capritx tipogràfic, serà decisiva quan definim les operacions: la suma es defineix dient que l'element genèric de $A+B$ és $a_{ij}+b_{ij}$, i aquesta frase no té sentit si no es distingeix el tot de la part.
+Convé entendre bé la diferència entre les tres notacions que veurà tot el curs. Escriure $A$ és referir-se a la matriu completa com un objecte únic. Escriure $(a_{ij})$, amb parèntesis, també és referir-se a la matriu sencera, però descrivint-la pel seu element genèric. I escriu $a_{ij}$, sense parèntesi, es referirà a **un** nombre concret de la taula, el qual és a la fila $i$ i la columna $j$. Aquesta distinció, que ara sembla un capritx tipogràfic, serà decisiva quan definim les operacions: la suma es defineix dient que l'element genèric de $A+B$ és $a_{ij}+b_{ij}$, i aquesta frase no té sentit si no es distingeix el tot de la part.
 
 ::: {.callout-important}
 ## Primer la fila, després la columna. Sense excepcions
 
 A $a_{23}$ el $2$ és la **fila** i el $3$ és la **columna**. Aquest ordre es manté durant tot el curs i en tota la literatura matemàtica, sense cap excepció.
 
-Pot semblar una trivialitat, però és la causa de bona part dels errors del tema. Quan a la part 10 multipliquies matrius hauràs de prendre la fila $i$ de la primera i la columna $j$ de la segona per obtenir $c_{ij}$; si dubtes de l'ordre, el producte sencer surt malament. I quan parli de matrius simètriques la definició serà $a_{ij}=a_{ji}$, una igualtat que no significa res si els subíndexs no tenen un paper fix.
+Pot semblar una trivialitat, però és la causa de bona part dels errors del tema. Quan a la part 10 multipliquis matrius hauràs de prendre la fila $i$ de la primera i la columna $j$ de la segona per obtenir $c_{ij}$; si dubtes de l'ordre, el producte sencer surt malament. I quan parli de matrius simètriques la definició serà $a_{ij}=a_{ji}$, una igualtat que no significa res si els subíndexs no tenen un paper fix.
 
-Un truc que funciona: la paraula «fila» comença per f, i la lletra $i$ va abans que la $j$ igual que les **f**il·les es llegeixen abans que les **c**llumnes en l'expressió «fila-columna».
+Un truc que funciona: a l'alfabet la $i$ va abans que la $j$, igual que en dir «fila-columna» la fila va abans que la columna.
 :::
 
 ### Exemple 1. Dimensió i localització d'elements
@@ -97,17 +97,17 @@ $$
 A = \begin{pmatrix} 4 & 5 & 2 & -1 \\ 0 & 2 & 1 & 5 \\ -2 & 3 & 0 & -4 \end{pmatrix}
 $$
 
-Comptem primer les línies horitzontals: n'hi ha tres, per tant $m=3$. Després les verticals: hi ha quatre, per tant $n=4$. La dimensió és, per tant, $3\times 4$, i la matriu té $3\cdot 4 = 12$ elements. Es pot escriure $A=(a_{ij})_{3\times 4}$.
+Comptem primer les línies horitzontals: n'hi ha tres, per tant $m=3$. Després les verticals: n'hi ha quatre, per tant $n=4$. La dimensió és, per tant, $3\times 4$, i la matriu té $3\cdot 4 = 12$ elements. Es pot escriure $A=(a_{ij})_{3\times 4}$.
 
 Per a localitzar $a_{23}$ ens situem a la **segona fila**, $(0,\ 2,\ 1,\ 5)$, i dins d'ella prenem el **tercer** número: $a_{23}=1$.
 
 Per a localitzar $a_{32}$ ens situem a la **tercera fila**, $(-2,\ 3,\ 0,\ -4)$, i prenem el **segon** número: $a_{32}=3$.
 
-Fixa't en què $a_{23}\ne a_{32}$. Els subíndexs no són intercanviables: $a_{23}$ i $a_{32}$ són dues caselles diferents de la taula, i només per casualitat podrien coincidir els seus valors.
+Fixa't que $a_{23}\ne a_{32}$. Els subíndexs no són intercanviables: $a_{23}$ i $a_{32}$ són dues caselles diferents de la taula, i només per casualitat podrien coincidir els seus valors.
 
 ### Exemple 2. Una taula de dades llegida com a matriu
 
-Aquesta taula recull els esports que practica un grup d'amics:
+Aquesta taula recull els esports que practica un grup d'amics (cada persona practica un sol esport):
 
 |  | Natació | Tenis | Bàsquet |
 |---|---|---|---|
@@ -132,16 +132,16 @@ I ara ve el veritablement útil, que és **llegir-la**:
 Aquest exercici de lectura és tan important com qualsevol càlcul. En una prova d'accés, un problema de matrius amb context sempre acaba demanant **interpretar** el resultat, i la interpretació consisteix precisament a saber què significa cada posició.
 
 ::: {.callout-caution}
-## Els rètols desapareixen i aquesta informació la guarden tu
+## Els rètols desapareixen i aquesta informació la guardes tu
 
 En passar de la taula a la matriu, les paraules «noies», «nois», «natació», «tenis» i «bast» **es perden**. La matriu només conserva els nombres i la seva posició.
 
-Això té un avantatge enorme —ara podrem operar amb la taula com si fos un nombre— i un perill evident: si canvies l'ordre de les files o de les columnes obtins una matriu **diferent**, encara que la informació sigui la mateixa. Per això, sempre que tradueixi un enunciat a una matriu, escriu al costat, encara que sigui a llapis, què representa cada fila i cada columna. Quan en la part 10 multipliquies dues matrius de dades reals, el resultat només significarà alguna cosa si les columnes de la primera i les files de la segona es refereixen al mateix i en el mateix ordre.
+Això té un avantatge enorme —ara podrem operar amb la taula com si fos un nombre— i un perill evident: si canvies l'ordre de les files o de les columnes obtens una matriu **diferent**, encara que la informació sigui la mateixa. Per això, sempre que tradueixi un enunciat a una matriu, escriu al costat, encara que sigui a llapis, què representa cada fila i cada columna. Quan en la part 10 multipliquis dues matrius de dades reals, el resultat només significarà alguna cosa si les columnes de la primera i les files de la segona es refereixen al mateix i en el mateix ordre.
 :::
 
 ### Applet · Dimensió i elements d'una matriu {.unnumbered}
 
-Mou els controls lliscants de files i columnes per a canviar la mida de la matriu i feu clic a qualsevol casella: l'applet ressalta la seva fila i la seva columna, i us diu quin element $a_{ij}$ és. Observa com canvia la notació $A=(a_{ij})_{m\times n}$ i com el nombre total d'elements sempre és el producte $m\cdot n$.
+Mou els controls lliscants de files i columnes per a canviar la mida de la matriu i fes clic a qualsevol casella: l'applet ressalta la seva fila i la seva columna, i et diu quin element $a_{ij}$ és. Observa com canvia la notació $A=(a_{ij})_{m\times n}$ i com el nombre total d'elements sempre és el producte $m\cdot n$.
 
 ::: {#panel-dimension .applet-panel data-applet-mtx="dimension"}
 :::
@@ -150,20 +150,20 @@ Mou els controls lliscants de files i columnes per a canviar la mida de la matri
 
 Una matriu es pot llegir de tres maneres, i les tres s'usen constantment.
 
-Com **Col·lecció de nombres solts**, cadascun amb la vostra adreça $(i,j)$. És la lectura que hem fet fins ara.
+Com a **col·lecció de nombres solts**, cadascun amb la seva adreça $(i,j)$. És la lectura que hem fet fins ara.
 
-Com **conjunt de files**. A la fila $i$-èsima se l'anomena $F_i$, i és la llista ordenada $(a_{i1},\ a_{i2},\ \dots,\ a_{in})$. En la matriu de l'exemple 1, $F_2=(0,\ 2,\ 1,\ 5)$. Aquesta lectura és la que domina l'estudi del **rang** a les parts 11 a 13: allà preguntarem si una fila aporta informació nova o si es pot reconstruir a partir de les altres.
+Com a **conjunt de files**. A la fila $i$-èsima se l'anomena $F_i$, i és la llista ordenada $(a_{i1},\ a_{i2},\ \dots,\ a_{in})$. En la matriu de l'exemple 1, $F_2=(0,\ 2,\ 1,\ 5)$. Aquesta lectura és la que domina l'estudi del **rang** a les parts 11 a 13: allà preguntarem si una fila aporta informació nova o si es pot reconstruir a partir de les altres.
 
 Com a **conjunt de columnes**. A la columna $j$-èsima se l'anomena $C_j$, i és la llista $(a_{1j},\ a_{2j},\ \dots,\ a_{mj})$, escrita verticalment. A la mateixa matriu, $C_3$ està formada per $2$, $1$ i $0$.
 
-Cada fila d'una matriu $m\times n$ és, per si sola, una matriu de dimensió $1\times n$, i cada columna és una matriu $m\times 1$. Aquestes dues formes tan primes tenen nom propi —**matriu fila** i **matriu columna**— i les estudiarem amb detall en la part 3, dedicada a la classificació. Avançam ja la idea perquè el producte de matrius, que és l'operació central del tema, es defineix justament com una col·lecció de productes d'una fila per una columna.
+Cada fila d'una matriu $m\times n$ és, per si sola, una matriu de dimensió $1\times n$, i cada columna és una matriu $m\times 1$. Aquestes dues formes tan primes tenen nom propi —**matriu fila** i **matriu columna**— i les estudiarem amb detall en la part 3, dedicada a la classificació. Avancem ja la idea perquè el producte de matrius, que és l'operació central del tema, es defineix justament com una col·lecció de productes d'una fila per una columna.
 
 ::: {.callout-tip}
-## Per què les files es compten des de dalt a baix
+## Per què les files es compten de dalt a baix
 
 No hi ha cap raó profunda: és un conveni, heretat de la forma en què s'escriuen les taules comptables des de fa segles, i de l'escriptura occidental d'esquerra a dreta i de dalt a baix. L'important és que **tot el món utilitza el mateix conveni**, incloses els fulls de càlcul (on la fila 1 està a dalt) i els llenguatges de programació.
 
-Hi ha un detall en el qual la informàtica se separa: molts llenguatges comencen a comptar en $0$, de manera que el que en matemàtiques és $a_{11}$ allà s'escriu `A[0][0]`. Si alguna vegada programes amb matrius, tingueu-ho present, perquè és una font clàssica d'errors d'una unitat.
+Hi ha un detall en el qual la informàtica se separa: molts llenguatges comencen a comptar en $0$, de manera que el que en matemàtiques és $a_{11}$ allà s'escriu `A[0][0]`. Si alguna vegada programes amb matrius, tingues-ho present, perquè és una font clàssica d'errors d'una unitat.
 :::
 
 ## Matrius definides per una fórmula
@@ -175,7 +175,7 @@ El procediment és sempre el mateix i convé automatitzar-lo:
 ::: {.callout-note}
 ## Com es construeix una matriu a partir de la seva llei de formació
 
-1. Determina la dimensió: quantes files $m$ i quantes columnes $n$. Si diuen «d'ordre $n$» sense més, la matriu és quadrada, $n\times n$.
+1. Determina la dimensió: quantes files $m$ i quantes columnes $n$. Si diuen «d'ordre $n$» sense res més, la matriu és quadrada, $n\times n$.
 2. Dibuixa el buit de la matriu amb aquesta dimensió.
 3. Recorre les posicions **per files**, d'esquerra a dreta, i en cadascuna substitueix $i$ i $j$ pels valors concrets d'aquesta casella.
 4. Escriu el resultat en el seu lloc i no reordenis res al final.
@@ -195,13 +195,13 @@ $$
 a_{31}=3+1=4,\qquad a_{32}=3+2=5,\qquad a_{33}=3+3=6.
 $$
 
-S'està col·locant cadascun a la vostra casella:
+Col·locant cadascun a la seva casella:
 
 $$
 A = \begin{pmatrix} 2 & 3 & 4 \\ 3 & 4 & 5 \\ 4 & 5 & 6 \end{pmatrix}
 $$
 
-Observa un detall que no és casual: com la fórmula $i+j$ dóna el mateix en intercanviar els papers de $i$ i $j$, es compleix $a_{ij}=a_{ji}$ per a totes les posicions, i la matriu queda **simètrica respecte de la seva diagonal principal**. Tornarem sobre això en la part 6.
+Observa un detall que no és casual: com la fórmula $i+j$ dona el mateix en intercanviar els papers de $i$ i $j$, es compleix $a_{ij}=a_{ji}$ per a totes les posicions, i la matriu queda **simètrica respecte de la seva diagonal principal**. Tornarem sobre això en la part 6.
 
 ### Exemple 4. Una llei definida per casos
 
@@ -220,7 +220,7 @@ El resultat és un tauler d'escacs, i no per casualitat: la paritat de $i+j$ és
 
 ### Exemple 5. La llei $a_{ij}=(-1)^{i+j}$
 
-Amb la mateixa idea de paritat, però produint signes en lloc de zeros i uns, la llei $a_{ij}=(-1)^{i+j}$ dóna $+1$ quan $i+j$ és parell i $-1$ quan és senar. En ordre $3$:
+Amb la mateixa idea de paritat, però produint signes en lloc de zeros i uns, la llei $a_{ij}=(-1)^{i+j}$ dona $+1$ quan $i+j$ és parell i $-1$ quan és senar. En ordre $3$:
 
 $$
 A = \begin{pmatrix} 1 & -1 & 1 \\ -1 & 1 & -1 \\ 1 & -1 & 1 \end{pmatrix}
@@ -240,14 +240,14 @@ Aquí la diagonal principal és tota de zeros, perquè $a_{ii}=i-i=0$, i les pos
 
 ### Applet · Matrius definides per una fórmula {.unnumbered}
 
-Trieu el nombre de files i columnes i introduïu la llei de formació $a_{ij}$ —prova amb `i+j`, `i*j`, `i-j`, `2i-j` o `(-1)^(i+j)`—. Observa com s'emplenarà la matriu casella a casella i configureu-te en el càlcul concret que es mostra per a cada element: és la substitució de $i$ i $j$ pels índexs d'aquesta posició.
+Tria el nombre de files i columnes i introdueix la llei de formació $a_{ij}$ —prova amb `i+j`, `i*j`, `i-j`, `2i-j` o `(-1)^(i+j)`—. Observa com s'emplenarà la matriu casella a casella i fixa't en el càlcul concret que es mostra per a cada element: és la substitució de $i$ i $j$ pels índexs d'aquesta posició.
 
 ::: {#panel-constructor .applet-panel data-applet-mtx="constructor"}
 :::
 
-## Construeix una matriu a partir de les condicions soltes
+## Construir una matriu a partir de les condicions soltes
 
-Una altra variant habitual del mateix tipus d'exercici consisteix a donar la dimensió i una llista de condicions sobre alguns elements, deixant que tu dedueixin la resta.
+Una altra variant habitual del mateix tipus d'exercici consisteix a donar la dimensió i una llista de condicions sobre alguns elements, deixant que tu en dedueixis la resta.
 
 ### Exemple 7
 
@@ -257,7 +257,7 @@ $$
 a_{32}=-a_{21}=a_{11}=1, \qquad a_{22}=a_{12}=-a_{31}=-2,
 $$
 
-i que tingui zeros en les posicions no esmentades si quedés alguna.
+i que tingui zeros en les posicions no esmentades si n'hi quedés alguna.
 
 Es tracta de traduir cada cadena d'igualtats. De la primera: $a_{11}=1$, $a_{32}=1$ i $-a_{21}=1$, és a dir, $a_{21}=-1$. De la segona: $a_{12}=-2$, $a_{22}=-2$ i $-a_{31}=-2$, és a dir, $a_{31}=2$. Ja hi ha sis posicions d'una matriu $3\times 2$, de manera que no en queda cap lliure:
 
@@ -268,13 +268,13 @@ $$
 ::: {.callout-caution}
 ## L'error del signe penjat
 
-En una cadena com $a_{32}=-a_{21}=a_{11}=1$ cal ser molt acurat: el signe menys afecta **només** a $a_{21}$. Llegeix «$a_{21}=1$» perquè «tot val $1$» és l'error més freqüent. Escriu cada igualtat per separat abans de substituir:
+En una cadena com $a_{32}=-a_{21}=a_{11}=1$ cal ser molt acurat: el signe menys afecta **només** $a_{21}$. Llegeix «$a_{21}=1$» perquè «tot val $1$» és l'error més freqüent. Escriu cada igualtat per separat abans de substituir:
 
 $$
 a_{32}=1,\qquad -a_{21}=1 \Rightarrow a_{21}=-1,\qquad a_{11}=1 .
 $$
 
-I comprova al final que heu emplenat **totes** les caselles: una matriu $3\times 2$ té sis elements, ni un més ni un menys.
+I comprova al final que has emplenat **totes** les caselles: una matriu $3\times 2$ té sis elements, ni un més ni un menys.
 :::
 
 ## Matrius en el món real
@@ -289,7 +289,7 @@ $$
 
 Aquí $p_{12}=1$ és el preu del pa gran d'espelta. La matriu és $2\times 2$, i l'elecció de què va en files i què en columnes és lliure, però una vegada feta cal mantenir-la.
 
-**Producció agrícola.** Un agricultor conrea enciams, taronges i melons. En un any va recollir $1000$ enciams, $2000$ quilos de taronges i $500$ melons; l'any anterior, $500$, $1000$ i $400$. Amb les files com a anys i les columnes com a productes:
+**Producció agrícola.** Un agricultor conrea enciams, taronges i melons. En un any va recollir $1000$ enciams, $2000$ quilos de taronges i $500$ melons; l'any anterior, $500$, $1000$ i $400$. Amb les files com a anys (la primera fila, l'any anterior) i les columnes com a productes:
 
 $$
 C = \begin{pmatrix} 500 & 1000 & 400 \\ 1000 & 2000 & 500 \end{pmatrix}
@@ -309,19 +309,19 @@ G = \begin{pmatrix}
 \end{pmatrix}
 $$
 
-Que la diagonal principal sigui tota de zeros significa que cap punt està connectat amb si mateix. Que la matriu coincideixi amb el seu reflex respecte d'aquesta diagonal significa que les connexions són de doble sentit. I el més sorprenent, que veurem al final del tema: en multiplicar aquesta matriu per si mateixa s'obtenen els camins de longitud dues, és a dir, amb quants intermediaris diferents es pot anar d'un punt a un altre. Aquest és el fonament dels algorismes de rutes del navegador amb el qual començava aquest apartat.
+Que la diagonal principal sigui tota de zeros significa que cap punt està connectat amb si mateix. Que la matriu coincideixi amb el seu reflex respecte d'aquesta diagonal significa que les connexions són de doble sentit. I el més sorprenent, que veurem al final del tema: en multiplicar aquesta matriu per si mateixa s'obtenen els camins de longitud dos, és a dir, amb quants intermediaris diferents es pot anar d'un punt a un altre. Idees com aquesta són darrere dels algorismes que calculen rutes, com els del navegador amb què començava aquest apartat.
 
 ::: {.callout-tip}
 ## Una mica d'història
 
-Les taules rectangulars de nombres són antiquíssimes: apareixen en textos matemàtics xinesos de fa més de dos mil anys, on es col·locaven els coeficients de diversos sistemes d'equacions en columnes per resoldre'ls amb manipulacions que avui reconeixeríem com el mètode de Gauss. També els quadrats màgics, coneguts des del segle VII aC. C., són matrius en les quals es demana que totes les files, totes les columnes i les dues diagonals sumin el mateix.
+Les taules rectangulars de nombres són antiquíssimes: apareixen en textos matemàtics xinesos de fa més de dos mil anys, on es col·locaven en columnes els coeficients de diversos sistemes d'equacions per resoldre'ls amb manipulacions que avui reconeixeríem com el mètode de Gauss. També els quadrats màgics, coneguts a la Xina des de fa més de dos mil anys, s'escriuen com a matrius quadrades en les quals totes les files, totes les columnes i les dues diagonals sumen el mateix.
 
-No obstant això, la matriu com **objecte matemàtic amb vida pròpia**, amb el qual es pot sumar i multiplicar com si fos un nombre, és molt més recent: es va consolidar a mitjans del segle XIX, quan l'àlgebra va deixar d'ocupar-se només de resoldre equacions i va començar a estudiar estructures. La paraula «matriu» es va encunyar llavors amb el sentit de «motlla» o «lloc del que neixen» els determinants, que històricament són anteriors. Avui el càlcul matricial és l'eina bàsica de l'economia, l'estadística, la física quàntica, la teoria de grafs, els gràfics per ordinador i pràcticament tot el que anomenem intel·ligència artificial, en bona mesura perquè els ordinadors manegen taules de números amb una eficiència extraordinària.
+No obstant això, la matriu com **objecte matemàtic amb vida pròpia**, amb el qual es pot sumar i multiplicar com si fos un nombre, és molt més recent: es va consolidar a mitjans del segle XIX, quan l'àlgebra va deixar d'ocupar-se només de resoldre equacions i va començar a estudiar estructures. La paraula «matriu» es va encunyar llavors amb el sentit de «motlle» o «lloc d'on neixen» els determinants, que històricament són anteriors. Avui el càlcul matricial és l'eina bàsica de l'economia, l'estadística, la física quàntica, la teoria de grafs, els gràfics per ordinador i pràcticament tot el que anomenem intel·ligència artificial, en bona mesura perquè els ordinadors manegen taules de números amb una eficiència extraordinària.
 :::
 
 ## Resum de l'apartat
 
-- Una **matriu** de dimensió $m\times n$ és un conjunt de $m\cdot n$ nombres reals col·locats a $m$ files i $n$ columnes. Es nomena amb una lletra majúscula i s'obrevia $A=(a_{ij})$ o $A=(a_{ij})_{m\times n}$.
+- Una **matriu** de dimensió $m\times n$ és un conjunt de $m\cdot n$ nombres reals col·locats a $m$ files i $n$ columnes. Es nomena amb una lletra majúscula i s'abrevia $A=(a_{ij})$ o $A=(a_{ij})_{m\times n}$.
 - L'element $a_{ij}$ ocupa la **fila $i$ i la columna $j$**, sempre en aquest ordre. Els subíndexs no són intercanviables: en general $a_{ij}\ne a_{ji}$.
 - La **dimensió** $m\times n$ no és un producte; es llegeix «$m$ per $n$» i descriu la forma de la taula. El nombre total d'elements sí que és $m\cdot n$.
 - La fila $i$-èsima es denota $F_i$ i és una matriu $1\times n$; la columna $j$-èsima es denota $C_j$ i és una matriu $m\times 1$.
@@ -339,7 +339,7 @@ D=\begin{pmatrix} 1 \\ 3 \\ 5 \\ 6 \end{pmatrix},\quad
 E=\begin{pmatrix} 1 & 2 \end{pmatrix}.
 $$
 
-2. A la matriu $A=\begin{pmatrix} 5 & -1 & 4 \\ 7 & 0 & 9 \\ -1 & 2 & 3 \end{pmatrix}$, introduïu els valors de $a_{13}$, $a_{31}$, $a_{22}$ i $a_{32}$, i dieu quins elements formen la fila $F_3$ i la columna $C_2$.
+2. A la matriu $A=\begin{pmatrix} 5 & -1 & 4 \\ 7 & 0 & 9 \\ -1 & 2 & 3 \end{pmatrix}$, introdueix els valors de $a_{13}$, $a_{31}$, $a_{22}$ i $a_{32}$, i digues quins elements formen la fila $F_3$ i la columna $C_2$.
 
 3. Escriu una matriu de dimensió $2\times 3$ amb $a_{12}=4$, $a_{11}=0$, $a_{22}=0$, $a_{23}=4$, $a_{13}=3$ i $a_{21}=1$.
 
@@ -379,7 +379,7 @@ $$
 \begin{pmatrix} 0 & 1 & 0 & 0 \\ 1 & 0 & 0 & 1 \end{pmatrix}
 $$
 
-**6.** Amb files «camisetes, sudadores, pantalons» i columnes «petita, mitjana, gran»:
+**6.** Amb files «camisetes, dessuadores, pantalons» i columnes «petita, mitjana, gran»:
 $$
 V=\begin{pmatrix} 12 & 20 & 9 \\ 5 & 11 & 7 \\ 8 & 14 & 6 \end{pmatrix}
 $$

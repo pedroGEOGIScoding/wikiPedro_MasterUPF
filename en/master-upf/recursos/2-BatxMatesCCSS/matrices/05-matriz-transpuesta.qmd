@@ -1,12 +1,12 @@
 ---
-title: "Item 1.5 Matrix transposed"
-subtitle: "Mathematics Applied to CCSS · 2nd Baccalaureate   Matrices (Part 5 of 17)"
+title: "Topic 1.5 Transpose of a matrix"
+subtitle: "Mathematics applied to the Social Sciences · Year 2 Baccalaureate — Matrices (Part 5 of 17)"
 filename: 05-matriz-transpuesta
 author: "Pedro Martínez Durán"
 date-modified: last-modified
 date-format: full
-description: "Definition of the transpose of a matrix, notation, how it is obtained by changing rows by columns, dimension of the result, behavior of the main diagonal, properties of the transposition with its justifications, the double transposition, the transposition of a sum and a product by a number, the advance of the transposition of a product with the inversion of the order of the factors, resolved examples step by step, typical errors and exercises with solution."
-categories: [matrices, Transpose, algebra, 2 Batx, CCSS Mathematics, properties]
+description: Definition of the transpose of a matrix, notation, how it is obtained by swapping rows for columns, dimensions of the result, behavior of the main diagonal, properties of transposition with their justifications, double transposition, the transpose of a sum and of a product by a number, a preview of the transpose of a product with the reversal of the order of the factors, examples solved step by step, typical mistakes and exercises with solutions.
+categories: [matrices, transpose, algebra, 2 Batx, CCSS Mathematics, properties]
 toc: true
 number-sections: true
 lightbox:
@@ -20,47 +20,47 @@ format:
     html-math-method: katex
 ---
 
-## The same information read in reverse
+## The same information read the other way round
 
-Imagine a table in which the rows are three stores and the columns are four products, and in each box appears how many units have been sold. It is a dimension matrix $3\times 4$. Now imagine that the production department wants the same information but organized in reverse: one row per product and one column per store. No one has measured anything new, no one has calculated anything: the table has simply been turned. That spin, which in the practice of a spreadsheet is done with a single click, has its own name in matrix algebra and is the simplest operation of the whole subject.
+Imagine a table in which the rows are three stores and the columns are four products, and each cell shows how many units have been sold. It is a matrix of dimension $3\times 4$. Now imagine that the production department wants the same information but organized the other way round: one row per product and one column per store. Nobody has measured anything new, nobody has calculated anything: the table has simply been turned. That turn, which in a spreadsheet takes a single click, has its own name in matrix algebra and is the simplest operation of the whole topic.
 
-It's called **transposition**, and even if it seems like a mere change of format, it turns out to be an essential piece. Two very important types of matrices are born from it  symmetric and antisymmetric, which we will study in the next section  , it appears again when calculating inverses by determinants and is the operation that relates the rank by rows with the rank by columns. It is therefore necessary to master it well from the beginning, because it will be present in the rest of the subject.
+It is called **transposition**, and although it looks like a mere change of format, it turns out to be an essential piece. From it come two very important types of matrices — symmetric and antisymmetric matrices, which we will study in the next section —, it appears again when computing inverses using determinants and it is the operation that links the row rank with the column rank. It is therefore worth mastering it well from the start, because it will be present for the rest of the topic.
 
 ::: {.callout-note}
-## Definition: transpose
+## Definition: transpose of a matrix
 
-Given a matrix $A$ of dimension $m\times n$, it is called **transpose of $A$**, and is represented by $A^t$, to the dimension matrix $n\times m$ which is obtained by changing into $A$ rows by columns (or, in other words, columns by rows).
+Given a matrix $A$ of dimension $m\times n$, the **transpose of $A$**, denoted by $A^t$, is the matrix of dimension $n\times m$ obtained by swapping, in $A$, the rows for the columns (or, which is the same, the columns for the rows).
 
-In terms of elements, the definition fits into one line:
+In terms of entries, the definition fits on one line:
 
 $$
 \text{if } A = (a_{ij}) \quad\text{then}\quad A^t = (a_{ji})
 $$
 
-That is, the element that occupied the position $(i,j)$ in $A$ goes on to occupy the position $(j,i)$ in $A^t$.
+That is: the entry that was in position $(i,j)$ in $A$ moves to position $(j,i)$ in $A^t$.
 :::
 
-It is worth dwelling for a moment on the two immediate consequences of this definition, because they are the ones that allow to detect bulk errors without making any account.
+It is worth pausing for a moment on the two immediate consequences of this definition, because they are the ones that let you catch gross errors without doing any calculation.
 
-**The dimension turns around.** If $A$ has $m$ rows and $n$ columns, then $A^t$ has $n$ rows and $m$ columns. A matrix $2\times 5$ is transposed into a $5\times 2$. There is only one case in which the dimension does not change: when $A$ is square, i.e. when $m=n$. That’s why transposing square matrices is especially interesting, and that’s why it only makes sense to wonder if a matrix matches its transpose when it’s square.
+**The dimensions are flipped.** If $A$ has $m$ rows and $n$ columns, then $A^t$ has $n$ rows and $m$ columns. A $2\times 5$ matrix is transposed into a $5\times 2$ one. There is only one case in which the dimensions do not change: when $A$ is square, that is, when $m=n$. That is why transposing square matrices is especially interesting, and why it only makes sense to ask whether a matrix coincides with its transpose when it is square.
 
-**The elements of the main diagonal do not move.** An element of the main diagonal is of the form $a_{ii}$, with the two subscripts equal; when exchanged it remains as it was. The main diagonal thus acts as an axis of symmetry: everything above is reflected below and everything below is reflected above, while the diagonal remains fixed.
+**The entries on the main diagonal do not move.** An entry of the main diagonal is of the form $a_{ii}$, with the two subscripts equal; when they are swapped it stays where it was. The main diagonal therefore acts as an axis of symmetry: everything above it is reflected below and everything below it is reflected above, while the diagonal stays fixed.
 
-## How it is implemented in practice
+## How to transpose in practice
 
-The safest procedure is not to go element by element looking for your new position, which is slow and prone to lapses, but to work in full lines:
+The safest procedure is not to go entry by entry looking for its new position, which is slow and prone to slips, but to work with whole lines:
 
 ::: {.callout-note}
 ## Procedure
 
-1. Check the dimension of $A$, let's say $m\times n$, and write the gap of a matrix $n\times m$.
-2. Take the **first row** of $A$ whole and write it as **first column** of $A^t$.
+1. Check the dimensions of $A$, say $m\times n$, and write the empty frame of a $n\times m$ matrix.
+2. Take the whole **first row** of $A$ and write it as the **first column** of $A^t$.
 3. Take the second row of $A$ and write it as the second column of $A^t$.
-4. Continue until the $m$ rows of $A$ are exhausted.
-5. Verify that the obtained matrix has exactly $n$ rows and $m$ columns.
+4. Carry on until you have used up the $m$ rows of $A$.
+5. Check that the matrix obtained has exactly $n$ rows and $m$ columns.
 :::
 
-Let's look at the most common case, a matrix $2\times 3$:
+Let us look at the most usual case, a $2\times 3$ matrix:
 
 $$
 A = \begin{pmatrix} 1 & 2 & 3 \\ 4 & 5 & 6 \end{pmatrix}
@@ -68,9 +68,9 @@ A = \begin{pmatrix} 1 & 2 & 3 \\ 4 & 5 & 6 \end{pmatrix}
 A^t = \begin{pmatrix} 1 & 4 \\ 2 & 5 \\ 3 & 6 \end{pmatrix}
 $$
 
-The first row $(1,2,3)$ has become the first column, and the second row $(4,5,6)$ the second column. The dimension has gone from $2\times 3$ to $3\times 2$, as it should.
+The first row $(1,2,3)$ has become the first column, and the second row $(4,5,6)$ the second column. The dimensions have gone from $2\times 3$ to $3\times 2$, as they should.
 
-With a square matrix the mirror effect looks much better:
+With a square matrix the mirror effect is much easier to see:
 
 $$
 B = \begin{pmatrix} 1 & 2 & 3 \\ 4 & 5 & 6 \\ 7 & 8 & 9 \end{pmatrix}
@@ -78,7 +78,7 @@ B = \begin{pmatrix} 1 & 2 & 3 \\ 4 & 5 & 6 \\ 7 & 8 & 9 \end{pmatrix}
 B^t = \begin{pmatrix} 1 & 4 & 7 \\ 2 & 5 & 8 \\ 3 & 6 & 9 \end{pmatrix}
 $$
 
-Notice that $1$, $5$ and $9$  the main diagonal  follow exactly where they were, and that the pairs $\{2,4\}$, $\{3,7\}$ and $\{6,8\}$ have been exchanged.
+Notice that $1$, $5$ and $9$ — the main diagonal — are still exactly where they were, and that the pairs $\{2,4\}$, $\{3,7\}$ and $\{6,8\}$ have been swapped.
 
 And an extreme but very useful case: a row matrix is transposed into a column matrix, and vice versa.
 
@@ -88,12 +88,12 @@ F = \begin{pmatrix} 2 & -1 & 0 & 5 \end{pmatrix}
 F^t = \begin{pmatrix} 2 \\ -1 \\ 0 \\ 5 \end{pmatrix}
 $$
 
-This observation is not anecdotal: when in the product of matrices section we need to multiply a row by a column, the column is usually the transpose of another row.
+This observation is not a mere curiosity: when in the section on matrix multiplication we need to multiply a row by a column, the column will usually be the transpose of another row.
 
 ::: {.callout-tip}
 ## A trick for very elongated matrices
 
-In very rectangular matrices, of the type $3\times 5$, it is easy to lose count and skip a column. A convenient resource is to **mentally complete the matrix until it becomes square**, adding imaginary rows (or columns) filled with asterisks, transposing the resulting square matrix  which is very simple, because it is enough to reflect with respect to the diagonal  and then deleting the added rows or columns, which in the transpose will have respectively become columns or rows.
+In very rectangular matrices, of type $3\times 5$, it is easy to lose count and skip a column. A handy resource is to **complete the matrix mentally until it is square**, adding imaginary rows (or columns) filled with asterisks, transpose the resulting square matrix — which is very simple, because you only have to reflect in the diagonal — and then delete the added rows or columns, which in the transpose will have become columns or rows respectively.
 
 $$
 \begin{pmatrix} 0 & 1 & 2 & 3 \\ 5 & 6 & 7 & 8 \\ 9 & 10 & 11 & 12 \end{pmatrix}^{t}
@@ -101,25 +101,25 @@ $$
 \begin{pmatrix} 0 & 5 & 9 \\ 1 & 6 & 10 \\ 2 & 7 & 11 \\ 3 & 8 & 12 \end{pmatrix}
 $$
 
-And an instant check that you should always do: if $A$ was $3\times 4$, the transpose has to be $4\times 3$. If something else comes up, there is a bulk error and you do not even need to look at the numbers.
+And an instant check that you should always make: if $A$ was $3\times 4$, the transpose has to be $4\times 3$. If you get anything else, there is a gross error and there is no need even to look at the numbers.
 :::
 
 ::: {.callout-note}
-## Transposed or transposed
+## Transpose or transposed matrix
 
-The two ways are correct and you will see them written in the two ways in different books. What never changes is the symbol: $A^t$. In some university studies, it is also used $A^{T}$ or $A'$, in high school, the standard notation is $A^t$, with the $t$ lowercase placed as an exponent.
+Both expressions are correct and you will see both in different books. What never changes is the symbol: $A^t$. Some university textbooks also use $A^{T}$ or $A'$, but at Baccalaureate level the standard notation is $A^t$, with the lowercase $t$ written as a superscript.
 :::
 
-### Applet · Matrix transposition {.unnumbered}
+### Applet · Transposing matrices {.unnumbered}
 
-Write any matrix and observe how each row of $A$ becomes a column of $A^t$: look at how the dimension changes, check that the main diagonal stays still and use the check buttons to test the properties we study next with your own matrices.
+Type in any matrix and watch how each row of $A$ becomes a column of $A^t$: notice how the dimensions change, check that the main diagonal stays put and use the verification buttons to test, with your own matrices, the properties we study next.
 
 ::: {#panel-transpuesta .applet-panel data-applet-mtx="transpuesta"}
 :::
 
 ## Properties of transposition
 
-The properties of transposition are four. Three of them are almost evident when you think about what the operation does, and the fourth hides a surprise that should be understood well because it is a classic source of errors.
+There are four properties of transposition. Three of them are almost obvious as soon as you think about what the operation does, and the fourth hides a surprise that is worth understanding well because it is a classic source of errors.
 
 ### Double transposition returns the original matrix
 
@@ -127,23 +127,23 @@ $$
 (A^t)^t = A
 $$
 
-It’s the most intuitive property: if I change rows by columns and switch rows by columns again, I’m where I started.
+It is the most intuitive property: if I swap rows for columns and then swap rows for columns again, I am back where I started.
 
 ::: {.callout-important}
 ## Justification
 
-Let’s work with the subscripts, which is where the demonstration becomes transparent. Call us $B=A^t$. By definition transposed, $b_{ij}=a_{ji}$.
+Let us work with the subscripts, which is where the proof becomes transparent. Call $B=A^t$. By the definition of transpose, $b_{ij}=a_{ji}$.
 
-Now we transpose $B$ and we call $C=B^t$. Again by definition, $c_{ij}=b_{ji}$. And substituting the above with the exchanged indices, $b_{ji}=a_{ij}$. Therefore
+Now we transpose $B$ and call $C=B^t$. Again by definition, $c_{ij}=b_{ji}$. And substituting the above with the indices swapped, $b_{ji}=a_{ij}$. Therefore
 
 $$
 c_{ij} = b_{ji} = a_{ij} \qquad \text{for everything } i,j
 $$
 
-The two matrices also have the same dimension: if $A$ was $m\times n$, then $A^t$ is $n\times m$ and $(A^t)^t$ becomes $m\times n$ again. They match dimensions and all the elements match, then $(A^t)^t=A$.
+Moreover, the two matrices have the same dimensions: if $A$ was $m\times n$, then $A^t$ is $n\times m$ and $(A^t)^t$ is again $m\times n$. The dimensions coincide and so do all the entries, hence $(A^t)^t=A$.
 :::
 
-In the language of algebra it is said that transposition is an operation **involvement**: applied twice, leave things as they were. Other known examples are the opposite of a number, $-(-a)=a$, or the inverse, $(a^{-1})^{-1}=a$.
+In the language of algebra, transposition is said to be an **involutive** operation: applied twice, it leaves things as they were. Other well-known examples are the opposite of a number, $-(-a)=a$, or the reciprocal, $(a^{-1})^{-1}=a$.
 
 ### The transpose of a sum
 
@@ -151,90 +151,90 @@ $$
 (A+B)^t = A^t + B^t
 $$
 
-With the proviso, of course, that $A$ and $B$ have the same dimension, which is what it takes to be able to add them.
+On the condition, obviously, that $A$ and $B$ have the same dimensions, which is what is needed to be able to add them.
 
 ::: {.callout-important}
 ## Justification
 
-The element $(i,j)$ of $(A+B)^t$ is, by transpose definition, the element $(j,i)$ of $A+B$, i.e. $a_{ji}+b_{ji}$.
+The entry $(i,j)$ of $(A+B)^t$ is, by the definition of transpose, the entry $(j,i)$ of $A+B$, that is, $a_{ji}+b_{ji}$.
 
-On the other hand, element $(i,j)$ of $A^t+B^t$ is the sum of element $(i,j)$ of $A^t$ plus element $(i,j)$ of $B^t$, i.e. $a_{ji}+b_{ji}$.
+On the other hand, the entry $(i,j)$ of $A^t+B^t$ is the sum of the entry $(i,j)$ of $A^t$ and the entry $(i,j)$ of $B^t$, that is, $a_{ji}+b_{ji}$.
 
-The two coincide for any position, so the matrices are equal. Basically the reason is that adding and transposing are two operations that act square by square y do not get in the way: it does not matter to add first and turn later, than to turn first and add later.
+The two coincide in every position, so the matrices are equal. Deep down, the reason is that adding and transposing are two operations that act cell by cell and do not get in each other's way: it makes no difference whether you add first and then flip, or flip first and then add.
 :::
 
-### Transposing a product by a number
+### The transpose of a product by a number
 
 $$
 (k\cdot A)^t = k\cdot A^t \qquad \text{for every climb } k
 $$
 
-The climb is intact. The justification is of the same style: element $(i,j)$ of $(kA)^t$ is element $(j,i)$ of $kA$, which is valid $k\,a_{ji}$; and element $(i,j)$ of $kA^t$ is $k$ for element $(i,j)$ of $A^t$, which is also valid $k\,a_{ji}$. Multiplying by a number affects all elements equally, no matter what position they are in, and so the order in which the two operations are done is irrelevant.
+The scalar comes out unchanged. The justification is of the same style: the entry $(i,j)$ of $(kA)^t$ is the entry $(j,i)$ of $kA$, which equals $k\,a_{ji}$; and the entry $(i,j)$ of $kA^t$ is $k$ times the entry $(i,j)$ of $A^t$, which also equals $k\,a_{ji}$. Multiplying by a number affects all entries equally, no matter what position they are in, and that is why the order in which the two operations are done is irrelevant.
 
-### Transposing a product reverses the order
+### The transpose of a product reverses the order
 
 $$
 (A\cdot B)^t = B^t\cdot A^t
 $$
 
-Here is the property to memorize carefully, because the order of factors **is reversed**. We have not yet defined the product of matrices  we will do so in sections 1.9 and 1.10  , but it is convenient to advance the statement now, because it is a property of transposition and because its justification in terms of dimensions is perfectly understood without knowing how to calculate a single product.
+Here is the property you must memorize carefully, because the order of the factors **is reversed**. We have not yet defined matrix multiplication — we will do so in sections 1.9 and 1.10 —, but it is worth stating it in advance now, because it is a property of transposition and because its justification in terms of dimensions is perfectly understandable without knowing how to compute a single product.
 
 ::: {.callout-important}
 ## Why the order has to be reversed
 
-Recall the compatibility rule that we will see in detail later: to multiply $A\cdot B$ it is necessary that the number of columns of $A$ coincides with the number of rows of $B$, and the result has as many rows as $A$ and as many columns as $B$. Schematically:
+Recall the compatibility rule that we will see in detail later on: to be able to multiply $A\cdot B$, the number of columns of $A$ must coincide with the number of rows of $B$, and the result has as many rows as $A$ and as many columns as $B$. Schematically:
 
 $$
 (m\times n)\cdot(n\times p) = m\times p
 $$
 
-Let us now suppose that $A$ is $2\times 3$ and $B$ is $3\times 4$. Then $A\cdot B$ is $2\times 4$, and its transpose $(A\cdot B)^t$ is $4\times 2$.
+Suppose now that $A$ is $2\times 3$ and $B$ is $3\times 4$. Then $A\cdot B$ is $2\times 4$, and its transpose $(A\cdot B)^t$ is $4\times 2$.
 
-Let’s look at what happens to the transposes separately: $A^t$ is $3\times 2$ and $B^t$ is $4\times 3$.
+Let us look at what happens with the transposes separately: $A^t$ is $3\times 2$ and $B^t$ is $4\times 3$.
 
-- The product $A^t\cdot B^t$ would be $(3\times 2)\cdot(4\times 3)$: $2$ does not match $4$, so **that product does not even exist**.
+- The product $A^t\cdot B^t$ would be $(3\times 2)\cdot(4\times 3)$: the $2$ does not coincide with the $4$, so **that product does not even exist**.
 - The product $B^t\cdot A^t$ is $(4\times 3)\cdot(3\times 2) = 4\times 2$, which is exactly the dimension we needed.
 
-That is, the property could not be otherwise: the only order that produces a matrix of the correct dimension is the inverted one. There is nothing to memorize if you reason with the dimensions.
+That is, the property could not be any other way: the only order that produces a matrix of the right dimensions is the reversed one. There is nothing to memorize if you reason with dimensions.
 :::
 
 ::: {.callout-caution}
 ## Typical mistakes
 
-- **Write $(A\cdot B)^t = A^t\cdot B^t$** This is the most frequent error in the section. The order is always reversed. In contrast, with the sum nothing is inverted, because the sum is commutative: $(A+B)^t=A^t+B^t=B^t+A^t$.
-- **Preserve the dimension by transposing a rectangular matrix.** If $A$ is $2\times 3$ and you write a $A^t$ of dimension $2\times 3$, you have copied the matrix by changing some site number, but you have not transposed it.
-- **Confusing transpose with change of sign.** The transpose of $A$ is not $-A$: the numbers do not change in value, only in position. The opposite matrix $-A$ is something else entirely.
-- **Transpose only the top of the diagonal.** The reflection is complete: the top goes down and the bottom goes up, simultaneously.
-- **Believe that $A\cdot A^t$ and $A^t\cdot A$ are the same matrix.** If $A$ is $2\times 3$, the first is $2\times 2$ and the second is $3\times 3$. They don’t even have the same size.
+- **Writing $(A\cdot B)^t = A^t\cdot B^t$.** It is the most frequent mistake in this section. The order is always reversed. With the sum, on the other hand, nothing is reversed, because addition is commutative: $(A+B)^t=A^t+B^t=B^t+A^t$.
+- **Keeping the dimensions when transposing a rectangular matrix.** If $A$ is $2\times 3$ and you write a $A^t$ of dimension $2\times 3$, you have copied the matrix moving some number around, but you have not transposed it.
+- **Confusing transposing with changing sign.** The transpose of $A$ is not $-A$: the numbers do not change value, only position. The opposite matrix $-A$ is something completely different.
+- **Transposing only the part above the diagonal.** The reflection is complete: what is above goes down and what is below goes up, simultaneously.
+- **Believing that $A\cdot A^t$ and $A^t\cdot A$ are the same matrix.** If $A$ is $2\times 3$, the first is $2\times 2$ and the second is $3\times 3$. They do not even have the same size.
 :::
 
-## Solved examples
+## Worked examples
 
-### Example 1: transpose and retranspose
+### Example 1: transposing and transposing again
 
-Dada
+Given
 
 $$
 A = \begin{pmatrix} 2 & -1 & 0 \\ 3 & 5 & -4 \end{pmatrix}
 $$
 
-find out $A^t$ and check that $(A^t)^t = A$.
+compute $A^t$ and check that $(A^t)^t = A$.
 
-The matrix $A$ is $2\times 3$, then $A^t$ must be $3\times 2$. The first row $(2,-1,0)$ becomes the first column and the second row $(3,5,-4)$ the second column:
+The matrix $A$ is $2\times 3$, so $A^t$ must be $3\times 2$. The first row $(2,-1,0)$ becomes the first column and the second row $(3,5,-4)$ the second column:
 
 $$
 A^t = \begin{pmatrix} 2 & 3 \\ -1 & 5 \\ 0 & -4 \end{pmatrix}
 $$
 
-We repeat the operation on $A^t$, which is $3\times 2$ and therefore will give a matrix $2\times 3$. Its first row $(2,3)$ becomes first column, the second row $(-1,5)$ second column and the third $(0,-4)$ third column:
+We repeat the operation on $A^t$, which is $3\times 2$ and will therefore give a $2\times 3$ matrix. Its first row $(2,3)$ becomes the first column, the second row $(-1,5)$ the second column and the third $(0,-4)$ the third column:
 
 $$
 (A^t)^t = \begin{pmatrix} 2 & -1 & 0 \\ 3 & 5 & -4 \end{pmatrix} = A
 $$
 
-### Example 2: transposing a sum
+### Example 2: the transpose of a sum
 
-Dadas
+Given
 
 $$
 A = \begin{pmatrix} 1 & 2 & -1 \\ 3 & 0 & 1 \end{pmatrix},
@@ -244,7 +244,7 @@ $$
 
 check that $(A+B)^t = A^t + B^t$.
 
-**Road to the left.** Add first, element by element, and then transpose:
+**Left-hand route.** We add first, entry by entry, and transpose afterwards:
 
 $$
 A+B = \begin{pmatrix} 1+4 & 2+0 & -1-1 \\ 3-2 & 0+1 & 1+0 \end{pmatrix}
@@ -253,7 +253,7 @@ A+B = \begin{pmatrix} 1+4 & 2+0 & -1-1 \\ 3-2 & 0+1 & 1+0 \end{pmatrix}
 (A+B)^t = \begin{pmatrix} 5 & 1 \\ 2 & 1 \\ -2 & 1 \end{pmatrix}
 $$
 
-**Road to the right.** We transpose first and add later:
+**Right-hand route.** We transpose first and add afterwards:
 
 $$
 A^t = \begin{pmatrix} 1 & 3 \\ 2 & 0 \\ -1 & 1 \end{pmatrix},
@@ -263,11 +263,11 @@ B^t = \begin{pmatrix} 4 & -2 \\ 0 & 1 \\ -1 & 0 \end{pmatrix}
 A^t+B^t = \begin{pmatrix} 5 & 1 \\ 2 & 1 \\ -2 & 1 \end{pmatrix}
 $$
 
-The two paths lead to the same matrix, as advertised by the property.
+Both routes lead to the same matrix, as the property announced.
 
-### Example 3: Transposing a Multiple
+### Example 3: the transpose of a multiple
 
-With the same matrix $A$ of the previous example, we check that $(3A)^t = 3A^t$.
+With the same matrix $A$ as in the previous example, let us check that $(3A)^t = 3A^t$.
 
 $$
 3A = \begin{pmatrix} 3 & 6 & -3 \\ 9 & 0 & 3 \end{pmatrix}
@@ -280,11 +280,11 @@ $$
 = \begin{pmatrix} 3 & 9 \\ 6 & 0 \\ -3 & 3 \end{pmatrix}
 $$
 
-They match. As we said, the factor $3$ does not distinguish positions and therefore can enter or leave the transposition without consequences.
+They coincide. As we said, the factor $3$ does not distinguish positions and that is why it can go in or out of the transposition without consequences.
 
-### Example 4: The reversal of order in a product
+### Example 4: the reversal of the order in a product
 
-Let's consider
+Consider
 
 $$
 D = \begin{pmatrix} -1 & 2 \\ 3 & 1 \end{pmatrix} \ (2\times 2),
@@ -292,7 +292,7 @@ D = \begin{pmatrix} -1 & 2 \\ 3 & 1 \end{pmatrix} \ (2\times 2),
 A = \begin{pmatrix} 3 & 0 & 4 \\ -2 & 1 & 1 \end{pmatrix} \ (2\times 3)
 $$
 
-The product $D\cdot A$ can be made, because $D$ has $2$ columns and $A$ has $2$ rows, and gives a matrix $2\times 3$. Although we will see the full procedure later, we advance the result:
+The product $D\cdot A$ can indeed be computed, because $D$ has $2$ columns and $A$ has $2$ rows, and it gives a $2\times 3$ matrix. Although we will see the full procedure later, here is the result in advance:
 
 $$
 D\cdot A = \begin{pmatrix} -7 & 2 & -2 \\ 7 & 1 & 13 \end{pmatrix}
@@ -300,7 +300,7 @@ D\cdot A = \begin{pmatrix} -7 & 2 & -2 \\ 7 & 1 & 13 \end{pmatrix}
 (D\cdot A)^t = \begin{pmatrix} -7 & 7 \\ 2 & 1 \\ -2 & 13 \end{pmatrix}
 $$
 
-Now transpose them separately:
+Now the transposes separately:
 
 $$
 D^t = \begin{pmatrix} -1 & 3 \\ 2 & 1 \end{pmatrix} \ (2\times 2),
@@ -314,57 +314,57 @@ $$
 A^t\cdot D^t = \begin{pmatrix} -7 & 7 \\ 2 & 1 \\ -2 & 13 \end{pmatrix}
 $$
 
-exactly $(D\cdot A)^t$. In contrast, $D^t\cdot A^t$ would be $(2\times 2)\cdot(3\times 2)$, a product that **does not exist**. When within a few sections you know how to multiply matrices, go back to this example and redo the accounts: it is the best way to fix the property.
+exactly $(D\cdot A)^t$. On the other hand, $D^t\cdot A^t$ would be $(2\times 2)\cdot(3\times 2)$, a product that **does not exist**. When, a few sections from now, you know how to multiply matrices, come back to this example and redo the calculations: it is the best way to fix the property in your memory.
 
 ::: {.callout-tip}
 ## Two consequences that come for free
 
-**First.** The matrix $A\cdot A^t$ is always symmetrical, whatever it is $A$, square or not. In effect, applying the fourth property and then the first:
+**First.** The matrix $A\cdot A^t$ is always symmetric, whatever $A$ is, square or not. Indeed, applying the fourth property and then the first:
 
 $$
 (A\,A^t)^t = (A^t)^t\, A^t = A\,A^t
 $$
 
-In addition, it always exists and is always square, because if $A$ is $m\times n$ the product has dimension $(m\times n)\cdot(n\times m) = m\times m$. It's a classic reasoning question on college entrance tests.
+Moreover, it always exists and is always square, because if $A$ is $m\times n$ the product has dimensions $(m\times n)\cdot(n\times m) = m\times m$. It is a classic reasoning question in university entrance exams.
 
-**Second.** This same inversion of order will reappear at the end of the topic with the inverse matrices, in the formula $(A\cdot B)^{-1} = B^{-1}\cdot A^{-1}$. It is no coincidence: whenever an operation “undoes” the order in which two transformations have been chained, the same phenomenon appears. It is the same thing that happens when dressing and undressing: if you first put on your socks and then your shoes, to get rid of it you have to remove your shoes first.
+**Second.** This same reversal of order will reappear at the end of the topic with inverse matrices, in the formula $(A\cdot B)^{-1} = B^{-1}\cdot A^{-1}$. It is no coincidence: whenever an operation "undoes" the order in which two transformations were chained, the same phenomenon appears. It is the same as with getting dressed and undressed: if you first put on your socks and then your shoes, to undo it you have to take off your shoes first.
 :::
 
 ::: {.callout-warning}
-## What is required in an exam
+## What is asked in an exam
 
-In the access tests it is not enough to write the transpose: when the statement says “reason” or “justifies”, we must cite the property that is used. A complete answer to “is $A\,A^t$ symmetric?” is not “yes, I checked with an example,” but the chain of equals above, which holds for all matrices at once. An example never proves a general statement, though it is enough to refute it: to justify that something is wrong **no** always holds, a single counterexample is sufficient and is the expected response.
+In entrance exams it is not enough to write the transpose: when the question says "give reasons" or "justify", you must quote the property you use. A complete answer to "is $A\,A^t$ symmetric?" is not "yes, I checked it with an example", but the chain of equalities above, which is valid for all matrices at once. An example never proves a general statement, although it is enough to refute it: to justify that something does **not** always hold, a single counterexample is sufficient and is the expected answer.
 :::
 
-## A note on the rank
+## A note on rank
 
-Although the rank of a matrix will be studied in paragraphs 1.12 and 1.13, it is convenient to drop here a result that is directly supported by the transposition: the rank of a matrix coincides with that of its transpose,
+Although we will study the rank of a matrix in sections 1.12 and 1.13, it is worth mentioning here a result that relies directly on transposition: the rank of a matrix coincides with that of its transpose,
 
 $$
 \operatorname{rg}(A) = \operatorname{rg}(A^t)
 $$
 
-In other words, the number of actually independent rows of a matrix is equal to its number of independent columns. This is not obvious and surprisingly useful: it allows you to calculate the rank by working with rows or columns, depending on what is most comfortable. Save it for when the time comes.
+In words, the number of truly independent rows of a matrix is equal to its number of independent columns. It is a far from obvious and surprisingly useful fact: it lets you compute the rank working with rows or with columns, whichever is more convenient. Keep it in mind for when the time comes.
 
-## Summary of paragraph
+## Summary of this section
 
-- The **transpose** of $A=(a_{ij})$ of dimension $m\times n$ is the matrix $A^t=(a_{ji})$ of dimension $n\times m$, getting to change rows by columns.
-- The dimension is inverted; it is only preserved if the matrix is **square**.
-- The elements of the **main Diagonal** they do not change position.
+- The **transpose** of $A=(a_{ij})$ of dimension $m\times n$ is the matrix $A^t=(a_{ji})$ of dimension $n\times m$, obtained by swapping rows for columns.
+- The dimensions are reversed; they are only preserved if the matrix is **square**.
+- The entries of the **main diagonal** do not change position.
 - A row matrix is transposed into a column matrix, and vice versa.
-- The property: $(A^t)^t = A$; $(A+B)^t = A^t+B^t$; $(kA)^t = kA^t$; and $(A\cdot B)^t = B^t\cdot A^t$, **with the order reversed**.
-- The reason for the inversion of the order is of dimensions: only thus the product is consistent and has the correct size.
-- Useful consequence: $A\cdot A^t$ is always a square and symmetrical matrix.
+- Properties: $(A^t)^t = A$; $(A+B)^t = A^t+B^t$; $(kA)^t = kA^t$; and $(A\cdot B)^t = B^t\cdot A^t$, **with the order reversed**.
+- The reason for the reversal of order lies in the dimensions: only in this way is the product compatible and of the right size.
+- A useful consequence: $A\cdot A^t$ is always a square, symmetric matrix.
 
-## Proposed exercises
+## Practice exercises
 
-**1.** Calculate $A^t$ and indicate its size, for
+**1.** Compute $A^t$ and state its dimensions, for
 
 $$
 A = \begin{pmatrix} 2 & -1 & 3 & 5 \\ -4 & 2 & 0 & 1 \end{pmatrix}
 $$
 
-**2.** Transposes the following matrices and indicates which ones match your transpose:
+**2.** Transpose the following matrices and say which of them coincide with their transpose:
 
 $$
 P = \begin{pmatrix} 1 & 5 \\ 5 & 0 \end{pmatrix}, \qquad
@@ -372,9 +372,9 @@ Q = \begin{pmatrix} 4 & 5 \\ 2 & 0 \end{pmatrix}, \qquad
 R = \begin{pmatrix} 3 & 0 \\ 0 & -3 \end{pmatrix}
 $$
 
-**3.** Let $M$ be a dimension matrix $4\times 7$. Without making any account, it indicates the dimension of $M^t$, $(M^t)^t$ and $M+M^t$ if the latter exists.
+**3.** Let $M$ be a matrix of dimension $4\times 7$. Without doing any calculation, state the dimensions of $M^t$, of $(M^t)^t$ and of $M+M^t$, if the latter exists.
 
-**4.** Dadas
+**4.** Given
 
 $$
 A = \begin{pmatrix} 2 & 0 \\ -1 & 3 \\ 4 & 1 \end{pmatrix}, \qquad
@@ -383,26 +383,26 @@ $$
 
 check that $(A+B)^t = A^t+B^t$ and that $(-2A)^t = -2A^t$.
 
-**5.** Find $x$ and $y$ to be fulfilled
+**5.** Find $x$ and $y$ so that
 
 $$
 \begin{pmatrix} 1 & x \\ -3 & 4 \end{pmatrix}^{t} = \begin{pmatrix} 1 & -3 \\ y & 4 \end{pmatrix}
 $$
 
-**6.** Let $A$ be a matrix of dimension $3\times 5$ and $B$ of dimension $5\times 2$. Indicates, reasonably, which of these products exist y what dimension they have: $A\cdot B$, $B^t\cdot A^t$, $A^t\cdot B^t$, $A\cdot A^t$, $A^t\cdot A$.
+**6.** Let $A$ be a matrix of dimension $3\times 5$ and $B$ one of dimension $5\times 2$. State, with reasons, which of these products exist and what dimensions they have: $A\cdot B$, $B^t\cdot A^t$, $A^t\cdot B^t$, $A\cdot A^t$, $A^t\cdot A$.
 
-**7.** Reason whether it is true or false: there is some matrix $2\times 3$ that matches its transpose.
+**7.** Decide, with reasons, whether this statement is true or false: there is some $2\times 3$ matrix that coincides with its transpose.
 
-**8.** Let $A$ be any matrix. It demonstrates, using the properties of transposition, that $A+A^t$ only makes sense if $A$ is square and that, in that case, it matches its own transpose.
+**8.** Let $A$ be any matrix. Prove, using the properties of transposition, that $A+A^t$ only makes sense if $A$ is square and that, in that case, it coincides with its own transpose.
 
-**9.** Write the transpose of the matrix column $C = \begin{pmatrix} 3 \\ -2 \\ 0 \end{pmatrix}$ and explain what type of matrix the result is.
+**9.** Write the transpose of the column matrix $C = \begin{pmatrix} 3 \\ -2 \\ 0 \end{pmatrix}$ and explain what type of matrix the result is.
 
-**10.** If $A$ and $B$ are square matrices of the same order y $k$ is a real number, it shows that $(kA+B)^t = kA^t+B^t$ combining two of the properties of the section.
+**10.** If $A$ and $B$ are square matrices of the same order and $k$ is a real number, prove that $(kA+B)^t = kA^t+B^t$ by combining two of the properties in this section.
 
 ::: {.callout-note collapse="true"}
 ## Solutions
 
-**1.** $A$ it is $2\times 4$, then $A^t$ it is $4\times 2$:
+**1.** $A$ is $2\times 4$, so $A^t$ is $4\times 2$:
 
 $$
 A^t = \begin{pmatrix} 2 & -4 \\ -1 & 2 \\ 3 & 0 \\ 5 & 1 \end{pmatrix}
@@ -416,9 +416,9 @@ Q^t = \begin{pmatrix} 4 & 2 \\ 5 & 0 \end{pmatrix} \neq Q, \qquad
 R^t = \begin{pmatrix} 3 & 0 \\ 0 & -3 \end{pmatrix} = R
 $$
 
-They are the same as those that were created $P$ and $R$. The matrix $R$ is diagonal, and every diagonal matrix coincides with its transpose, because outside the diagonal there are only zeroes.
+$P$ and $R$ coincide with their transpose. The matrix $R$ is diagonal, and every diagonal matrix coincides with its transpose, because outside the diagonal there are only zeros.
 
-**3.** $M^t$ is $7\times 4$ and $(M^t)^t$ is $4\times 7$, own $M$. The sum $M+M^t$ **does not exist**: one would have to add a matrix $4\times 7$ with a $7\times 4$ and the dimensions do not match.
+**3.** $M^t$ is $7\times 4$ and $(M^t)^t$ is $4\times 7$, $M$ itself. The sum $M+M^t$ **does not exist**: we would have to add a $4\times 7$ matrix to a $7\times 4$ one and the dimensions do not match.
 
 **4.** Adding first, $A+B = \begin{pmatrix} 3 & -2 \\ 4 & 3 \\ 1 & 3 \end{pmatrix}$, and therefore
 
@@ -432,37 +432,37 @@ $$
 (-2A)^t = \begin{pmatrix} -4 & 2 & -8 \\ 0 & -6 & -2 \end{pmatrix} = -2A^t
 $$
 
-**5.** The transpose of the left matrix is $\begin{pmatrix} 1 & -3 \\ x & 4 \end{pmatrix}$. Matching element to element with the matrix on the right results $y = x$, and there are no more conditions: any pair of equal values serves. If the statement also requires, for example, that the matrix be symmetrical, it would have to be imposed $x=-3$ and then $y=-3$.
+**5.** The transpose of the matrix on the left is $\begin{pmatrix} 1 & -3 \\ x & 4 \end{pmatrix}$. Equating entry by entry with the matrix on the right gives $y = x$, and there are no further conditions: any pair of equal values works. If the question also required, for example, that the matrix be symmetric, we would have to impose $x=-3$ and then $y=-3$.
 
 **6.** $A$ is $3\times 5$, $B$ is $5\times 2$, $A^t$ is $5\times 3$ and $B^t$ is $2\times 5$.
 
-- $A\cdot B$: $(3\times 5)(5\times 2)$, **there is**, dimension $3\times 2$.
-- $B^t\cdot A^t$: $(2\times 5)(5\times 3)$, **there is**, dimension $2\times 3$. It is just $(A\cdot B)^t$.
-- $A^t\cdot B^t$: $(5\times 3)(2\times 5)$, **it does not exist**, because $3\neq 2$.
-- $A\cdot A^t$: $(3\times 5)(5\times 3)$, **there is**, dimension $3\times 3$.
-- $A^t\cdot A$: $(5\times 3)(3\times 5)$, **there is**, dimension $5\times 5$. Note that it is not the same matrix as the previous one: they do not even have the same size.
+- $A\cdot B$: $(3\times 5)(5\times 2)$, **exists**, dimensions $3\times 2$.
+- $B^t\cdot A^t$: $(2\times 5)(5\times 3)$, **exists**, dimensions $2\times 3$. It is precisely $(A\cdot B)^t$.
+- $A^t\cdot B^t$: $(5\times 3)(2\times 5)$, **does not exist**, because $3\neq 2$.
+- $A\cdot A^t$: $(3\times 5)(5\times 3)$, **exists**, dimensions $3\times 3$.
+- $A^t\cdot A$: $(5\times 3)(3\times 5)$, **exists**, dimensions $5\times 5$. Note that it is not the same matrix as the previous one: they do not even have the same size.
 
-**7. Fake.** If $A$ is $2\times 3$, its transpose is $3\times 2$, and two matrices of different dimensions can never be equal, regardless of the numbers they contain. Only a square matrix can match its transpose.
+**7. False.** If $A$ is $2\times 3$, its transpose is $3\times 2$, and two matrices of different dimensions can never be equal, regardless of the numbers they contain. Only a square matrix can coincide with its transpose.
 
-**8.** To add up $A$ and $A^t$ they need to have the same dimension. If $A$ is $m\times n$, then $A^t$ is $n\times m$, and the equality of dimensions forces $m=n$: the matrix must be square. In that case, applying the property of the sum and that of the double transposition:
+**8.** To add $A$ and $A^t$ they must have the same dimensions. If $A$ is $m\times n$, then $A^t$ is $n\times m$, and equality of dimensions forces $m=n$: the matrix must be square. In that case, applying the sum property and the double transposition property:
 
 $$
 (A+A^t)^t = A^t + (A^t)^t = A^t + A = A + A^t
 $$
 
-where the last step uses that the sum of matrices is commutative. The Matrix $A+A^t$ so, we will say that it is in the next section **symmetric**.
+where the last step uses the fact that matrix addition is commutative. The matrix $A+A^t$ therefore coincides with its transpose; in the next section we will say that it is **symmetric**.
 
-**9.** $C^t = \begin{pmatrix} 3 & -2 & 0 \end{pmatrix}$. The transpose of a dimension column matrix $3\times 1$ is a dimension row matrix $1\times 3$.
+**9.** $C^t = \begin{pmatrix} 3 & -2 & 0 \end{pmatrix}$. The transpose of a column matrix of dimension $3\times 1$ is a row matrix of dimension $1\times 3$.
 
-**10.** Applying the property of the sum first and then the product by a number:
+**10.** Applying first the sum property and then that of the product by a number:
 
 $$
 (kA+B)^t = (kA)^t + B^t = k\,A^t + B^t
 $$
 
-This equality, valid for any scalars and summable matrices, is summarized by saying that the transposition is an operation **linear**: respect the sums and multiples.
+This equality, valid for any scalars and any matrices that can be added, is summed up by saying that transposition is a **linear** operation: it respects sums and multiples.
 :::
 
-## Continue
+## Coming next
 
-In the next section we will use transposition to define two families of square matrices with a very particular structure —the **symmetric** and the **antisymmetric** ones— and we will demonstrate an elegant result: every square matrix is decomposed, in a unique way, as a sum of one of each class.
+In the next section we will use transposition to define two families of square matrices with a very particular structure — **symmetric** and **antisymmetric** matrices — and we will prove an elegant result: every square matrix splits, in a unique way, into the sum of one of each kind.

@@ -75,7 +75,7 @@ $$
 = (-2)\cdot 12 - 1\cdot 7 = -24 - 7 = -31
 $$
 
-Los dos últimos concentran casi todos los errores del orden 2, y son errores de signo, no de multiplicación. En el tercero, el segundo producto es $(-2)\cdot 0 = 0$ y se resta, de modo que queda $-5-0$; quien se salta el paréntesis escribe $-5-(-2)\cdot 0$ mal colocado y acaba cambiando el signo. En el cuarto hay un factor negativo dentro del primer producto: $(-2)\cdot 12 = -24$, y a eso hay que **restarle** $7$, con lo que el resultado se aleja del cero en lugar de acercarse.
+Los dos últimos concentran casi todos los errores del orden 2, y son errores de signo, no de multiplicación. En el tercero, el segundo producto es $(-2)\cdot 0 = 0$ y se resta, de modo que queda $-5-0=-5$; quien se salta los paréntesis acaba escribiendo $1\cdot -5 - -2\cdot 0$, que es ilegible y hace perder signos. En el cuarto hay un factor negativo dentro del primer producto: $(-2)\cdot 12 = -24$, y a eso hay que **restarle** $7$, con lo que el resultado se aleja del cero en lugar de acercarse.
 
 ::: {.callout-caution}
 ## El paréntesis obligatorio
@@ -105,6 +105,18 @@ entonces el valor absoluto de $|A|$ es el área del **paralelogramo** que tiene 
 Esa lectura explica de golpe varios hechos que, de otro modo, habría que memorizar. Si los dos vectores son **proporcionales**, no generan ningún paralelogramo: están sobre la misma recta y la figura tiene área nula, así que el determinante es cero. Si uno de los vectores es el vector nulo, ocurre lo mismo. Y si intercambiamos las dos filas, el paralelogramo es el mismo pero recorrido en sentido contrario, de modo que el área no cambia pero el signo del determinante sí.
 
 Ese signo tiene sentido propio: es positivo cuando $\vec u$ y $\vec v$ están en sentido antihorario y negativo en caso contrario. Por eso, cuando lo que queremos es un área, tomamos valor absoluto al final; y por eso, cuando lo que queremos es saber si tres puntos están alineados, nos basta con mirar si el determinante vale cero, sin preocuparnos por su signo.
+
+### Ejemplo 2. Un determinante que es un área
+
+Calcula el área del paralelogramo generado por los vectores $\vec u = (4,\ 1)$ y $\vec v = (1,\ 3)$.
+
+Se colocan los dos vectores en las filas y se calcula el determinante:
+
+$$
+\begin{vmatrix} 4 & 1 \\ 1 & 3 \end{vmatrix} = 4\cdot 3 - 1\cdot 1 = 12 - 1 = 11
+$$
+
+El área es $|11| = 11$ unidades cuadradas. Si se escriben las filas en el otro orden, el determinante cambia de signo, $\begin{vmatrix} 1 & 3 \\ 4 & 1 \end{vmatrix} = 1 - 12 = -11$, pero el área sigue siendo $|-11| = 11$. Y si los dos vectores son proporcionales, como $(2,\ 1)$ y $(4,\ 2)$, el determinante vale $2\cdot 2 - 1\cdot 4 = 0$: no hay paralelogramo, solo un segmento.
 
 ## Determinante de orden 3: la regla de Sarrus
 
@@ -154,7 +166,7 @@ En ese rectángulo hay tres diagonales completas que **descienden hacia la derec
 
 ### Applet · Regla de Sarrus {.unnumbered}
 
-En el applet siguiente vas a ver la regla de Sarrus construida término a término. Introduce una matriz de orden 3 y recorre los seis productos uno por uno: en cada paso el applet resalta las tres casillas que intervienen, muestra el producto con su signo y acumula el total parcial. Experimenta con estas tres pruebas. Primera, introduce una matriz con una fila de ceros y observa que los seis productos se anulan a la vez. Segunda, intercambia dos filas y comprueba que los productos son los mismos pero los signos se han cruzado, de modo que el resultado cambia de signo. Y tercera, introduce una matriz con dos filas iguales y localiza cómo los seis productos se emparejan y se cancelan de dos en dos. Intenta también teclear una matriz de orden 4 y lee el mensaje de aviso: es la limitación que se explica más abajo.
+En el applet siguiente vas a ver la regla de Sarrus construida término a término. Introduce una matriz de orden 3 y recorre los seis productos uno por uno: en cada paso el applet resalta las tres casillas que intervienen, muestra el producto con su signo y acumula el total parcial. Experimenta con estas tres pruebas. Primera, introduce una matriz con una fila de ceros y observa que los seis productos se anulan a la vez. Segunda, intercambia dos filas y comprueba que los productos son los mismos pero los signos se han cruzado, de modo que el resultado cambia de signo. Y tercera, introduce una matriz con dos filas iguales y localiza cómo los seis productos se emparejan y se cancelan de dos en dos. Intenta también teclear una matriz de orden 4 y lee el mensaje de aviso: es la limitación que se explica más abajo. El applet dibuja la variante equivalente, que copia las dos primeras **columnas** a la derecha de la matriz: las tres diagonales descendentes suman y las tres ascendentes restan.
 
 ::: {#panel-sarrus .applet-panel data-applet-det="sarrus"}
 :::
@@ -197,7 +209,7 @@ $$
 |A| = -28 - (-25) = -28 + 25 = -3
 $$
 
-Observa que los tres sumandos «positivos» han salido negativos y los tres «negativos» también. No hay contradicción: positivo y negativo se refieren al **signo con que entran en la suma**, no al signo del producto. Confundir ambas cosas es otro clásico.
+Observa que los tres sumandos «positivos» han salido negativos o cero, y los tres «negativos» también. No hay contradicción: positivo y negativo se refieren al **signo con que entran en la suma**, no al signo del producto. Confundir ambas cosas es otro clásico.
 
 ### Ejemplo 4. Dos casos con estructura
 
@@ -247,7 +259,7 @@ El procedimiento es siempre el mismo y tiene tres pasos: **desarrollar** el dete
 
 ### Applet · Ecuaciones con determinantes {.unnumbered}
 
-Practica con el applet antes de ver los ejemplos resueltos. Escribe una matriz con un parámetro —por ejemplo con $k$ o con $x$ en alguna casilla— y observa cómo el applet desarrolla el determinante y te devuelve el **polinomio** en esa letra, ya reducido, junto con sus raíces. Lo interesante es lo siguiente: prueba a colocar el parámetro en una sola casilla y comprueba que el polinomio sale de primer grado; ponlo después en dos casillas de la misma fila y verás que sigue siendo de primer grado; y colócalo en dos casillas de filas y columnas distintas para obtener un polinomio de segundo grado. Entender de qué depende el grado te permitirá anticipar cuántas soluciones esperar.
+Practica con el applet antes de ver los ejemplos resueltos. Escribe una matriz con un parámetro —por ejemplo con $k$ o con $x$ en alguna casilla— y observa cómo el applet desarrolla el determinante y te devuelve el **polinomio** en esa letra, ya reducido, junto con sus raíces. Lo interesante es lo siguiente: prueba a colocar el parámetro en una sola casilla y comprueba que el polinomio sale, como mucho, de primer grado; ponlo después en dos casillas de la misma fila y verás que sigue sin pasar de primer grado; y colócalo en dos casillas de filas y columnas distintas: ahora el polinomio puede ser de segundo grado (nunca de grado mayor). Entender de qué depende el grado te permitirá anticipar cuántas soluciones esperar.
 
 ::: {#panel-ecuacionDet .applet-panel data-applet-det="ecuacionDet"}
 :::
@@ -391,12 +403,12 @@ $$
 S = \frac{1}{2}\left|\ \begin{vmatrix} x_1 & y_1 & 1 \\ x_2 & y_2 & 1 \\ x_3 & y_3 & 1 \end{vmatrix}\ \right|
 $$
 
-Un polígono de $k$ vértices se descompone en $k-2$ triángulos trazando diagonales desde un mismo vértice, y su área es la suma de las áreas de esos triángulos.
+Un polígono **convexo** de $k$ vértices se descompone en $k-2$ triángulos trazando diagonales desde un mismo vértice, y su área es la suma de las áreas de esos triángulos. Si tiene entrantes (no es convexo), hay que elegir diagonales que queden dentro del recinto.
 :::
 
 ### Applet · Área con determinantes {.unnumbered}
 
-Con el applet siguiente vas a ver la conexión entre álgebra y geometría en directo. Arrastra los tres vértices del triángulo por la cuadrícula y observa simultáneamente el determinante y el área. Haz tres experimentos concretos. Primero, coloca los tres puntos sobre una misma recta y comprueba que el determinante se hace exactamente cero. Segundo, intercambia el orden de dos vértices y verás que el determinante cambia de signo mientras el área permanece igual: ahí se toca con el dedo por qué hace falta el valor absoluto. Y tercero, duplica las coordenadas de los dos vectores y observa que el área se multiplica por cuatro, no por dos, que es lo que cabe esperar de una magnitud de superficie.
+Con el applet siguiente vas a ver la conexión entre álgebra y geometría en directo. Cambia las coordenadas de los tres vértices del triángulo y observa simultáneamente el determinante y el área. Haz tres experimentos concretos. Primero, coloca los tres puntos sobre una misma recta y comprueba que el determinante se hace exactamente cero. Segundo, intercambia el orden de dos vértices y verás que el determinante cambia de signo mientras el área permanece igual: ahí se toca con el dedo por qué hace falta el valor absoluto. Y tercero, duplica las coordenadas de los dos vectores y observa que el área se multiplica por cuatro, no por dos, que es lo que cabe esperar de una magnitud de superficie.
 
 ::: {#panel-areaDet .applet-panel data-applet-det="areaDet"}
 :::
@@ -480,7 +492,7 @@ El patio mide $641$ metros cuadrados. Fíjate en lo que ha hecho falta: cuatro p
 - Un determinante puede igualarse a un número y dar lugar a una **ecuación**: se desarrolla, se agrupa la incógnita y se resuelve. El grado depende de en cuántas filas y columnas distintas aparece la incógnita.
 - Antes de desarrollar un determinante con parámetro, **míralo**: dos filas que se vuelven iguales para cierto valor dan una solución inmediata.
 - El valor absoluto de un determinante de orden 2 es el área del paralelogramo formado por sus filas vistas como vectores; el área de un triángulo es su mitad.
-- Un recinto poligonal se mide **triangulando** desde un vértice: un polígono de $k$ vértices da $k-2$ triángulos.
+- Un recinto poligonal se mide **triangulando**: un polígono de $k$ vértices se parte en $k-2$ triángulos (si es convexo, basta trazar las diagonales desde un mismo vértice).
 
 ## Ejercicios propuestos
 
@@ -551,7 +563,7 @@ Segundo: positivos $2\cdot 0\cdot(-1) = 0$, $(-1)\cdot(-2)\cdot 4 = 8$, $3\cdot 
 
 **7.** Triángulo $ABC$: $\overrightarrow{AB}=(8,\,2)$, $\overrightarrow{AC}=(10,\,9)$, determinante $8\cdot 9 - 2\cdot 10 = 52$, área $26$. Triángulo $ACD$: $\overrightarrow{AC}=(10,\,9)$, $\overrightarrow{AD}=(1,\,6)$, determinante $10\cdot 6 - 9\cdot 1 = 51$, área $25{,}5$. Superficie total: $26 + 25{,}5 = 51{,}5$ unidades cuadradas.
 
-**8.** Vale **cero**. La tercera fila es el doble de la primera, es decir, las filas primera y tercera son proporcionales, y eso anula el determinante. Si se prefiere, la primera fila tiene todos sus elementos iguales y la tercera también, con lo que en el desarrollo cada producto positivo encuentra su gemelo negativo. Desarrollando por Sarrus se confirma: $350 - 150 + 100 - 350 - 100 + 150 = 0$.
+**8.** Vale **cero**. La tercera fila es el doble de la primera, es decir, las filas primera y tercera son proporcionales, y eso anula el determinante. Desarrollando por Sarrus se confirma: $350 - 150 + 100 - 350 - 100 + 150 = 0$.
 
 **9.** La matriz no tiene inversa cuando su determinante se anula. Por Sarrus, los positivos son $k\cdot k\cdot 1 = k^2$, $1\cdot 1\cdot 0 = 0$ y $0\cdot 2\cdot 1 = 0$; los negativos son $0\cdot k\cdot 0 = 0$, $k\cdot 1\cdot 1 = k$ y $1\cdot 2\cdot 1 = 2$. Así pues $|A| = k^2 - k - 2 = (k-2)(k+1)$, que se anula para $k=2$ y $k=-1$. Para cualquier otro valor de $k$ la matriz sí tiene inversa.
 

@@ -1868,6 +1868,20 @@
     for (i = 0; i < e; i++) R2 = matPor(R2, A);
     return R2;
   }
+  /* Número entre paréntesis si es negativo o fraccionario */
+  function conParentesis(f) {
+    return negat(f) || f.d !== 1n ? '\\left(' + fTex(f) + '\\right)' : fTex(f);
+  }
+  /* Potencia de una matriz diagonal, con el exponente simbólico */
+  function diagPot(A, e) {
+    var filas = [], i, j;
+    for (i = 0; i < A.f; i++) {
+      var c = [];
+      for (j = 0; j < A.c; j++) c.push(i === j && !cero(A.a[i][i]) ? conParentesis(A.a[i][i]) + '^{' + e + '}' : '0');
+      filas.push(c.join(' & '));
+    }
+    return '\\begin{pmatrix}' + filas.join(' \\\\ ') + '\\end{pmatrix}';
+  }
   /* Tabla de potencias con detección de patrones didácticos */
   function matPotPasos(A, n) {
     A = exigeCuadrada(A, 'las potencias de una matriz');
@@ -1902,6 +1916,25 @@
         }
       }
     }
+    /* Otras reglas frecuentes: matriz diagonal, (A - I)^2 = 0 y A^2 = kA */
+    var diagonal = false, lineal = null, lambda = null;
+    if (!nilpotente && !idempotente && periodo === null) {
+      var i, j;
+      diagonal = true;
+      for (i = 0; i < A.f; i++) for (j = 0; j < A.c; j++) if (i !== j && !cero(A.a[i][j])) diagonal = false;
+      if (!diagonal) {
+        var Nm = matResta(A, I);
+        if (matPor(Nm, Nm).esNula()) lineal = Nm;
+        else if (lista[1]) {
+          for (i = 0; i < A.f && lambda === null; i++) {
+            for (j = 0; j < A.c && lambda === null; j++) {
+              if (!cero(A.a[i][j])) lambda = lista[1].a[i][j].entre(A.a[i][j]);
+            }
+          }
+          if (lambda !== null && !lista[1].igual(matEscalar(A, lambda))) lambda = null;
+        }
+      }
+    }
     if (nilpotente) {
       patron = 'La matriz es nilpotente: $A^{' + indice + '} = 0$, y a partir de ahí todas las ' +
         'potencias siguientes son la matriz nula.';
@@ -1913,10 +1946,20 @@
     } else if (periodo !== null) {
       patron = 'Las potencias se repiten a partir de $A^{' + desde + '}$ con periodo ' + periodo +
         ': $A^{n+' + periodo + '} = A^{n}$ para $n \\ge ' + desde + '$.';
+    } else if (diagonal) {
+      patron = 'La matriz es diagonal: para elevarla basta elevar cada elemento de la diagonal, $A^n = ' +
+        diagPot(A, 'n') + '$.';
+    } else if (lineal) {
+      patron = 'Como $(A-I)^2 = 0$, se cumple $A^n = I + n(A-I)$. Demostración por inducción: llamando ' +
+        '$N = A - I$, si $A^k = I + kN$, entonces $A^{k+1} = (I+kN)(I+N) = I + (k+1)N + kN^2 = I + (k+1)N$.';
+    } else if (lambda !== null) {
+      patron = 'Como $A^2 = ' + conParentesis(lambda) + 'A$, cada potencia nueva vuelve a multiplicar por $' +
+        fTex(lambda) + '$: $A^n = ' + conParentesis(lambda) + '^{\\,n-1}A$.';
     }
     return {
       pot: pot, patron: patron, periodo: periodo, desde: desde,
       nilpotente: nilpotente, indice: indice, idempotente: idempotente,
+      diagonal: diagonal, lineal: lineal, lambda: lambda,
       identidadEn: periodo !== null && desde === 0 ? periodo : null
     };
   }
@@ -2189,6 +2232,123 @@
     })(0, []);
     return out;
   }
+  /* ------------------------------------------------------------------
+     Raíces REALES de un polinomio, incluidas las irracionales: las de un
+     factor de segundo grado salen exactas con radicales y las de un factor
+     de grado mayor, aproximadas. Sin ellas, un caso como k² − 2 = 0 se
+     daría erróneamente por «sin valores críticos».
+     ------------------------------------------------------------------ */
+  function raizIrracional(x, factor) {
+    x.irracional = true;
+    x.factor = factor;
+    x.txt = function () {
+      var q = Math.abs(x.q), rad = (q === 1 ? '' : q) + '√' + x.r;
+      var num = x.p === 0 ? (x.q < 0 ? '\u2212' : '') + rad
+        : (x.p < 0 ? '\u2212' + (-x.p) : x.p) + (x.q < 0 ? ' \u2212 ' : ' + ') + rad;
+      return x.s === 1 ? num : (x.p === 0 ? num : '(' + num + ')') + '/' + x.s;
+    };
+    x.cmp = function (o) { var d = x.val() - o.val(); return Math.abs(d) < 0.006 ? 0 : (d < 0 ? -1 : 1); };
+    return x;
+  }
+  function raizAproximada(v) {
+    var t = v.toFixed(3);
+    return {
+      irracional: true, factor: null,
+      val: function () { return v; },
+      tex: function () { return t.replace('.', '{,}') + '\\ldots'; },
+      txt: function () { return t.replace('.', ',').replace('-', '\u2212') + '…'; },
+      cmp: function (o) { var d = v - o.val(); return Math.abs(d) < 0.006 ? 0 : (d < 0 ? -1 : 1); }
+    };
+  }
+  function raicesNumericas(p) {
+    var lider = p[p.length - 1].val();
+    var cota = 1 + Math.max.apply(null, p.map(function (c) { return Math.abs(c.val() / lider); }));
+    var out = [], N = 4000, previo = S.pEvalNum(p, -cota), i, it;
+    for (i = 1; i <= N; i++) {
+      var x1 = -cota + 2 * cota * i / N, y1 = S.pEvalNum(p, x1);
+      if (previo * y1 < 0) {
+        var lo = x1 - 2 * cota / N, hi = x1;
+        for (it = 0; it < 60; it++) {
+          var med = (lo + hi) / 2;
+          if (S.pEvalNum(p, lo) * S.pEvalNum(p, med) <= 0) hi = med; else lo = med;
+        }
+        out.push((lo + hi) / 2);
+      }
+      previo = y1;
+    }
+    return out;
+  }
+  function raicesReales(pol) {
+    var rr = S.raicesRacionales(pol);
+    var out = rr.raices.map(function (z) { return { raiz: z.raiz, mult: z.mult }; });
+    var resto = S.pRecorta(rr.resto);
+    if (!S.pEsCero(resto) && S.pGrado(resto) >= 2) {
+      var a = resto, b = S.pDeriva(resto), g = 0;          /* mcd(p, p') */
+      while (!S.pEsCero(b) && g++ < 20) { var t = S.pDiv(a, b).r; a = b; b = t; }
+      var simple = S.pGrado(a) > 0 ? S.pDiv(resto, a).q : resto;
+      var mult = 0, p = resto;
+      while (S.pGrado(p) >= S.pGrado(simple)) {
+        var d = S.pDiv(p, simple);
+        if (!S.pEsCero(d.r)) break;
+        p = d.q; mult++;
+      }
+      if (S.pGrado(simple) === 2) {
+        var C = S.solCuadratica(simple[2], simple[1], simple[0]);
+        if (C.tipo === 'dos') {
+          C.raices.forEach(function (x) { out.push({ raiz: raizIrracional(x, simple), mult: mult || 1 }); });
+        }
+      } else {
+        raicesNumericas(simple).forEach(function (x) { out.push({ raiz: raizAproximada(x), mult: 1 }); });
+      }
+    }
+    out.sort(function (u, v) { return u.raiz.val() - v.raiz.val(); });
+    return out;
+  }
+  /* Rango en una raíz irracional: Gauss numérico con tolerancia */
+  function rangoNumerico(Q, x) {
+    var A = Q.A.map(function (f) { return f.map(function (p) { return S.pEvalNum(p, x); }); });
+    var m = A.length, n = A[0].length, r = 0, c, i, j, escala = 1;
+    A.forEach(function (f) { f.forEach(function (v) { escala = Math.max(escala, Math.abs(v)); }); });
+    for (c = 0; c < n && r < m; c++) {
+      var piv = -1, mejor = 1e-8 * escala;
+      for (i = r; i < m; i++) if (Math.abs(A[i][c]) > mejor) { mejor = Math.abs(A[i][c]); piv = i; }
+      if (piv < 0) continue;
+      var tmp = A[r]; A[r] = A[piv]; A[piv] = tmp;
+      for (i = r + 1; i < m; i++) {
+        var f = A[i][c] / A[r][c];
+        for (j = c; j < n; j++) A[i][j] -= f * A[r][j];
+      }
+      r++;
+    }
+    return r;
+  }
+  /* La matriz con la letra sustituida por la raíz: exacta (radicales) si
+     el factor es de grado 2; si no, con decimales. */
+  function matrizEn(Q, raiz) {
+    var a = Q.A.map(function (fila) {
+      return fila.map(function (p) {
+        if (S.pGrado(p) <= 0) return p[0] || new S.Frac(0);
+        if (raiz.factor) {
+          var res = S.pDiv(p, raiz.factor).r;        /* p = cociente·factor + (c0 + c1·k) */
+          var c0 = res[0] || new S.Frac(0), c1 = res[1] || new S.Frac(0);
+          var n0 = Number(c0.n), d0 = Number(c0.d), n1 = Number(c1.n), d1 = Number(c1.d);
+          var v = new S.Irr(n0 * d1 * raiz.s + n1 * d0 * raiz.p, n1 * d0 * raiz.q, raiz.r, d0 * d1 * raiz.s);
+          return v.esRacional() ? v.frac() : raizIrracional(v, null);
+        }
+        var x = S.pEvalNum(p, raiz.val());
+        return Math.abs(x - Math.round(x)) < 1e-9 ? new S.Frac(Math.round(x)) : raizAproximada(x);
+      });
+    });
+    return { a: a, f: Q.f, c: Q.c };
+  }
+
+  /* «de orden 3» o «de órdenes 2 y 3»: los menores que se anulan si el rango baja a r */
+  function ordenesNulos(r, g) {
+    var a = [], o;
+    for (o = r + 1; o <= g; o++) a.push(o);
+    return a.length > 1 ? 'de órdenes ' + a.slice(0, -1).join(', ') + ' y ' + a[a.length - 1] : 'de orden ' + g;
+  }
+
   function rangoParam(A, letra) {
     var Q = polMat(A);
     if (letra) Q.letra = String(letra).toLowerCase();
@@ -2213,10 +2373,10 @@
           var dp = S.pRecorta(pDetPoly(sub, generico));
           if (pEsC(dp)) continue;
           if (S.pGrado(dp) === 0) { cands = []; vistos = {}; a = filas.length; break; }
-          var rr = S.raicesRacionales(dp).raices;
-          rr.forEach(function (z) {
-            var kx = z.raiz.txt();
-            if (!vistos[kx]) { vistos[kx] = 1; cands.push(z.raiz); }
+          raicesReales(dp).forEach(function (z) {
+            var ya = cands.filter(function (c) { return Math.abs(c.val() - z.raiz.val()) < 1e-9; })[0];
+            if (!ya) cands.push(z.raiz);
+            else if (z.raiz.factor && ya.irracional && !ya.factor) cands[cands.indexOf(ya)] = z.raiz;
           });
         }
       }
@@ -2225,11 +2385,11 @@
     var criticos = [];
     cands.sort(function (x, y) { return x.val() - y.val(); });
     cands.forEach(function (v) {
-      var rg = rango(evalMatParam(Q, v));
+      var rg = v.irracional ? rangoNumerico(Q, v.val()) : rango(evalMatParam(Q, v));
       if (rg < generico) {
         criticos.push({
           valor: v, tex: L + ' = ' + fTex(v), rango: rg,
-          matriz: evalMatParam(Q, v)
+          matriz: v.irracional ? matrizEn(Q, v) : evalMatParam(Q, v)
         });
       }
     });
@@ -2240,7 +2400,7 @@
         caso: '$' + cr.tex + '$',
         condicion: cr.tex,
         rango: cr.rango,
-        explicacion: 'Al sustituir $' + cr.tex + '$ se anulan todos los menores de orden ' + generico +
+        explicacion: 'Al sustituir $' + cr.tex + '$ se anulan todos los menores ' + ordenesNulos(cr.rango, generico) +
           ', y queda $\\operatorname{rg}(A) = ' + cr.rango + '$: alguna fila pasa a ser combinación ' +
           'lineal de las otras.'
       });
@@ -2254,7 +2414,7 @@
       caso: criticos.length ? '$' + cond + '$' : 'para cualquier valor de $' + L + '$',
       condicion: cond,
       rango: generico,
-      explicacion: 'En el caso general hay un menor de orden ' + generico + ' distinto de cero, ' +
+      explicacion: generico === 0 ? 'Todos los elementos son cero, así que el rango es 0.' : 'En el caso general hay un menor de orden ' + generico + ' distinto de cero, ' +
         'así que el rango es el máximo posible aquí: $\\operatorname{rg}(A) = ' + generico + '$.'
     });
     var tex = criticos.length
@@ -2708,6 +2868,8 @@
   S.matPorVector = matPorVector;
   S.matProdPasos = matProdPasos;
   S.matPot = matPot;
+  S.diagPot = diagPot;
+  S.conParentesis = conParentesis;
   S.matPotPasos = matPotPasos;
 
   /* combinaciones de filas, rango y operaciones elementales */

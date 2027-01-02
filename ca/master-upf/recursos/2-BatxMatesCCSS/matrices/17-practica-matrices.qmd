@@ -53,7 +53,7 @@ Tot el tema gira al voltant d'una mateixa idea: **organitzar informació en una 
 ::: {.callout-important}
 ## La idea que uneix el tema
 
-Una matriu és alhora **dues coses**: una taula de dades i una operació que transforma unes quantitats en altres. La suma correspon a acumular taules; el producte, a encadenar transformacions —per això no és commutatiu: encadenar en un ordre o un altre no dóna el mateix—; el **rang** mesura quanta informació diferent conté realment la taula; i la **inversa** és la transformació que desfà el que va fer la matriu, i per això només existeix quan no s'ha perdut informació, és.
+Una matriu és alhora **dues coses**: una taula de dades i una operació que transforma unes quantitats en altres. La suma correspon a acumular taules; el producte, a encadenar transformacions —per això no és commutatiu: encadenar en un ordre o un altre no dona el mateix—; el **rang** mesura quanta informació diferent conté realment la taula; i la **inversa** és la transformació que desfà el que va fer la matriu, i per això només existeix quan no s'ha perdut informació, és a dir, quan el rang és màxim.
 
 Si tens clara aquesta lectura, deixaràs de memoritzar regles soltes: gairebé tot el tema es dedueix d'ella.
 :::
@@ -65,9 +65,9 @@ Si tens clara aquesta lectura, deixaràs de memoritzar regles soltes: gairebé t
 | Fila | una sola fila, ordre $1\times n$ | $\begin{pmatrix} 2 & 5 & 1\end{pmatrix}$ |
 | Columna | una sola columna, ordre $m\times 1$ | $\begin{pmatrix} 3 \\ 0 \end{pmatrix}$ |
 | Quadrada | mateix nombre de files que de columnes | $\begin{pmatrix} 1 & 2 \\ 3 & 4\end{pmatrix}$ |
-| Nula | tots els elements valen $0$ | $\begin{pmatrix} 0 & 0 \\ 0 & 0\end{pmatrix}$ |
+| Nul·la | tots els elements valen $0$ | $\begin{pmatrix} 0 & 0 \\ 0 & 0\end{pmatrix}$ |
 | Diagonal | quadrada i $a_{ij}=0$ si $i\neq j$ | $\begin{pmatrix} 2 & 0 \\ 0 & 5\end{pmatrix}$ |
-| Escala | diagonal amb tots els elements iguals | $\begin{pmatrix} 3 & 0 \\ 0 & 3\end{pmatrix}$ |
+| Escalar | diagonal amb tots els elements de la diagonal iguals | $\begin{pmatrix} 3 & 0 \\ 0 & 3\end{pmatrix}$ |
 | Identitat | escalar amb uns en la diagonal | $\begin{pmatrix} 1 & 0 \\ 0 & 1\end{pmatrix}$ |
 | Triangular superior | zeros per sota de la diagonal | $\begin{pmatrix} 1 & 4 \\ 0 & 2\end{pmatrix}$ |
 | Triangular inferior | zeros per sobre de la diagonal | $\begin{pmatrix} 1 & 0 \\ 7 & 2\end{pmatrix}$ |
@@ -106,8 +106,8 @@ Aquesta és probablement la taula més rendible de tot el tema. La meitat dels e
 | classificar una matriu | mirar ordre, zeros i comparar amb $A^t$ | la classificació és qüestió de definició |
 | un producte $A\cdot B$ | comprovar abans que les dimensions encaixen | si les interiors no coincideixen, el producte no existeix |
 | una potència $A^n$ alta | calcular $A^2$, $A^3$ i buscar el patró | gairebé sempre hi ha periodicitat o una fórmula en $n$ |
-| el rang | escalonar per Gauss i comptar files no nul·les | és el mètode sistemàtic i sempre funciona |
-| el rang amb paràmetre | escalonar **sense dividir pel paràmetre** | dividir per alguna cosa que pot valer $0$ perd casos |
+| el rang | esglaonar per Gauss i comptar files no nul·les | és el mètode sistemàtic i sempre funciona |
+| el rang amb paràmetre | esglaonar **sense dividir pel paràmetre** | dividir per alguna cosa que pot valer $0$ perd casos |
 | la inversa | fórmula ràpida en l'ordre $2$, Gauss-Jordan en el $3$ | són els mètodes del curs |
 | resol $A\cdot X = B$ | multiplicar per $A^{-1}$ **per l'esquerra** | la inversa ha de quedar pegada a $A$ |
 | resol $X\cdot A = B$ | multiplicar per $A^{-1}$ **per la dreta** | el producte no és commutatiu |
@@ -117,30 +117,30 @@ Aquesta és probablement la taula més rendible de tot el tema. La meitat dels e
 ## Errors més freqüents de tot el tema
 
 1. **Sumar matrius de diferent ordre.** La suma només existeix entre matrius del mateix ordre.
-2. **Multiplica l'element a element.** El producte de matrius combina **files per columnes**, no posicions amb posicions.
+2. **Multiplicar l'element a element.** El producte de matrius combina **files per columnes**, no posicions amb posicions.
 3. **Donar per fet que $A\cdot B = B\cdot A$**, o escriure el resultat d'un aïllament amb els factors canviats d'ordre.
 4. **Desenvolupar $(A+B)^2$ com si fossin nombres**, oblidant que $AB$ i $BA$ no es poden ajuntar a $2AB$.
-5. **Cancel·la matrius** a $A\cdot B = A\cdot C$ sense comprovar que $A$ és regular.
+5. **Cancel·lar matrius** a $A\cdot B = A\cdot C$ sense comprovar que $A$ és regular.
 6. **Deduir de $A\cdot B = 0$ que una de les dues és nul·la.** Hi ha divisors de zero.
-7. **Oblida invertir l'ordre** a $(A\cdot B)^t$ i a $(A\cdot B)^{-1}$.
-8. En calcular l'interval, **Divideix una fila per un paràmetre** sense discutir el cas en què valgui zero.
-9. Compta com a rang el **nombre de files de la matriu** en lloc de les files no nul·les de la forma escalonada.
-10. A Gauss-Jordan, apliqueu una operació a la part esquerra i **oblida a la dreta**, o barrejar operacions per files i columnes.
-11. **Divideix matrius**, escrivint $B/A$ en un aïllament.
+7. **Oblidar invertir l'ordre** a $(A\cdot B)^t$ i a $(A\cdot B)^{-1}$.
+8. En calcular el rang, **Divideix una fila per un paràmetre** sense discutir el cas en què valgui zero.
+9. Comptar com a rang el **nombre de files de la matriu** en lloc de les files no nul·les de la forma esglaonada.
+10. A Gauss-Jordan, aplica una operació a la part esquerra i **oblida a la dreta**, o barrejar operacions per files i columnes.
+11. **Dividir matrius**, escrivint $B/A$ en un aïllament.
 12. Treure un factor comú amb un **$1$** en lloc de la identitat: $(A-1)X$ no significa res, el correcte és $(A-I)X$.
-13. **Oblida el parèntesi** a $X = A^{-1}(C-B)$.
+13. **Oblidar el parèntesi** a $X = A^{-1}(C-B)$.
 14. **No comprova** el resultat, ni amb $A\cdot A^{-1} = I$ ni substituint en l'equació original.
 15. En els problemes amb dades, **no dir què representa cada fila i cada columna**.
 :::
 
 ## Bloc 1 · Tipus de matriu i transposició
 
-**1 (bàsic).** Atesa $A = \begin{pmatrix} 1 & 2 & 3 \\ 4 & 5 & 6\end{pmatrix}$, indica l'ordre de l'element $a_{23}$ i escriviu $A^t$ amb l'ordre.
+**1 (bàsic).** Donada $A = \begin{pmatrix} 1 & 2 & 3 \\ 4 & 5 & 6\end{pmatrix}$, indica l'ordre de l'element $a_{23}$ i escriu $A^t$ amb l'ordre.
 
 ::: {.callout-note collapse="true"}
 ## Solució
 
-$A$ és d'ordre $2\times 3$ i $a_{23} = 6$ (fila $2$, columna $3$). La vostra transposada és d'ordre $3\times 2$:
+$A$ és d'ordre $2\times 3$ i $a_{23} = 6$ (fila $2$, columna $3$). La seva transposada és d'ordre $3\times 2$:
 $$
 A^t = \begin{pmatrix} 1 & 4 \\ 2 & 5 \\ 3 & 6\end{pmatrix}.
 $$
@@ -176,7 +176,7 @@ Són diferents, així que $AB \neq BA$ i no es poden agrupar en $2AB$. El desenv
 $$
 (A+B)^2 = (A+B)(A+B) = A^2 + AB + BA + B^2 ,
 $$
-i com $AB\neq BA$, aquesta suma no coincideix amb $A^2+2AB+B^2$. En concret, $A+B = \begin{pmatrix} 2 & 1 \\ 1 & 2\end{pmatrix}$ i $(A+B)^2 = \begin{pmatrix} 5 & 4 \\ 4 & 5\end{pmatrix}$, mentre que $A^2 + 2AB + B^2 = \begin{pmatrix} 1 & 2 \\ 0 & 1\end{pmatrix} + \begin{pmatrix} 4 & 2 \\ 2 & 2\end{pmatrix} + \begin{pmatrix} 1 & 0 \\ 2 & 1\end{pmatrix} = \begin{pmatrix} 6 & 4 \\ 4 & 4\end{pmatrix}$.
+i com que $AB\neq BA$, aquesta suma no coincideix amb $A^2+2AB+B^2$. En concret, $A+B = \begin{pmatrix} 2 & 1 \\ 1 & 2\end{pmatrix}$ i $(A+B)^2 = \begin{pmatrix} 5 & 4 \\ 4 & 5\end{pmatrix}$, mentre que $A^2 + 2AB + B^2 = \begin{pmatrix} 1 & 2 \\ 0 & 1\end{pmatrix} + \begin{pmatrix} 4 & 2 \\ 2 & 2\end{pmatrix} + \begin{pmatrix} 1 & 0 \\ 2 & 1\end{pmatrix} = \begin{pmatrix} 6 & 4 \\ 4 & 4\end{pmatrix}$.
 :::
 
 **5 (mitjà).** Troba $A^n$ per a $A = \begin{pmatrix} 1 & 1 \\ 0 & 1\end{pmatrix}$.
@@ -215,10 +215,10 @@ Amb $F_2 \to F_2 - 2F_1$ i $F_3 \to F_3 - F_1$:
 $$
 \begin{pmatrix} 1 & 2 & 3 \\ 0 & 0 & 0 \\ 0 & -2 & -2 \end{pmatrix}.
 $$
-Intercanviant les dues últimes files queda escalonada amb dues files no nul·les, així que $\operatorname{rg}(A) = 2$. Era previsible: la segona fila és el doble de la primera.
+Intercanviant les dues últimes files queda esglaonada amb dues files no nul·les, així que $\operatorname{rg}(A) = 2$. Era previsible: la segona fila és el doble de la primera.
 :::
 
-**8 (mitjà).** Discuteix l'interval de $M = \begin{pmatrix} 1 & 2 \\ 2 & k\end{pmatrix}$ segons els valors de $k$.
+**8 (mitjà).** Discuteix el rang de $M = \begin{pmatrix} 1 & 2 \\ 2 & k\end{pmatrix}$ segons els valors de $k$.
 
 ::: {.callout-note collapse="true"}
 ## Solució
@@ -226,7 +226,7 @@ Intercanviant les dues últimes files queda escalonada amb dues files no nul·le
 $F_2 \to F_2 - 2F_1$ dau $\begin{pmatrix} 1 & 2 \\ 0 & k-4\end{pmatrix}$. Si $k \neq 4$, hi ha dues files no nul·les i $\operatorname{rg}(M) = 2$. Si $k = 4$, la segona fila s'anul·la i $\operatorname{rg}(M) = 1$. Observi's que l'operació emprada no divideix per res que pugui anul·lar-se, que és la precaució essencial en aquests exercicis.
 :::
 
-**9 (avançat).** Discute el rang de $P = \begin{pmatrix} 1 & 1 & 1 \\ 1 & 2 & 3 \\ 1 & 3 & k\end{pmatrix}$.
+**9 (avançat).** Discuteix el rang de $P = \begin{pmatrix} 1 & 1 & 1 \\ 1 & 2 & 3 \\ 1 & 3 & k\end{pmatrix}$.
 
 ::: {.callout-note collapse="true"}
 ## Solució
@@ -237,7 +237,7 @@ $$
 \xrightarrow{\;F_3 \to F_3 - 2F_2\;}
 \begin{pmatrix} 1 & 1 & 1 \\ 0 & 1 & 2 \\ 0 & 0 & k-5\end{pmatrix}.
 $$
-Si $k \neq 5$, l'interval és $3$; si $k = 5$, l'última fila s'anul·la i l'interval és $2$. Mai baixa de $2$, perquè les dues primeres files escalonades no s'anul·len per a cap valor de $k$.
+Si $k \neq 5$, el rang és $3$; si $k = 5$, l'última fila s'anul·la i el rang és $2$. Mai baixa de $2$, perquè les dues primeres files esglaonades no s'anul·len per a cap valor de $k$.
 :::
 
 ## Bloc 4 · Matriu inversa
@@ -269,7 +269,7 @@ i amb $F_3 \to \tfrac12 F_3$ la part esquerra ja és la identitat:
 $$
 C^{-1} = \begin{pmatrix} 1 & -2 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & \tfrac12\end{pmatrix}.
 $$
-Comprovació: $C\cdot C^{-1} = I_3$, com podeu verificar multiplicant la fila per columna.
+Comprovació: $C\cdot C^{-1} = I_3$, com pots verificar multiplicant fila per columna.
 :::
 
 **12 (avançat).** Si $A$ i $B$ són regulars del mateix ordre, demostra que $(A\cdot B)^{-1} = B^{-1}\cdot A^{-1}$.
@@ -277,25 +277,25 @@ Comprovació: $C\cdot C^{-1} = I_3$, com podeu verificar multiplicant la fila pe
 ::: {.callout-note collapse="true"}
 ## Solució
 
-Basta comprovar que aquest candidat compleix la definició d'inrevés:
+Basta comprovar que aquest candidat compleix la definició d'inversa:
 $$
 (A\cdot B)\cdot(B^{-1}A^{-1}) = A\cdot (B\cdot B^{-1})\cdot A^{-1} = A\cdot I\cdot A^{-1} = A\cdot A^{-1} = I ,
 $$
-i de manera anàloga $(B^{-1}A^{-1})\cdot(A\cdot B) = I$. Com la inversa és única, es conclou la igualtat. L'ordre **s'inverteix**: a $A^{-1}B^{-1}$ els factors centrals no es cancel·len.
+i de manera anàloga $(B^{-1}A^{-1})\cdot(A\cdot B) = I$. Com que la inversa és única, es conclou la igualtat. L'ordre **s'inverteix**: a $A^{-1}B^{-1}$ els factors centrals no es cancel·len.
 :::
 
 ## Bloc 5 · Equacions matricials
 
-**13 (bàsic).** Resol $A\cdot X = B$ amb $A = \begin{pmatrix} 2 & 1 \\ 3 & 2\end{pmatrix}$ i $B = \begin{pmatrix} 1 & 0 \\ 1 & 1\end{pmatrix}$.
+**13 (bàsic).** Resol $A\cdot X = B$ amb $A = \begin{pmatrix} 3 & 2 \\ 4 & 3\end{pmatrix}$ i $B = \begin{pmatrix} 1 & 2 \\ 3 & 0\end{pmatrix}$.
 
 ::: {.callout-note collapse="true"}
 ## Solució
 
-$ad-bc = 1$, per tant $A^{-1} = \begin{pmatrix} 2 & -1 \\ -3 & 2\end{pmatrix}$ i, multiplicant **per l'esquerra**,
+$ad-bc = 9-8 = 1$, per tant $A^{-1} = \begin{pmatrix} 3 & -2 \\ -4 & 3\end{pmatrix}$ i, multiplicant **per l'esquerra**,
 $$
-X = A^{-1}B = \begin{pmatrix} 2 & -1 \\ -3 & 2\end{pmatrix}\begin{pmatrix} 1 & 0 \\ 1 & 1\end{pmatrix} = \begin{pmatrix} 1 & -1 \\ -1 & 2\end{pmatrix}.
+X = A^{-1}B = \begin{pmatrix} 3 & -2 \\ -4 & 3\end{pmatrix}\begin{pmatrix} 1 & 2 \\ 3 & 0\end{pmatrix} = \begin{pmatrix} -3 & 6 \\ 5 & -8\end{pmatrix}.
 $$
-Comprovació: $A\cdot X = \begin{pmatrix} 1 & 0 \\ 1 & 1\end{pmatrix} = B$.
+Comprovació: $A\cdot X = \begin{pmatrix} -9+10 & 18-16 \\ -12+15 & 24-24\end{pmatrix} = B$.
 :::
 
 **14 (mitjà).** Amb les mateixes matrius, resol $X\cdot A = B$ i explica per què el resultat és diferent.
@@ -305,35 +305,35 @@ Comprovació: $A\cdot X = \begin{pmatrix} 1 & 0 \\ 1 & 1\end{pmatrix} = B$.
 
 Ara s'ha de multiplicar **a la dreta**:
 $$
-X = B\cdot A^{-1} = \begin{pmatrix} 1 & 0 \\ 1 & 1\end{pmatrix}\begin{pmatrix} 2 & -1 \\ -3 & 2\end{pmatrix} = \begin{pmatrix} 2 & -1 \\ -1 & 1\end{pmatrix}.
+X = B\cdot A^{-1} = \begin{pmatrix} 1 & 2 \\ 3 & 0\end{pmatrix}\begin{pmatrix} 3 & -2 \\ -4 & 3\end{pmatrix} = \begin{pmatrix} -5 & 4 \\ 9 & -6\end{pmatrix}.
 $$
-És diferent de l'exercici anterior perquè el producte de matrius no és commutatiu: $A^{-1}B$ i $BA^{-1}$ són matrius diferents, i cada equació exigeix la seva. Comprovació: $X\cdot A = \begin{pmatrix} 4-3 & 2-2 \\ -2+3 & -1+2\end{pmatrix} = B$.
+És diferent de l'exercici anterior perquè el producte de matrius no és commutatiu: $A^{-1}B$ i $BA^{-1}$ són matrius diferents, i cada equació exigeix la seva. Comprovació: $X\cdot A = \begin{pmatrix} -15+16 & -10+12 \\ 27-24 & 18-18\end{pmatrix} = B$.
 :::
 
-**15 (mitjà).** Torna $A\cdot X + B = C$ amb $A = \begin{pmatrix} 1 & 2 \\ 1 & 3\end{pmatrix}$, $B = I_2$ i $C = \begin{pmatrix} 3 & 2 \\ 4 & 5\end{pmatrix}$.
+**15 (mitjà).** Resol $A\cdot X + B = C$ amb $A = \begin{pmatrix} 1 & 1 \\ 2 & 3\end{pmatrix}$, $B = \begin{pmatrix} 1 & -1 \\ 0 & 2\end{pmatrix}$ i $C = \begin{pmatrix} 4 & 1 \\ 3 & 7\end{pmatrix}$.
 
 ::: {.callout-note collapse="true"}
 ## Solució
 
-Primer s'aïlla: $A\cdot X = C - B = \begin{pmatrix} 2 & 2 \\ 4 & 4\end{pmatrix}$. Com $ad-bc = 1$, $A^{-1} = \begin{pmatrix} 3 & -2 \\ -1 & 1\end{pmatrix}$ i
+Primer s'aïlla: $A\cdot X = C - B = \begin{pmatrix} 3 & 2 \\ 3 & 5\end{pmatrix}$. Com que $ad-bc = 1$, $A^{-1} = \begin{pmatrix} 3 & -1 \\ -2 & 1\end{pmatrix}$ i
 $$
-X = A^{-1}(C-B) = \begin{pmatrix} 6-8 & 6-8 \\ -2+4 & -2+4\end{pmatrix} = \begin{pmatrix} -2 & -2 \\ 2 & 2\end{pmatrix}.
+X = A^{-1}(C-B) = \begin{pmatrix} 9-3 & 6-5 \\ -6+3 & -4+5\end{pmatrix} = \begin{pmatrix} 6 & 1 \\ -3 & 1\end{pmatrix}.
 $$
-Comprovació en l'equació original: $A\cdot X + B = \begin{pmatrix} 2 & 2 \\ 4 & 4\end{pmatrix} + I = C$.
+Comprovació en l'equació original: $A\cdot X + B = \begin{pmatrix} 3 & 2 \\ 3 & 5\end{pmatrix} + B = C$.
 :::
 
-**16 (avançat).** Resol $A\cdot X = X + B$ amb $A = \begin{pmatrix} 2 & 1 \\ 1 & 3\end{pmatrix}$ i $B = I_2$.
+**16 (avançat).** Resol $A\cdot X = X + B$ amb $A = \begin{pmatrix} 3 & 1 \\ 5 & 4\end{pmatrix}$ i $B = \begin{pmatrix} 1 & 0 \\ 2 & 1\end{pmatrix}$.
 
 ::: {.callout-note collapse="true"}
 ## Solució
 
 S'agrupa la incògnita usant $X = I\cdot X$, mai un $1$ solt:
 $$
-A\cdot X - I\cdot X = B \implies (A-I)\cdot X = B, \qquad A - I = \begin{pmatrix} 1 & 1 \\ 1 & 2\end{pmatrix}.
+A\cdot X - I\cdot X = B \implies (A-I)\cdot X = B, \qquad A - I = \begin{pmatrix} 2 & 1 \\ 5 & 3\end{pmatrix}.
 $$
-Com $ad-bc = 1$, es té $(A-I)^{-1} = \begin{pmatrix} 2 & -1 \\ -1 & 1\end{pmatrix}$ i, en ser $B=I$, és $X = \begin{pmatrix} 2 & -1 \\ -1 & 1\end{pmatrix}$.
+Com que $ad-bc = 6-5 = 1$, es té $(A-I)^{-1} = \begin{pmatrix} 3 & -1 \\ -5 & 2\end{pmatrix}$ i, multiplicant per l'esquerra, $X = (A-I)^{-1}\cdot B = \begin{pmatrix} 1 & -1 \\ -1 & 2\end{pmatrix}$.
 
-Comprovació: $A\cdot X = \begin{pmatrix} 3 & -1 \\ -1 & 2\end{pmatrix}$ i $X + B = \begin{pmatrix} 3 & -1 \\ -1 & 2\end{pmatrix}$. Coincideixen.
+Comprovació: $A\cdot X = \begin{pmatrix} 2 & -1 \\ 1 & 3\end{pmatrix}$ i $X + B = \begin{pmatrix} 2 & -1 \\ 1 & 3\end{pmatrix}$. Coincideixen.
 :::
 
 ## Bloc 6 · Problemes contextualitzats
@@ -358,7 +358,7 @@ La primera botiga ingressa $200$ € i la segona, $100$ €. Cada element del re
 $$
 G^2 = \begin{pmatrix} 2 & 1 & 1 \\ 1 & 2 & 1 \\ 1 & 1 & 2\end{pmatrix}.
 $$
-L'element de la posició $(i,j)$ de $G^2$ compta els **recorrits de longitud dos** que van de la ciutat $i$ a la $j$. Per exemple, de la ciutat $1$ a la $2$ hi ha un únic camí amb dos trams, passant per la $3$; i de la ciutat $1$ a si mateixa hi ha dos, un per cada veïna, anada i tornada. En general, l'element $(i,j)$ de $G^n$ explica els recorreguts de $n$ trams entre aquestes dues ciutats, i aquesta és una de les aplicacions més usades de les potències de matrius, des de les xarxes de transport fins a les xarxes socials.
+L'element de la posició $(i,j)$ de $G^2$ compta els **recorrits de longitud dos** que van de la ciutat $i$ a la $j$. Per exemple, de la ciutat $1$ a la $2$ hi ha un únic camí amb dos trams, passant per la $3$; i de la ciutat $1$ a si mateixa n'hi ha dos, un per cada veïna, anada i tornada. En general, l'element $(i,j)$ de $G^n$ compta els recorreguts de $n$ trams entre aquestes dues ciutats, i aquesta és una de les aplicacions més usades de les potències de matrius, des de les xarxes de transport fins a les xarxes socials.
 :::
 
 ## Autoavaluació tipus test
@@ -373,7 +373,7 @@ Respon sense calculadora i sense mirar els apartats anteriors; després compara 
 
 **T4.** L'expressió $(A\cdot B)^{-1}$ és igual a: (a) $A^{-1}B^{-1}$; (b) $B^{-1}A^{-1}$; (c) $(B\cdot A)^{-1}$.
 
-**T5.** Per a resoldre $X\cdot A = B$ cal multiplicar per $A^{-1}$: (a) per l'esquerra; (b) per la dreta; (c) dóna igual.
+**T5.** Per a resoldre $X\cdot A = B$ cal multiplicar per $A^{-1}$: (a) per l'esquerra; (b) per la dreta; (c) tant és.
 
 **T6.** En discutir el rang d'una matriu amb un paràmetre $k$, l'operació $F_2 \to \frac{1}{k}F_2$ és: (a) sempre vàlida; (b) perillosa, perquè $k$ pot valer $0$; (c) obligatòria per a esglaonar.
 
@@ -389,38 +389,42 @@ Si has fallat T1 o T2, repassa les operacions i les seves propietats; si has fal
 
 ### Applet · Autoavaluació del tema {.unnumbered}
 
-Tria el bloc que vulguis entrenar -tipus i transposició, operacions i potències, rang, inversa o equacions matricials- i el nombre de preguntes; el panell genera enunciats nous cada vegada, amb coeficients triats perquè les solucions siguin manejables. Introdueix les matrius en el format que indica cada pregunta, escriviu les fraccions com `7/2` i responeu `no existe` quan una matriu sigui singular. En corregir veuràs, en cada fallada, el pas concret en el qual el teu desenvolupament se separa del correcte, i el resum final et diu quin apartat convé repassar.
+Genera qüestions a l'atzar sobre **tot el tema**: dimensions, tipus de matriu, transposada, suma, producte, potències, rang, inversa i equacions matricials. Tria el **tema de les qüestions** (o deixa el mode aleatori), escriu la resposta a **La teva resposta** i es corregeix a l'instant: un nombre (val una fracció com `3/4`), una matriu per files (`2 1; 1 1`), una dimensió (`3x2`) o `sí`/`no`. Si t'encalles, **Visualitza la solució** l'explica pas a pas; amb **Següent qüestió** avances i el marcador desa els encerts. La **llavor** fixa la tanda: amb la mateixa llavor surten les mateixes qüestions, així que la pots repetir o compartir.
 
 ::: {#panel-autoevaluacion .applet-panel data-applet-mtx="autoevaluacion"}
 :::
 
+:::: {.content-hidden when-format="html"}
+
 ### Applet · Diagnòstic del motor {.unnumbered}
 
-Aquest panell no planteja exercicis: comprova que els applets de la pàgina funcionen correctament en el vostre navegador. Mostra quins mòduls de càlcul i de dibuix s'han carregat, si la representació de fórmules està activa i si el motor respon a les ordres. Utilitzeu-ho només si algun applet apareix en blanc o no reacciona: si algun mòdul figura com a no disponible, recarrega la pàgina abans de continuar practicant.
+Aquest panell no planteja exercicis: comprova que els applets de la pàgina funcionen correctament en el teu navegador. Mostra quins mòduls de càlcul i de dibuix s'han carregat, si la representació de fórmules està activa i si el motor respon a les ordres. Fes-ho servir només si algun applet apareix en blanc o no reacciona: si algun mòdul figura com a no disponible, recarrega la pàgina abans de continuar practicant.
 
 ::: {#panel-diagnostico .applet-panel data-applet-mtx="diagnostico"}
 :::
 
+::::
+
 ## Què has de saber fer
 
-Repassa aquesta llista i màrcate cada punt només si podries fer-ho en un examen, sense anotacions i sense dubtar:
+Repassa aquesta llista i marca't cada punt només si podries fer-ho en un examen, sense anotacions i sense dubtar:
 
 - Indicar l'ordre d'una matriu, localitzar l'element $a_{ij}$, escriure la transposada i reconèixer els tipus —diagonal, escalar, identitat, triangular, simètrica, antisimètrica—.
 - Sumar matrius, multiplicar-les per un nombre i multiplicar dues matrius comprovant abans les dimensions.
 - Explicar amb un exemple per què el producte no és commutatiu i per què no es pot cancel·lar.
-- Calcula les potències successives, troba el patró de $A^n$ i **justifica-lo**.
-- Escalonar una matriu per Gauss, donar el seu rang comptant files no nul·les i discutir-lo amb un paràmetre **sense dividir mai** per una expressió que es pugui anul·lar.
+- Calcular les potències successives, trobar el patró de $A^n$ i **justificar-lo**.
+- Esglaonar una matriu per Gauss, donar el seu rang comptant files no nul·les i discutir-lo amb un paràmetre **sense dividir mai** per una expressió que es pugui anul·lar.
 - Decidir si una matriu és regular o singular i explicar la relació entre inversa i rang.
-- Calcula la inversa d'ordre $2$ amb la fórmula ràpida i la d'ordre $3$ per Gauss-Jordan, **comprovar-la** amb $A\cdot A^{-1} = I$ i utilitzar les propietats $(A^{-1})^{-1} = A$, $(AB)^{-1} = B^{-1}A^{-1}$, $(A^t)^{-1} = (A^{-1})^t$ i $(kA)^{-1} = \tfrac1k A^{-1}$.
-- Resoleu equacions matricials dels tipus $A\cdot X = B$, $X\cdot A = B$ i $A\cdot X + B = C$, triant bé el costat i comprovant la solució.
+- Calcular la inversa d'ordre $2$ amb la fórmula ràpida i la d'ordre $3$ per Gauss-Jordan, **comprovar-la** amb $A\cdot A^{-1} = I$ i utilitzar les propietats $(A^{-1})^{-1} = A$, $(AB)^{-1} = B^{-1}A^{-1}$, $(A^t)^{-1} = (A^{-1})^t$ i $(kA)^{-1} = \tfrac1k A^{-1}$.
+- Resoldre equacions matricials dels tipus $A\cdot X = B$, $X\cdot A = B$ i $A\cdot X + B = C$, triant bé el costat i comprovant la solució.
 - Traduir una situació amb taules de dades a matrius, interpretar què significa cada producte i respondre amb unitats.
 
 ::: {.callout-tip}
 ## Cap a on segueix això
 
-El tema següent introdueix el **determinant**, un nombre associat a cada matriu quadrada que resumeix de cop bona part del que aquí heu calculat pas a pas. Ja heu vist una bestreta: l'expressió $ad-bc$ de la fórmula de la inversa d'ordre $2$ és exactament el determinant d'aquesta matriu, i la seva anul·lació és la frontera entre regular i singular. Amb determinants podràs decidir si una matriu té inversa sense esglaonar, calcular el rang d'una altra manera i obtenir la inversa amb una fórmula tancada vàlida per a qualsevol ordre.
+El tema següent introdueix el **determinant**, un nombre associat a cada matriu quadrada que resumeix de cop bona part del que aquí has calculat pas a pas. Ja has vist una bestreta: l'expressió $ad-bc$ de la fórmula de la inversa d'ordre $2$ és exactament el determinant d'aquesta matriu, i la seva anul·lació és la frontera entre regular i singular. Amb determinants podràs decidir si una matriu té inversa sense esglaonar, calcular el rang d'una altra manera i obtenir la inversa amb una fórmula tancada vàlida per a qualsevol ordre.
 
-Després arriben els **sistemes d'equacions lineals**, i allà veuràs que tot aquest tema estava preparant el terreny. Un sistema no és més que una equació matricial $A\cdot X = B$; la seva matriu de coeficients i la seva matriu ampliada tenen rangs que decideixen si hi ha solució i quantes; i quan $A$ és regular, la solució és senzillament $X = A^{-1}\cdot B$. Els mètodes que ja domines —escalonar, comptar files no nul·les, discutir amb paràmetre— es convertiran allí en l'eina principal, i darrere d'ells estan els models econòmics de sectors productius, el tractament d'imatges i gairebé qualsevol càlcul gran que faci avui un ordinador.
+Després arriben els **sistemes d'equacions lineals**, i allà veuràs que tot aquest tema estava preparant el terreny. Un sistema no és més que una equació matricial $A\cdot X = B$; la seva matriu de coeficients i la seva matriu ampliada tenen rangs que decideixen si hi ha solució i quantes; i quan $A$ és regular, la solució és senzillament $X = A^{-1}\cdot B$. Els mètodes que ja domines —esglaonar, comptar files no nul·les, discutir amb paràmetre— es convertiran allí en l'eina principal, i darrere d'ells estan els models econòmics de sectors productius, el tractament d'imatges i gairebé qualsevol càlcul gran que faci avui un ordinador.
 :::
 
 ## Resum de l'apartat
@@ -433,7 +437,7 @@ Amb la inversa es resolen les **equacions matricials**, substituint la divisió 
 
 ## Exercicis proposats
 
-**19.** Troba $x$ perquè la matriu $\begin{pmatrix} x & 4 \\ 1 & x\end{pmatrix}$ sigui singular.
+**19 (bàsic).** Troba $x$ perquè la matriu $\begin{pmatrix} x & 4 \\ 1 & x\end{pmatrix}$ sigui singular.
 
 ::: {.callout-note collapse="true"}
 ## Solució
@@ -441,15 +445,15 @@ Amb la inversa es resolen les **equacions matricials**, substituint la divisió 
 És singular quan $ad-bc = x^2 - 4 = 0$, és a dir $x = 2$ o $x = -2$. Per a qualsevol altre valor la matriu és regular i té inversa.
 :::
 
-**20.** Calcula el rang de $\begin{pmatrix} 1 & -1 & 2 & 0 \\ 2 & -2 & 4 & 1 \\ 0 & 1 & 1 & 1\end{pmatrix}$.
+**20 (mitjà).** Calcula el rang de $\begin{pmatrix} 1 & -1 & 2 & 0 \\ 2 & -2 & 4 & 1 \\ 0 & 1 & 1 & 1\end{pmatrix}$.
 
 ::: {.callout-note collapse="true"}
 ## Solució
 
-Amb $F_2 \to F_2 - 2F_1$ queda la fila $\begin{pmatrix} 0 & 0 & 0 & 1\end{pmatrix}$; intercanviant-la amb la tercera, la matriu està escalonada i té tres files no nul·les, de manera que l'interval és $3$, el màxim possible amb tres files.
+Amb $F_2 \to F_2 - 2F_1$ queda la fila $\begin{pmatrix} 0 & 0 & 0 & 1\end{pmatrix}$; intercanviant-la amb la tercera, la matriu està esglaonada i té tres files no nul·les, de manera que el rang és $3$, el màxim possible amb tres files.
 :::
 
-**21.** Explica per què $A\cdot B = A\cdot C$ no es pot deduir $B = C$, i vaig donar quines hipòtesis caldria afegir.
+**21 (mitjà).** Explica per què de $A\cdot B = A\cdot C$ no es pot deduir $B = C$, i digues quina hipòtesi caldria afegir.
 
 ::: {.callout-note collapse="true"}
 ## Solució
@@ -459,7 +463,7 @@ La igualtat equival a $A\cdot(B-C) = 0$, i com existeixen divisors de zero, aix�
 La hipòtesi que manca és que $A$ sigui **regular**: en aquest cas es multiplica per $A^{-1}$ per l'esquerra i sí que es conclou $B = C$.
 :::
 
-**22.** Demostra que si $A$ és regular i $A\cdot B = A$, llavors $B = I$.
+**22 (mitjà).** Demostra que si $A$ és regular i $A\cdot B = A$, llavors $B = I$.
 
 ::: {.callout-note collapse="true"}
 ## Solució

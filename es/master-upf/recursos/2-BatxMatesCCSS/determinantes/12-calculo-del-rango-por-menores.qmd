@@ -112,13 +112,13 @@ Como esto ocurre para **toda** fila $F_p$ fuera de $M$, todas las filas de $A$ s
 
 El teorema exige dos cosas a la vez, y quitar cualquiera de ellas lo invalida:
 
-**El menor de partida tiene que ser distinto de cero.** Si $M = 0$, sus orlados pueden ser todos nulos y el rango ser mayor que $h$. Ejemplo:
+**El menor de partida tiene que ser distinto de cero.** Si $M = 0$, sus orlados pueden ser todos nulos y el rango ser mayor. Ejemplo:
 
 $$
-A = \begin{pmatrix} 0 & 0 & 1 \\ 0 & 0 & 2 \\ 1 & 3 & 0 \end{pmatrix}
+A = \begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \end{pmatrix}
 $$
 
-El menor $M_{\,1\,2\,\mid\,1\,2} = \begin{vmatrix} 0 & 0 \\ 0 & 0 \end{vmatrix} = 0$ tiene un único orlado, el determinante completo, que también es cero. Si el teorema valiera para menores nulos concluiríamos rango $2$, pero de hecho $\begin{vmatrix} 0 & 1 \\ 1 & 0 \end{vmatrix} = -1 \neq 0$ obliga a que el rango sea al menos $2$, y hay que investigar más. **Solo se orlan menores no nulos.**
+Toma $M = a_{11} = 0$. Sus dos orlados, $\begin{vmatrix} 0 & 1 \\ 0 & 0 \end{vmatrix}$ y $\begin{vmatrix} 0 & 0 \\ 0 & 1 \end{vmatrix}$, son nulos. Si el teorema valiera para menores nulos concluiríamos rango $1$, pero las columnas $2$ y $3$ forman $\begin{vmatrix} 1 & 0 \\ 0 & 1 \end{vmatrix} = 1 \neq 0$: el rango es $2$. **Solo se orlan menores no nulos.**
 
 **Han de anularse todos los orlados, sin excepción.** Basta que uno no se anule para que el rango sea al menos $h+1$, y entonces hay que continuar el proceso con ese nuevo menor como punto de partida. En el ejemplo resuelto 2 verás un caso en el que tres de los cuatro orlados son cero y el cuarto no: la conclusión cambia por completo.
 :::
@@ -300,11 +300,11 @@ $$
 
 **Comprobación independiente.** El determinante se anulaba porque, en la matriz original, $F_3 = F_2 - 2F_1$: en efecto, $2 - 2\cdot 1 = 0$, $1 - 2\cdot 0 = 1$, $3 - 2\cdot 2 = -1$ y $0 - 2\cdot 1 = -2$. Hay entonces tres filas independientes —por ejemplo $F_1$, $F_2$, $F_4$, precisamente las que forman $M_3$— y la cuarta se deduce de ellas.
 
-**Coste.** Un menor de orden $1$, uno de orden $2$, cuatro de orden $3$ y uno de orden $4$: siete evaluaciones frente a los $69$ menores que tiene la matriz. Y de esas siete, dos se han resuelto sin aritmética, viendo una columna proporcional o dos filas iguales.
+**Coste.** Un menor de orden $1$, uno de orden $2$, cuatro de orden $3$ y uno de orden $4$: siete evaluaciones frente a los $69$ menores que tiene la matriz. Además, la última se ha resuelto sin Sarrus: bastó hacer ceros y ver dos filas iguales.
 
 ### Applet · Rango por menores {.unnumbered}
 
-Introduce una matriz y sigue el algoritmo con el applet: elige tú el menor de partida y observa cómo cambia el número de orlados que hay que examinar según esa elección; prueba en la misma matriz un menor de partida rodeado de ceros y otro rodeado de números grandes para ver la diferencia de trabajo con idéntico resultado final.
+Introduce una matriz y sigue con el applet el método de los orlados paso a paso: busca un elemento no nulo, lo orla y sube de orden mientras encuentre algún orlado distinto de cero. En cada paso cuenta cuántos orlados ha tenido que examinar y compara matrices en las que el primer elemento es $0$ con otras en las que no, para ver que el camino cambia pero el rango final es el mismo.
 
 ::: {#panel-rangoMenores .applet-panel data-applet-det="rangoMenores"}
 :::
@@ -329,7 +329,7 @@ Si $A$ es cuadrada de orden $n$, lo primero que hay que hacer **siempre** es cal
 - si $|A| \neq 0$, entonces $\operatorname{rg}(A) = n$ y el problema está resuelto con un solo determinante;
 - si $|A| = 0$, sabes que $\operatorname{rg}(A) \le n-1$ y entonces sí conviene arrancar el algoritmo de orlados desde abajo.
 
-En el ejemplo resuelto 2 hemos hecho a propósito el recorrido completo para ilustrar el método, pero en un examen lo eficiente habría sido empezar por $|B| = 0$, deducir $\operatorname{rg}(B)\le 3$ y buscar directamente un menor de orden $3$ no nulo, que es $M_3 = 2$. Dos determinantes en lugar de siete.
+En el ejemplo resuelto 2 hemos hecho a propósito el recorrido completo para ilustrar el método, pero en un examen lo eficiente habría sido empezar por $|B| = 0$, deducir $\operatorname{rg}(B)\le 3$ y buscar directamente un menor de orden $3$ no nulo, como $M_3 = 2$: con suerte, dos o tres determinantes en lugar de siete.
 :::
 
 ### Applet · Reto de rango {.unnumbered}
@@ -386,7 +386,7 @@ $$
 
 **6.** Justifica que si una matriz de dimensión $3\times 5$ tiene un menor de orden $3$ distinto de cero, ya no hay que orlar más. ¿Cuánto vale su rango?
 
-**7.** Sea $D$ una matriz $5\times 4$ de la que se sabe que existe un menor de orden $3$ no nulo y que sus $(5-3)(4-3) = 2$ orlados son nulos. ¿Cuál es el rango de $D$? ¿Cuántas de sus filas son combinación lineal de las demás?
+**7.** Sea $D$ una matriz $5\times 4$ de la que se sabe que existe un menor de orden $3$ no nulo y que sus $(5-3)(4-3) = 2$ orlados son nulos. ¿Cuál es el rango de $D$? ¿Cuántas filas se pueden suprimir sin que cambie el rango?
 
 **8.** Calcula el rango de
 
@@ -449,7 +449,7 @@ $$
 
 que es el rango máximo posible para esa dimensión.
 
-**7.** Se cumplen las dos hipótesis del teorema —el menor de orden $3$ no es nulo y todos sus orlados, que son dos, se anulan—, luego $\operatorname{rg}(D) = 3$. La matriz tiene $5$ filas y solo $3$ independientes, así que $5 - 3 = 2$ filas son combinación lineal de las demás. Nótese que $3 = \min\{5,4\} - 1$, es decir, la matriz no tiene rango máximo.
+**7.** Se cumplen las dos hipótesis del teorema —el menor de orden $3$ no es nulo y todos sus orlados, que son dos, se anulan—, luego $\operatorname{rg}(D) = 3$. La matriz tiene $5$ filas y solo $3$ independientes, así que se pueden suprimir $5 - 3 = 2$ filas (las que son combinación lineal de las tres independientes elegidas) sin que cambie el rango. Nótese que $3 = \min\{5,4\} - 1$, es decir, la matriz no tiene rango máximo.
 
 **8.** *Cota:* $\operatorname{rg}(E)\le 3$. *Orden 2:* con las filas $1$, $2$ y las columnas $1$, $2$,
 

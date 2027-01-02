@@ -1,5 +1,5 @@
 /* =====================================================================
-   det-applets-det.js · Tema 2 «Determinantes»
+   det-applets-det.js · Tema 2 “Determinantes”
    2.º de Bachillerato · Matemáticas Aplicadas a las Ciencias Sociales
    Ruta: 2-BatxMatesCCSS/determinantes/assets/det-applets-det.js
 
@@ -114,10 +114,10 @@
      Toda función de esta capa acepta indistintamente:
        · un Mat de la capa matricial,
        · un array de arrays de números, cadenas o Frac,
-       · una cadena «1 2 3; 4 5 6» (se lee con DET.parseMat).
+       · una cadena “1 2 3; 4 5 6” (se lee con DET.parseMat).
      Las funciones con parámetro (polDeMatriz, detParam,
      rangoParamEstudio) aceptan además:
-       · una cadena con el parámetro: «1 k 0; k 1 2» (se lee con
+       · una cadena con el parámetro: “1 k 0; k 1 2” (se lee con
          DET.parseMatParam),
        · el objeto {A, f, c, letra} que devuelve DET.parseMatParam, con
          cada entrada como polinomio (array de Frac por grados),
@@ -125,9 +125,9 @@
 
    ÍNDICES
      Dentro de la capa los índices son BASE 0 (i = 0 es la primera fila).
-     Todos los textos de «descripcion» que se muestran al alumno usan
-     BASE 1 («fila 1, columna 1»), coma decimal y el signo menos U+2212.
-     El LaTeX aparece únicamente en los campos llamados «tex».
+     Todos los textos de “descripcion” que se muestran al alumno usan
+     BASE 1 (“fila 1, columna 1”), coma decimal y el signo menos U+2212.
+     El LaTeX aparece únicamente en los campos llamados “tex”.
 
    Sin OJS, sin CDN, sin dependencias externas. JS clásico (var/function)
    salvo el uso de BigInt, que ya usa el núcleo.
@@ -138,13 +138,13 @@
   var S = window.DET;
   if (!S) {
     if (window.console && console.warn) {
-      console.warn('det-applets-det.js needs det-applets.js loaded before.');
+      console.warn('det-applets-det.js needs det-applets.js to be loaded first.');
     }
     return;
   }
   if (!S.matricial) {
     if (window.console && console.warn) {
-      console.warn('det-applets-det.js needs det-applets-alg.js loaded before.');
+      console.warn('det-applets-det.js needs det-applets-alg.js to be loaded first.');
     }
   }
 
@@ -162,10 +162,22 @@
   function absF(f) { return negat(f) ? f.opuesto() : new Frac(f.n, f.d); }
   function igualF(a, b) { return a.cmp(b) === 0; }
   function fTex(f) { return f.tex(true); }
+  /* F_i -> F_i + k F_j:  « + 3 », « - \frac{1}{2} » o « + » si k = 1 */
+  function sumaCoef(s) {
+    var neg = s.charAt(0) === '-' || s.charAt(0) === '\u2212';
+    var abs = neg ? s.slice(1) : s;
+    return (neg ? ' - ' : ' + ') + (abs === '1' ? '' : abs);
+  }
+  /* Igual en texto llano (rótulos):  « − 3· » o « + » si k = 1 */
+  function sumaCoefTxt(s) {
+    var neg = s.charAt(0) === '-' || s.charAt(0) === '\u2212';
+    var abs = neg ? s.slice(1) : s;
+    return (neg ? ' \u2212 ' : ' + ') + (abs === '1' ? '' : abs + '\u00b7');
+  }
 
   /* Normaliza cualquier entrada admitida a un Mat. */
   function mat(A, nombre) {
-    nombre = nombre || 'the Matrix';
+    nombre = nombre || 'the matrix';
     if (A && A.a && A.f !== undefined && A.c !== undefined) return A;
     if (typeof A === 'string') return S.parseMat(A);
     if (A && A.length) return new S.Mat(A);
@@ -175,7 +187,7 @@
   function exigeCuadrada(A, para) {
     A = mat(A);
     if (A.f !== A.c) {
-      throw Error('Only square matrices have determinants: this is ' + A.f + '×' + A.c +
+      throw Error('Only square matrices have a determinant: this one is ' + A.f + '×' + A.c +
         '. ' + (para || 'Write as many rows as columns.'));
     }
     return A;
@@ -191,11 +203,11 @@
   function exigeIndice(v, max, nombre) {
     var k = Number(v);
     if (!isFinite(k) || Math.round(k) !== k) {
-      throw Error('The number of ' + nombre + ' it must be a whole. Remember that inside the engine ' +
-        'is counted from 0, so the first ' + nombre + ' it is 0.');
+      throw Error('The number of ' + nombre + ' must be a whole number. Remember that inside the engine ' +
+        'counting starts at 0, so the first ' + nombre + ' is number 0.');
     }
     if (k < 0 || k >= max) {
-      throw Error('There is no ' + nombre + ' ' + (k + 1) + 'The matrix has only ' + max +
+      throw Error('There is no ' + nombre + ' ' + (k + 1) + '. The matrix has only ' + max +
         '. Choose a value between 1 and ' + max + '.');
     }
     return k;
@@ -204,6 +216,7 @@
   /* Texto de un número para el alumno: entero, decimal con coma o
      fracción, siempre con el signo menos U+2212. */
   function numTxt(f) {
+    if (f && f.irracional) return f.txt();
     f = F(f);
     var neg = negat(f), n = neg ? -f.n : f.n, d = f.d, k, pot = 1n;
     if (d === 1n) return (neg ? MENOS : '') + n.toString();
@@ -212,7 +225,7 @@
       if ((n * pot) % d === 0n) {
         var e = (n * pot) / d, s = e.toString();
         while (s.length <= k) s = '0' + s;
-        return (neg ? MENOS : '') + s.slice(0, s.length - k) + ',' + s.slice(s.length - k);
+        return (neg ? MENOS : '') + s.slice(0, s.length - k) + '.' + s.slice(s.length - k);
       }
     }
     return (neg ? MENOS : '') + n.toString() + '/' + d.toString();
@@ -247,7 +260,7 @@
     if (t.length === 1) return t[0];
     return t.slice(0, t.length - 1).join(', ') + ' and ' + t[t.length - 1];
   }
-  function ordinalLinea(tipo) { return tipo === 'columna' ? 'columna' : 'fila'; }
+  function ordinalLinea(tipo) { return tipo === 'columna' ? 'column' : 'row'; }
   function letraLinea(tipo) { return tipo === 'columna' ? 'C' : 'F'; }
 
   function copiaMat(A) { return mat(A).copia(); }
@@ -309,8 +322,8 @@
   }
 
   function sarrus(A) {
-    A = exigeOrden(A, 3, 'Sarrus\'s rule only applies to determinants of order 3: ' +
-      'in order 4 or more must be developed by the cofactors.');
+    A = exigeOrden(A, 3, 'Sarrus\' rule only works for determinants of order 3: ' +
+      'for order 4 or higher you have to expand by cofactors.');
     var pos = SARRUS_POS.map(function (d) { return terminoSarrus(A, d, 1); });
     var neg = SARRUS_NEG.map(function (d) { return terminoSarrus(A, d, -1); });
     var sp = pos[0].valor.mas(pos[1].valor).mas(pos[2].valor);
@@ -328,8 +341,8 @@
       sumaPositivos: sp, sumaNegativos: sn,
       total: total, valor: total, orden: 3,
       matriz: A, matTex: S.matTex(A), tex: tex,
-      descripcion: 'The sum of the three products of the main diagonal and their parallels is ' +
-        numTxt(sp) + ', and that of the three of the secondary diagonal and its parallels ' +
+      descripcion: 'The sum of the three products of the main diagonal and its parallels is ' +
+        numTxt(sp) + ', and that of the three of the secondary diagonal and its parallels is ' +
         numTxt(sn) + '. The determinant is the difference: ' + numTxt(total) + '.'
     };
   }
@@ -339,12 +352,12 @@
      ================================================================== */
   function subMat(A, i, j) {
     A = mat(A);
-    i = exigeIndice(i, A.f, 'fila');
-    j = exigeIndice(j, A.c, 'columna');
+    i = exigeIndice(i, A.f, 'row');
+    j = exigeIndice(j, A.c, 'column');
     if (A.f === 1 || A.c === 1) {
-      throw Error('When deleting the row ' + (i + 1) + ' and the column ' + (j + 1) + ' of a matrix of ' +
-        A.f + '×' + A.c + ' there is no row or column left. The minor of an ' +
-        'the element only makes sense from order 2; in order 1 it is taken equal to 1 by convention.');
+      throw Error('Deleting row ' + (i + 1) + ' and column ' + (j + 1) + ' of a matrix of size ' +
+        A.f + '×' + A.c + ' leaves no row or column. The minor of an ' +
+        'element only makes sense from order 2 onwards; for order 1 it is taken to be 1 by convention.');
     }
     var a = [], p, q;
     for (p = 0; p < A.f; p++) {
@@ -358,8 +371,8 @@
 
   function menorComp(A, i, j) {
     A = exigeCuadrada(A, 'The minor is defined within a determinant.');
-    i = exigeIndice(i, A.f, 'fila');
-    j = exigeIndice(j, A.c, 'columna');
+    i = exigeIndice(i, A.f, 'row');
+    j = exigeIndice(j, A.c, 'column');
     if (A.f === 1) return F1();               /* convenio: determinante vacío = 1 */
     return S.det(subMat(A, i, j));
   }
@@ -391,7 +404,7 @@
   function tableroSignos(n) {
     var k = Number(n), a = [], i, j;
     if (!isFinite(k) || k < 1 || Math.round(k) !== k) {
-      throw Error('The sign board is drawn for an integer order greater than or equal to 1.');
+      throw Error('The sign chart is drawn for an integer order greater than or equal to 1.');
     }
     for (i = 0; i < k; i++) {
       a.push([]);
@@ -405,17 +418,17 @@
      ================================================================== */
   function normTipo(tipo) {
     var t = String(tipo === undefined ? 'fila' : tipo).toLowerCase();
-    if (t === 'fila' || t === 'f' || t === 'filas') return 'fila';
-    if (t === 'columna' || t === 'c' || t === 'columnas' || t === 'col') return 'columna';
-    throw Error('The development is done by a row or by a column: write “row” or “column”, ' +
-      'no »' + tipo + '».');
+    if (t === 'fila' || t === 'f' || t === 'filas' || t === 'row' || t === 'rows' || t === 'r') return 'fila';
+    if (t === 'columna' || t === 'c' || t === 'columnas' || t === 'col' || t === 'column' || t === 'columns') return 'columna';
+    throw Error('The expansion is done along a row or a column: write “row” or “column”, ' +
+      'not “' + tipo + '”.');
   }
 
   function desarrollo(A, tipo, k) {
-    A = exigeCuadrada(A, 'Development by cofactors only applies to one determinant.');
+    A = exigeCuadrada(A, 'Cofactor expansion only applies to a determinant.');
     tipo = normTipo(tipo);
     var n = A.f;
-    k = exigeIndice(k === undefined ? 0 : k, n, tipo === 'fila' ? 'fila' : 'columna');
+    k = exigeIndice(k === undefined ? 0 : k, n, tipo === 'fila' ? 'row' : 'column');
     var terminos = [], total = F0(), ceros = 0, t;
     for (t = 0; t < n; t++) {
       var i = (tipo === 'fila') ? k : t;
@@ -448,11 +461,11 @@
       terminos: terminos, total: total, valor: total, ceros: ceros,
       tipo: tipo, indice: k, indice1: k + 1, orden: n,
       matriz: A, matTex: S.matTex(A), tex: tex,
-      descripcion: 'We developed for the ' + ordinalLinea(tipo) + ' ' + (k + 1) + ': multiplicamos ' +
-        'each element of that ' + ordinalLinea(tipo) + ' by his assistant and we add the ' + n +
+      descripcion: 'We expand along the ' + ordinalLinea(tipo) + ' ' + (k + 1) + ': we multiply ' +
+        'each element of that ' + ordinalLinea(tipo) + ' by its cofactor and add the ' + n +
         ' products. The result is ' + numTxt(total) + '.' +
-        (ceros ? ' Esa ' + ordinalLinea(tipo) + ' tiene ' + ceros + ' zero' + (ceros === 1 ? '' : 's') +
-          ', so that ' + (ceros === 1 ? 'a sumando disappears' : 'those addends disappear') + '.' : '')
+        (ceros ? ' That ' + ordinalLinea(tipo) + ' has ' + ceros + ' zero' + (ceros === 1 ? '' : 's') +
+          ', so that ' + (ceros === 1 ? 'one term vanishes' : 'those terms vanish') + '.' : '')
     };
   }
 
@@ -465,7 +478,7 @@
   }
 
   function mejorLinea(A) {
-    A = exigeCuadrada(A, 'To choose the line of development the matrix must be square.');
+    A = exigeCuadrada(A, 'To choose the line to expand along, the matrix must be square.');
     var n = A.f, mejor = null, empates = [], i;
     for (i = 0; i < n; i++) {
       empates.push({ tipo: 'fila', indice: i, indice1: i + 1, ceros: cerosLinea(A, 'fila', i) });
@@ -481,10 +494,10 @@
       tipo: mejor.tipo, indice: mejor.indice, indice1: mejor.indice1, ceros: mejor.ceros,
       lineas: empates, empates: iguales,
       descripcion: mejor.ceros === 0
-        ? 'No line has zeros, so no matter where you develop: we choose row 1.'
-        : 'La ' + ordinalLinea(mejor.tipo) + ' ' + mejor.indice1 + ' it is the one with the most zeros (' +
-          mejor.ceros + '), so developing by it we save ' + mejor.ceros +
-          ' smaller' + (mejor.ceros === 1 ? '' : 'es') + ' of order ' + (n - 1) + '.'
+        ? 'No line has zeros, so it does not matter which one you expand along: we choose row 1.'
+        : ordinalLinea(mejor.tipo).replace(/^r/, 'R').replace(/^c/, 'C') + ' ' + mejor.indice1 + ' has the most zeros (' +
+          mejor.ceros + '), so by expanding along it we save ' + mejor.ceros +
+          ' minor' + (mejor.ceros === 1 ? '' : 's') + ' of order ' + (n - 1) + '.'
     };
   }
 
@@ -498,11 +511,11 @@
   function buscaPivote(A, opts) {
     var n = A.f, i, j;
     if (opts && opts.pivote) {
-      i = exigeIndice(opts.pivote[0], n, 'fila');
-      j = exigeIndice(opts.pivote[1], n, 'columna');
+      i = exigeIndice(opts.pivote[0], n, 'row');
+      j = exigeIndice(opts.pivote[1], n, 'column');
       if (cero(A.a[i][j])) {
-        throw Error('The element of the row ' + (i + 1) + ', column ' + (j + 1) +
-          ' is 0 and cannot pivot: choose a non-zero, better a 1 or un −1.');
+        throw Error('The element in row ' + (i + 1) + ', column ' + (j + 1) +
+          ' is 0 and cannot be the pivot: choose a non-zero one, preferably a 1 or a −1.');
       }
       return [i, j];
     }
@@ -528,8 +541,8 @@
   }
 
   function hacerCeros(A, opts) {
-    A = exigeCuadrada(A, 'The zeroing method calculates a determinant, so the matrix ' +
-      'it should have as many rows as columns.');
+    A = exigeCuadrada(A, 'The method of creating zeros calculates a determinant, so the matrix ' +
+      'must have as many rows as columns.');
     opts = opts || {};
     var pasos = [], rondas = [];
     var factor = F1();                        /* det(A) = factor · det(actual) */
@@ -567,10 +580,10 @@
         ronda.factor = g;
         var pf = {
           tipo: 'factor', factor: g, matriz: nueva.copia(),
-          descripcion: 'The pivot chosen is the element of the row ' + (pi + 1) + ', column ' +
-            (pj + 1) + 'That\'s right ' + numTxt(g) + '. We take out common factor ' + numTxt(g) +
-            ' of the row ' + (pi + 1) + 'Multiply a line by a number multiply the ' +
-            'determined by that number, so the factor ' + numTxt(g) + ' go outside and the ' +
+          descripcion: 'The chosen pivot is the element in row ' + (pi + 1) + ', column ' +
+            (pj + 1) + ', whose value is ' + numTxt(g) + '. We take out the common factor ' + numTxt(g) +
+            ' from row ' + (pi + 1) + ': multiplying a line by a number multiplies the ' +
+            'determinant by that number, so the factor ' + numTxt(g) + ' comes out and the ' +
             'pivot becomes 1.',
           tex: '\\det = ' + fTex(g) + '\\cdot' + detTex(nueva)
         };
@@ -580,9 +593,9 @@
       } else {
         var pe = {
           tipo: 'pivote', factor: null, matriz: actual.copia(),
-          descripcion: 'We choose the row element as pivot ' + (pi + 1) + ', column ' +
-            (pj + 1) + 'That\'s right ' + numTxt(pv) + ': to be ' + numTxt(pv) +
-            ' accounts to make zeros come out without fractions.',
+          descripcion: 'We choose as pivot the element in row ' + (pi + 1) + ', column ' +
+            (pj + 1) + ', whose value is ' + numTxt(pv) + ': with ' + numTxt(pv) +
+            ' as pivot, the calculations for creating zeros come out without fractions.',
           tex: ''
         };
         pasos.push(pe); ronda.pasos.push(pe);
@@ -599,11 +612,11 @@
         var ps = {
           tipo: 'ceros', factor: null, matriz: M.copia(),
           fila: i, filaPivote: pi, k: kf,
-          descripcion: 'To the line ' + (i + 1) + ' we add ' + parTxt(kf) + ' sometimes the row ' +
-            (pi + 1) + ' (F' + (i + 1) + ' → F' + (i + 1) + ' + ' + parTxt(kf) + '·F' + (pi + 1) +
-            '), and thus the element of the row ' + (i + 1) + ', column ' + (pj + 1) +
-            ' becomes 0. Adding one multiple of another to a line does not alter the determinant.',
-          tex: 'F_{' + (i + 1) + '} \\to F_{' + (i + 1) + '} + \\left(' + fTex(kf) + '\\right)F_{' +
+          descripcion: 'To row ' + (i + 1) + ' we add ' + parTxt(kf) + ' times row ' +
+            (pi + 1) + ' (F' + (i + 1) + ' → F' + (i + 1) + sumaCoefTxt(numTxt(kf)) + 'F' + (pi + 1) +
+            '), and so the element in row ' + (i + 1) + ', column ' + (pj + 1) +
+            ' becomes 0. Adding to a line a multiple of another one does not change the determinant.',
+          tex: 'F_{' + (i + 1) + '} \\to F_{' + (i + 1) + '}' + sumaCoef(fTex(kf)) + 'F_{' +
             (pi + 1) + '}'
         };
         pasos.push(ps); ronda.pasos.push(ps);
@@ -622,11 +635,11 @@
       ronda.menor = men;
       var pd = {
         tipo: 'desarrollo', factor: elem.por(new Frac(sg)), matriz: men.copia(),
-        descripcion: 'In the column ' + (pj + 1) + ' there is only one non-zero element left, the ' +
-          'the row ' + (pi + 1) + 'That\'s right ' + numTxt(elem) + '. Developing by that column ' +
-          'there is only one addition: ' + numTxt(elem) + ' by his name, whose sign is ' +
-          (sg === 1 ? '+' : MENOS) + ' porque ' + (pi + 1) + ' + ' + (pj + 1) + ' = ' +
-          (pi + pj + 2) + ' is ' + ((pi + pj) % 2 === 0 ? 'par' : 'odd') + '. We have one left ' +
+        descripcion: 'In column ' + (pj + 1) + ' only one non-zero element is left, the one in ' +
+          'the row ' + (pi + 1) + ', whose value is ' + numTxt(elem) + '. Expanding along that column ' +
+          'there is only one term: ' + numTxt(elem) + ' times its cofactor, whose sign is ' +
+          (sg === 1 ? '+' : MENOS) + ' because ' + (pi + 1) + ' + ' + (pj + 1) + ' = ' +
+          (pi + pj + 2) + ' is ' + ((pi + pj) % 2 === 0 ? 'even' : 'odd') + '. We are left with a ' +
           'determinant of order ' + men.f + '.',
         tex: '\\det = ' + (sg === 1 ? '' : '-') + prodTex([elem]) + '\\cdot' +
           detTex(men)
@@ -643,12 +656,12 @@
       pasos.push({
         tipo: 'final', factor: factor, matriz: actual.copia(),
         descripcion: actual.f === 1
-          ? 'The remaining order 1 determinant is valid ' + numTxt(restante) + '. Multiplying by ' +
-            'everything we have taken away (' + numTxt(factor) + '), the decisive request ' +
-            'vale ' + numTxt(total) + '.'
-          : 'The Determinant of Order ' + actual.f + ' which remains is calculated directly and is worth ' +
-            numTxt(restante) + '. Multiplying by all that we have been taking out (' +
-            numTxt(factor) + '), the determinative order is worth ' + numTxt(total) + '.',
+          ? 'The remaining determinant of order 1 is ' + numTxt(restante) + '. Multiplying by ' +
+            'everything we took out (' + numTxt(factor) + '), the requested determinant ' +
+            'is ' + numTxt(total) + '.'
+          : 'The determinant of order ' + actual.f + ' that remains is calculated directly and equals ' +
+            numTxt(restante) + '. Multiplying by everything we have taken out (' +
+            numTxt(factor) + '), the requested determinant equals ' + numTxt(total) + '.',
         tex: '\\det(A) = ' + prodTex([factor, restante]) + ' = ' + fTex(total)
       });
     }
@@ -700,8 +713,8 @@
       out.push({
         clave: 'noCuadrada', titulo: 'The matrix is not square', tipo: 'informativa',
         anula: false, valor: null, factor: null, lineas: [],
-        descripcion: 'This matrix is of ' + A.f + '×' + A.c + ' and only square matrices ' +
-          'they have determinants. What can be calculated is its rank.',
+        descripcion: 'This matrix is ' + A.f + '×' + A.c + ' and only square matrices ' +
+          'have a determinant. What you can calculate is its rank.',
         tex: ''
       });
       return out;
@@ -710,7 +723,7 @@
 
     if (A.esNula()) {
       out.push({
-        clave: 'nula', titulo: 'Null matrix', tipo: 'anula', anula: true, valor: F0(),
+        clave: 'nula', titulo: 'Zero matrix', tipo: 'anula', anula: true, valor: F0(),
         factor: null, lineas: [],
         descripcion: 'All elements are 0, so the determinant is 0.',
         tex: '\\det(A) = 0'
@@ -722,8 +735,8 @@
         out.push({
           clave: 'filaNula', titulo: 'A row of zeros', tipo: 'anula', anula: true, valor: F0(),
           factor: null, lineas: [{ tipo: 'fila', indice: i, indice1: i + 1 }],
-          descripcion: 'The Row ' + (i + 1) + ' is all of zeros: a determinant with a line ' +
-            'zero is 0.',
+          descripcion: 'Row ' + (i + 1) + ' consists entirely of zeros: a determinant with a line ' +
+            'of zeros equals 0.',
           tex: '\\det(A) = 0'
         });
       }
@@ -733,8 +746,8 @@
         out.push({
           clave: 'columnaNula', titulo: 'A column of zeros', tipo: 'anula', anula: true,
           valor: F0(), factor: null, lineas: [{ tipo: 'columna', indice: j, indice1: j + 1 }],
-          descripcion: 'The Column ' + (j + 1) + ' is all of zeros: a determinant with a line ' +
-            'zero is 0.',
+          descripcion: 'Column ' + (j + 1) + ' consists entirely of zeros: a determinant with a line ' +
+            'of zeros equals 0.',
           tex: '\\det(A) = 0'
         });
       }
@@ -751,9 +764,9 @@
             tipo: 'anula', anula: true, valor: F0(), factor: k,
             lineas: [{ tipo: 'fila', indice: p, indice1: p + 1 }, { tipo: 'fila', indice: q, indice1: q + 1 }],
             descripcion: igualF(k, F1())
-              ? 'The Rows ' + (p + 1) + ' and ' + (q + 1) + ' are equal, so the determinant is 0.'
-              : 'The Row ' + (p + 1) + ' is ' + numTxt(k) + ' sometimes the row ' + (q + 1) +
-                ': two proportional lines cancel the determinant.',
+              ? 'Rows ' + (p + 1) + ' and ' + (q + 1) + ' are equal, so the determinant is 0.'
+              : 'Row ' + (p + 1) + ' is ' + numTxt(k) + ' times row ' + (q + 1) +
+                ': two proportional lines make the determinant 0.',
             tex: 'F_{' + (p + 1) + '} = ' + fTex(k) + 'F_{' + (q + 1) + '} \\Rightarrow \\det(A) = 0'
           });
         }
@@ -761,15 +774,15 @@
         if (k !== null) {
           out.push({
             clave: igualF(k, F1()) ? 'columnasIguales' : 'columnasProporcionales',
-            titulo: igualF(k, F1()) ? 'Two equal columns' : 'Two Proportional Columns',
+            titulo: igualF(k, F1()) ? 'Two equal columns' : 'Two proportional columns',
             tipo: 'anula', anula: true, valor: F0(), factor: k,
             lineas: [{ tipo: 'columna', indice: p, indice1: p + 1 },
               { tipo: 'columna', indice: q, indice1: q + 1 }],
             descripcion: igualF(k, F1())
-              ? 'The columns ' + (p + 1) + ' and ' + (q + 1) + ' they are the same, so the ' +
+              ? 'Columns ' + (p + 1) + ' and ' + (q + 1) + ' are equal, so the ' +
                 'determinant is 0.'
-              : 'The Column ' + (p + 1) + ' is ' + numTxt(k) + ' sometimes the column ' + (q + 1) +
-                ': two proportional lines cancel the determinant.',
+              : 'Column ' + (p + 1) + ' is ' + numTxt(k) + ' times column ' + (q + 1) +
+                ': two proportional lines make the determinant 0.',
             tex: 'C_{' + (p + 1) + '} = ' + fTex(k) + 'C_{' + (q + 1) + '} \\Rightarrow \\det(A) = 0'
           });
         }
@@ -781,11 +794,11 @@
       var prod = F1();
       for (i = 0; i < n; i++) prod = prod.por(A.a[i][i]);
       var nombre = (esSup && esInf) ? (S.esIdentidad(A) ? 'identity' : 'diagonal')
-        : (esSup ? 'triangular Top' : 'lower Triangular');
+        : (esSup ? 'upper triangular' : 'lower triangular');
       out.push({
         clave: 'triangular', titulo: 'Matrix ' + nombre, tipo: 'simplifica',
         anula: cero(prod), valor: prod, factor: null, lineas: [],
-        descripcion: 'The matrix is ' + nombre + ', so the determinant is the product of ' +
+        descripcion: 'The matrix is ' + nombre + ', so the determinant is the product of the ' +
           'elements of the main diagonal: ' + A.a.map(function (f2, r) { return numTxt(f2[r]); })
             .join(' · ') + ' = ' + numTxt(prod) + '.',
         tex: '\\det(A) = ' + prodTex(A.a.map(function (f2, r) { return f2[r]; })) + ' = ' + fTex(prod)
@@ -799,9 +812,9 @@
           clave: 'factorFila', titulo: 'Common factor in a row', tipo: 'simplifica',
           anula: false, valor: null, factor: k,
           lineas: [{ tipo: 'fila', indice: i, indice1: i + 1 }],
-          descripcion: 'All items in the row ' + (i + 1) + ' they are multiples of ' +
-            numTxt(k) + ': you can get that factor out of the determinant and the accounts are left ' +
-            'smaller.',
+          descripcion: 'All the elements of row ' + (i + 1) + ' are multiples of ' +
+            numTxt(k) + ': that factor can be taken out of the determinant and the calculations become ' +
+            'simpler.',
           tex: '\\det(A) = ' + fTex(k) + '\\cdot\\det(A\')'
         });
       }
@@ -810,11 +823,11 @@
       k = mcdLista(A.col(j));
       if (k && !igualF(k, F1())) {
         out.push({
-          clave: 'factorColumna', titulo: 'Common Factor in a Column', tipo: 'simplifica',
+          clave: 'factorColumna', titulo: 'Common factor in a column', tipo: 'simplifica',
           anula: false, valor: null, factor: k,
           lineas: [{ tipo: 'columna', indice: j, indice1: j + 1 }],
-          descripcion: 'All elements of the column ' + (j + 1) + ' they are multiples of ' +
-            numTxt(k) + ': you can get that factor out of the determinant.',
+          descripcion: 'All the elements of column ' + (j + 1) + ' are multiples of ' +
+            numTxt(k) + ': that factor can be taken out of the determinant.',
           tex: '\\det(A) = ' + fTex(k) + '\\cdot\\det(A\')'
         });
       }
@@ -826,9 +839,9 @@
         out.push({
           clave: 'combinacionLineal', titulo: 'One line is a linear combination of the others',
           tipo: 'anula', anula: true, valor: F0(), factor: null, lineas: [],
-          descripcion: 'The determinant is 0 even if there are no null or proportional lines: ' +
-            'some row is a linear combination of the others, and that also overrides the determinant. ' +
-            'The rank is ' + S.rango(A) + 'Less than the order ' + n + '.',
+          descripcion: 'The determinant is 0 even though there are no zero or proportional lines: ' +
+            'some row is a linear combination of the others, and that also makes the determinant 0. ' +
+            'The rank is ' + S.rango(A) + ', less than the order ' + n + '.',
           tex: '\\det(A) = 0'
         });
       }
@@ -837,7 +850,7 @@
     var ml = mejorLinea(A);
     if (ml.ceros > 0) {
       out.push({
-        clave: 'lineaConCeros', titulo: 'There\'s a line with zeros', tipo: 'simplifica',
+        clave: 'lineaConCeros', titulo: 'There is a line with zeros', tipo: 'simplifica',
         anula: false, valor: null, factor: null,
         lineas: [{ tipo: ml.tipo, indice: ml.indice, indice1: ml.indice1 }],
         descripcion: ml.descripcion, tex: ''
@@ -864,8 +877,8 @@
       cols1: cols.map(function (x) { return x + 1; }),
       orden: filas.length, mat: M, matriz: M, valor: v, nulo: cero(v),
       tex: detTex(M) + ' = ' + fTex(v),
-      descripcion: 'Minor of order ' + filas.length + ' with the rows ' + lista1(filas) +
-        ' and the columns ' + lista1(cols) + ': vale ' + numTxt(v) + '.'
+      descripcion: 'Minor of order ' + filas.length + ' with rows ' + lista1(filas) +
+        ' and columns ' + lista1(cols) + ': its value is ' + numTxt(v) + '.'
     };
   }
 
@@ -876,7 +889,7 @@
       throw Error('The order of a minor is an integer greater than or equal to 1.');
     }
     if (k > maxi) {
-      throw Error('A matrix of ' + A.f + '×' + A.c + ' has no minors of order ' + k +
+      throw Error('A matrix of size ' + A.f + '×' + A.c + ' has no minors of order ' + k +
         ': the maximum possible order is ' + maxi + ', the smaller of its two dimensions.');
     }
     var filas = combina(A.f, k), cols = combina(A.c, k), out = [], p, q;
@@ -889,8 +902,8 @@
   function orlados(A, filas, cols) {
     A = mat(A);
     if (!filas || !cols || !filas.length || !cols.length || filas.length !== cols.length) {
-      throw Error('To pray for a minor, send me his rows and columns, so many of them ' +
-        'as well as others, e.g. edged (A, [0.1], [0.2]).');
+      throw Error('To border a minor, give me its rows and its columns, as many of one ' +
+        'as of the other, for example orlados(A, [0,1], [0,2]).');
     }
     var out = [], i, j;
     for (i = 0; i < A.f; i++) {
@@ -902,8 +915,8 @@
         var fi = fichaMenor(A, nf, nc);
         fi.filaNueva = i; fi.colNueva = j;
         fi.filaNueva1 = i + 1; fi.colNueva1 = j + 1;
-        fi.descripcion = 'Let\'s say the minor with the row ' + (i + 1) + ' and the column ' + (j + 1) +
-          ': the smallest order ' + nf.length + ' that comes out worth ' + numTxt(fi.valor) + '.';
+        fi.descripcion = 'We border the minor with row ' + (i + 1) + ' and column ' + (j + 1) +
+          ': the resulting minor of order ' + nf.length + ' equals ' + numTxt(fi.valor) + '.';
         out.push(fi);
       }
     }
@@ -915,14 +928,14 @@
     var pasos = [], maxi = Math.min(A.f, A.c);
     pasos.push({
       tipo: 'inicio', orden: 0, menor: null, valor: null,
-      descripcion: 'The matrix is of ' + A.f + '×' + A.c + ', so your rank is as high as ' + maxi +
-        '. We\'re looking for the highest order with some non-zero minor.',
+      descripcion: 'The matrix is ' + A.f + '×' + A.c + ', so its rank is at most ' + maxi +
+        '. We look for the highest order with some non-zero minor.',
       tex: S.matTex(A)
     });
     if (A.esNula()) {
       pasos.push({
         tipo: 'nula', orden: 0, menor: null, valor: F0(),
-        descripcion: 'All elements are 0: there is no minor of order 1 other than zero, ' +
+        descripcion: 'All the elements are 0: there is no non-zero minor of order 1, ' +
           'so the rank is 0.',
         tex: '\\operatorname{rg}(A) = 0'
       });
@@ -940,8 +953,8 @@
     }
     pasos.push({
       tipo: 'primero', orden: 1, menor: testigo, valor: testigo.valor,
-      descripcion: 'The element of the row ' + testigo.filas1[0] + ', column ' + testigo.cols1[0] +
-        ' vale ' + numTxt(testigo.valor) + 'other than zero. We already have a minor order 1 no ' +
+      descripcion: 'The element in row ' + testigo.filas1[0] + ', column ' + testigo.cols1[0] +
+        ' is ' + numTxt(testigo.valor) + ', which is non-zero. We already have a minor of order 1 that is not ' +
         'zero, so the rank is at least 1.',
       tex: testigo.tex
     });
@@ -955,10 +968,10 @@
         pasos.push({
           tipo: 'orla', orden: rango + 1, menor: bueno, valor: bueno.valor,
           probados: cand.length,
-          descripcion: 'Let\'s say the least ' + rango + ' with the row ' + bueno.filaNueva1 +
-            ' and the column ' + bueno.colNueva1 + '. The Minor of Order ' + (rango + 1) +
-            ' with the rows ' + lista1(bueno.filas) + ' and the columns ' + lista1(bueno.cols) +
-            ' vale ' + numTxt(bueno.valor) + 'non-zero: the rank is at least ' +
+          descripcion: 'We border the minor of order ' + rango + ' with row ' + bueno.filaNueva1 +
+            ' and column ' + bueno.colNueva1 + '. The minor of order ' + (rango + 1) +
+            ' with rows ' + lista1(bueno.filas) + ' and columns ' + lista1(bueno.cols) +
+            ' is ' + numTxt(bueno.valor) + ', which is not zero: the rank is at least ' +
             (rango + 1) + '.',
           tex: bueno.tex
         });
@@ -968,10 +981,10 @@
         pasos.push({
           tipo: 'todosNulos', orden: rango + 1, menor: null, valor: F0(),
           probados: cand.length, orladosNulos: cand,
-          descripcion: 'All minors of the minor order ' + rango + ' that we have ' +
-            'encontrado (' + cand.length + ' in total) are worth 0. By the method of the edges, that ' +
-            'enough to ensure that there is no under-order ' + (rango + 1) +
-            ' non-zero: the rank is ' + rango + '.',
+          descripcion: 'All the bordered minors of the minor of order ' + rango + ' that we have ' +
+            'found (' + cand.length + ' in total) are 0. By the method of bordered minors, that ' +
+            'is enough to ensure that there is no minor of order ' + (rango + 1) +
+            ' that is non-zero: the rank is ' + rango + '.',
           tex: '\\operatorname{rg}(A) = ' + rango
         });
         break;
@@ -980,7 +993,7 @@
     if (rango === maxi) {
       pasos.push({
         tipo: 'maximo', orden: rango, menor: testigo, valor: testigo.valor,
-        descripcion: 'We have reached the maximum possible order, ' + maxi + 'With a different minor ' +
+        descripcion: 'We have reached the highest possible order, ' + maxi + ', with a minor different ' +
           'from zero (' + numTxt(testigo.valor) + '), so the rank is ' + rango + '.',
         tex: '\\operatorname{rg}(A) = ' + rango
       });
@@ -1001,9 +1014,9 @@
       return {
         existe: false, det: null, adj: null, adjT: null, inv: null, orden: null,
         pasos: pasos, comprobacion: null,
-        motivo: 'Only square matrices can have inverse, and this is ' + A.f + '×' + A.c +
-          '. The inverse must meet A·A⁻¹ = A⁻¹·A = I, and that requires the same number of rows as ' +
-          'of columns.'
+        motivo: 'Only square matrices can have an inverse, and this one is ' + A.f + '×' + A.c +
+          '. The inverse must satisfy A·A⁻¹ = A⁻¹·A = I, and that requires the same number of rows as ' +
+          'columns.'
       };
     }
     var n = A.f, d = S.det(A);
@@ -1013,38 +1026,38 @@
     });
     if (cero(d)) {
       pasos.push({
-        descripcion: 'Since the determinant is 0, the matrix is singular and has no inverse: ' +
-          'formula A⁻¹ = (1/|A|)·Adj(A)ᵗ it should be divided by 0.',
+        descripcion: 'Since the determinant is 0, the matrix is singular and has no inverse: in the ' +
+          'formula A⁻¹ = (1/|A|)·Adj(A)ᵗ we would have to divide by 0.',
         tex: '\\det(A) = 0 \\Rightarrow \\nexists A^{-1}'
       });
       return {
         existe: false, det: d, adj: null, adjT: null, inv: null, orden: n,
         pasos: pasos, comprobacion: null,
-        motivo: 'The matrix is singular: its determinant is 0, so it has no inverse. One ' +
-          'square matrix has inverse if and only if its determinant is non-zero.'
+        motivo: 'The matrix is singular: its determinant is 0, so it has no inverse. A ' +
+          'square matrix has an inverse if and only if its determinant is non-zero.'
       };
     }
     var adj = matAdjuntos(A);
     pasos.push({
-      descripcion: 'We build the matrix of cofactors Adj(A): in place (i, j) goes the cofactor ' +
-        'of the element that occupies that place, i.e. the minor complementary with the sign of the board.',
+      descripcion: 'We build the cofactor matrix Adj(A): position (i, j) holds the cofactor ' +
+        'of the element in that position, i.e. its minor with the sign from the sign chart.',
       tex: '\\operatorname{Adj}(A) = ' + S.matTex(adj)
     });
     var adjT = S.matTrans(adj);
     pasos.push({
-      descripcion: 'Transpose the cofactor matrix.',
+      descripcion: 'We transpose the cofactor matrix.',
       tex: '\\operatorname{Adj}(A)^{t} = ' + S.matTex(adjT)
     });
     var inv = S.matEscalar(adjT, F1().entre(d));
     pasos.push({
       descripcion: 'We divide by the determinant, i.e. multiply by 1/' + numTxt(d) +
-        ', and we already have the inverse.',
+        ', and we have the inverse.',
       tex: 'A^{-1} = \\frac{1}{' + fTex(d) + '}\\cdot' + S.matTex(adjT) + ' = ' + S.matTex(inv)
     });
     var prod = S.matProd(A, inv);
     var okI = S.esIdentidad(prod);
     pasos.push({
-      descripcion: 'We checked the result: A·A⁻¹ ' + (okI ? 'es' : 'is not') + ' the identity matrix.',
+      descripcion: 'We check the result: A·A⁻¹ ' + (okI ? 'is' : 'is not') + ' the identity matrix.',
       tex: 'A\\cdot A^{-1} = ' + S.matTex(prod)
     });
     return {
@@ -1059,7 +1072,7 @@
   /* ==================================================================
      9 · determinante y rango con un parámetro
 
-     FORMA DE ENTRADA. Una «matriz con parámetro» es, dentro de esta
+     FORMA DE ENTRADA. Una “matriz con parámetro” es, dentro de esta
      capa, un objeto {A, f, c, letra} en el que cada A[i][j] es un
      polinomio del núcleo (array de Frac indexado por el grado). Se
      acepta también:
@@ -1074,9 +1087,9 @@
     try {
       return S.pRecorta(S.parsePol(String(txt).replace(/^\+/, ''), letra));
     } catch (e) {
-      throw Error('I don’t understand the element.”' + txt + '” (row ' + (i + 1) + ', column ' + (j + 1) +
-        '). It can be a number (3, −2, 1/2) or an expression in ' + letra + ' como ' + letra + ', ' +
-        letra + '−1, 2' + letra + '+3 o ' + letra + '^2.');
+      throw Error('I don’t understand the element “' + txt + '” (row ' + (i + 1) + ', column ' + (j + 1) +
+        '). It can be a number (3, −2, 1/2) or an expression in ' + letra + ' such as ' + letra + ', ' +
+        letra + '−1, 2' + letra + '+3 or ' + letra + '^2.');
     }
   }
 
@@ -1105,14 +1118,14 @@
         if (c === null) c = fila.length;
         else if (c !== fila.length) {
           throw Error('All rows must have the same number of elements: row 1 has ' +
-            c + ' and the row ' + (i + 1) + ' tiene ' + fila.length + '.');
+            c + ' and row ' + (i + 1) + ' has ' + fila.length + '.');
         }
         a.push(fila);
       }
       return { A: a, f: a.length, c: c, letra: letra };
     }
-    throw Error('To work with a parameter pass me the matrix as string (“1 ' + letra + '; ' +
-      letra + ' 1”), as an array of strings ([[\'1\',\'' + letra + ']]) or read with ' +
+    throw Error('To work with a parameter, pass me the matrix as a string (“1 ' + letra + '; ' +
+      letra + ' 1”), as an array of strings ([[\'1\',\'' + letra + '\']]) or read with ' +
       'DET.parseMatParam.');
   }
 
@@ -1138,8 +1151,8 @@
   function polDeMatriz(A, letra) {
     var Q = matParam(A, letra);
     if (Q.f !== Q.c) {
-      throw Error('Only the square matrices have a determinant: this is ' + Q.f + '×' + Q.c +
-        '. To study a rectangular matrix with parameter use DET.rangeParamStudy.');
+      throw Error('Only square matrices have a determinant: this one is ' + Q.f + '×' + Q.c +
+        '. To study a rectangular matrix with a parameter use DET.rangoParamEstudio.');
     }
     var filas = [], cols = [], i;
     for (i = 0; i < Q.f; i++) { filas.push(i); cols.push(i); }
@@ -1149,8 +1162,8 @@
       grado: S.pEsCero(pol) ? -Infinity : S.pGrado(pol),
       tex: S.pTex(pol, Q.letra), polTex: S.pTex(pol, Q.letra),
       matriz: Q, matTex: S.matParamTex(Q), orden: Q.f,
-      descripcion: 'Developing the determinant by leaving ' + Q.letra + ' unreplaced the ' +
-        'grade polynomial ' + (S.pEsCero(pol) ? '—' : S.pGrado(pol)) + ' it appears to the right.'
+      descripcion: 'Expanding the determinant with ' + Q.letra + ' left unsubstituted gives the ' +
+        'polynomial of degree ' + (S.pEsCero(pol) ? '—' : S.pGrado(pol)) + ' shown on the right.'
     };
   }
 
@@ -1161,19 +1174,129 @@
     return new S.Mat(a);
   }
 
+  /* ------------------------------------------------------------------
+     Raíces REALES de un polinomio, incluidas las irracionales: las de un
+     factor de segundo grado salen exactas con radicales y las de un factor
+     de grado mayor, aproximadas. Sin ellas, un caso como k² − 2 = 0 se
+     daría erróneamente por «sin valores críticos».
+     ------------------------------------------------------------------ */
+  function raizIrracional(x, factor) {
+    x.irracional = true;
+    x.factor = factor;
+    x.txt = function () {
+      var q = Math.abs(x.q), rad = (q === 1 ? '' : q) + '√' + x.r;
+      var num = x.p === 0 ? (x.q < 0 ? '\u2212' : '') + rad
+        : (x.p < 0 ? '\u2212' + (-x.p) : x.p) + (x.q < 0 ? ' \u2212 ' : ' + ') + rad;
+      return x.s === 1 ? num : (x.p === 0 ? num : '(' + num + ')') + '/' + x.s;
+    };
+    x.cmp = function (o) { var d = x.val() - o.val(); return Math.abs(d) < 0.006 ? 0 : (d < 0 ? -1 : 1); };
+    return x;
+  }
+  function raizAproximada(v) {
+    var t = v.toFixed(3);
+    return {
+      irracional: true, factor: null,
+      val: function () { return v; },
+      tex: function () { return t + '\\ldots'; },
+      txt: function () { return t.replace('-', '\u2212') + '…'; },
+      cmp: function (o) { var d = v - o.val(); return Math.abs(d) < 0.006 ? 0 : (d < 0 ? -1 : 1); }
+    };
+  }
+  function raicesNumericas(p) {
+    var lider = p[p.length - 1].val();
+    var cota = 1 + Math.max.apply(null, p.map(function (c) { return Math.abs(c.val() / lider); }));
+    var out = [], N = 4000, previo = S.pEvalNum(p, -cota), i, it;
+    for (i = 1; i <= N; i++) {
+      var x1 = -cota + 2 * cota * i / N, y1 = S.pEvalNum(p, x1);
+      if (previo * y1 < 0) {
+        var lo = x1 - 2 * cota / N, hi = x1;
+        for (it = 0; it < 60; it++) {
+          var med = (lo + hi) / 2;
+          if (S.pEvalNum(p, lo) * S.pEvalNum(p, med) <= 0) hi = med; else lo = med;
+        }
+        out.push((lo + hi) / 2);
+      }
+      previo = y1;
+    }
+    return out;
+  }
+  function raicesReales(pol) {
+    var rr = S.raicesRacionales(pol);
+    var out = rr.raices.map(function (z) { return { raiz: z.raiz, mult: z.mult }; });
+    var resto = S.pRecorta(rr.resto);
+    if (!S.pEsCero(resto) && S.pGrado(resto) >= 2) {
+      var a = resto, b = S.pDeriva(resto), g = 0;          /* mcd(p, p') */
+      while (!S.pEsCero(b) && g++ < 20) { var t = S.pDiv(a, b).r; a = b; b = t; }
+      var simple = S.pGrado(a) > 0 ? S.pDiv(resto, a).q : resto;
+      var mult = 0, p = resto;
+      while (S.pGrado(p) >= S.pGrado(simple)) {
+        var d = S.pDiv(p, simple);
+        if (!S.pEsCero(d.r)) break;
+        p = d.q; mult++;
+      }
+      if (S.pGrado(simple) === 2) {
+        var C = S.solCuadratica(simple[2], simple[1], simple[0]);
+        if (C.tipo === 'dos') {
+          C.raices.forEach(function (x) { out.push({ raiz: raizIrracional(x, simple), mult: mult || 1 }); });
+        }
+      } else {
+        raicesNumericas(simple).forEach(function (x) { out.push({ raiz: raizAproximada(x), mult: 1 }); });
+      }
+    }
+    out.sort(function (u, v) { return u.raiz.val() - v.raiz.val(); });
+    return out;
+  }
+  /* Rango en una raíz irracional: Gauss numérico con tolerancia */
+  function rangoNumerico(Q, x) {
+    var A = Q.A.map(function (f) { return f.map(function (p) { return S.pEvalNum(p, x); }); });
+    var m = A.length, n = A[0].length, r = 0, c, i, j, escala = 1;
+    A.forEach(function (f) { f.forEach(function (v) { escala = Math.max(escala, Math.abs(v)); }); });
+    for (c = 0; c < n && r < m; c++) {
+      var piv = -1, mejor = 1e-8 * escala;
+      for (i = r; i < m; i++) if (Math.abs(A[i][c]) > mejor) { mejor = Math.abs(A[i][c]); piv = i; }
+      if (piv < 0) continue;
+      var tmp = A[r]; A[r] = A[piv]; A[piv] = tmp;
+      for (i = r + 1; i < m; i++) {
+        var f = A[i][c] / A[r][c];
+        for (j = c; j < n; j++) A[i][j] -= f * A[r][j];
+      }
+      r++;
+    }
+    return r;
+  }
+  /* La matriz con la letra sustituida por la raíz: exacta (radicales) si
+     el factor es de grado 2; si no, con decimales. */
+  function matrizEn(Q, raiz) {
+    var a = Q.A.map(function (fila) {
+      return fila.map(function (p) {
+        if (S.pGrado(p) <= 0) return p[0] || new S.Frac(0);
+        if (raiz.factor) {
+          var res = S.pDiv(p, raiz.factor).r;        /* p = cociente·factor + (c0 + c1·k) */
+          var c0 = res[0] || new S.Frac(0), c1 = res[1] || new S.Frac(0);
+          var n0 = Number(c0.n), d0 = Number(c0.d), n1 = Number(c1.n), d1 = Number(c1.d);
+          var v = new S.Irr(n0 * d1 * raiz.s + n1 * d0 * raiz.p, n1 * d0 * raiz.q, raiz.r, d0 * d1 * raiz.s);
+          return v.esRacional() ? v.frac() : raizIrracional(v, null);
+        }
+        var x = S.pEvalNum(p, raiz.val());
+        return Math.abs(x - Math.round(x)) < 1e-9 ? new S.Frac(Math.round(x)) : raizAproximada(x);
+      });
+    });
+    return { a: a, f: Q.f, c: Q.c };
+  }
+
   function detParam(A, letra) {
     var Q = matParam(A, letra);
     var R = polDeMatriz(Q, Q.letra);
     var pol = R.pol, L = Q.letra;
     var pasos = [];
     pasos.push({
-      descripcion: 'We develop the determinant by trying ' + L + ' as any number. ' +
-        'There is a polynomial in ' + L + '.',
+      descripcion: 'We expand the determinant treating ' + L + ' as any number. ' +
+        'We get a polynomial in ' + L + '.',
       tex: '\\det(A) = ' + R.tex
     });
     if (S.pEsCero(pol)) {
       pasos.push({
-        descripcion: 'The polynomial is identically zero: the determinant is 0 for any ' +
+        descripcion: 'The polynomial is identically zero: the determinant is 0 for every ' +
           'value of ' + L + '.',
         tex: '\\det(A) = 0'
       });
@@ -1182,8 +1305,8 @@
         raices: [], factorizacion: null, factorTex: '0', casos: [], tabla: [
           { caso: 'for any value of ' + L, condicion: L + ' \\in \\mathbb{R}',
             det: F0(), detTxt: '0', rango: null,
-            explicacion: 'The determinant is 0 for any value of ' + L + 'The matrix is always ' +
-              'it is singular and never inverse.' }
+            explicacion: 'The determinant is 0 for any value of ' + L + ': the matrix is always ' +
+              'singular and never has an inverse.' }
         ],
         siempreNulo: true, constante: false, cuadratica: null,
         matTex: R.matTex, orden: R.orden, pasos: pasos
@@ -1192,12 +1315,12 @@
     var grado = S.pGrado(pol);
     var constante = grado === 0;
     var fact = S.factorizaPol(pol);
-    var rr = S.raicesRacionales(pol);
-    var raices = rr.raices.map(function (z) {
-      var Av = evalParam(Q, z.raiz);
+    var raices = raicesReales(pol).map(function (z) {
+      var irr = z.raiz.irracional;
+      var Av = irr ? matrizEn(Q, z.raiz) : evalParam(Q, z.raiz);
       return {
         valor: z.raiz, mult: z.mult, tex: L + ' = ' + fTex(z.raiz), txt: L + ' = ' + numTxt(z.raiz),
-        matriz: Av, rango: S.rango(Av), det: S.det(Av)
+        matriz: Av, rango: irr ? rangoNumerico(Q, z.raiz.val()) : S.rango(Av), det: irr ? F0() : S.det(Av)
       };
     });
     var cuad = null;
@@ -1206,14 +1329,14 @@
     }
     if (constante) {
       pasos.push({
-        descripcion: 'The polynomial does not depend on ' + L + ': the determinant is always valid ' +
+        descripcion: 'The polynomial does not depend on ' + L + ': the determinant is always ' +
           numTxt(pol[0]) + '.',
         tex: '\\det(A) = ' + fTex(pol[0])
       });
     } else {
       pasos.push({
-        descripcion: 'We solve the equation det(A) = 0 to know for which values of ' + L +
-          ' the determinant is annulled.',
+        descripcion: 'We solve the equation det(A) = 0 to find out for which values of ' + L +
+          ' the determinant is zero.',
         tex: R.tex + ' = 0'
       });
       pasos.push({
@@ -1221,8 +1344,8 @@
           ? 'The solutions are ' + raices.map(function (z) { return numTxt(z.valor); }).join(' and ') +
             '. For these values the determinant is 0 and the matrix has no inverse; for ' +
             'any other value of ' + L + ' the determinant is non-zero.'
-          : 'The equation has no real rational solution, so the determinant does not ' +
-            'null for any integer or fractional value of ' + L + '.',
+          : 'The equation has no real solution, so the determinant is not ' +
+            'zero for any value of ' + L + '.',
         tex: raices.length
           ? raices.map(function (z) { return z.tex; }).join(', \\quad ')
           : '\\varnothing'
@@ -1232,8 +1355,8 @@
       return {
         valor: z.valor, tex: z.tex, condicion: z.tex, det: F0(), detTxt: '0',
         rango: z.rango, matriz: z.matriz,
-        explicacion: 'With ' + L + ' = ' + numTxt(z.valor) + ' the determinant is nullified, the rank ' +
-          'down to ' + z.rango + ' and the matrix has no inverse.'
+        explicacion: 'With ' + L + ' = ' + numTxt(z.valor) + ' the determinant is zero, the rank ' +
+          'drops to ' + z.rango + ' and the matrix has no inverse.'
       };
     });
     var cond = raices.length
@@ -1248,8 +1371,8 @@
     tabla.push({
       caso: raices.length ? '$' + cond + '$' : 'for any value of $' + L + '$',
       condicion: cond, det: null, detTxt: 'other than 0', rango: R.orden,
-      explicacion: 'In the general case the determinant is nonzero, the rank is ' + R.orden +
-        ' and the matrix has inverse.'
+      explicacion: 'In the general case the determinant is non-zero, the rank is ' + R.orden +
+        ' and the matrix has an inverse.'
     });
     return {
       pol: pol, polTex: R.tex, tex: R.tex, grado: grado, letra: L,
@@ -1261,13 +1384,20 @@
     };
   }
 
+  /* "of order 3" or "of orders 2 and 3": the minors that vanish if the rank drops to r */
+  function ordenesNulos(r, g) {
+    var a = [], o;
+    for (o = r + 1; o <= g; o++) a.push(o);
+    return a.length > 1 ? 'of orders ' + a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1] : 'of order ' + g;
+  }
+
   function rangoParamEstudio(A, letra) {
     var Q = matParam(A, letra);
     var L = Q.letra;
     var maxi = Math.min(Q.f, Q.c);
     var pasos = [];
     pasos.push({
-      descripcion: 'The matrix is of ' + Q.f + '×' + Q.c + ', so your rank is as high as ' + maxi +
+      descripcion: 'The matrix is ' + Q.f + '×' + Q.c + ', so its rank is at most ' + maxi +
         ' for any value of ' + L + '.',
       tex: S.matParamTex(Q)
     });
@@ -1287,33 +1417,36 @@
           var dp = S.pRecorta(detPolSub(Q.A, filas[p], cols[q]));
           if (S.pEsCero(dp)) continue;
           if (S.pGrado(dp) === 0) { hayConstante = true; cands = []; vistos = {}; break; }
-          S.raicesRacionales(dp).raices.forEach(function (z) {
-            var kx = z.raiz.txt();
-            if (!vistos[kx]) { vistos[kx] = 1; cands.push(z.raiz); }
+          raicesReales(dp).forEach(function (z) {
+            var ya = cands.filter(function (c) { return Math.abs(c.val() - z.raiz.val()) < 1e-9; })[0];
+            if (!ya) cands.push(z.raiz);
+            else if (z.raiz.factor && ya.irracional && !ya.factor) cands[cands.indexOf(ya)] = z.raiz;
           });
         }
       }
     }
     pasos.push({
-      descripcion: hayConstante
-        ? 'There is a minor of order ' + generico + ' which does not depend on ' + L + ' and it\'s not zero, so ' +
+      descripcion: generico === 0
+        ? 'All the entries of the matrix are zero, so the rank is 0 for any value of ' + L + '.'
+        : hayConstante
+        ? 'There is a minor of order ' + generico + ' which does not depend on ' + L + ' and is not zero, so ' +
           'the rank is ' + generico + ' for any value of ' + L + '.'
-        : 'Let\'s match the lower order to zero ' + generico + ' and we solve: the values of ' + L +
-          ' all of them are the only ones who can lower the rank.',
+        : 'We set to zero the minors of order ' + generico + ' and solve: the values of ' + L +
+          ' that make all of them zero are the only ones that can lower the rank.',
       tex: ''
     });
     /* 3 · los candidatos que de verdad bajan el rango */
     cands.sort(function (x, y) { return x.val() - y.val(); });
     var criticos = [];
     cands.forEach(function (v) {
-      var Av = evalParam(Q, v);
-      var RM = rangoMenores(Av);
+      var Av = v.irracional ? matrizEn(Q, v) : evalParam(Q, v);
+      var RM = v.irracional ? { rango: rangoNumerico(Q, v.val()) } : rangoMenores(Av);
       if (RM.rango < generico) {
         criticos.push({
           valor: v, tex: L + ' = ' + fTex(v), txt: L + ' = ' + numTxt(v),
-          rango: RM.rango, matriz: Av, estudio: RM,
-          descripcion: 'With ' + L + ' = ' + numTxt(v) + ' all Minors of Order ' + generico +
-            ' are nullified and the low rank a ' + RM.rango + '.'
+          rango: RM.rango, matriz: Av, estudio: v.irracional ? null : RM,
+          descripcion: 'With ' + L + ' = ' + numTxt(v) + ' all the minors ' + ordenesNulos(RM.rango, generico) +
+            ' vanish and the rank drops to ' + RM.rango + '.'
         });
       }
     });
@@ -1325,23 +1458,23 @@
       : L + ' \\in \\mathbb{R}';
     pasos.push({
       descripcion: criticos.length
-        ? 'For any other value of ' + L + ' there is a minor order ' + generico +
-          ' nonzero, so the rank is ' + generico + '.'
-        : 'The rank is worth ' + generico + ' for any value of ' + L + '.',
+        ? 'For any other value of ' + L + ' there is a minor of order ' + generico +
+          ' that is non-zero, so the rank is ' + generico + '.'
+        : 'The rank is ' + generico + ' for any value of ' + L + '.',
       tex: '\\operatorname{rg}(A) = ' + generico
     });
     var tabla = criticos.map(function (cr) {
       return {
         caso: '$' + cr.tex + '$', condicion: cr.tex, rango: cr.rango,
-        explicacion: 'When substituting ' + L + ' = ' + numTxt(cr.valor) + ' all minors are cancelled ' +
-          'of order ' + generico + ', and rank remains ' + cr.rango + ': some row happens to be ' +
+        explicacion: 'When substituting ' + L + ' = ' + numTxt(cr.valor) + ' the minors that vanish are all the ones ' +
+          ordenesNulos(cr.rango, generico) + ', and the rank is left at ' + cr.rango + ': some row becomes a ' +
           'linear combination of the others.'
       };
     });
     tabla.push({
       caso: criticos.length ? '$' + cond + '$' : 'for any value of $' + L + '$',
       condicion: cond, rango: generico,
-      explicacion: 'In the general case there is a minor ' + generico + ' non-zero, so ' +
+      explicacion: generico === 0 ? 'All the entries are zero, so the rank is 0.' : 'In the general case there is a minor of order ' + generico + ' that is non-zero, so ' +
         'that the rank is ' + generico + '.'
     });
     var tex = criticos.length
@@ -1349,7 +1482,7 @@
         criticos.map(function (cr) {
           return '\\operatorname{rg}(A) = ' + cr.rango + ' \\text{ if } ' + cr.tex;
         }).join('; \\quad ')
-      : '\\operatorname{rg}(A) = ' + generico + ' \\text{ for everything } ' + L;
+      : '\\operatorname{rg}(A) = ' + generico + ' \\text{ for all } ' + L;
     return {
       letra: L, generico: generico, criticos: criticos, tabla: tabla, pasos: pasos,
       tex: tex, condicionGeneral: cond, matTex: S.matParamTex(Q),
@@ -1394,6 +1527,8 @@
 
   /* parámetro */
   S.polDeMatriz = polDeMatriz;
+  S.raicesReales = raicesReales;
+  S.matrizEn = matrizEn;
   S.detParam = detParam;
   S.rangoParamEstudio = rangoParamEstudio;
   S.matParamDe = matParam;

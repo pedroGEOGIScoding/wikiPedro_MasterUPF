@@ -1,12 +1,12 @@
 ---
-title: "Topic 2.4 Calculating a determinant using its properties"
-subtitle: "Mathematics Applied to CCSS · 2nd Baccalaureate   Determinants (Part 4 of 16)"
+title: "Topic 2.4 Computing a determinant using its properties"
+subtitle: "Mathematics applied to the Social Sciences · Year 2 Baccalaureate — Determinants (Part 4 of 16)"
 filename: 04-calculo-con-propiedades
 author: "Pedro Martínez Durán"
 date-modified: last-modified
 date-format: full
-description: "Calculation strategy with determinants, with the protocol of looking before operating, the naked eye detection of zero lines, equal lines, proportional or linear combination of the others, the extraction of common factors from a line or the entire matrix, triangulation by the property of adding to one line a multiple of another and several complete examples of order 3 and order 4 solved undeveloped, with manipulable applets."
-categories: [Determinants, properties, Common factor, Triangulation, strategy, 2 Batx, CCSS Mathematics]
+description: A strategy for computing determinants, with the protocol of looking before operating, spotting at a glance lines of zeros and lines that are equal, proportional or a linear combination of the others, taking common factors out of a line or out of the whole matrix, reducing to triangular form with the property of adding to a line a multiple of another, and several complete examples of order 3 and order 4 solved without expanding, with hands-on applets.
+categories: [determinants, properties, common factor, triangularization, strategy, 2 Batx, CCSS Mathematics]
 toc: true
 number-sections: true
 lightbox:
@@ -20,37 +20,37 @@ format:
     html-math-method: katex
 ---
 
-## What is this paragraph about?
+## What this section is about
 
-There are two ways to deal with a determinant. The first is to start calculating: apply Sarrus, chain the six products and trust not to lose any sign. The second consists of **look at it first**, look for a structure in it that allows simplifying it and only then, if necessary, calculate. The difference between the two is not in style, but in results: the first fails as soon as the order passes three or the numbers grow; the second always works.
+There are two ways of tackling a determinant. The first one is to jump straight into the calculation: apply Sarrus, chain the six products and trust that you will not lose any sign. The second one is to **look at it first**, search it for a structure that lets you simplify it, and only then, if necessary, calculate. The difference between them is not one of style but of results: the first fails as soon as the order goes beyond three or the numbers grow; the second always works.
 
-This section teaches the second. With the eleven properties of the previous part in hand, you will learn a **inspection protocol** it is applied before writing anything, and three simplification techniques that solve the vast majority of exercises: recognize the determinants that are worth zero, extract common factors and triangular with property 9.
+This section teaches the second one. With the eleven properties of the previous part in hand, you are going to learn an **inspection protocol** that is applied before writing anything, and three simplification techniques that solve the vast majority of exercises: recognizing determinants that are equal to zero, taking out common factors and reducing to triangular form with property 9.
 
-You will see determinants of order 4 solved without having studied the development by cofactors yet, and you will also see determinants with letters that are resolved in three lines. The idea that should stay is simple y is valid for the entire course: **in mathematics, observation is a form of calculation**.
+You will see determinants of order 4 solved without having studied cofactor expansion yet, and you will also see determinants with letters that are solved in three lines. The idea you should keep is simple and applies to the whole course: **in mathematics, observation is a form of calculation**.
 
-## Before calculating, look
+## Look before you calculate
 
 ::: {.callout-note}
 ## Inspection protocol
 
-Before writing a single multiplication, go through this list in order:
+Faced with any determinant, and before writing a single multiplication, go through this checklist in order:
 
-1. There is one **line of zeros**? If there is, the determinant is $0$ and we're done.
-2. There is **two equal lines**? If there are, okay $0$.
-3. There is **two proportional lines**? If there are, okay $0$.
-4. Is there a line that is **sum or linear combination** of others? If there is, okay $0$.
+1. Is there a **line of zeros**? If there is, the determinant is $0$ and we are done.
+2. Are there **two equal lines**? If there are, it is $0$.
+3. Are there **two proportional lines**? If there are, it is $0$.
+4. Is there a line that is a **sum or a linear combination** of others? If there is, it is $0$.
 5. Is the matrix **triangular or diagonal**? If it is, the result is the product of the main diagonal.
-6. There are some **common factor** in some line? If there is, take it out and work with smaller numbers.
-7. There are some **$1$ or $-1$** well located? If there is, use pivot to make zeros.
+6. Is there a **common factor** in any line? If there is, take it out and work with smaller numbers.
+7. Is there a **$1$ or $-1$** in a good position? If there is, use it as a pivot to create zeros.
 
-Only if none of the seven questions bear fruit does one move on to direct calculation.
+Only if none of the seven questions pays off do we move on to the direct calculation.
 :::
 
-The first four questions are zero detectors; the last three are simplifying. Touring the list takes twenty seconds and often saves the entire exercise.
+The first four questions are zero detectors; the last three are simplifiers. Going through the list takes twenty seconds and often saves the whole exercise.
 
 ### The four zero detectors
 
-The eye should be trained with specific cases. In the following four determinants the result is $0$ and in none of them it is necessary to calculate anything:
+It is worth training your eye with specific cases. In the following four determinants the result is $0$ and none of them requires any calculation:
 
 $$
 \begin{vmatrix} 3 & 1 & 4 \\ 0 & 0 & 0 \\ 2 & 9 & 1 \end{vmatrix},
@@ -62,27 +62,27 @@ $$
 \begin{vmatrix} 1 & 5 & 6 \\ 2 & 3 & 5 \\ 4 & 1 & 5 \end{vmatrix}
 $$
 
-In the first one there is a row of zeros. In the second, $F_2 = 2F_1$: proportional rows. In the third, $F_3 = F_1 + F_2$, a linear combination row of the others. And in the fourth the trap is in the columns: $C_3 = C_1 + C_2$, because $1+5=6$, $2+3=5$ and $4+1=5$. The latter is the most difficult to see, and so the protocol must be traversed **looking at rows and columns**, not just rows.
+In the first one there is a row of zeros. In the second, $F_2 = 2F_1$: proportional rows. In the third, $F_3 = F_1 + F_2$, one row is a linear combination of the others. And in the fourth the trap is in the columns: $C_3 = C_1 + C_2$, because $1+5=6$, $2+3=5$ and $4+1=5$. This last one is the hardest to see, and that is why the protocol must be applied **looking at rows and columns**, not just rows.
 
 ::: {.callout-caution}
-## The Three Dismissals of Inspection
+## The three inspection slips
 
-**Look only at the rows.** Property 1 ensures that everything is the same for columns, and many statements hide symmetry there. Get used to reading the determinant in both directions.
+**Looking only at the rows.** Property 1 guarantees that everything holds equally for columns, and many exercises hide the symmetry there. Get used to reading the determinant in both directions.
 
-**Look for whole proportions only.** Two lines can rightly be proportional $\tfrac{1}{2}$, $-3$ or $0{,}4$. Check the reason in all positions, not just in the first.
+**Looking only for whole-number proportions.** Two lines can be proportional with ratio $\tfrac{1}{2}$, $-3$ or $0.4$. Check the ratio in all positions, not just in the first one.
 
-**Confusing “has zeros” with “value zero.”** A matrix filled with scattered zeros may have non-zero determinant. Just one **whole line** zeros cancel it for sure.
+**Confusing «it has zeros» with «it is zero».** A matrix full of scattered zeros can have a nonzero determinant. Only a **whole line** of zeros guarantees that it vanishes.
 :::
 
-### Inspection of a complete case
+### Inspecting a complete case
 
 $$
 \begin{vmatrix} 12 & 7 & 19 \\ -4 & 25 & 21 \\ 8 & 32 & 40 \end{vmatrix}
 $$
 
-The numbers invite you to calculate quickly and poorly: six two-figure products and a final subtraction with many probabilities of neglect. Before that, let's go through the protocol.
+The numbers tempt you to calculate quickly and badly: six products of two-digit numbers and a final subtraction with plenty of chances for a slip. Before that, let us go through the protocol.
 
-There are no lines of zeros, nor equals, nor proportionals. The third row is a multiple of $8$, so there is already something to take advantage of. But it is worth continuing to look, and in particular to look **columns**. Look at the first row: $12 + 7 = 19$. Now the second: $-4 + 25 = 21$. And the third: $8 + 32 = 40$. The same is true of all three, that is,
+There are no lines of zeros, no equal lines and no proportional lines. The third row is a multiple of $8$, so there is already something to take advantage of. But it is worth looking further, and in particular looking at **the columns**. Look at the first row: $12 + 7 = 19$. Now the second one: $-4 + 25 = 21$. And the third one: $8 + 32 = 40$. The same thing happens in all three, that is,
 
 $$
 C_3 = C_1 + C_2
@@ -90,163 +90,163 @@ $$
 
 The third column is a linear combination of the other two and, by property 8, the determinant is **zero**. Zero multiplications, zero risk of error.
 
-This example teaches two things. First, that a relationship may be hidden in columns when rows say nothing. And the second, that it is convenient to check simple additions and subtractions between lines  $C_1+C_2$, $F_1-F_2$, $F_1+F_3$   before giving up the inspection: they are the most common linear combinations in the statements.
+This example teaches two things. The first is that a relation can be hidden in the columns when the rows tell you nothing. And the second is that it pays to check simple sums and differences between lines —$C_1+C_2$, $F_1-F_2$, $F_1+F_3$— before giving up on the inspection: these are the most common linear combinations in exercises.
 
 ### Applet · Shortcuts and detectors {.unnumbered}
 
-This applet is a vision coach. Enter a square matrix and, before you press anything, decide if its determinant is worth zero and why; then ask for the analysis and the panel will tell you what properties it has detected  line of zeros, equal lines, proportionals, linear combination, triangular structure, common factors  and what is the shortest path to the result. Use prepared scenarios to train difficult cases, especially those that hide the relationship in columns and not in rows. A good exercise: load a stage, cover the screen with your hand, bet on a value and check it later. Repeat until you hit ten in a row.
+This applet is an eye trainer. Enter a square matrix and, before looking at the result, decide for yourself whether its determinant is zero and why; then compare it with the analysis, which updates automatically: the panel tells you which properties it has detected —a line of zeros, equal lines, proportional lines, a linear combination, triangular structure, common factors— and which is the shortest route to the result. Use the ready-made scenarios to practice the hard cases, especially those that hide the relation in the columns rather than in the rows. A good exercise: load a scenario, cover the screen with your hand, bet on a value and check it afterwards. Repeat until you get ten right in a row.
 
 ::: {#panel-atajos .applet-panel data-applet-det="atajos"}
 :::
 
-## Take common factor out of a line
+## Taking a common factor out of a line
 
-The property 5 says that multiplying a line by $k$ multiplies the determinant by $k$. Read the other way around, it allows **to extract** a common factor from a line and pull it out of the determinant. It is the technique that most simplifies the calculation when large numbers or fractions appear.
+Property 5 says that multiplying a line by $k$ multiplies the determinant by $k$. Read backwards, it allows you to **extract** a common factor from a line and take it outside the determinant. It is the technique that simplifies the calculation the most when large numbers or fractions appear.
 
 ::: {.callout-important}
-## One factor for each line, not each matrix
+## One factor for each line, not one for each matrix
 
-When you take out a common factor, make it very clear **from which line** you have taken it out, and that you only take it out **once**. The classic error is to see that all elements of the matrix are multiples of $2$ and write a single $2$ out. If the matrix is of order 3 and the three rows are divided by $2$, three deuces come out, i.e. $2^{3} = 8$. It is the same question of $|kA| = k^{n}|A|$ seen from the other side.
+When you take out a common factor, make it very clear **which line** you took it from, and that you take it out only **once**. The classic mistake is to see that all the entries of the matrix are multiples of $2$ and to write a single $2$ outside. If the matrix has order 3 and all three rows are divided by $2$, three twos come out, that is, $2^{3} = 8$. It is the same question as $|kA| = k^{n}|A|$ seen from the other side.
 :::
 
-### Example 1. A factor in each row
+### Worked example 1. A factor in each row
 
 $$
 \begin{vmatrix} 3 & 6 & 9 \\ 2 & 5 & 1 \\ 4 & 0 & 8 \end{vmatrix}
 $$
 
-The first row is a multiple of $3$ and the third is a multiple of $4$. We take out the two factors:
+The first row is a multiple of $3$ and the third one of $4$. We take out both factors:
 
 $$
 = 3\cdot\begin{vmatrix} 1 & 2 & 3 \\ 2 & 5 & 1 \\ 4 & 0 & 8 \end{vmatrix}
 = 3\cdot 4\cdot\begin{vmatrix} 1 & 2 & 3 \\ 2 & 5 & 1 \\ 1 & 0 & 2 \end{vmatrix}
 $$
 
-Now Sarrus on small numbers. Positives: $1\cdot 5\cdot 2 = 10$, $2\cdot 1\cdot 1 = 2$ and $3\cdot 2\cdot 0 = 0$, that add $12$. Negatives: $3\cdot 5\cdot 1 = 15$, $1\cdot 1\cdot 0 = 0$ and $2\cdot 2\cdot 2 = 8$, that add $23$. Thus, the inner determinant is equal to $12 - 23 = -11$ and
+Now Sarrus with small numbers. Positive products: $1\cdot 5\cdot 2 = 10$, $2\cdot 1\cdot 1 = 2$ and $3\cdot 2\cdot 0 = 0$, which add up to $12$. Negative products: $3\cdot 5\cdot 1 = 15$, $1\cdot 1\cdot 0 = 0$ and $2\cdot 2\cdot 2 = 8$, which add up to $23$. So the inner determinant is $12 - 23 = -11$ and
 
 $$
 |A| = 12\cdot(-11) = -132
 $$
 
-If we had applied Sarrus directly on the starting matrix we would have handled products like $3\cdot 5\cdot 8 = 120$ and $9\cdot 2\cdot 0$, with much higher risk of arithmetic error.
+If we had applied Sarrus directly to the original matrix we would have handled products such as $3\cdot 5\cdot 8 = 120$ and $9\cdot 2\cdot 0$, with a much greater risk of arithmetic error.
 
-### Example 2. Common factor and detector combined
+### Worked example 2. Common factor and detector combined
 
 $$
 \begin{vmatrix} 101 & 102 & 103 \\ 104 & 105 & 106 \\ 107 & 108 & 109 \end{vmatrix}
 $$
 
-Here there is no obvious common factor and the numbers are uncomfortable. But property 9 allows subtracting columns without altering the result. We do $C_2 \rightarrow C_2 - C_1$ and $C_3 \rightarrow C_3 - C_1$:
+Here there is no obvious common factor and the numbers are awkward. But property 9 allows us to subtract columns without changing the result. We do $C_2 \rightarrow C_2 - C_1$ and $C_3 \rightarrow C_3 - C_1$:
 
 $$
 = \begin{vmatrix} 101 & 1 & 2 \\ 104 & 1 & 2 \\ 107 & 1 & 2 \end{vmatrix}
 $$
 
-And now it jumps to the eye: the third column is twice the second, then the determinant is valid $0$. Three subtractions and a look have substituted six three-figure products.
+And now it jumps out: the third column is twice the second one, so the determinant is $0$. Three subtractions and one look have replaced six products of three-digit numbers.
 
-### Applet · Take out common factor {.unnumbered}
+### Applet · Taking out a common factor {.unnumbered}
 
-Practice extracting factors with this applet. Enter a matrix and the panel tells you, line by line, what is the maximum common divisor of its elements and what is inside when you take it out. Experiment with three situations. First, take out the single-row factor y and make sure that the inner determinant is exactly divided by that number. Second, take factors out of two or three lines in a row and watch them build up by multiplying outside. And third  the most instructive  loads a matrix whose elements are all multiples of $2$, pulls the factor out of each row separately, and checks that the overall result is $2^{n}$, not $2$. Try also with matrices of fractions: drawing a common denominator converts the determinant into another of integers.
+Practice extracting factors with this applet. Enter a matrix and the panel tells you, line by line, the greatest common divisor of its entries and what remains inside when you take it out. Try three situations. First, take out the factor of a single row and check that the inner determinant is divided exactly by that number. Second, take out factors from two or three lines in a row and watch how they accumulate, multiplying outside. And third —the most instructive one—, load a matrix whose entries are all multiples of $2$, take out the factor of each row separately and check that the overall result is $2^{n}$, not $2$. Also try matrices with fractions: taking out a common denominator turns the determinant into one with whole numbers.
 
 ::: {#panel-factorComun .applet-panel data-applet-det="factorComun"}
 :::
 
-### Example 3. Common factor with letters
+### Worked example 3. Common factor with letters
 
 $$
 \begin{vmatrix} 1 & a & b+c \\ 1 & b & a+c \\ 1 & c & a+b \end{vmatrix}
 $$
 
-The structure suggests adding the second column to the third. We do $C_3 \rightarrow C_3 + C_2$, an operation that by property 9 does not alter the determinant:
+The structure suggests adding the second column to the third one. We do $C_3 \rightarrow C_3 + C_2$, an operation that, by property 9, does not change the determinant:
 
 $$
 = \begin{vmatrix} 1 & a & a+b+c \\ 1 & b & a+b+c \\ 1 & c & a+b+c \end{vmatrix}
 $$
 
-Now the third column has common factor $a+b+c$, which we take out:
+Now the third column has a common factor $a+b+c$, which we take outside:
 
 $$
 = (a+b+c)\cdot\begin{vmatrix} 1 & a & 1 \\ 1 & b & 1 \\ 1 & c & 1 \end{vmatrix} = (a+b+c)\cdot 0 = 0
 $$
 
-because the remaining determinant has the first and third columns equal. The result is $0$ **for any values of $a$, $b$ and $c$**, and has been obtained without developing a single product.
+because the remaining determinant has its first and third columns equal. The result is $0$ **for any values of $a$, $b$ and $c$**, and it has been obtained without expanding a single product.
 
-## Triangular with property 9
+## Triangular form with property 9
 
-The most powerful technique of the section is to use $F_i \rightarrow F_i + k\,F_j$ to make zeros until leaving the triangular matrix, and then apply the property 11: the determinant is the product of the main diagonal.
+The most powerful technique of the section consists in using $F_i \rightarrow F_i + k\,F_j$ to create zeros until the matrix is triangular, and then applying property 11: the determinant is the product of the main diagonal.
 
 ::: {.callout-note}
 ## The method, step by step
 
-1. **Get a $1$ or $-1$ in the upper left corner.** If there is not, exchange two lines to take it there, remembering that each exchange changes the sign; or take a common factor from some line to make it.
-2. **Make zeros in the rest of the first column** with transformations of type $F_i \rightarrow F_i - a_{i1}F_1$. None of them alter the determinant.
-3. **Repeat the process** with the position element $(2,2)$ for the second column, then with the $(3,3)$, and so on.
-4. **Multiply the main diagonal** of the obtained triangular matrix and do not forget the signs of the exchanges or the factors you have taken out.
+1. **Get a $1$ or a $-1$ in the top left corner.** If there is none, swap two lines to bring one there, remembering that each swap changes the sign; or take a common factor out of some line to create one.
+2. **Create zeros in the rest of the first column** with transformations of the type $F_i \rightarrow F_i - a_{i1}F_1$ if the pivot is $1$, or $F_i \rightarrow F_i + a_{i1}F_1$ if it is $-1$. None of them changes the determinant.
+3. **Repeat the process** with the entry in position $(2,2)$ for the second column, then with $(3,3)$, and so on.
+4. **Multiply the main diagonal** of the triangular matrix obtained, and do not forget the signs from the swaps or the factors you have taken out.
 :::
 
 ::: {.callout-warning}
 ## The three operations are not interchangeable
 
-Repeat it mentally every time you make a transformation:
+Repeat it in your head every time you make a transformation:
 
-- $F_i \rightarrow F_i + k\,F_j$: the Determinant **does not change**. It's the free operation.
-- $F_i \leftrightarrow F_j$: the Determinant **change of sign**.
-- $F_i \rightarrow k\,F_i$: the Determinant **is multiplied by $k$**, so you have to divide by $k$ in the end, or better, write the factor out at the time you take it out.
+- $F_i \rightarrow F_i + k\,F_j$: the determinant **does not change**. It is the free operation.
+- $F_i \leftrightarrow F_j$: the determinant **changes sign**.
+- $F_i \rightarrow k\,F_i$: the determinant **is multiplied by $k$**, so you have to divide by $k$ at the end or, better, write the factor outside at the moment you take it out.
 
-And a fourth that **no** is valid: cannot be substituted $F_i$ by $2F_i + 3F_j$ and go on as if nothing, because there is a hidden multiplication that multiplies the determinant by $2$. If you need to do so, write the corresponding $\tfrac{1}{2}$ outside of the determinant.
+And a fourth one that is **not** valid: you cannot replace $F_i$ with $2F_i + 3F_j$ and carry on as if nothing had happened, because there is a hidden multiplication there that multiplies the determinant by $2$. If you need to do it, write the corresponding $\tfrac{1}{2}$ outside the determinant.
 :::
 
-### Example 4. Triangulation in order 3
+### Worked example 4. Triangular form for order 3
 
-Calculate
+Find
 
 $$
 |A| = \begin{vmatrix} 2 & -1 & 3 \\ 1 & 2 & -1 \\ 3 & 1 & 4 \end{vmatrix}
 $$
 
-**Step 1.** There is not a $1$ in the corner, but there is a $(2,1)$ in the position. We swap the first two rows, which changes the sign:
+**Step 1.** There is no $1$ in the corner, but there is one in position $(2,1)$. We swap the first two rows, which changes the sign:
 
 $$
 |A| = -\begin{vmatrix} 1 & 2 & -1 \\ 2 & -1 & 3 \\ 3 & 1 & 4 \end{vmatrix}
 $$
 
-**Step 2.** We make zeros under the pivot with $F_2 \rightarrow F_2 - 2F_1$ and $F_3 \rightarrow F_3 - 3F_1$. The second row becomes $(2-2,\ -1-4,\ 3+2) = (0,\,-5,\,5)$ and the third $(3-3,\ 1-6,\ 4+3) = (0,\,-5,\,7)$:
+**Step 2.** We create zeros below the pivot with $F_2 \rightarrow F_2 - 2F_1$ and $F_3 \rightarrow F_3 - 3F_1$. The second row becomes $(2-2,\ -1-4,\ 3+2) = (0,\,-5,\,5)$ and the third one $(3-3,\ 1-6,\ 4+3) = (0,\,-5,\,7)$:
 
 $$
 |A| = -\begin{vmatrix} 1 & 2 & -1 \\ 0 & -5 & 5 \\ 0 & -5 & 7 \end{vmatrix}
 $$
 
-**Step 3.** With $F_3 \rightarrow F_3 - F_2$ the third row remains $(0,\,0,\,2)$:
+**Step 3.** With $F_3 \rightarrow F_3 - F_2$ the third row becomes $(0,\,0,\,2)$:
 
 $$
 |A| = -\begin{vmatrix} 1 & 2 & -1 \\ 0 & -5 & 5 \\ 0 & 0 & 2 \end{vmatrix}
 $$
 
-**Step 4.** The matrix is triangular top, so the inner determinant is the product of the diagonal:
+**Step 4.** The matrix is upper triangular, so the inner determinant is the product of the diagonal:
 
 $$
 |A| = -\bigl(1\cdot(-5)\cdot 2\bigr) = -(-10) = 10
 $$
 
-Check by Sarrus on the original matrix: positive $2\cdot 2\cdot 4 = 16$, $(-1)\cdot(-1)\cdot 3 = 3$ and $3\cdot 1\cdot 1 = 3$, which add up $22$; negative $3\cdot 2\cdot 3 = 18$, $2\cdot(-1)\cdot 1 = -2$ and $(-1)\cdot 1\cdot 4 = -4$, which add up $12$. And indeed $22 - 12 = 10$.
+Check by Sarrus on the original matrix: positive products $2\cdot 2\cdot 4 = 16$, $(-1)\cdot(-1)\cdot 3 = 3$ and $3\cdot 1\cdot 1 = 3$, which add up to $22$; negative products $3\cdot 2\cdot 3 = 18$, $2\cdot(-1)\cdot 1 = -2$ and $(-1)\cdot 1\cdot 4 = -4$, which add up to $12$. And indeed $22 - 12 = 10$.
 
-### Example 5. A Determinant of Order 4
+### Worked example 5. A determinant of order 4
 
-Here Sarrus's rule does not exist and direct development would have $24$ addends. With property 9 it resolves in four steps.
+Here there is no Sarrus rule and the direct expansion would have $24$ terms. With property 9 it is solved in four steps.
 
 $$
 |M| = \begin{vmatrix} 1 & 2 & -1 & 3 \\ 2 & 3 & 1 & -1 \\ -1 & 1 & 4 & 2 \\ 3 & -2 & 0 & 1 \end{vmatrix}
 $$
 
-**Step 1.** The pivot is already: $a_{11} = 1$. We make zeros in the rest of the first column with $F_2 \rightarrow F_2 - 2F_1$, $F_3 \rightarrow F_3 + F_1$ and $F_4 \rightarrow F_4 - 3F_1$:
+**Step 1.** The pivot is already there: $a_{11} = 1$. We create zeros in the rest of the first column with $F_2 \rightarrow F_2 - 2F_1$, $F_3 \rightarrow F_3 + F_1$ and $F_4 \rightarrow F_4 - 3F_1$:
 
 $$
 |M| = \begin{vmatrix} 1 & 2 & -1 & 3 \\ 0 & -1 & 3 & -7 \\ 0 & 3 & 3 & 5 \\ 0 & -8 & 3 & -8 \end{vmatrix}
 $$
 
-Check one of the rows to convince you: the third was $(-1,\,1,\,4,\,2)$ and adding the first is $(-1+1,\ 1+2,\ 4-1,\ 2+3) = (0,\,3,\,3,\,5)$.
+Check one of the rows to convince yourself: the third one was $(-1,\,1,\,4,\,2)$ and, adding the first row to it, we get $(-1+1,\ 1+2,\ 4-1,\ 2+3) = (0,\,3,\,3,\,5)$.
 
-**Step 2.** The new pivot is the $-1$ of the $(2,2)$ position. We make zeros below with $F_3 \rightarrow F_3 + 3F_2$ and $F_4 \rightarrow F_4 - 8F_2$:
+**Step 2.** The new pivot is the $-1$ in position $(2,2)$. We create zeros below it with $F_3 \rightarrow F_3 + 3F_2$ and $F_4 \rightarrow F_4 - 8F_2$:
 
 $$
 |M| = \begin{vmatrix} 1 & 2 & -1 & 3 \\ 0 & -1 & 3 & -7 \\ 0 & 0 & 12 & -16 \\ 0 & 0 & -21 & 48 \end{vmatrix}
@@ -254,49 +254,49 @@ $$
 
 Indeed, $(0,\,3,\,3,\,5) + 3\cdot(0,\,-1,\,3,\,-7) = (0,\,0,\,12,\,-16)$, and $(0,\,-8,\,3,\,-8) - 8\cdot(0,\,-1,\,3,\,-7) = (0,\,0,\,-21,\,48)$.
 
-**Step 3.** Before proceeding, let's take common factor $4$ from the third row so as not to drag large numbers:
+**Step 3.** Before going on, let us take a common factor $4$ out of the third row so as not to drag large numbers along:
 
 $$
 |M| = 4\cdot\begin{vmatrix} 1 & 2 & -1 & 3 \\ 0 & -1 & 3 & -7 \\ 0 & 0 & 3 & -4 \\ 0 & 0 & -21 & 48 \end{vmatrix}
 $$
 
-Now $F_4 \rightarrow F_4 + 7F_3$ leave the last row at $(0,\,0,\,0,\,48-28) = (0,\,0,\,0,\,20)$:
+Now $F_4 \rightarrow F_4 + 7F_3$ turns the last row into $(0,\,0,\,0,\,48-28) = (0,\,0,\,0,\,20)$:
 
 $$
 |M| = 4\cdot\begin{vmatrix} 1 & 2 & -1 & 3 \\ 0 & -1 & 3 & -7 \\ 0 & 0 & 3 & -4 \\ 0 & 0 & 0 & 20 \end{vmatrix}
 $$
 
-**Step 4.** The matrix is triangular. Multiply the diagonal and the extracted factor:
+**Step 4.** The matrix is triangular. We multiply the diagonal and the factor we took out:
 
 $$
 |M| = 4\cdot\bigl(1\cdot(-1)\cdot 3\cdot 20\bigr) = 4\cdot(-60) = -240
 $$
 
-The whole exercise has cost seven transformations and a final multiplication. Compare it to the $24$ four-factor products that the definition would require.
+The whole exercise has cost seven transformations and one final multiplication. Compare it with the $24$ products of four factors that the definition would require.
 
 ::: {.callout-tip}
 ## How to choose the pivot
 
-The quality of a pivot is measured by two criteria. The first is his **value**: a $1$ or a $-1$ avoid fractions, because the coefficients $k$ the transformations come out whole. The second is his **position**: it is in your interest that there are already many zeroes in your row and column, because then there is less work to do.
+The quality of a pivot is measured by two criteria. The first is its **value**: a $1$ or a $-1$ avoids fractions, because the coefficients $k$ of the transformations come out as whole numbers. The second is its **position**: it helps if there are already many zeros in its row and column, because then there is less work to do.
 
-If there is none $1$ in the matrix, you have three resources. Taking a common factor out of some line can make it: from row $(4,\,6,\,10)$ comes a $2$ and there is $(2,\,3,\,5)$. Subtract two similar lines as well: if $F_1$ starts with $7$ and $F_2$ with $6$, the transformation $F_1 \rightarrow F_1 - F_2$ leaves a $1$ in the first position without altering the determinant. And you can always work in columns if you find a better pivot there.
+If there is no $1$ in the matrix, you have three options. Taking a common factor out of some line can create one: from the row $(4,\,2,\,10)$ a $2$ comes out and $(2,\,1,\,5)$ remains. Subtracting two similar lines also works: if $F_1$ starts with $7$ and $F_2$ with $6$, the transformation $F_1 \rightarrow F_1 - F_2$ leaves a $1$ in the first position without changing the determinant. And you can always work with columns if you find a better pivot there.
 :::
 
 ::: {.callout-tip}
-## Why computers do this
+## Why computers do exactly this
 
-The method you have just applied is not a school trick: it is **the** an algorithm that uses any calculation program to obtain determinants, and the reason is purely economic. Calculating an order determinant $n$ by definition requires the order of $n!$ products: $24$ in order 4, $120$ in order 5, more than three and a half million in order 10. Triangular with property 9, on the other hand, requires the order of $n^{3}$ operations: some $64$ in order 4 and a thousand in order 10.
+The method you have just applied is not a school trick: it is **the** algorithm used by any computing program to obtain determinants, and the reason is purely economic. Computing a determinant of order $n$ from the definition requires of the order of $n!$ products: $24$ for order 4, $120$ for order 5, more than three and a half million for order 10. Reducing to triangular form with property 9, on the other hand, requires of the order of $n^{3}$ operations: about $64$ for order 4 and about a thousand for order 10.
 
-The difference quickly becomes abysmal. A determinant of order 20 would, by definition, have more than two trillion additions, while triangulation solves it in a few thousand operations. Therefore, even if in the exam you handle orders 3 and 4, the technique you are learning is the same that applies to matrices of thousands of rows in economics, logistics or image processing.
+The gap soon becomes enormous. A determinant of order 20 would have, by the definition, more than two quintillion terms, while triangular reduction solves it in a few thousand operations. That is why, although in the exam you will handle orders 3 and 4, the technique you are learning is the same one applied to matrices with thousands of rows in economics, logistics or image processing.
 :::
 
-### Example 6. A determinant with a parameter solved by properties
+### Worked example 6. A determinant with a parameter solved by properties
 
 $$
 \begin{vmatrix} a+1 & a & a \\ a & a+1 & a \\ a & a & a+1 \end{vmatrix}
 $$
 
-Each row adds the same, $3a+1$. Let's take advantage of it with $C_1 \rightarrow C_1 + C_2 + C_3$, which is a linear combination of the other columns and therefore does not alter the determinant:
+Each row adds up to the same value, $3a+1$. Let us use it with $C_1 \rightarrow C_1 + C_2 + C_3$, which consists in adding the other two columns to the first one and therefore does not change the determinant:
 
 $$
 = \begin{vmatrix} 3a+1 & a & a \\ 3a+1 & a+1 & a \\ 3a+1 & a & a+1 \end{vmatrix}
@@ -309,45 +309,45 @@ $$
 = (3a+1)\cdot\begin{vmatrix} 1 & a & a \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{vmatrix} = (3a+1)\cdot 1 = 3a+1
 $$
 
-The result is a polynomial of the first degree in $a$, obtained undeveloped. The usual question is solved by the way: the matrix has no inverse when $3a+1 = 0$, that is, for $a = -\tfrac{1}{3}$.
+The result is a first-degree polynomial in $a$, obtained without expanding. Along the way we have also answered the usual question: the matrix has no inverse when $3a+1 = 0$, that is, for $a = -\tfrac{1}{3}$.
 
-### Applet · Property Challenge {.unnumbered}
+### Applet · Properties challenge {.unnumbered}
 
-It’s time to check if you have internalized the strategy. This applet proposes determinants of increasing difficulty and asks you to **choose the transformation** at each step, instead of giving you the result done: take out a factor, exchange two lines, add a multiple of another to one line or declare that the determinant is zero for a specific property. The panel applies your choice, updates the matrix and keeps track of the accumulated factor, letting you know if you forget a sign or factor. Try to solve each challenge in the minimum number of steps and compare your brand with the optimal solution shown by the applet at the end. Pay particular attention to the challenges where decisive ownership is in the columns.
+Now is the time to check whether you have absorbed the strategy. The applet proposes determinants that can be solved **with properties**, without expanding them or applying Sarrus: look carefully at the matrix, decide which property solves it and write its value in **Your answer**, which is checked automatically. You can choose the type of challenge (lines of zeros, equal or proportional lines, linear combinations, triangular matrices, common factor…) and press **View the solution** to follow the chain of properties; the scoreboard counts your correct answers. Pay special attention to the challenges in which the decisive property lies in the columns.
 
 ::: {#panel-retoPropiedades .applet-panel data-applet-det="retoPropiedades"}
 :::
 
 ::: {.callout-caution}
-## Typical errors of calculation with properties
+## Typical mistakes when computing with properties
 
-**Losing the sign of an exchange.** Every time you swap two lines, write the minus sign in front of the determinant at that very moment. Leaving it “for the end” is the guarantee of forgetting it.
+**Losing the sign of a swap.** Every time you swap two lines, write the minus sign in front of the determinant right then. Leaving it «for the end» is a sure way to forget it.
 
-**Take a factor out and not put it out.** If you divide a row by $3$, the $3$ has to appear multiplying on the outside. The Determinant Inside **it is no longer worth the same** than the original.
+**Taking out a factor and not writing it outside.** If you divide a row by $3$, the $3$ must appear multiplying outside. The determinant that remains inside **no longer has the same value** as the original one.
 
-**Change the wrong row.** In $F_2 \rightarrow F_2 - 3F_1$ the row that changes is the second; the first one stays exactly as it was. Rewriting it is also a common mistake when doing several transformations in a row.
+**Modifying the wrong row.** In $F_2 \rightarrow F_2 - 3F_1$ the row that changes is the second one; the first one stays exactly as it was. Rewriting it as well is a frequent mistake when several transformations are made in a row.
 
-**Chain transformations that are stepped on.** If in the same step you do $F_2 \rightarrow F_2 - F_1$ and $F_1 \rightarrow F_1 - F_2$, the second one uses a $F_2$ that has already changed and the result is incorrect. Always reference rows **that are not modified in that step**.
+**Chaining transformations that overlap.** Do not apply $F_2 \rightarrow F_2 - F_1$ and $F_1 \rightarrow F_1 - F_2$ at the same time using the original rows in both: the two new rows would be opposites (one is the other with its sign changed) and the determinant would come out as $0$ even if it is not. If a row is used as a reference in a step, **do not modify it in that same step**: make the transformations one at a time, writing down the matrix after each one.
 
-**Half-triangular and apply property 11.** The product of the diagonal is only valid if **all** the elements below it (or all above it) are zero. With a single surviving element, the property cannot be used.
+**Reducing only partly and applying property 11.** The product of the diagonal is only valid if **all** the entries below it (or all those above it) are zero. With a single surviving entry, the property cannot be used.
 
-**Forget to check.** When the determinant is of order 3, check the result with Sarrus. It costs a minute and detects any signs lost along the way.
+**Forgetting to check.** When the determinant has order 3, verify the result with Sarrus. It takes one minute and catches any sign lost along the way.
 :::
 
-## Summary of paragraph
+## Summary of this section
 
 - **Look before you calculate.** The seven-question protocol solves or simplifies most determinants.
-- They nullify the determinant: a line of zeros, two equal lines, two proportional lines and a linear combination line of the others. Find them **in rows and columns**.
+- A determinant vanishes with: a line of zeros, two equal lines, two proportional lines and a line that is a linear combination of the others. Look for them **in rows and in columns**.
 - If the matrix is triangular or diagonal, the determinant is the product of the main diagonal.
-- From each line you can **take out a common factor**; if you take out the $n$ lines, the total factor is $k^{n}$.
-- $F_i \rightarrow F_i + k\,F_j$ **does not alter** the determinant: it is the tool to make zeros and triangular.
-- $F_i \leftrightarrow F_j$ change the sign and $F_i \rightarrow k\,F_i$ multiply by $k$. Keep track of both.
-- A good pivot is a $1$ or $-1$ located where there are many zeroes around. If there is not, make it by taking out a common factor or subtracting two similar lines.
-- These techniques resolve determinants of order 4 and higher without the need for definition or Sarrus.
+- A **common factor can be taken out** of each line; if it is taken out of all $n$ lines, the total factor is $k^{n}$.
+- $F_i \rightarrow F_i + k\,F_j$ **does not change** the determinant: it is the tool for creating zeros and reducing to triangular form.
+- $F_i \leftrightarrow F_j$ changes the sign and $F_i \rightarrow k\,F_i$ multiplies by $k$. Keep track of both.
+- A good pivot is a $1$ or a $-1$ with many zeros around it. If there is none, create one by taking out a common factor or subtracting two similar lines.
+- With these techniques, determinants of order 4 and higher are solved without needing the definition or Sarrus.
 
-## Proposed exercises
+## Practice exercises
 
-**1.** Uncalculated, it justifies which of these determinants are worth zero:
+**1.** Without calculating, justify which of these determinants are zero:
 
 $$
 \begin{vmatrix} 2 & 4 & 6 \\ 1 & 2 & 3 \\ 5 & 1 & 0 \end{vmatrix},
@@ -357,37 +357,37 @@ $$
 \begin{vmatrix} 7 & 2 & 1 \\ 0 & 3 & 5 \\ 0 & 0 & -4 \end{vmatrix}
 $$
 
-**2.** Take out all the possible common factors and calculate later:
+**2.** Take out all possible common factors and then calculate:
 
 $$
 \begin{vmatrix} 4 & 8 & 12 \\ 3 & 1 & 2 \\ 5 & 10 & 15 \end{vmatrix}
 $$
 
-**3.** Calculate by triangulating:
+**3.** Calculate by reducing to triangular form:
 
 $$
 \begin{vmatrix} 1 & 3 & 2 \\ 2 & 1 & -1 \\ 4 & 2 & 3 \end{vmatrix}
 $$
 
-**4.** Calculate the determinant of order 4
+**4.** Find the determinant of order 4
 
 $$
 \begin{vmatrix} 1 & -1 & 2 & 0 \\ 2 & 1 & -1 & 3 \\ 0 & 3 & 1 & -2 \\ 1 & 2 & 0 & 4 \end{vmatrix}
 $$
 
-**5.** Calculate, without developing more than essential:
+**5.** Calculate, expanding no more than strictly necessary:
 
 $$
 \begin{vmatrix} 5 & 0 & 0 & 0 \\ 7 & -1 & 0 & 0 \\ 2 & 3 & 4 & 0 \\ 9 & 8 & 6 & 2 \end{vmatrix}
 $$
 
-**6.** It shows that, whatever they are $a$, $b$ and $c$,
+**6.** Prove that, whatever $a$, $b$ and $c$ are,
 
 $$
 \begin{vmatrix} a & b & c \\ a & b & c \\ 1 & 2 & 3 \end{vmatrix} = 0
 $$
 
-and explains which property guarantees it.
+and explain which property guarantees it.
 
 **7.** Calculate
 
@@ -395,24 +395,24 @@ $$
 \begin{vmatrix} 1 & 1 & 1 & 1 \\ 1 & 2 & 3 & 4 \\ 1 & 3 & 6 & 10 \\ 1 & 4 & 10 & 20 \end{vmatrix}
 $$
 
-using property 9 with the first row as a pivot.
+using property 9 with the first row as pivot.
 
-**8.** If $A$ is of order $3$ and $|A| = 5$, how much is the determinant of the matrix that is obtained by multiplying the first row of $A$ by $2$, then exchanging the second and third rows and finally adding to the first row three times the third?
+**8.** If $A$ has order $3$ and $|A| = 5$, what is the determinant of the matrix obtained by multiplying the first row of $A$ by $2$, then swapping the second and third rows and finally adding three times the third row to the first one?
 
-**9.** Find the values of $k$ for which it is nullified
+**9.** Find the values of $k$ for which the following determinant vanishes
 
 $$
 \begin{vmatrix} k & 1 & 1 \\ 1 & k & 1 \\ 1 & 1 & k \end{vmatrix}
 $$
 
-using the technique of Example 6.
+using the technique of worked example 6.
 
 ::: {.callout-note collapse="true"}
 ## Solutions
 
-**1.** The first one is worth $0$ because $F_1 = 2F_2$, proportional rows. The second is worth $0$ because $C_3 = C_1 + C_2$: indeed, $1+0=1$, $3+2=5$ and $4+1=5$. The third **no** zero: is superior triangular and its determinant is $7\cdot 3\cdot(-4) = -84$.
+**1.** The first one is $0$ because $F_1 = 2F_2$, proportional rows. The second one is $0$ because $C_3 = C_1 + C_2$: indeed, $1+0=1$, $3+2=5$ and $4+1=5$. The third one is **not** zero: it is upper triangular and its determinant is $7\cdot 3\cdot(-4) = -84$.
 
-**2.** From the first row comes out $4$ and from the third comes out $5$:
+**2.** A $4$ comes out of the first row and a $5$ out of the third one:
 
 $$
 = 4\cdot 5\cdot\begin{vmatrix} 1 & 2 & 3 \\ 3 & 1 & 2 \\ 1 & 2 & 3 \end{vmatrix} = 20\cdot 0 = 0
@@ -420,29 +420,29 @@ $$
 
 because the first and third rows of the inner determinant are equal. The result is $0$.
 
-**3.** $F_2 \rightarrow F_2 - 2F_1$ and $F_3 \rightarrow F_3 - 4F_1$ are used
+**3.** With $F_2 \rightarrow F_2 - 2F_1$ and $F_3 \rightarrow F_3 - 4F_1$ we get
 
 $$
 \begin{vmatrix} 1 & 3 & 2 \\ 0 & -5 & -5 \\ 0 & -10 & -5 \end{vmatrix}
 $$
 
-and with $F_3 \rightarrow F_3 - 2F_2$ the last row remains $(0,\,0,\,5)$. The determinant is $1\cdot(-5)\cdot 5 = -25$.
+and with $F_3 \rightarrow F_3 - 2F_2$ the last row becomes $(0,\,0,\,5)$. The determinant is $1\cdot(-5)\cdot 5 = -25$.
 
-**4.** With the pivot $a_{11}=1$: $F_2 \rightarrow F_2 - 2F_1$ da $(0,\,3,\,-5,\,3)$, the third row begins with zero and $F_4 \rightarrow F_4 - F_1$ da $(0,\,3,\,-2,\,4)$. Remains
+**4.** With the pivot $a_{11}=1$: $F_2 \rightarrow F_2 - 2F_1$ gives $(0,\,3,\,-5,\,3)$, the third row already starts with zero and $F_4 \rightarrow F_4 - F_1$ gives $(0,\,3,\,-2,\,4)$. We are left with
 
 $$
 \begin{vmatrix} 1 & -1 & 2 & 0 \\ 0 & 3 & -5 & 3 \\ 0 & 3 & 1 & -2 \\ 0 & 3 & -2 & 4 \end{vmatrix}
 $$
 
-Now $F_3 \rightarrow F_3 - F_2$ gives $(0,\,0,\,6,\,-5)$ and $F_4 \rightarrow F_4 - F_2$ gives $(0,\,0,\,3,\,1)$. Finally $F_4 \rightarrow F_4 - \tfrac{1}{2}F_3$ quit $(0,\,0,\,0,\,\tfrac{7}{2})$, the determinant is
+Now $F_3 \rightarrow F_3 - F_2$ gives $(0,\,0,\,6,\,-5)$ and $F_4 \rightarrow F_4 - F_2$ gives $(0,\,0,\,3,\,1)$. Finally, $F_4 \rightarrow F_4 - \tfrac{1}{2}F_3$ leaves $(0,\,0,\,0,\,\tfrac{7}{2})$, and the determinant is
 
 $$
 1\cdot 3\cdot 6\cdot\tfrac{7}{2} = 63
 $$
 
-**5.** It is triangular lower, so multiply the diagonal: $5\cdot(-1)\cdot 4\cdot 2 = -40$.
+**5.** It is lower triangular, so it is enough to multiply the diagonal: $5\cdot(-1)\cdot 4\cdot 2 = -40$.
 
-**6.** The first and second rows are identical, whatever they may be $a$, $b$ and $c$. For property 4, the determinant is zero. You can also reason with property 3: when exchanging those two rows the matrix does not change, then $|A| = -|A|$ and therefore $|A| = 0$.
+**6.** The first and second rows are identical, whatever $a$, $b$ and $c$ are. By property 4, the determinant is zero. It can also be argued with property 3: swapping those two rows does not change the matrix, so $|A| = -|A|$ and therefore $|A| = 0$.
 
 **7.** Subtracting the first row from the others, $F_2 \rightarrow F_2 - F_1$, $F_3 \rightarrow F_3 - F_1$ and $F_4 \rightarrow F_4 - F_1$:
 
@@ -450,17 +450,17 @@ $$
 \begin{vmatrix} 1 & 1 & 1 & 1 \\ 0 & 1 & 2 & 3 \\ 0 & 2 & 5 & 9 \\ 0 & 3 & 9 & 19 \end{vmatrix}
 $$
 
-With $F_3 \rightarrow F_3 - 2F_2$ and $F_4 \rightarrow F_4 - 3F_2$ remains
+With $F_3 \rightarrow F_3 - 2F_2$ and $F_4 \rightarrow F_4 - 3F_2$ we are left with
 
 $$
 \begin{vmatrix} 1 & 1 & 1 & 1 \\ 0 & 1 & 2 & 3 \\ 0 & 0 & 1 & 3 \\ 0 & 0 & 3 & 10 \end{vmatrix}
 $$
 
-and with $F_4 \rightarrow F_4 - 3F_3$ the last row is $(0,\,0,\,0,\,1)$. The determinant is worth $1\cdot 1\cdot 1\cdot 1 = 1$.
+and with $F_4 \rightarrow F_4 - 3F_3$ the last row is $(0,\,0,\,0,\,1)$. The determinant is $1\cdot 1\cdot 1\cdot 1 = 1$.
 
-**8.** All three properties are applied in order. Multiply a row by $2$ multiply the determinant by $2$: there remains $10$. Swapping two rows changes the sign: remains $-10$. Adding one row to a multiple of another does not alter anything: the final result is $-10$.
+**8.** The three properties are applied in order. Multiplying a row by $2$ multiplies the determinant by $2$: we get $10$. Swapping two rows changes the sign: we get $-10$. Adding to a row a multiple of another one changes nothing: the final result is $-10$.
 
-**9.** Each row adds up $k+2$, so with $C_1 \rightarrow C_1 + C_2 + C_3$ the first column is filled with $k+2$ and pulled out:
+**9.** Each row adds up to $k+2$, so with $C_1 \rightarrow C_1 + C_2 + C_3$ the first column fills up with $k+2$, which is taken outside:
 
 $$
 = (k+2)\cdot\begin{vmatrix} 1 & 1 & 1 \\ 1 & k & 1 \\ 1 & 1 & k \end{vmatrix}
@@ -472,9 +472,9 @@ $$
 = (k+2)\cdot\begin{vmatrix} 1 & 1 & 1 \\ 0 & k-1 & 0 \\ 0 & 0 & k-1 \end{vmatrix} = (k+2)(k-1)^{2}
 $$
 
-It is therefore nullified for $k = -2$ and for $k = 1$. This second value was seen to come: with $k=1$ the three rows of the starting matrix would be equal.
+It vanishes, therefore, for $k = -2$ and for $k = 1$. This second value could be foreseen: with $k=1$ the three rows of the original matrix would be equal.
 :::
 
-## Continue
+## What comes next
 
-Properties solve a lot, but not everything. When a determinant does not have any usable structure, a general method is needed, and that method is the **development by cofactors**, which reduces a determinant of order $n$ to several of order $n-1$. To build it we need two previous concepts: the **minor** of an element, which is the subject of the next section, and the **cofactor**, which we will see just after.
+The properties solve a great deal, but not everything. When a determinant has no structure you can take advantage of, a general method is needed, and that method is **cofactor expansion**, which reduces a determinant of order $n$ to several of order $n-1$. To build it we need two prior concepts: the **minor** of an entry, which is the subject of the next section, and the **cofactor**, which we will see right after.

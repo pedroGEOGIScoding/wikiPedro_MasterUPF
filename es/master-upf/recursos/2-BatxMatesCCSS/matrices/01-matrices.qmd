@@ -24,7 +24,7 @@ format:
 
 Piensa en el navegador del móvil. Cuando escribes una dirección, la aplicación del navegador del móvil consulta una base de datos de calles y carreteras, mira qué tramos conectan cada punto con cada punto y calcula la ruta más corta, la más rápida o la más ecológica. Esa base de datos no es una lista: es una **tabla de doble entrada** en la que las filas son lugares, las columnas son lugares y en cada casilla está la información que relaciona el lugar de la fila con el de la columna, como el sentido de la circulación de ese cruce de calles, etc. Y toda esta información geográfica almacenada en un formato de **tabla de doble entrada** es exactamente lo que en matemáticas se llama una **matriz**.
 
-Y no hace falta irse tan lejos. La clasificación de una liga deportiva es una **tabla de dobre entrada** donde las filas son los equipos y las columnas los partidos jugados, ganados, empatados y perdidos. Otro ejemplo es la tabla de precios de una panadería que vende pan de dos harinas y en dos tamaños: filas las harinas, columnas los tamaños. Consulta las notas de un grupo: filas los alumnos, columnas las asignaturas. Observa la recogida solidaria de juguetes de un instituto durante tres semanas, separando juguetes tradicionales, juegos de mesa y juegos electrónicos: filas las semanas, columnas los tipos de juguete.
+Y no hace falta irse tan lejos. La clasificación de una liga deportiva es una **tabla de doble entrada** donde las filas son los equipos y las columnas los partidos jugados, ganados, empatados y perdidos. Otro ejemplo es la tabla de precios de una panadería que vende pan de dos harinas y en dos tamaños: filas las harinas, columnas los tamaños. Consulta las notas de un grupo: filas los alumnos, columnas las asignaturas. Observa la recogida solidaria de juguetes de un instituto durante tres semanas, separando juguetes tradicionales, juegos de mesa y juegos electrónicos: filas las semanas, columnas los tipos de juguete.
 
 | Colecta | Juguetes tradicionales | Juegos de mesa | Juegos electrónicos |
 |---|---|---|---|
@@ -34,7 +34,7 @@ Y no hace falta irse tan lejos. La clasificación de una liga deportiva es una *
 
 En todos los casos el patrón es el mismo: **hay dos criterios de clasificación actuando a la vez**, y cada dato queda determinado por un par de coordenadas, la del criterio de las filas y la del criterio de las columnas. Cuando eso ocurre, la lista se queda corta y la tabla es la única forma razonable de escribir la información.
 
-Lo interesante viene después. Si preguntamos cuántos juguetes de cada tipo se recogieron en total, o cuántos caramelos hay que comprar sabiendo que se premia con cuatro caramelos cada juguete tradicional, o cuánto cuesta todo, veremos que las respuestas se obtienen **operando con tablas enteras**: sumándolas semana a semana, combinando la tabla de juguetes con la de premios, combinando el resultado con la de precios. Esas operaciones existen, tienen nombre y reglas precisas, y son el contenido de las partes 3 y siguientes de este tema. Antes de operar, sin embargo, hay que fijar el vocabulario con una precisión casi obsesiva, porque casi todos los errores del tema son errores de lectura de subíndices, no de cálculo.
+Lo interesante viene después. Si preguntamos cuántos juguetes de cada tipo se recogieron en total, o cuántos caramelos hay que comprar sabiendo que se premia con cuatro caramelos cada juguete tradicional, o cuánto cuesta todo, veremos que las respuestas se obtienen **operando con tablas enteras**: sumándolas semana a semana, combinando la tabla de juguetes con la de premios, combinando el resultado con la de precios. Esas operaciones existen, tienen nombre y reglas precisas, y son el contenido de las partes 7 y siguientes de este tema. Antes de operar, sin embargo, hay que fijar el vocabulario con una precisión casi obsesiva, porque casi todos los errores del tema son errores de lectura de subíndices, no de cálculo.
 
 Este primer apartado hace exactamente eso: define qué es una matriz, cómo se nombra, cómo se mide su tamaño, cómo se localiza cada uno de sus números y cómo se construye una matriz cuando en lugar de dártela escrita te dan una regla para fabricarla.
 
@@ -86,7 +86,7 @@ En $a_{23}$ el $2$ es la **fila** y el $3$ es la **columna**. Este orden se mant
 
 Puede parecer una trivialidad, pero es la causa de buena parte de los errores del tema. Cuando en la parte 10 multipliques matrices tendrás que tomar la fila $i$ de la primera y la columna $j$ de la segunda para obtener $c_{ij}$; si dudas del orden, el producto entero sale mal. Y cuando hables de matrices simétricas la definición será $a_{ij}=a_{ji}$, una igualdad que no significa nada si los subíndices no tienen un papel fijo.
 
-Un truco que funciona: la palabra «fila» empieza por f, y la letra $i$ va antes que la $j$ igual que las **f**ilas se leen antes que las **c**olumnas en la expresión «fila-columna».
+Un truco que funciona: en el alfabeto la $i$ va antes que la $j$, igual que al decir «fila-columna» la fila va antes que la columna.
 :::
 
 ### Ejemplo 1. Dimensión y localización de elementos
@@ -107,7 +107,7 @@ Fíjate en que $a_{23}\ne a_{32}$. Los subíndices no son intercambiables: $a_{2
 
 ### Ejemplo 2. Una tabla de datos leída como matriz
 
-Esta tabla recoge los deportes que practica un grupo de amigos:
+Esta tabla recoge los deportes que practica un grupo de amigos (cada persona practica un solo deporte):
 
 |  | Natación | Tenis | Baloncesto |
 |---|---|---|---|
@@ -289,7 +289,7 @@ $$
 
 Aquí $p_{12}=1$ es el precio del pan grande de espelta. La matriz es $2\times 2$, y la elección de qué va en filas y qué en columnas es libre, pero una vez hecha hay que mantenerla.
 
-**Producción agrícola.** Un agricultor cultiva lechugas, naranjas y melones. En un año recogió $1000$ lechugas, $2000$ kilos de naranjas y $500$ melones; en el año anterior, $500$, $1000$ y $400$. Con las filas como años y las columnas como productos:
+**Producción agrícola.** Un agricultor cultiva lechugas, naranjas y melones. En un año recogió $1000$ lechugas, $2000$ kilos de naranjas y $500$ melones; en el año anterior, $500$, $1000$ y $400$. Con las filas como años (la primera fila, el año anterior) y las columnas como productos:
 
 $$
 C = \begin{pmatrix} 500 & 1000 & 400 \\ 1000 & 2000 & 500 \end{pmatrix}
@@ -309,12 +309,12 @@ G = \begin{pmatrix}
 \end{pmatrix}
 $$
 
-Que la diagonal principal sea toda de ceros significa que ningún punto está conectado consigo mismo. Que la matriz coincida con su reflejo respecto de esa diagonal significa que las conexiones son de doble sentido. Y lo más sorprendente, que veremos al final del tema: al multiplicar esta matriz por sí misma se obtienen los caminos de longitud dos, es decir, con cuántos intermediarios distintos se puede ir de un punto a otro. Ese es el fundamento de los algoritmos de rutas del navegador con el que empezaba este apartado.
+Que la diagonal principal sea toda de ceros significa que ningún punto está conectado consigo mismo. Que la matriz coincida con su reflejo respecto de esa diagonal significa que las conexiones son de doble sentido. Y lo más sorprendente, que veremos al final del tema: al multiplicar esta matriz por sí misma se obtienen los caminos de longitud dos, es decir, con cuántos intermediarios distintos se puede ir de un punto a otro. Ideas como esta están detrás de los algoritmos que calculan rutas, como los del navegador con el que empezaba este apartado.
 
 ::: {.callout-tip}
 ## Un poco de historia
 
-Las tablas rectangulares de números son antiquísimas: aparecen en textos matemáticos chinos de hace más de dos mil años, donde se colocaban los coeficientes de varios sistemas de ecuaciones en columnas para resolverlos con manipulaciones que hoy reconoceríamos como el método de Gauss. También los cuadrados mágicos, conocidos desde el siglo VII a. C., son matrices en las que se pide que todas las filas, todas las columnas y las dos diagonales sumen lo mismo.
+Las tablas rectangulares de números son antiquísimas: aparecen en textos matemáticos chinos de hace más de dos mil años, donde se colocaban en columnas los coeficientes de varios sistemas de ecuaciones para resolverlos con manipulaciones que hoy reconoceríamos como el método de Gauss. También los cuadrados mágicos, conocidos en China desde hace más de dos mil años, se escriben como matrices cuadradas en las que todas las filas, todas las columnas y las dos diagonales suman lo mismo.
 
 Sin embargo, la matriz como **objeto matemático con vida propia**, con el que se puede sumar y multiplicar como si fuera un número, es mucho más reciente: se consolidó a mediados del siglo XIX, cuando el álgebra dejó de ocuparse solo de resolver ecuaciones y empezó a estudiar estructuras. La palabra «matriz» se acuñó entonces con el sentido de «molde» o «lugar del que nacen» los determinantes, que históricamente son anteriores. Hoy el cálculo matricial es la herramienta básica de la economía, la estadística, la física cuántica, la teoría de grafos, los gráficos por ordenador y prácticamente todo lo que llamamos inteligencia artificial, en buena medida porque los ordenadores manejan tablas de números con una eficiencia extraordinaria.
 :::

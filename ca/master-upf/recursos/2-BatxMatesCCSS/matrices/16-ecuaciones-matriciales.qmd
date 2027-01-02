@@ -5,7 +5,7 @@ filename: 16-ecuaciones-matriciales
 author: "Pedro Martínez Durán"
 date-modified: last-modified
 date-format: full
-description: "Concepte d'equació matricial, per què no existeix la divisió de matrius i com se substitueix pel producte per la matriu inversa triant el costat correcte, resolució raonada dels tipus AX=B, XA=B i AX+B=C, casos mixtos com AXB=C i equacions amb la incògnita en els dos membres, dimensions de la matriu incògnita, comprovació obligatòria de la solució i exemples complets resolts pas manipulables."
+description: "Concepte d'equació matricial, per què no existeix la divisió de matrius i com se substitueix pel producte per la matriu inversa triant el costat correcte, resolució raonada dels tipus AX=B, XA=B i AX+B=C, casos mixtos com AXB=C i equacions amb la incògnita en els dos membres, dimensions de la matriu incògnita, comprovació obligatòria de la solució i exemples complets resolts pas a pas, amb applets manipulables."
 categories: [matrius, Àlgebra, 2 Batx, matemàtiques CCSS, equacions matricials, matriu inversa, aïllament, producte de matrius]
 toc: true
 number-sections: true
@@ -26,7 +26,7 @@ Fins ara les incògnites de les teves equacions havien estat nombres. En aquest 
 
 El plantejament s'assembla molt al d'una equació de primer grau, i aquesta semblança és la millor guia. Amb nombres, per a resoldre $3x = 12$ es multiplica per l'invers de $3$; amb matrius, per a resoldre $A\cdot X = B$ es multiplicarà per $A^{-1}$. Però hi ha dues diferències que converteixen aquest tema en un examen de tot l'après:
 
-- **No existeix la divisió de matrius.** No hi ha cap operació $B/A$, ni $\dfrac{B}{A}$, ni res semblant. L'única cosa disponible és multiplicar per la inversa.
+- **No existeix la divisió de matrius.** No hi ha cap operació «$B$ entre $A$», ni escrita com $B/A$ ni com $\dfrac{B}{A}$. L'única cosa disponible és multiplicar per la inversa.
 - **El producte de matrius no és commutatiu.** Per tant multiplicar per $A^{-1}$ **per l'esquerra** i multiplicar per $A^{-1}$ **per la dreta** són dues operacions diferents, i només una d'elles resol cada equació.
 
 Aquesta segona observació és la clau de tot l'apartat. Gairebé tots els errors que es cometen aquí consisteixen a multiplicar pel costat equivocat, i tots són evitables amb un raonament de dos segons.
@@ -34,29 +34,29 @@ Aquesta segona observació és la clau de tot l'apartat. Gairebé tots els error
 ::: {.callout-important}
 ## Per què cal triar el costat
 
-Supó que voleu resoldre $A\cdot X = B$ amb $A$ regular. Com $A$ multiplica a $X$ **per l'esquerra**, per tal que $A^{-1}$ s'ajunti amb $A$ i produeixi la identitat cal col·locar $A^{-1}$ **també per l'esquerra**:
+Suposa que vols resoldre $A\cdot X = B$ amb $A$ regular. Com que $A$ multiplica a $X$ **per l'esquerra**, per tal que $A^{-1}$ s'ajunti amb $A$ i produeixi la identitat cal col·locar $A^{-1}$ **també per l'esquerra**:
 $$
 A^{-1}\cdot (A\cdot X) = A^{-1}\cdot B \implies (A^{-1}\cdot A)\cdot X = A^{-1}\cdot B \implies I\cdot X = A^{-1}\cdot B \implies X = A^{-1}\cdot B .
 $$
-Si en canvi multiplicéssim per la dreta, obtindríem $A\cdot X\cdot A^{-1}$, on $A^{-1}$ **no toca a $A$**: no es cancel·la res i l'equació queda pitjor que abans.
+Si en canvi multipliquéssim per la dreta, obtindríem $A\cdot X\cdot A^{-1}$, on $A^{-1}$ **no toca a $A$**: no es cancel·la res i l'equació queda pitjor que abans.
 
 La regla sempre és la mateixa: **$A^{-1}$ ha de quedar enganxat a $A$**, i per això cal multiplicar pel mateix costat pel qual $A$ està enganxat a $X$. I una precaució imprescindible: en multiplicar els dos membres d'una igualtat matricial, cal fer-ho **pel mateix costat en els dos**. Multiplica a l'esquerra en un i a la dreta en l'altre no és una operació vàlida.
 :::
 
 ::: {.callout-note}
-## Preguntes prèvies a qualsevol rebuig
+## Preguntes prèvies a qualsevol aïllament
 
 Abans d'operar, comprova tres coses. Estalvien molt de temps perdut.
 
 1. **La matriu que cal invertir és quadrada?** Si no ho és, no té inversa i el problema exigeix un altre mètode (per exemple, escriure $X$ amb incògnites i resoldre el sistema).
-2. **És regular?** Calcula el seu rang o $ad-bc$ si és d'ordre $2$. Si és singular, no hi ha rebuig possible amb inverses: cal discutir el problema per un altre camí.
+2. **És regular?** Calcula el seu rang o $ad-bc$ si és d'ordre $2$. Si és singular, no es pot aïllar amb inverses: cal discutir el problema per un altre camí.
 3. **Quines dimensions té $X$?** Es dedueixen de la compatibilitat del producte. A $A_{n\times n}\cdot X = B_{n\times p}$ la matriu $X$ és $n\times p$. A $X\cdot A_{n\times n} = B_{m\times n}$ és $m\times n$. Indicar-ho evita disbarats i en les proves es valora.
 :::
 
 ## El tipus $A\cdot X = B$
 
 ::: {.callout-note}
-## Despatge del tipus $A\cdot X = B$
+## Aïllament del tipus $A\cdot X = B$
 
 Si $A$ és regular, es multipliquen els dos membres per $A^{-1}$ **per l'esquerra**:
 $$
@@ -76,7 +76,7 @@ $$
 A^{-1} = \frac{1}{1}\begin{pmatrix} 2 & -1 \\ -3 & 2\end{pmatrix} = \begin{pmatrix} 2 & -1 \\ -3 & 2\end{pmatrix}.
 $$
 
-**Pas 3. Desplaçament.** Com $A$ multiplica a $X$ per l'esquerra, multipliquem per l'esquerra: $X = A^{-1}\cdot B$.
+**Pas 3. Desplaçament.** Com que $A$ multiplica a $X$ per l'esquerra, multipliquem per l'esquerra: $X = A^{-1}\cdot B$.
 
 **Pas 4. Calcular el producte.**
 $$
@@ -94,7 +94,7 @@ $$
 
 ### Exemple resolt 2 · Amb una matriu d'ordre 3 i $B$ columna
 
-Torna $A\cdot X = B$ amb
+Resol $A\cdot X = B$ amb
 $$
 A = \begin{pmatrix} 1 & 1 & 0 \\ 1 & 0 & 1 \\ 0 & 1 & 1 \end{pmatrix},
 \qquad
@@ -104,7 +104,7 @@ La inversa d'aquesta matriu es va calcular en l'apartat anterior per Gauss-Jorda
 $$
 A^{-1} = \frac12\begin{pmatrix} 1 & 1 & -1 \\ 1 & -1 & 1 \\ -1 & 1 & 1 \end{pmatrix}.
 $$
-Com $A$ és $3\times 3$ i $B$ és $3\times 1$, la incògnita $X$ és una matriu **columna** $3\times 1$. Llavors
+Com que $A$ és $3\times 3$ i $B$ és $3\times 1$, la incògnita $X$ és una matriu **columna** $3\times 1$. Llavors
 $$
 X = A^{-1}\cdot B = \frac12\begin{pmatrix} 1 & 1 & -1 \\ 1 & -1 & 1 \\ -1 & 1 & 1 \end{pmatrix}\cdot\begin{pmatrix} 1 \\ 2 \\ 3\end{pmatrix}
 = \frac12\begin{pmatrix} 1+2-3 \\ 1-2+3 \\ -1+2+3 \end{pmatrix}
@@ -114,7 +114,7 @@ $$
 **Comprovació:** $A\cdot X = \begin{pmatrix} 0+1+0 \\ 0+0+2 \\ 0+1+2\end{pmatrix} = \begin{pmatrix} 1 \\ 2 \\ 3\end{pmatrix} = B$. Correcte.
 
 ::: {.callout-tip}
-## Aquesta equació ja la coneixien
+## Aquesta equació ja la coneixies
 
 Fixa't en el que acabem de fer. Si $X = \begin{pmatrix} x \\ y \\ z\end{pmatrix}$, l'equació $A\cdot X = B$ de l'exemple 2 és exactament el sistema
 $$
@@ -126,7 +126,7 @@ i la solució $x=0$, $y=1$, $z=2$ es pot comprovar directament en ell. És a dir
 ## El tipus $X\cdot A = B$
 
 ::: {.callout-note}
-## Despatge del tipus $X\cdot A = B$
+## Aïllament del tipus $X\cdot A = B$
 
 Aquí $A$ multiplica a $X$ **a la dreta**, de manera que cal multiplicar els dos membres per $A^{-1}$ **a la dreta**:
 $$
@@ -140,9 +140,9 @@ $$
 
 ### Exemple resolt 3 · Les mateixes dades, una altra equació
 
-Resol $X\cdot A = B$ amb les **mismes** matrius de l'exemple 1: $A = \begin{pmatrix} 2 & 1 \\ 3 & 2\end{pmatrix}$ i $B = \begin{pmatrix} 1 & 0 \\ 1 & 1\end{pmatrix}$.
+Resol $X\cdot A = B$ amb les **mateixes** matrius de l'exemple 1: $A = \begin{pmatrix} 2 & 1 \\ 3 & 2\end{pmatrix}$ i $B = \begin{pmatrix} 1 & 0 \\ 1 & 1\end{pmatrix}$.
 
-Ja sabem que $A^{-1} = \begin{pmatrix} 2 & -1 \\ -3 & 2\end{pmatrix}$. Ara el rebuig és $X = B\cdot A^{-1}$:
+Ja sabem que $A^{-1} = \begin{pmatrix} 2 & -1 \\ -3 & 2\end{pmatrix}$. Ara l'aïllament és $X = B\cdot A^{-1}$:
 $$
 X = \begin{pmatrix} 1 & 0 \\ 1 & 1\end{pmatrix}\cdot\begin{pmatrix} 2 & -1 \\ -3 & 2\end{pmatrix}
 = \begin{pmatrix} 2+0 & -1+0 \\ 2-3 & -1+2\end{pmatrix}
@@ -166,13 +166,13 @@ No hi ha cap ambigüitat ni cap «forma equivalent»: són dos problemes diferen
 ## El tipus $A\cdot X + B = C$
 
 ::: {.callout-note}
-## Despatge del tipus $A\cdot X + B = C$
+## Aïllament del tipus $A\cdot X + B = C$
 
 Es resol en dues etapes. Primer s'aïlla el terme que conté la incògnita usant la **suma**, que sí que es comporta com la dels nombres:
 $$
 A\cdot X + B = C \implies A\cdot X = C - B .
 $$
-I després s'aplica el rebuig del primer tipus:
+I després s'aplica l'aïllament del primer tipus:
 $$
 \boxed{X = A^{-1}\cdot (C-B)}
 $$
@@ -185,7 +185,7 @@ Un detall pràctic: en general **convé calcular primer la matriu $C-B$**, que �
 
 ### Exemple resolt 4
 
-Torna $A\cdot X + B = C$ amb
+Resol $A\cdot X + B = C$ amb
 $$
 A = \begin{pmatrix} 1 & 2 \\ 1 & 3\end{pmatrix}, \qquad
 B = \begin{pmatrix} 1 & 0 \\ 0 & 1\end{pmatrix}, \qquad
@@ -197,7 +197,7 @@ $$
 A\cdot X = C - B = \begin{pmatrix} 3 & 2 \\ 4 & 5\end{pmatrix} - \begin{pmatrix} 1 & 0 \\ 0 & 1\end{pmatrix} = \begin{pmatrix} 2 & 2 \\ 4 & 4\end{pmatrix}.
 $$
 
-**Pas 2. Comprovar que $A$ és regular i calcular la inversa.** $ad-bc = 3-2 = 1$, després
+**Pas 2. Comprovar que $A$ és regular i calcular la inversa.** $ad-bc = 3-2 = 1$, per tant
 $$
 A^{-1} = \begin{pmatrix} 3 & -2 \\ -1 & 1\end{pmatrix}.
 $$
@@ -237,7 +237,7 @@ L'ordre dels tres factors és rígid: $A^{-1}$ davant, perquè $A$ estava davant
 
 ### Exemple resolt 5 · Tipus $A\cdot X\cdot B = C$
 
-Torna $A\cdot X\cdot B = C$ amb
+Resol $A\cdot X\cdot B = C$ amb
 $$
 A = \begin{pmatrix} 1 & 1 \\ 0 & 1\end{pmatrix}, \qquad
 B = \begin{pmatrix} 2 & 0 \\ 0 & 1\end{pmatrix}, \qquad
@@ -286,14 +286,14 @@ Per exemple, per a $\begin{pmatrix} 1 & 1 \\ 1 & 1\end{pmatrix}\cdot X = \begin{
 
 ### Applet · Resolutor d'equacions matricials {.unnumbered}
 
-Trieu el tipus d'equació —$AX=B$, $XA=B$, $AX+B=C$, $XA+B=C$ o $AXB=C$—, escriviu les matrius i el plafó desenvolupa l'arranjament raonat pas a pas, explicant en cadascun per què es multiplica per la inversa per l'esquerra o per la dreta, calculant la solució i comprovant-la en l'equació original. Para esment al que passa en canviar només el tipus d'equació mantenint les mateixes matrius: la solució canvia, i aquest contrast és just el que cal tenir clar.
+Tria el tipus d'equació —$AX=B$, $XA=B$, $AX+B=C$, $XA+B=C$ o $AXB=C$—, escriu les matrius i el plafó desenvolupa l'arranjament raonat pas a pas, explicant en cadascun per què es multiplica per la inversa per l'esquerra o per la dreta, calculant la solució i comprovant-la en l'equació original. Para esment al que passa en canviar només el tipus d'equació mantenint les mateixes matrius: la solució canvia, i aquest contrast és just el que cal tenir clar.
 
 ::: {#panel-ecuacionMatricial .applet-panel data-applet-mtx="ecuacionMatricial"}
 :::
 
-### Applet · Entrenador de rebuig {.unnumbered}
+### Applet · Entrenador d'aïllament {.unnumbered}
 
-Aquest plafó no calcula: pregunta. Planteja qüestions d'opció múltiple sobre quin és el pas següent en aïllar una equació matricial i corregeix cada resposta explicant l'error concret —dividir matrius, multiplicar pel costat equivocat, invertir l'ordre del producte o treure factor comú amb un $1$ en lloc de la identitat—. Utilitzeu-ho abans dels exercicis llargs: gairebé totes les fallades en aquest tema són de decisió, no de càlcul.
+Aquest plafó no calcula: pregunta. Planteja qüestions d'opció múltiple sobre quin és el pas següent en aïllar una equació matricial i corregeix cada resposta explicant l'error concret —dividir matrius, multiplicar pel costat equivocat, invertir l'ordre del producte o treure factor comú amb un $1$ en lloc de la identitat—. Fes-ho servir abans dels exercicis llargs: gairebé totes les fallades en aquest tema són de decisió, no de càlcul.
 
 ::: {#panel-despeja .applet-panel data-applet-mtx="despeja"}
 :::
@@ -306,24 +306,24 @@ Aquest plafó no calcula: pregunta. Planteja qüestions d'opció múltiple sobre
 1. **Identifica el tipus.** On està la $X$: davant, darrere o al mig? Hi ha algun terme solt que sumar o restar?
 2. **Aïlla el terme amb la incògnita** amb sumes i restes, sense tocar encara les inverses. Recorda els parèntesis.
 3. **Comprova que la matriu que cal invertir és quadrada i regular**, i calcula el seu invers pel mètode més còmode: fórmula ràpida en l'ordre $2$, Gauss-Jordan en l'ordre $3$.
-4. **Multiplica pel costat correcte**, el mateix en els dos membres, i escriu el producte en l'ordre que surti del rebuig.
-5. **Comprova la solució** substituint en l'equació **original**, no en una intermèdia. Si no dóna la igualtat, hi ha un error que localitzar.
+4. **Multiplica pel costat correcte**, el mateix en els dos membres, i escriu el producte en l'ordre que surti de l'aïllament.
+5. **Comprova la solució** substituint en l'equació **original**, no en una intermèdia. Si no dona la igualtat, hi ha un error que localitzar.
 
-Escriure el rebuig simbòlic abans de ficar nombres —«$X = A^{-1}(C-B)$»— és el millor costum possible: separa la decisió del càlcul i permet guanyar la part conceptual de l'exercici fins i tot si una multiplicació surt malament.
+Escriure l'aïllament simbòlic abans de ficar nombres —«$X = A^{-1}(C-B)$»— és el millor costum possible: separa la decisió del càlcul i permet guanyar la part conceptual de l'exercici fins i tot si una multiplicació surt malament.
 :::
 
 ::: {.callout-caution}
 ## Errors típics
 
-1. **Divideix matrius**: escriu $X = \dfrac{B}{A}$. Aquesta operació no existeix.
-2. **Multiplicar pel costat equivocat**: dóna $X = BA^{-1}$ quan l'equació era $AX = B$.
-3. **Inverteix l'ordre del producte** en el resultat. $A^{-1}B$ i $BA^{-1}$ són matrius diferents.
-4. **Oblida el parèntesi** i escriviu $X = A^{-1}C - B$ en lloc de $X = A^{-1}(C-B)$.
+1. **Dividir matrius**: escriure $X = \dfrac{B}{A}$. Aquesta operació no existeix.
+2. **Multiplicar pel costat equivocat**: dona $X = BA^{-1}$ quan l'equació era $AX = B$.
+3. **Invertir l'ordre del producte** en el resultat. $A^{-1}B$ i $BA^{-1}$ són matrius diferents.
+4. **Oblidar el parèntesi** i escriure $X = A^{-1}C - B$ en lloc de $X = A^{-1}(C-B)$.
 5. **Treure un factor comú amb un $1$**: escriu $(A-1)X$ en comptes de $(A-I)X$. Només es poden restar matrius del mateix ordre.
-6. **No verifiquis que la matriu és regular** abans d'invertir-la, i desplaceu amb una inversa que no existeix.
+6. **No verificar que la matriu és regular** abans d'invertir-la, i aïllar amb una inversa que no existeix.
 7. **Multiplicar per l'esquerra en un membre i per la dreta a l'altre.** No és una transformació vàlida.
-8. **Cancel·la matrius**: passa de $AX = AY$ a $X=Y$ sense comprovar que $A$ és regular. Sense aquesta hipòtesi la cancel·lació és falsa.
-9. **Aplica malament la transposició**: en una equació amb $A^t$, recorda que $(A^t)^{-1} = (A^{-1})^t$ i que $(AB)^t = B^tA^t$.
+8. **Cancel·lar matrius**: passar de $AX = AY$ a $X=Y$ sense comprovar que $A$ és regular. Sense aquesta hipòtesi la cancel·lació és falsa.
+9. **Aplicar malament la transposició**: en una equació amb $A^t$, recorda que $(A^t)^{-1} = (A^{-1})^t$ i que $(AB)^t = B^tA^t$.
 10. **No comprovar la solució.** És el pas que detecta tot l'anterior i el que menys costa.
 :::
 
@@ -339,19 +339,19 @@ En tots els casos la moralitat és la mateixa: la inversa és l'operació de **d
 
 ## Resum de l'apartat
 
-Una **equació matricial** és una igualtat entre expressions amb matrius en la qual la incògnita $X$ és una matriu. Com **no existeix la divisió de matrius**, l'única eina disponible és **multiplicar per la matriu inversa**, i com el producte **no és commutatiu**, cal triar el costat: la inversa ha de quedar enganxada a la matriu que es vol eliminar.
+Una **equació matricial** és una igualtat entre expressions amb matrius en la qual la incògnita $X$ és una matriu. Com que **no existeix la divisió de matrius**, l'única eina disponible és **multiplicar per la matriu inversa**, i com el producte **no és commutatiu**, cal triar el costat: la inversa ha de quedar enganxada a la matriu que es vol eliminar.
 
 Els tres tipus bàsics i els seus aïllaments són:
 
 | equació | es multiplica per $A^{-1}$… | solució |
 |---|---|---|
-| $A\cdot X = B$ | per la **esquerra** | $X = A^{-1}\cdot B$ |
+| $A\cdot X = B$ | per l'**esquerra** | $X = A^{-1}\cdot B$ |
 | $X\cdot A = B$ | per la **dreta** | $X = B\cdot A^{-1}$ |
-| $A\cdot X + B = C$ | per la **esquerra**, després d'aïllar | $X = A^{-1}\cdot (C-B)$ |
+| $A\cdot X + B = C$ | per l'**esquerra**, després d'aïllar | $X = A^{-1}\cdot (C-B)$ |
 
-A ells s'afegeixen els casos mixtos: $X\cdot A + B = C$ amb solució $X = (C-B)\cdot A^{-1}$; el tipus $A\cdot X\cdot B = C$, que exigeix llevar una matriu per cada costat i dóna $X = A^{-1}\cdot C\cdot B^{-1}$; i les equacions amb la incògnita en els dos membres, com $A\cdot X = X+B$, que es resolen traient factor comú **amb la identitat**, $(A-I)\cdot X = B$.
+A ells s'afegeixen els casos mixtos: $X\cdot A + B = C$ amb solució $X = (C-B)\cdot A^{-1}$; el tipus $A\cdot X\cdot B = C$, que exigeix llevar una matriu per cada costat i dona $X = A^{-1}\cdot C\cdot B^{-1}$; i les equacions amb la incògnita en els dos membres, com $A\cdot X = X+B$, que es resolen traient factor comú **amb la identitat**, $(A-I)\cdot X = B$.
 
-Abans de aïllar cal verificar que la matriu que s'invertirà és **quadrada i regular** i deduir les **dimensions** de $X$. Si la matriu és singular, el camí de la inversa es tanca i cal escriure $X$ amb incògnites i resoldre el sistema resultant, que pot tenir una solució, cap o infinita. I la **comprovació** en l'equació original mai no és opcional: és la part de l'exercici que garanteix que tota la resta està bé.
+Abans d'aïllar cal verificar que la matriu que s'invertirà és **quadrada i regular** i deduir les **dimensions** de $X$. Si la matriu és singular, el camí de la inversa es tanca i cal escriure $X$ amb incògnites i resoldre el sistema resultant, que pot tenir una solució, cap o infinita. I la **comprovació** en l'equació original mai no és opcional: és la part de l'exercici que garanteix que tota la resta està bé.
 
 Aquest apartat tanca el recorregut del tema, perquè reuneix tot l'anterior: dimensions, producte, transposició, rang i inversa treballant junts en un mateix exercici.
 
@@ -380,7 +380,7 @@ $$
 No surt el mateix, i no té per què: són equacions diferents perquè el producte no és commutatiu. Comprovació: $X\cdot A = \begin{pmatrix} -24+25 & -8+10 \\ -15+15 & -5+6\end{pmatrix} = \begin{pmatrix} 1 & 2 \\ 0 & 1\end{pmatrix} = B$.
 :::
 
-**3 (bàsic).** Sense fer càlculs, indica el rebuig correcte de cada equació: $X\cdot A = B$; $A\cdot X + C = B$; $A\cdot X\cdot B = C$; $X\cdot A - B = C$.
+**3 (bàsic).** Sense fer càlculs, indica l'aïllament correcte de cada equació: $X\cdot A = B$; $A\cdot X + C = B$; $A\cdot X\cdot B = C$; $X\cdot A - B = C$.
 
 ::: {.callout-note collapse="true"}
 ## Solució
@@ -390,12 +390,12 @@ $X = B\cdot A^{-1}$; $X = A^{-1}\cdot(B-C)$; $X = A^{-1}\cdot C\cdot B^{-1}$; $X
 En tots els casos la inversa va del costat pel qual la matriu multiplicava a $X$, i els parèntesis agrupen la matriu completa que queda en l'altre membre.
 :::
 
-**4 (mitjà).** Torna $A\cdot X + B = C$ amb $A = \begin{pmatrix} 2 & 1 \\ 1 & 1\end{pmatrix}$, $B = \begin{pmatrix} 1 & 1 \\ 1 & 1\end{pmatrix}$ i $C = \begin{pmatrix} 3 & 2 \\ 2 & 2\end{pmatrix}$.
+**4 (mitjà).** Resol $A\cdot X + B = C$ amb $A = \begin{pmatrix} 2 & 1 \\ 1 & 1\end{pmatrix}$, $B = \begin{pmatrix} 1 & 1 \\ 1 & 1\end{pmatrix}$ i $C = \begin{pmatrix} 3 & 2 \\ 2 & 2\end{pmatrix}$.
 
 ::: {.callout-note collapse="true"}
 ## Solució
 
-$C - B = \begin{pmatrix} 2 & 1 \\ 1 & 1\end{pmatrix}$, que és precisament $A$. Com $ad-bc = 2-1 = 1$, es té $A^{-1} = \begin{pmatrix} 1 & -1 \\ -1 & 2\end{pmatrix}$ i
+$C - B = \begin{pmatrix} 2 & 1 \\ 1 & 1\end{pmatrix}$, que és precisament $A$. Com que $ad-bc = 2-1 = 1$, es té $A^{-1} = \begin{pmatrix} 1 & -1 \\ -1 & 2\end{pmatrix}$ i
 $$
 X = A^{-1}(C-B) = A^{-1}A = I_2 = \begin{pmatrix} 1 & 0 \\ 0 & 1\end{pmatrix}.
 $$
@@ -407,14 +407,14 @@ Comprovació: $A\cdot I + B = A + B = \begin{pmatrix} 3 & 2 \\ 2 & 2\end{pmatrix
 ::: {.callout-note collapse="true"}
 ## Solució
 
-Primer s'aïlla: $X\cdot A = 3B = \begin{pmatrix} 3 & 0 \\ 3 & 3\end{pmatrix}$. Com $ad-bc = 1$, $A^{-1} = \begin{pmatrix} 1 & -2 \\ 0 & 1\end{pmatrix}$, i multiplicant per la dreta:
+Primer s'aïlla: $X\cdot A = 3B = \begin{pmatrix} 3 & 0 \\ 3 & 3\end{pmatrix}$. Com que $ad-bc = 1$, $A^{-1} = \begin{pmatrix} 1 & -2 \\ 0 & 1\end{pmatrix}$, i multiplicant per la dreta:
 $$
 X = 3B\cdot A^{-1} = \begin{pmatrix} 3 & 0 \\ 3 & 3\end{pmatrix}\begin{pmatrix} 1 & -2 \\ 0 & 1\end{pmatrix} = \begin{pmatrix} 3 & -6 \\ 3 & -3\end{pmatrix}.
 $$
 Comprovació: $X\cdot A = \begin{pmatrix} 3 & 6-6 \\ 3 & 6-3\end{pmatrix} = \begin{pmatrix} 3 & 0 \\ 3 & 3\end{pmatrix}$, i restant $B$ queda $\begin{pmatrix} 2 & 0 \\ 2 & 2\end{pmatrix} = 2B$.
 :::
 
-**6 (mitjà).** Torna $A\cdot X\cdot B = C$ amb $A = \begin{pmatrix} 1 & 0 \\ 1 & 1\end{pmatrix}$, $B = \begin{pmatrix} 1 & 1 \\ 0 & 1\end{pmatrix}$ i $C = \begin{pmatrix} 1 & 2 \\ 1 & 3\end{pmatrix}$.
+**6 (mitjà).** Resol $A\cdot X\cdot B = C$ amb $A = \begin{pmatrix} 1 & 0 \\ 1 & 1\end{pmatrix}$, $B = \begin{pmatrix} 1 & 1 \\ 0 & 1\end{pmatrix}$ i $C = \begin{pmatrix} 1 & 2 \\ 1 & 3\end{pmatrix}$.
 
 ::: {.callout-note collapse="true"}
 ## Solució
@@ -438,7 +438,7 @@ $$
 A - I = \begin{pmatrix} 2 & 1 \\ 0 & 1\end{pmatrix}, \qquad ad-bc = 2 \neq 0,
 \qquad (A-I)^{-1} = \frac12\begin{pmatrix} 1 & -1 \\ 0 & 2\end{pmatrix}.
 $$
-Com $B = I$, la solució és $X = (A-I)^{-1} = \begin{pmatrix} \tfrac12 & -\tfrac12 \\[2pt] 0 & 1\end{pmatrix}$.
+Com que $B = I$, la solució és $X = (A-I)^{-1} = \begin{pmatrix} \tfrac12 & -\tfrac12 \\[2pt] 0 & 1\end{pmatrix}$.
 
 Comprovació: $A\cdot X = \begin{pmatrix} \tfrac32 & -\tfrac32+1 \\[2pt] 0 & 2\end{pmatrix} = \begin{pmatrix} \tfrac32 & -\tfrac12 \\[2pt] 0 & 2\end{pmatrix}$, i $X+B = \begin{pmatrix} \tfrac32 & -\tfrac12 \\[2pt] 0 & 2\end{pmatrix}$. Coincideixen.
 :::
@@ -448,7 +448,7 @@ Comprovació: $A\cdot X = \begin{pmatrix} \tfrac32 & -\tfrac32+1 \\[2pt] 0 & 2\e
 ::: {.callout-note collapse="true"}
 ## Solució
 
-La matriu de l'esquerra té $ad-bc = 4-4 = 0$, és singular i no es pot invertir, així que el rebuig habitual no serveix. Recorrem al mètode de les incògnites amb $X = \begin{pmatrix} x & y \\ z & t\end{pmatrix}$:
+La matriu de l'esquerra té $ad-bc = 4-4 = 0$, és singular i no es pot invertir, així que l'aïllament habitual no serveix. Recorrem al mètode de les incògnites amb $X = \begin{pmatrix} x & y \\ z & t\end{pmatrix}$:
 $$
 \begin{pmatrix} 2x+4z & 2y+4t \\ x+2z & y+2t \end{pmatrix} = \begin{pmatrix} 1 & 0 \\ 0 & 1\end{pmatrix}.
 $$

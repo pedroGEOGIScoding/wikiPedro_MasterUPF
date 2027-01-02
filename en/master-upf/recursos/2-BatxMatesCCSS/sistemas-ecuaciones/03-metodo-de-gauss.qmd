@@ -1,6 +1,6 @@
 ---
-title: "Topic 3.3 Gaussian Method for Solving Systems"
-subtitle: "Mathematics Applied to CCSS · 2nd Baccalaureate   Systems of Equations (Part 3 of 9)"
+title: "Topic 3.3 Solving systems with Gauss's method"
+subtitle: "Mathematics applied to the Social Sciences · Year 2 Baccalaureate — Systems of equations (Part 3 of 9)"
 filename: 03-metodo-de-gauss
 author: "Pedro Martínez Durán"
 date-modified: last-modified
@@ -90,15 +90,15 @@ $$
 
 <div data-applet-sis="gauss"></div>
 
-## Talk to Gauss
+## Discussing systems with Gauss
 
-**To discuss** a system is to classify it according to its number of solutions. With Gauss, he makes himself look at the **last non-zero row** of the extended matrix, and there are only three cases:
+**Discussing** a system means classifying it according to its number of solutions. With Gauss, we reduce the augmented matrix to row echelon form and check the result **in this order**:
 
-| Last row form non-zero | Status | Type |
+| What appears in the echelon form | What happens | Type |
 |---|---|---|
-| There are as many valid equations as there are unknowns | everything is cleared | SCD |
-| There are more unknowns than valid equations | parameters Remain | SCI |
-| Null coefficients and non-null constant term | $0 = b$ impossible | YES |
+| 1st A row with zero coefficients and a non-zero constant term | $0 = b$ with $b\neq 0$: impossible | SI |
+| 2nd Otherwise, as many non-zero equations as unknowns | every unknown is determined | SCD |
+| 3rd Otherwise, fewer non-zero equations than unknowns | free parameters remain | SCI |
 
 ::: {.callout-note}
 ## Two examples that differ in a single number
@@ -111,7 +111,7 @@ $$
 \left\{\begin{aligned} x+y-z &= 2 \\ 2x-y+2z &= -2 \\ 3x+z &= \mathbf{1} \end{aligned}\right.
 $$
 
-When the first step is taken, the first **two** equations and three unknowns: consistent indeterminate. The second produces the equation $0 = -1$: incompatible.
+After row reduction, the first one is left with **two** equations and three unknowns: consistent with infinitely many solutions (SCI). The second one produces the equation $0 = 1$: inconsistent (SI).
 
 Just change the last number, and the system goes from having infinite solutions to having none. Here it is seen that compatibility **does not depend only on the coefficients**: independent terms also decide.
 :::
@@ -154,7 +154,7 @@ Step until you get an equivalent system, and analyze the last row. The factor $\
 
 If after row reduction you do $E_2 \to E_2 - \dfrac{3}{\lambda-6}E_1$, you are silently assuming that $\lambda \neq 6$. And that case, which you have inadvertently excluded, is just the one the exercise wanted you to study.
 
-The safe way to work is to multiply rather than divide, or separate the critical case **before** of operating.
+The safe way to work is to **separate the critical case before operating**: first study $\lambda = 6$ by substituting that value into the system and then, assuming $\lambda \neq 6$, operate freely. Beware: multiplying an equation by $(\lambda-6)$ is not a valid transformation either when $\lambda = 6$, because you would be multiplying by zero.
 :::
 
 ### Applet · Gauss with a parameter {.unnumbered}
@@ -176,7 +176,7 @@ $$
 $$
 \text{a) } \left\{\begin{aligned} 2x-3y+5z &= 3 \\ 3x+y-2z &= -1 \\ 4x-5y+2z &= 5 \end{aligned}\right.
 \qquad
-\text{b) } \left\{\begin{aligned} 2x+3y-z &= 4 \\ x-2y+3z &= 1 \\ 6x+2y+2z &= 2 \end{aligned}\right.
+\text{b) } \left\{\begin{aligned} 2x+3y-z &= 4 \\ x-2y+3z &= 1 \\ 6x+2y+4z &= 2 \end{aligned}\right.
 $$
 
 **3.** Gauss discusses these systems:
@@ -184,7 +184,7 @@ $$
 $$
 \text{a) } \left\{\begin{aligned} x+2y-2z &= 1 \\ -x-y+z &= 0 \\ y-z &= 1 \end{aligned}\right.
 \qquad
-\text{b) } \left\{\begin{aligned} -2x+y-z &= 1 \\ 2x-2y+z &= 3 \\ -y-2z &= 7 \end{aligned}\right.
+\text{b) } \left\{\begin{aligned} -2x+y-z &= 1 \\ 2x-2y-z &= 3 \\ -y-2z &= 7 \end{aligned}\right.
 $$
 
 **4.** Discuss by Gauss based on $m$:
@@ -204,19 +204,19 @@ $$
 ::: {.callout-note collapse="true"}
 ## Solutions
 
-**1.** In a, row reduction is reached to a certain consistent system. In b, the third equation says $x=y$, and substituting it gives the solution. Use the applet to see all steps with your notation.
+**1.** a) Consistent with a unique solution: $x=-1$, $y=-4$, $z=-5$. b) The third equation says $x=y$; substituting into the other two gives $x=y=\dfrac32$ and $z=3$.
 
-**2.** Paragraph a is consistent as determined. In the b we have to look at the third equation: it is a combination of the first two except in the constant term, so it is incompatible. Check it out.
+**2.** a) Consistent with a unique solution: $x=0$, $y=-1$, $z=0$. b) The coefficients of the third equation are $2E_1+2E_2$, but its constant term is not ($2\cdot 4+2\cdot 1=10\neq 2$). Row reduction gives $0=-8$: **inconsistent**.
 
-**3.** In a, after row reduction there is a complete row of zeros: **consistent indeterminate**, with a parameter. An impossible equation appears in b: **incompatible**.
+**3.** a) Row reduction leaves a whole row of zeros: **consistent with infinitely many solutions**, $(x,y,z)=(-1,\,1+\mu,\,\mu)$. b) An impossible equation, $0=3$, appears: **inconsistent**.
 
-**4.** The critical value is obtained by overriding the pivot of the last row. For the rest of $m$ values the system is supported determined. Locate it with the applet by moving the slider and then justify it by stepping by hand.
+**4.** The determinant of the coefficient matrix is $1-5m$. If $m=\dfrac15$, the system is **inconsistent**. If $m\neq\dfrac15$, it has a unique solution: $x=\dfrac{2(m-2)}{5m-1}$, $y=\dfrac{3(2m-1)}{5m-1}$, $z=\dfrac{9}{5m-1}$. To check it, type the rows `2 1 1 2`, `3 -1 1 0` and `1 -1 m 1` into the “Gauss with a parameter” applet: it computes the critical value exactly, and the “Study m = 1/5” button shows the row reduction for precisely that case (the slider moves in steps of $0.5$ and skips it).
 
-**5.** Three equations and four unknowns: if consistent, it will necessarily be **indeterminate**, with at least one parameter. Scale and express the solution in terms of $t$.
+**5.** Three equations and four unknowns: it has infinitely many solutions with one parameter. Taking $t=\lambda$: $x=\dfrac{11\lambda-12}{7}$, $y=\dfrac{13\lambda-11}{7}$, $z=\dfrac{15\lambda-17}{7}$.
 
-**6.** The added equation must be **linear combination** of the first two, constant term included. Find the coefficients $\alpha$ and $\beta$ such that $\alpha(3,-1,1) + \beta(2,3,1) = (4,1,a)$, and then $b$ should be valid $5\alpha + 8\beta$.
+**6.** The added equation must be a **linear combination** of the first two, constant term included. Find $\alpha$ and $\beta$ such that $\alpha(3,-1,1) + \beta(2,3,1) = (4,1,a)$; then $b$ must equal $5\alpha + 8\beta$.
 
-From the first component comes $3\alpha+2\beta=4$ and from the second $-\alpha+3\beta=1$. Resolving, $\alpha=10/11$ and $\beta=7/11$. With that they come out $a$ and $b$.
+From the first component comes $3\alpha+2\beta=4$ and from the second $-\alpha+3\beta=1$. Solving, $\alpha=\dfrac{10}{11}$ and $\beta=\dfrac{7}{11}$, so $a=\alpha+\beta=\dfrac{17}{11}$ and $b=5\alpha+8\beta=\dfrac{106}{11}$.
 
 This exercise is great because it uses the method the other way around: instead of solving a system, you build one with the properties you ask for.
 :::

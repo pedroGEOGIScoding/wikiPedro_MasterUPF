@@ -1,12 +1,12 @@
 ---
 title: "Topic 1.6 Symmetric and antisymmetric matrices"
-subtitle: "Mathematics Applied to CCSS · 2nd Baccalaureate   Matrices (Part 6 of 17)"
+subtitle: "Mathematics applied to the Social Sciences · Year 2 Baccalaureate — Matrices (Part 6 of 17)"
 filename: 06-simetricas-antisimetricas
 author: "Pedro Martínez Durán"
 date-modified: last-modified
 date-format: full
-description: "Definition of symmetric matrix and antisymmetric matrix from the transpose, condition of being square, why the main diagonal of an antisymmetric matrix is necessarily null, properties of the sum and of the product by a number, count of the free elements of each type, the only symmetric and antisymmetric matrix at a time, the decomposition theorem of every square matrix as a sum of a symmetric part and another antisymmetric with proof of existence and uniqueness, examples."
-categories: [matrices, Symmetric, Antisymmetric, Transpose, decomposition, 2 Batx, CCSS Mathematics]
+description: Definition of symmetric matrix and antisymmetric matrix from the transpose, the requirement of being square, why the main diagonal of an antisymmetric matrix is necessarily zero, properties of the sum and of the product by a number, count of the free entries of each type, the only matrix that is both symmetric and antisymmetric, the decomposition theorem of every square matrix as the sum of a symmetric part and an antisymmetric part with proof of existence and uniqueness, worked examples and exercises with solutions.
+categories: [matrices, symmetric, antisymmetric, transpose, decomposition, 2 Batx, CCSS Mathematics]
 toc: true
 number-sections: true
 lightbox:
@@ -20,37 +20,37 @@ format:
     html-math-method: katex
 ---
 
-## When a table reads the same in both directions
+## When a table reads the same both ways
 
-Think of a table of road distances between five cities. A number appears in the box of the row “Girona” and the column “Lleida”, and in the box of the row “Lleida” and the column “Girona” exactly the same. It could not be otherwise: distance is a relationship **mutual**. If you write that table as a matrix $A$ of order $5$, it turns out that $a_{ij}=a_{ji}$ for all index pairs, i.e. that the matrix matches its transpose. And on the diagonal, the distance of each city to itself, there are zeros.
+Think of a table of road distances between five cities. In the cell in row "Girona" and column "Lleida" there is a number, and in the cell in row "Lleida" and column "Girona" there is exactly the same one. It could not be otherwise: distance is a **mutual** relation. If you write that table as a matrix $A$ of order $5$, it turns out that $a_{ij}=a_{ji}$ for all pairs of indices, that is, the matrix coincides with its transpose. And on the diagonal, the distance from each city to itself, there are zeros.
 
-Now think of another table: the balance of least-lost wins among teams in a league. If the team $1$ has won three games net to the team $2$, then the team $2$ has a balance of $-3$ against the team $1$. Here the opposite happens: $a_{ij}=-a_{ji}$. And on the diagonal, the balance of each team with itself, necessarily zero.
+Now think of another table: the balance of matches won minus matches lost between the teams of a small league. If team $1$ has a net of three wins against team $2$, then team $2$ has a balance of $-3$ against team $1$. Here the opposite happens: $a_{ij}=-a_{ji}$. And on the diagonal, each team's balance against itself, necessarily zero.
 
-These two behaviors  the relationship that reads the same in both directions and the one that reads changed sign  give rise to the two types of square matrices in this section. Both are defined from the transpose, which we already know how to calculate.
+These two behaviors — the relation that reads the same both ways and the one that reads with its sign changed — give rise to the two types of square matrices in this section. Both are defined from the transpose, which we already know how to compute.
 
-## Symmetrical matrices
+## Symmetric matrices
 
 ::: {.callout-note}
 ## Definition: symmetric matrix
 
-A matrix **square** $A$ is **symmetric** if it matches your transpose:
+A **square** matrix $A$ is **symmetric** if it coincides with its transpose:
 
 $$
 A = A^t
 $$
 
-In terms of elements, this is equivalent to
+In terms of entries, this is equivalent to
 
 $$
 a_{ij} = a_{ji} \qquad \text{for all values of } i,j
 $$
 
-that is, the elements located in symmetrical positions with respect to the main diagonal are equal.
+that is, the entries in positions symmetric with respect to the main diagonal are equal.
 :::
 
-The condition of being square is not a whim, but an inevitable requirement. If $A$ were $m\times n$ with $m\neq n$, its transpose would be $n\times m$ and the two matrices would have different dimensions; they could never be the same, however much the numbers fit. So when asked “can this matrix be symmetrical $3\times 2$?”, the correct answer is **no**, and can be given without looking at a single number.
+The requirement of being square is not a whim but an unavoidable demand. If $A$ were $m\times n$ with $m\neq n$, its transpose would be $n\times m$ and the two matrices would have different dimensions; they could never be equal, however well the numbers matched. So, faced with the question "can this $3\times 2$ matrix be symmetric?", the correct answer is **no**, and it can be given without looking at a single number.
 
-These matrices are symmetrical:
+These matrices are symmetric:
 
 $$
 \begin{pmatrix} 1 & 2 \\ 2 & 3 \end{pmatrix}, \qquad
@@ -58,20 +58,20 @@ $$
 \begin{pmatrix} 1 & 5 & 3 & 2 \\ 5 & 0 & 6 & 4 \\ 3 & 6 & 7 & 8 \\ 2 & 4 & 8 & 9 \end{pmatrix}
 $$
 
-In the order $3$, for example, the pairs $a_{12}=a_{21}=4$, $a_{13}=a_{31}=3$ and $a_{23}=a_{32}=7$ correspond. The main diagonal, on the other hand, can contain anything: $2$, $5$ and $0$ in this case. **In a symmetric matrix the diagonal is free.**
+In the one of order $3$, for instance, the pairs $a_{12}=a_{21}=4$, $a_{13}=a_{31}=3$ and $a_{23}=a_{32}=7$ correspond to each other. The main diagonal, on the other hand, can contain anything: $2$, $5$ and $0$ in this case. **In a symmetric matrix the diagonal is free.**
 
-A particular case that should be borne in mind: every matrix **diagonal** is symmetrical, because outside the diagonal there are only zeros and $0=0$ it is trivially fulfilled. In particular, the identity matrix and the square null matrix are symmetrical.
+A particular case worth keeping in mind: every **diagonal** matrix is symmetric, because outside the diagonal there are only zeros and $0=0$ holds trivially. In particular, the identity matrix and the square zero matrix are symmetric.
 
 ::: {.callout-tip}
 ## Where they really appear
 
-Symmetrical matrices are not a curiosity of textbooks: they arise whenever the relationship described is reciprocal.
+Symmetric matrices are not a textbook curiosity: they arise whenever the relation described is reciprocal.
 
-- **Tables of distances** or travel times between locations.
-- **Correlation matrices** in statistics, where the correlation between two variables does not depend on the order in which they are cited. You'll see them in the two-dimensional statistics block.
-- **The undirected graph adjacency matrices**, in which it is noted with a $1$ that two nodes are connected. As the connection works in both directions, the matrix is always symmetrical; in fact, checking symmetry is the fastest way to know whether a graph is oriented or not.
+- **Tables of distances** or travel times between towns.
+- **Correlation matrices** in statistics, where the correlation between two variables does not depend on the order in which they are mentioned. You will see them in the bivariate statistics block.
+- **Adjacency matrices of undirected graphs**, in which a $1$ records that two nodes are connected. Since the connection works in both directions, the matrix is always symmetric; in fact, checking symmetry is the quickest way to find out whether all the connections of a graph are reciprocal.
 
-When the relationship **no** is mutual, symmetry is broken: a map of flights with different prices according to the direction of travel, or a table of migratory flows between countries, give matrices that are generally not symmetrical.
+When the relation is **not** mutual, symmetry breaks down: a flight map with different prices depending on the direction of travel, or a table of migration flows between countries, gives matrices that in general are not symmetric.
 :::
 
 ## Antisymmetric matrices
@@ -79,19 +79,19 @@ When the relationship **no** is mutual, symmetry is broken: a map of flights wit
 ::: {.callout-note}
 ## Definition: antisymmetric matrix
 
-A matrix **square** $A$ is **antisymmetric** (it is also said *hemisimetric*) if it is the opposite of its transpose:
+A **square** matrix $A$ is **antisymmetric** (also called *skew-symmetric*) if it is the opposite of its transpose:
 
 $$
 A = -A^t \qquad\text{or equivalently,}\qquad A^t = -A
 $$
 
-In terms of elements:
+In terms of entries:
 
 $$
 a_{ij} = -a_{ji} \qquad \text{for all values of } i,j
 $$
 
-in other words, the elements symmetrical with respect to the main diagonal are opposites, and **those of the diagonal itself are all null**.
+that is, the entries symmetric with respect to the main diagonal are opposites, and **those on the diagonal itself are all zero**.
 :::
 
 Examples of antisymmetric matrices:
@@ -102,86 +102,86 @@ $$
 \begin{pmatrix} 0 & 2 & 4 & -3 \\ -2 & 0 & -5 & -6 \\ -4 & 5 & 0 & 7 \\ 3 & 6 & -7 & 0 \end{pmatrix}
 $$
 
-The claim about the diagonal deserves to be justified, because it is not a convention or a coincidence of the examples chosen: it is a forced consequence of the definition.
+The statement about the diagonal deserves a justification, because it is neither a convention nor a coincidence of the chosen examples: it is a forced consequence of the definition.
 
 ::: {.callout-important}
-## Why the diagonal of an antisymmetric matrix is necessarily null
+## Why the diagonal of an antisymmetric matrix is necessarily zero
 
-Let's apply the condition $a_{ij}=-a_{ji}$ to one element of the main diagonal, i.e. to the particular case $j=i$:
+Let us apply the condition $a_{ij}=-a_{ji}$ to an entry of the main diagonal, that is, to the particular case $j=i$:
 
 $$
 a_{ii} = -a_{ii}
 $$
 
-Passing the term from the right to the first member:
+Moving the right-hand term to the left-hand side:
 
 $$
 a_{ii} + a_{ii} = 0 \;\Longrightarrow\; 2\,a_{ii} = 0 \;\Longrightarrow\; a_{ii} = 0
 $$
 
-and this is true for each index $i$, so that the whole main diagonal is zeros. The only real number that matches its opposite is zero, and there's the whole proof.
+and this holds for every index $i$, so the whole main diagonal is made of zeros. The only real number that coincides with its opposite is zero, and that is the whole proof.
 
-This short, clean justification is exactly the kind of reasoning that is called for in the “reason” questions of access tests. It is worth learning to write it in three lines.
+This short, clean justification is exactly the kind of reasoning asked for in the "give reasons" questions of entrance exams. It is worth learning to write it in three lines.
 :::
 
 ::: {.callout-caution}
-## Zero diagonal is necessary, but not sufficient
+## A zero diagonal is necessary, but not sufficient
 
-It is a condition **required** for antisymmetry: if a single element of the diagonal is non-zero, the matrix is not antisymmetric and the discussion is over. But **it is not enough**: the matrix
+It is a **necessary** condition for antisymmetry: if a single entry on the diagonal is non-zero, the matrix is not antisymmetric and that is the end of the discussion. But it is **not sufficient**: the matrix
 
 $$
 \begin{pmatrix} 0 & 3 \\ 5 & 0 \end{pmatrix}
 $$
 
-has a diagonal full of zeros and is not antisymmetric, because $a_{21}=5$ it should be valid $-3$. Two things are needed: diagonal null y opposite symmetrical elements. Actually, as we have just seen, the first condition follows from the second; to enunciate both is only a convenience to check faster.
+has a diagonal full of zeros and is not antisymmetric, because $a_{21}=5$ should equal $-3$. Both things are needed: a zero diagonal and opposite symmetric entries. In fact, as we have just seen, the first condition follows from the second; stating both is only a convenience for checking faster.
 :::
 
-## How many items are free
+## How many entries are free
 
-A very useful way to understand these two types of matrices is to count how many numbers you can choose at your whim in each case. In a square matrix of order $n$ there are $n^2$ elements and they are all free.
+A very useful way to understand these two types of matrices is to count how many numbers you can choose freely in each case. In any square matrix of order $n$ there are $n^2$ entries and all of them are free.
 
-In one **symmetric**, instead, simply give the elements of the diagonal ($n$ the numbers and those above it are determined by reflection. Above the diagonal is
+In a **symmetric** one, on the other hand, it is enough to give the entries on the diagonal ($n$ numbers) and those above it; those below are determined by reflection. Above the diagonal there are
 
 $$
 \frac{n^2-n}{2} = \frac{n(n-1)}{2}
 $$
 
-positions, so the total of free elements is
+positions, so the total number of free entries is
 
 $$
 n + \frac{n(n-1)}{2} = \frac{n(n+1)}{2}
 $$
 
-For $n=3$ there are $6$ free elements of the $9$ possible: the three on the diagonal and the three above.
+For $n=3$ we get $6$ free entries out of the $9$ possible ones: the three on the diagonal and the three above it.
 
-In an **antisymmetric** matrix the diagonal is bound to be null, so only elements above the diagonal can be chosen:
+In an **antisymmetric** one the diagonal is forced to be zero, so only the entries above the diagonal can be chosen:
 
 $$
 \frac{n(n-1)}{2}
 $$
 
-To $n=3$ exit $3$: once fixed $a_{12}$, $a_{13}$ and $a_{23}$, the whole matrix is determined.
+For $n=3$ we get $3$: once $a_{12}$, $a_{13}$ and $a_{23}$ are fixed, the whole matrix is determined.
 
 ::: {.callout-tip}
-## A sum that anticipates the end theorem
+## A sum that anticipates the final theorem
 
-Look at what happens when you add up the two counts:
+Notice what happens when we add the two counts:
 
 $$
 \frac{n(n+1)}{2} + \frac{n(n-1)}{2} = \frac{n^2+n+n^2-n}{2} = \frac{2n^2}{2} = n^2
 $$
 
-Just the number of free elements in any square matrix $n$. This coincidence is not accidental: it is the arithmetic trace of the theorem that we will demonstrate at the end of the section, according to which every square matrix is divided uniquely into a symmetric plus an antisymmetric. The information in $A$ is distributed exactly, without excess or missing anything, between the two pieces.
+Exactly the number of free entries of an arbitrary square matrix of order $n$. That coincidence is not accidental: it is the arithmetic fingerprint of the theorem we will prove at the end of the section, according to which every square matrix splits uniquely into a symmetric one plus an antisymmetric one. The information in $A$ is shared out exactly between the two pieces, with nothing left over and nothing missing.
 :::
 
 ## Properties
 
-The following properties are all demonstrated by the transposition rules in the previous section. None of them require counting with concrete numbers, and they are all common reasoning exercises.
+The following properties are all proved with the transposition rules of the previous section. None requires calculations with specific numbers, and all are standard reasoning exercises.
 
 ::: {.callout-important}
-## Four Results and Their Demonstrations
+## Four results and their proofs
 
-**1. The sum of two symmetric matrices of the same order is symmetric.** If $A^t=A$ and $B^t=B$ then
+**1. The sum of two symmetric matrices of the same order is symmetric.** If $A^t=A$ and $B^t=B$, then
 
 $$
 (A+B)^t = A^t + B^t = A + B
@@ -193,11 +193,11 @@ $$
 (kA)^t = k\,A^t = kA
 $$
 
-Combining 1 and 2: Any combination $\alpha A+\beta B$ of symmetric matrices is again symmetric. The same thing, word for word, applies to antisymmetrics: if $A^t=-A$ and $B^t=-B$, then $(A+B)^t=-A-B=-(A+B)$.
+Combining 1 and 2: any combination $\alpha A+\beta B$ of symmetric matrices is again symmetric. The same, word for word, holds for antisymmetric ones: if $A^t=-A$ and $B^t=-B$, then $(A+B)^t=-A-B=-(A+B)$.
 
-**3. The only matrix that is both symmetric and antisymmetric is the null matrix.** Assume that $A$ meets the two conditions: $A^t=A$ and $A^t=-A$. Then $A=-A$, then $2A=O$ and therefore $A=O$. The answer to “can a matrix be symmetric and antisymmetric at the same time?” is, yes, but only one: the null matrix.
+**3. The only matrix that is both symmetric and antisymmetric is the zero matrix.** Suppose that $A$ satisfies both conditions: $A^t=A$ and $A^t=-A$. Then $A=-A$, so $2A=O$ and therefore $A=O$. The answer to "can a matrix be symmetric and antisymmetric at the same time?" is therefore yes, but only one: the zero matrix.
 
-**4. For any square matrix $A$, the matrix $A+A^t$ is symmetrical and the matrix $A-A^t$ is antisymmetric.** Indeed,
+**4. For any square matrix $A$, the matrix $A+A^t$ is symmetric and the matrix $A-A^t$ is antisymmetric.** Indeed,
 
 $$
 (A+A^t)^t = A^t + (A^t)^t = A^t + A = A + A^t
@@ -211,15 +211,15 @@ This fourth result is the one that will open the door to the decomposition theor
 :::
 
 ::: {.callout-caution}
-## The product of two symmetrics need not be symmetric
+## The product of two symmetric matrices need not be symmetric
 
-This is the question that most people fail. If $A$ and $B$ are symmetric of the same order, is $A\cdot B$ symmetric? The temptation is to answer yes, by analogy with the sum. But applying the rule of transposing a product:
+This is the question that most people get wrong. If $A$ and $B$ are symmetric of the same order, is $A\cdot B$ symmetric? The temptation is to answer yes, by analogy with the sum. But applying the rule for the transpose of a product:
 
 $$
 (AB)^t = B^t A^t = B\,A
 $$
 
-and $BA$ only matches $AB$ if the two matrices **switch**, which generally does not happen, because the product of matrices is not commutative. The correct answer is "**not in general**", and it must be accompanied by a counterexample. This is simple:
+and $BA$ only coincides with $AB$ if the two matrices **commute**, which in general does not happen, because matrix multiplication is not commutative. The correct answer is "**not in general**", and it must be accompanied by a counterexample. This one is simple:
 
 $$
 A = \begin{pmatrix} 1 & 1 \\ 1 & 0 \end{pmatrix}, \qquad
@@ -228,35 +228,35 @@ B = \begin{pmatrix} 1 & 0 \\ 0 & 2 \end{pmatrix}
 A\cdot B = \begin{pmatrix} 1 & 2 \\ 1 & 0 \end{pmatrix}
 $$
 
-The two starting matrices are symmetrical and the product is not, because $1\neq 2$ in positions $(1,2)$ and $(2,1)$.
+The two starting matrices are symmetric and the product is not, because $1\neq 2$ in positions $(1,2)$ and $(2,1)$.
 
-These two questions together   the sum yes, the product no   summarize one of the central ideas of the subject: **the sum of matrices is carried as that of numbers; the product no**.
+These two questions together — the sum yes, the product no — capture one of the central ideas of the topic: **matrix addition behaves like that of numbers; the product does not**.
 :::
 
 ### Applet · Symmetry and antisymmetry {.unnumbered}
 
-Edit only the top triangle of the matrix and choose either symmetric or antisymmetric mode: the applet completes the bottom triangle by reflection and, in the antisymmetric case, forces the zeros of the diagonal. Notice which pairs of positions $(i,j)$ and $(j,i)$ correspond y what happens when you modify an isolated element and break the correspondence.
+Edit only the upper triangle of the matrix and choose the symmetric or the antisymmetric mode: the applet completes the lower triangle by reflection and, in the antisymmetric case, forces the zeros of the diagonal. Observe which pairs of positions $(i,j)$ and $(j,i)$ correspond to each other and what happens when you change an isolated entry and break the correspondence.
 
 ::: {#panel-simetrica .applet-panel data-applet-mtx="simetrica"}
 :::
 
-## Solved examples
+## Worked examples
 
-### Example 1: Completing an antisymmetric matrix
+### Example 1: completing an antisymmetric matrix
 
-Given a square matrix $A$ of order $3$ of which it is known that $a_{12}=1$, $a_{22}=0$, $a_{23}=-3$ and $a_{31}=2$, it finds the rest of the elements to be antisymmetric.
+Given a square matrix $A$ of order $3$ for which we know that $a_{12}=1$, $a_{22}=0$, $a_{23}=-3$ and $a_{31}=2$, find the remaining entries so that it is antisymmetric.
 
-We’ve only been given four facts of the nine elements, but the definition provides the rest.
+We have only been given four of the nine entries, but the definition provides the rest.
 
-**Step 1: The diagonal.** Because it is antisymmetric, $a_{11}=a_{22}=a_{33}=0$. Thus, the data $a_{22}=0$ was redundant: it is mandatory.
+**Step 1: the diagonal.** Since it is antisymmetric, $a_{11}=a_{22}=a_{33}=0$. The datum $a_{22}=0$ was therefore redundant: it is automatically satisfied.
 
-**Step 2: The symmetric elements.** It applies $a_{ji}=-a_{ij}$ to each data:
+**Step 2: the symmetric entries.** We apply $a_{ji}=-a_{ij}$ to each datum:
 
-- $a_{12}=1$ follows $a_{21}=-1$;
-- $a_{23}=-3$ follows $a_{32}=3$;
-- $a_{31}=2$ is followed $a_{13}=-2$.
+- from $a_{12}=1$ it follows that $a_{21}=-1$;
+- from $a_{23}=-3$ it follows that $a_{32}=3$;
+- from $a_{31}=2$ it follows that $a_{13}=-2$.
 
-**Step 3: Write the matrix.**
+**Step 3: write the matrix.**
 
 $$
 A = \begin{pmatrix} 0 & 1 & -2 \\ -1 & 0 & -3 \\ 2 & 3 & 0 \end{pmatrix}
@@ -268,42 +268,42 @@ $$
 A^t = \begin{pmatrix} 0 & -1 & 2 \\ 1 & 0 & 3 \\ -2 & -3 & 0 \end{pmatrix} = -A
 $$
 
-Indeed, $A^t$ is the matrix $A$ with all signs changed. Note that the solution is unique: in an antisymmetric order $3$ there are exactly three free elements, and we had been given three independent data.
+Indeed, $A^t$ is the matrix $A$ with all its signs changed. Note that the solution is unique: in an antisymmetric matrix of order $3$ there are exactly three free entries, and we had been given three independent data.
 
-### Example 2: Imposing symmetry
+### Example 2: imposing symmetry
 
-Determine $x$, $y$, and $z$ for the following matrix to be symmetrical:
+Find $x$, $y$ and $z$ so that the following matrix is symmetric:
 
 $$
 A = \begin{pmatrix} 1 & x & 3 \\ 5 & 2 & y \\ z & -1 & 4 \end{pmatrix}
 $$
 
-It is necessary to impose $a_{ij}=a_{ji}$ on the three pairs of symmetrical positions:
+We must impose $a_{ij}=a_{ji}$ on the three pairs of symmetric positions:
 
 - $a_{12}=a_{21}$: $x = 5$.
 - $a_{23}=a_{32}$: $y = -1$.
-- $a_{13}=a_{31}$: $3 = z$, then $z=3$.
+- $a_{13}=a_{31}$: $3 = z$, so $z=3$.
 
-The diagonal, with $1$, $2$ and $4$, does not impose any conditions. The resulting matrix is
+The diagonal, with $1$, $2$ and $4$, imposes no condition. The resulting matrix is
 
 $$
 A = \begin{pmatrix} 1 & 5 & 3 \\ 5 & 2 & -1 \\ 3 & -1 & 4 \end{pmatrix}
 $$
 
-### Example 3: Discard uncalculated
+### Example 3: ruling out without calculating
 
-Can any of these matrices be symmetrical?
+Can either of these matrices be symmetric?
 
 $$
 \begin{pmatrix} 6 & 0 \\ 5 & 4 \\ -6 & 2 \end{pmatrix}, \qquad
 \begin{pmatrix} 0 & 5 & 0 \\ 4 & 6 & 2 \end{pmatrix}
 $$
 
-**None**, and reason has nothing to do with numbers: the first is $3\times 2$ and the second $2\times 3$. Its transposes have a different dimension from the original, so equality $A=A^t$ is impossible. Only square matrices are candidates.
+**Neither**, and the reason has nothing to do with the numbers: the first is $3\times 2$ and the second $2\times 3$. Their transposes have dimensions different from the original, so the equality $A=A^t$ is impossible. Only square matrices are candidates.
 
-## Every square matrix is divided into two
+## Every square matrix splits in two
 
-We arrived at the most elegant result of the section. It has an air of magic trick and is demonstrated in a few lines, but it is a theorem of truth, with existence and uniqueness.
+We come to the most elegant result of the section. It has the air of a magic trick and is proved in a few lines, but it is a real theorem, with existence and uniqueness.
 
 ::: {.callout-important}
 ## Decomposition theorem
@@ -316,15 +316,15 @@ S = \tfrac{1}{2}\left(A + A^t\right), \qquad
 H = \tfrac{1}{2}\left(A - A^t\right)
 $$
 
-**existence.** Three things need to be checked.
+**Existence.** Three things must be checked.
 
-*Adding $A$*: adding $S$ and $H$, terms with $A^t$ they cancel,
+*That they add up to $A$*: on adding $S$ and $H$, the terms with $A^t$ cancel,
 
 $$
 S + H = \tfrac{1}{2}\left(A + A^t\right) + \tfrac{1}{2}\left(A - A^t\right) = \tfrac{1}{2}\left(A + A^t + A - A^t\right) = \tfrac{1}{2}\,(2A) = A
 $$
 
-*That $S$ is symmetric*: applying the transposition properties,
+*That $S$ is symmetric*: applying the properties of transposition,
 
 $$
 S^t = \left[\tfrac{1}{2}\left(A + A^t\right)\right]^t = \tfrac{1}{2}\left(A + A^t\right)^t = \tfrac{1}{2}\left(A^t + A\right) = S
@@ -336,28 +336,28 @@ $$
 H^t = \tfrac{1}{2}\left(A - A^t\right)^t = \tfrac{1}{2}\left(A^t - A\right) = -\tfrac{1}{2}\left(A - A^t\right) = -H
 $$
 
-**Uniqueness.** Assume that $A$ admits any other decomposition $A = S' + H'$, with $S'$ symmetric and $H'$ antisymmetric. Transposing that equality:
+**Uniqueness.** Suppose that $A$ admitted any other decomposition $A = S' + H'$, with $S'$ symmetric and $H'$ antisymmetric. Transposing that equality:
 
 $$
 A^t = (S'+H')^t = S'^{\,t} + H'^{\,t} = S' - H'
 $$
 
-We have two equalities:
+We then have two equalities:
 
 $$
 A = S' + H' \qquad\text{and}\qquad A^t = S' - H'
 $$
 
-Adding them up you get $A + A^t = 2S'$, i.e $S' = \tfrac{1}{2}(A+A^t) = S$. Subtracting them is obtained $A - A^t = 2H'$, i.e $H' = \tfrac{1}{2}(A-A^t) = H$.
+Adding them we get $A + A^t = 2S'$, that is, $S' = \tfrac{1}{2}(A+A^t) = S$. Subtracting them we get $A - A^t = 2H'$, that is, $H' = \tfrac{1}{2}(A-A^t) = H$.
 
-Any decomposition matches the one we have built, then **there is only one**.
+Any decomposition coincides with the one we have built, so **there is only one**.
 :::
 
-Notice the uniqueness demonstration trick: it’s the same mechanism of adding and subtracting two equations that you used to solve systems by reduction. Here the "equations" are equals between matrices and the "unknowns" are the matrices $S'$ and $H'$.
+Notice the trick in the uniqueness proof: it is the same mechanism of adding and subtracting two equations that you used to solve systems by elimination. Here the "equations" are equalities between matrices and the "unknowns" are the matrices $S'$ and $H'$.
 
-### Example 4: Decomposition of a matrix of order 2
+### Example 4: decomposing a matrix of order 2
 
-With $A = \begin{pmatrix} 1 & 2 \\ 4 & 5 \end{pmatrix}$ it has $A^t = \begin{pmatrix} 1 & 4 \\ 2 & 5 \end{pmatrix}$, and therefore
+With $A = \begin{pmatrix} 1 & 2 \\ 4 & 5 \end{pmatrix}$ we have $A^t = \begin{pmatrix} 1 & 4 \\ 2 & 5 \end{pmatrix}$, and therefore
 
 $$
 S = \tfrac{1}{2}\begin{pmatrix} 2 & 6 \\ 6 & 10 \end{pmatrix} = \begin{pmatrix} 1 & 3 \\ 3 & 5 \end{pmatrix},
@@ -365,27 +365,27 @@ S = \tfrac{1}{2}\begin{pmatrix} 2 & 6 \\ 6 & 10 \end{pmatrix} = \begin{pmatrix} 
 H = \tfrac{1}{2}\begin{pmatrix} 0 & -2 \\ 2 & 0 \end{pmatrix} = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}
 $$
 
-The first is symmetric, the second is antisymmetric  null diagonal y opposite elements  and its sum is
+The first is symmetric, the second is antisymmetric — zero diagonal and opposite entries — and their sum is
 
 $$
 S + H = \begin{pmatrix} 1+0 & 3-1 \\ 3+1 & 5+0 \end{pmatrix} = \begin{pmatrix} 1 & 2 \\ 4 & 5 \end{pmatrix} = A
 $$
 
-### Example 5: Decomposition of a matrix of order 3
+### Example 5: decomposing a matrix of order 3
 
-Decompose as a sum of a symmetric and an antisymmetric matrix
+Decompose the following matrix into the sum of a symmetric matrix and an antisymmetric one:
 
 $$
 A = \begin{pmatrix} 2 & 3 & -1 \\ 1 & 4 & 3 \\ 0 & -2 & 0 \end{pmatrix}
 $$
 
-**Step 1: The transpose.**
+**Step 1: the transpose.**
 
 $$
 A^t = \begin{pmatrix} 2 & 1 & 0 \\ 3 & 4 & -2 \\ -1 & 3 & 0 \end{pmatrix}
 $$
 
-**Step 2: The symmetrical part.** We add and divide between two:
+**Step 2: the symmetric part.** We add and divide by two:
 
 $$
 A + A^t = \begin{pmatrix} 4 & 4 & -1 \\ 4 & 8 & 1 \\ -1 & 1 & 0 \end{pmatrix}
@@ -393,7 +393,7 @@ A + A^t = \begin{pmatrix} 4 & 4 & -1 \\ 4 & 8 & 1 \\ -1 & 1 & 0 \end{pmatrix}
 S = \begin{pmatrix} 2 & 2 & -\tfrac{1}{2} \\[4pt] 2 & 4 & \tfrac{1}{2} \\[4pt] -\tfrac{1}{2} & \tfrac{1}{2} & 0 \end{pmatrix}
 $$
 
-**Step 3: The antisymmetric part.** We divide and divide into two:
+**Step 3: the antisymmetric part.** We subtract and divide by two:
 
 $$
 A - A^t = \begin{pmatrix} 0 & 2 & -1 \\ -2 & 0 & 5 \\ 1 & -5 & 0 \end{pmatrix}
@@ -401,18 +401,18 @@ A - A^t = \begin{pmatrix} 0 & 2 & -1 \\ -2 & 0 & 5 \\ 1 & -5 & 0 \end{pmatrix}
 H = \begin{pmatrix} 0 & 1 & -\tfrac{1}{2} \\[4pt] -1 & 0 & \tfrac{5}{2} \\[4pt] \tfrac{1}{2} & -\tfrac{5}{2} & 0 \end{pmatrix}
 $$
 
-**Step 4: Check.** It is verified at a glance that $S$ coincides with its transpose and that $H$ has zero diagonal y opposite elements. And adding box to box:
+**Step 4: check.** You can see at a glance that $S$ coincides with its transpose and that $H$ has a zero diagonal and opposite entries. And adding cell by cell:
 
 $$
 S + H = \begin{pmatrix} 2+0 & 2+1 & -\tfrac{1}{2}-\tfrac{1}{2} \\[4pt] 2-1 & 4+0 & \tfrac{1}{2}+\tfrac{5}{2} \\[4pt] -\tfrac{1}{2}+\tfrac{1}{2} & \tfrac{1}{2}-\tfrac{5}{2} & 0 \end{pmatrix}
 = \begin{pmatrix} 2 & 3 & -1 \\ 1 & 4 & 3 \\ 0 & -2 & 0 \end{pmatrix} = A
 $$
 
-Notice that fractions appear even if the starting matrix is whole: it is normal, because there is a division between two. Only matrices whose sum $A+A^t$ has all even elements are freed from them.
+Notice that fractions appear even though the starting matrix had integer entries: that is normal, because there is a division by two. Only matrices whose sum $A+A^t$ has all even entries avoid them.
 
-### Applet · Partially symmetric and antisymmetric decomposition {.unnumbered}
+### Applet · Decomposition into symmetric and antisymmetric parts {.unnumbered}
 
-Enter a square matrix and follow the calculation of $S=\tfrac12(A+A^t)$ and $H=\tfrac12(A-A^t)$ step by step: check that the sum reconstructs $A$, that $S$ is symmetric and that $H$ is antisymmetric, and try to enter an already symmetric matrix to see what then happens to the antisymmetric part.
+Enter a square matrix and follow the calculation of $S=\tfrac12(A+A^t)$ and $H=\tfrac12(A-A^t)$ step by step: check that the sum rebuilds $A$, that $S$ is symmetric and that $H$ is antisymmetric, and try entering a matrix that is already symmetric to see what then happens to the antisymmetric part.
 
 ::: {#panel-descomponSim .applet-panel data-applet-mtx="descomponSim"}
 :::
@@ -420,34 +420,34 @@ Enter a square matrix and follow the calculation of $S=\tfrac12(A+A^t)$ and $H=\
 ::: {.callout-tip}
 ## An idea that reappears in many places
 
-Decomposing an object into a “non-changing” part and a “sign changing” part when applying a transformation to it is a very general strategy in mathematics. You have already seen it with functions: any function $f$ is written as the sum of an even and an odd function,
+Splitting an object into a part "that does not change" and another "that changes sign" when a transformation is applied to it is a very general strategy in mathematics. You will already have seen it with functions: any function $f$ can be written as the sum of an even function and an odd one,
 
 $$
 f(x) = \underbrace{\frac{f(x)+f(-x)}{2}}_{\text{pair}} + \underbrace{\frac{f(x)-f(-x)}{2}}_{\text{odd}}
 $$
 
-The structure of the formula is identical to that of the theorem we have just demonstrated, changing “transpose” to “change $x$ to $-x$”. In physics, the decomposition of a matrix partly symmetrical and partly antisymmetric separates, in the study of the deformation of a material, the pure stretching from the pure turning.
+The structure of the formula is identical to that of the theorem we have just proved, replacing "transposing" with "replacing $x$ with $-x$". In physics, decomposing a matrix into a symmetric part and an antisymmetric part separates, in the study of the deformation of a material, pure stretching from pure rotation.
 :::
 
 ::: {.callout-warning}
-## What is required in the access tests
+## What is asked in entrance exams
 
-Questions about this section almost never ask for long accounts: they ask **to reason**. Typical statements are of the style "if $A$ is symmetrical, is $A^2$?", "proves that $A\cdot A^t$ is symmetrical", "can a matrix $2\times 3$ be antisymmetric?". In all of them the expected response is a short string of equals using transposition properties, not a numerical check with an example. Remember: an example does not prove anything general, but **a counterexample does refute**.
+Questions on this section almost never ask for long calculations: they ask you to **reason**. Typical questions are of the kind "if $A$ is symmetric, is $A^2$ also symmetric?", "prove that $A\cdot A^t$ is symmetric", "can a $2\times 3$ matrix be antisymmetric?". In all of them the expected answer is a short chain of equalities using the properties of transposition, not a numerical check with an example. Remember: an example proves nothing general, but **a counterexample does refute**.
 :::
 
-## Summary of paragraph
+## Summary of this section
 
-- $A$ is **symmetric** if $A=A^t$, i mean, yes $a_{ij}=a_{ji}$. Only squares can be. The diagonal is free.
-- $A$ is **antisymmetric** if $A=-A^t$, i mean, yes $a_{ij}=-a_{ji}$. The main diagonal is **necessarily null**, because $a_{ii}=-a_{ii}$ mandatory $a_{ii}=0$.
-- A symmetric order $n$ has $\tfrac{n(n+1)}{2}$ free elements; an anti-symmetric, $\tfrac{n(n-1)}{2}$. The two numbers add up $n^2$.
-- The sum of symmetric is symmetric and a multiple of a symmetric is symmetric; the same goes for antisymmetrics. The **product**, however, it does not retain symmetry in general.
-- The only symmetric and antisymmetric matrix at once is the **null matrix**.
+- $A$ is **symmetric** if $A=A^t$, that is, if $a_{ij}=a_{ji}$. Only square matrices can be. The diagonal is free.
+- $A$ is **antisymmetric** if $A=-A^t$, that is, if $a_{ij}=-a_{ji}$. Its main diagonal is **necessarily zero**, because $a_{ii}=-a_{ii}$ forces $a_{ii}=0$.
+- A symmetric matrix of order $n$ has $\tfrac{n(n+1)}{2}$ free entries; an antisymmetric one, $\tfrac{n(n-1)}{2}$. The two numbers add up to $n^2$.
+- The sum of symmetric matrices is symmetric and a multiple of a symmetric matrix is symmetric; the same holds for antisymmetric ones. The **product**, on the other hand, does not preserve symmetry in general.
+- The only matrix that is both symmetric and antisymmetric is the **zero matrix**.
 - For any square matrix, $A+A^t$ is symmetric and $A-A^t$ is antisymmetric.
-- **Theorem:** Any square matrix is uniquely decomposed as $A=S+H$ with $S=\tfrac12(A+A^t)$ symmetric and $H=\tfrac12(A-A^t)$ antisymmetric.
+- **Theorem:** every square matrix decomposes uniquely as $A=S+H$ with $S=\tfrac12(A+A^t)$ symmetric and $H=\tfrac12(A-A^t)$ antisymmetric.
 
-## Proposed exercises
+## Practice exercises
 
-**1.** Indicate which of these matrices are symmetric, which are antisymmetric and which are neither:
+**1.** State which of these matrices are symmetric, which are antisymmetric and which are neither:
 
 $$
 \begin{pmatrix} 0 & 1 & 1 \\ 1 & 0 & 7 \\ 1 & 1 & 8 \end{pmatrix}, \quad
@@ -455,23 +455,23 @@ $$
 \begin{pmatrix} 0 & 1 & 0 \\ -1 & 0 & 1 \\ 0 & -1 & 0 \end{pmatrix}
 $$
 
-**2.** Determine all possible values of $a$, $b$, and $c$ so that the matrix $B = \begin{pmatrix} a & 4 \\ b & c \end{pmatrix}$ is antisymmetric.
+**2.** Find all possible values of $a$, $b$ and $c$ so that the matrix $B = \begin{pmatrix} a & 4 \\ b & c \end{pmatrix}$ is antisymmetric.
 
-**3.** Find $x$ and $y$ so that $A = \begin{pmatrix} 3 & x-1 \\ 2y & -5 \end{pmatrix}$ is symmetrical.
+**3.** Find $x$ and $y$ so that $A = \begin{pmatrix} 3 & x-1 \\ 2y & -5 \end{pmatrix}$ is symmetric.
 
-**4.** Decompose $A = \begin{pmatrix} 3 & 1 \\ 7 & -2 \end{pmatrix}$ as the sum of a symmetric and an antisymmetric matrix.
+**4.** Decompose $A = \begin{pmatrix} 3 & 1 \\ 7 & -2 \end{pmatrix}$ into the sum of a symmetric matrix and an antisymmetric one.
 
-**5.** How many free elements does a symmetric matrix have $4$? And an antisymmetric of the same order? Check that the sum is $16$.
+**5.** How many free entries does a symmetric matrix of order $4$ have? And an antisymmetric one of the same order? Check that the sum is $16$.
 
-**6.** Reason whether it is true or false: if $A$ and $B$ are antisymmetric of the same order, then $A-B$ is antisymmetric.
+**6.** Decide, with reasons, whether this is true or false: if $A$ and $B$ are antisymmetric of the same order, then $A-B$ is antisymmetric.
 
-**7.** Let $A$ be an antisymmetric matrix. Prove that $A^2$ is symmetrical. (You can use the rule $(A\cdot B)^t=B^t\cdot A^t$.)
+**7.** Let $A$ be an antisymmetric matrix. Prove that $A^2$ is symmetric. (You may use the rule $(A\cdot B)^t=B^t\cdot A^t$.)
 
-**8.** Write an antisymmetric matrix of order $3$ whose elements above the diagonal are $a_{12}=-4$, $a_{13}=1$ and $a_{23}=6$.
+**8.** Write an antisymmetric matrix of order $3$ whose entries above the diagonal are $a_{12}=-4$, $a_{13}=1$ and $a_{23}=6$.
 
-**9.** Let $A$ be any square matrix. It shows that if $A$ is symmetric, its theorem decomposition has zero antisymmetric part, and that if $A$ is antisymmetric, its symmetric part is zero.
+**9.** Let $A$ be any square matrix. Prove that if $A$ is symmetric, its decomposition given by the theorem has a zero antisymmetric part, and that if $A$ is antisymmetric, its symmetric part is zero.
 
-**10.** Decompose as a sum of a symmetric and an antisymmetric matrix
+**10.** Decompose the following matrix into the sum of a symmetric matrix and an antisymmetric one:
 
 $$
 A = \begin{pmatrix} 1 & 0 & 5 \\ 2 & -3 & 1 \\ -1 & 4 & 2 \end{pmatrix}
@@ -480,15 +480,15 @@ $$
 ::: {.callout-note collapse="true"}
 ## Solutions
 
-**1.** The first **no** is symmetrical: $a_{23}=7$ but $a_{32}=1$; it is also not antisymmetric, among other reasons because $a_{33}=8\neq 0$. The second **yes** is symmetric: they correspond $4$ with $4$, $2$ with $2$ and $7$ with $7$. The third **yes** is antisymmetric: the diagonal is zero y $a_{12}=1$ in front of $a_{21}=-1$, $a_{23}=1$ in front of $a_{32}=-1$, and $a_{13}=a_{31}=0$, they are opposed to each other because $0=-0$.
+**1.** The first is **not** symmetric: $a_{23}=7$ but $a_{32}=1$; nor is it antisymmetric, among other reasons because $a_{33}=8\neq 0$. The second **is** symmetric: $4$ corresponds to $4$, $2$ to $2$ and $7$ to $7$. The third **is** antisymmetric: the diagonal is zero, $a_{12}=1$ against $a_{21}=-1$, $a_{23}=1$ against $a_{32}=-1$, and $a_{13}=a_{31}=0$, which are opposites of each other because $0=-0$.
 
-**2.** The diagonal must be nullified, then $a=0$ and $c=0$. And by being $b_{21}=-b_{12}$ it has $b=-4$. There is only one possibility:
+**2.** The diagonal must be zero, so $a=0$ and $c=0$. And since $b_{21}=-b_{12}$ we have $b=-4$. There is only one possibility:
 
 $$
 B = \begin{pmatrix} 0 & 4 \\ -4 & 0 \end{pmatrix}
 $$
 
-**3.** It is necessary to impose $a_{12}=a_{21}$, that is $x-1 = 2y$. There is no one-size-fits-all solution: any pair of values that meet that relationship serves, for example $x=5$, $y=2$. The diagonal does not mean anything. This exercise remembers that symmetry is **a single** condition for each pair of positions, not two.
+**3.** We must impose $a_{12}=a_{21}$, that is, $x-1 = 2y$. There is no unique solution: any pair of values satisfying that relation will do, for example $x=5$, $y=2$. The diagonal imposes nothing. This exercise is a reminder that symmetry is **one single** condition for each pair of positions, not two.
 
 **4.** With $A^t = \begin{pmatrix} 3 & 7 \\ 1 & -2 \end{pmatrix}$:
 
@@ -500,9 +500,9 @@ $$
 
 and indeed $S+H=A$.
 
-**5.** symmetric order $4$: $\tfrac{4\cdot 5}{2} = 10$ free elements (the $4$ of the diagonal and the $6$ above). Antisymmetric order $4$: $\tfrac{4\cdot 3}{2} = 6$. Y $10+6=16=4^2$.
+**5.** Symmetric of order $4$: $\tfrac{4\cdot 5}{2} = 10$ free entries (the $4$ on the diagonal and the $6$ above it). Antisymmetric of order $4$: $\tfrac{4\cdot 3}{2} = 6$. And $10+6=16=4^2$.
 
-**6. True.** If $A^t=-A$ and $B^t=-B$ then
+**6. True.** If $A^t=-A$ and $B^t=-B$, then
 
 $$
 (A-B)^t = A^t - B^t = -A - (-B) = -A + B = -(A-B)
@@ -514,15 +514,15 @@ $$
 (A^2)^t = (A\cdot A)^t = A^t\cdot A^t = (-A)\cdot(-A) = A\cdot A = A^2
 $$
 
-then $A^2$ matches its transpose, i.e. it is symmetrical. The minus sign appears twice and is canceled.
+so $A^2$ coincides with its transpose, that is, it is symmetric. The minus sign appears twice and cancels out.
 
-**8.** The diagonal is null and the elements below are opposites of those above:
+**8.** The diagonal is zero and the entries below it are the opposites of those above:
 
 $$
 A = \begin{pmatrix} 0 & -4 & 1 \\ 4 & 0 & 6 \\ -1 & -6 & 0 \end{pmatrix}
 $$
 
-**9.** If $A$ it is symmetrical, $A^t=A$, then $H = \tfrac12(A-A^t) = \tfrac12(A-A) = O$ and $S = \tfrac12(A+A)=A$. The decomposition is $A = A + O$, as expected: a symmetric matrix is already all “symmetric part”. If $A$ is antisymmetric, $A^t=-A$, then $S = \tfrac12(A-A) = O$ and $H = \tfrac12(A+A) = A$, so that $A = O + A$. In both cases the uniqueness of the theorem guarantees that there is no other possible decomposition.
+**9.** If $A$ is symmetric, $A^t=A$, so $H = \tfrac12(A-A^t) = \tfrac12(A-A) = O$ and $S = \tfrac12(A+A)=A$. The decomposition is $A = A + O$, as expected: a symmetric matrix is already "all symmetric part". If $A$ is antisymmetric, $A^t=-A$, so $S = \tfrac12(A-A) = O$ and $H = \tfrac12(A+A) = A$, so that $A = O + A$. In both cases the uniqueness of the theorem guarantees that there is no other possible decomposition.
 
 **10.** The transpose is
 
@@ -530,7 +530,7 @@ $$
 A^t = \begin{pmatrix} 1 & 2 & -1 \\ 0 & -3 & 4 \\ 5 & 1 & 2 \end{pmatrix}
 $$
 
-from where
+from which
 
 $$
 A+A^t = \begin{pmatrix} 2 & 2 & 4 \\ 2 & -6 & 5 \\ 4 & 5 & 4 \end{pmatrix}
@@ -544,9 +544,9 @@ A-A^t = \begin{pmatrix} 0 & -2 & 6 \\ 2 & 0 & -3 \\ -6 & 3 & 0 \end{pmatrix}
 H = \begin{pmatrix} 0 & -1 & 3 \\[4pt] 1 & 0 & -\tfrac{3}{2} \\[4pt] -3 & \tfrac{3}{2} & 0 \end{pmatrix}
 $$
 
-When you add box to box, it is retrieved $A$, and it is checked that $S=S^t$ and $H=-H^t$.
+Adding cell by cell we recover $A$, and we check that $S=S^t$ and $H=-H^t$.
 :::
 
-## Continue
+## Coming next
 
-So far we have learned to describe matrices and classify them. From the next section we start to **operate** with them: first the sum, the kindest of all, and then the product by a number, the product of matrices and, already at the end of the topic, the inverse.
+So far we have learned to describe and classify matrices. From the next section on we start to **operate** with them: first addition, the friendliest of all, and then multiplication by a number, matrix multiplication and, at the end of the topic, the inverse.

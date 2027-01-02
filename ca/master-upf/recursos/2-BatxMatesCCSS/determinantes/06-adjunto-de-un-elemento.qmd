@@ -22,17 +22,17 @@ format:
 
 ## De què va aquest apartat
 
-En l'apartat anterior aprenent a tapar una fila i una columna i a calcular el determinant del que sobra: el menor complementari $\alpha_{ij}$. Al final apareixia una pista inquietant. Amb la matriu $B = \begin{pmatrix} 2 & 0 & 4 \\ 3 & 2 & -1 \\ 1 & 1 & 2\end{pmatrix}$, el determinant de la qual val $14$, la combinació
+En l'apartat anterior vas aprendre a tapar una fila i una columna i a calcular el determinant del que sobra: el menor complementari $\alpha_{ij}$. Al final apareixia una pista inquietant. Amb la matriu $B = \begin{pmatrix} 2 & 0 & 4 \\ 3 & 2 & -1 \\ 1 & 1 & 2\end{pmatrix}$, el determinant de la qual val $14$, la combinació
 
 $$
 2\cdot\alpha_{11} - 0\cdot\alpha_{12} + 4\cdot\alpha_{13} = 2\cdot 5 - 0\cdot 7 + 4\cdot 1 = 14
 $$
 
-reproduïa exactament el determinant. Però només si es posaven aquests signes alterns $+,\,-,\,+$. Si els haguéssim sumat tots amb signe més, hauria sortit $2\cdot 5 + 0\cdot 7 + 4\cdot 1 = 14$ per pura casualitat —el segon sumant era nul—, i amb una altra matriu el número hauria estat qualsevol altre.
+reproduïa exactament el determinant, sempre que es posessin els signes alterns $+,\,-,\,+$. En aquest exemple gairebé no es nota, perquè l'únic terme que canvia de signe és el segon i val zero; però amb una altra matriu, sumar-ho tot amb signe més donaria un nombre equivocat.
 
-Aquests signes alterns no són un capritx ni un truc de memòria: procedeixen de la pròpia definició de determinant, en la qual la meitat dels productes entra amb el seu signe i l'altra meitat amb el contrari. Per no haver d'arrossegar-los a part cada vegada, s'incorporen al propi nombre. El resultat és el **adjunt**, i és l'objecte amb el qual es treballa de veritat en la resta del tema.
+Aquests signes alterns no són un capritx ni un truc de memòria: procedeixen de la mateixa definició de determinant, en la qual la meitat dels productes entra amb el seu signe i l'altra meitat amb el contrari. Per no haver d'arrossegar-los a part cada vegada, s'incorporen al mateix nombre. El resultat és l'**adjunt**, i és l'objecte amb el qual es treballa de veritat en la resta del tema.
 
-En aquest apartat, aprendre a calcular adjunts, a decidir el signe en un segon mirant la posició i, sobretot, a **no confondre'ls amb els menors complementaris**. Aquesta confusió és l'error típic central del tema, i la majoria dels determinants d'ordre $4$ que surten malament en un examen surten malament per un signe, no per una multiplicació.
+En aquest apartat aprendràs a calcular adjunts, a decidir el signe en un segon mirant la posició i, sobretot, a **no confondre'ls amb els menors complementaris**. Aquesta confusió és l'error típic central del tema, i la majoria dels determinants d'ordre $4$ que surten malament en un examen surten malament per un signe, no per una multiplicació.
 
 ## Definició
 
@@ -45,31 +45,31 @@ $$
 A_{ij} = (-1)^{\,i+j}\,\alpha_{ij}
 $$
 
-L'adjunt, com el més petit complementari, és **un número**.
+L'adjunt, com el menor complementari, és **un número**.
 :::
 
 Desglossem el factor $(-1)^{i+j}$, que és tot el que separa un concepte de l'altre:
 
-- Si $i+j$ és **par**, llavors $(-1)^{i+j} = +1$ i resulta $A_{ij} = \alpha_{ij}$. L'adjunt i el menor complementari **coincideixen**.
+- Si $i+j$ és **parell**, llavors $(-1)^{i+j} = +1$ i resulta $A_{ij} = \alpha_{ij}$. L'adjunt i el menor complementari **coincideixen**.
 - Si $i+j$ és **senar**, llavors $(-1)^{i+j} = -1$ i resulta $A_{ij} = -\alpha_{ij}$. L'adjunt i el menor complementari són **oposats**.
 
 Dit d'una altra manera: l'adjunt mai és un número «nou», sempre és el menor complementari o el seu oposat. L'única cosa que cal decidir és quin dels dos.
 
 ::: {.callout-warning}
-## Cura amb la notació
+## Compte amb la notació
 
 En aquest tema conviuen tres símbols molt semblants i amb significats molt diferents:
 
-- $a_{ij}$, en minúscula, és el **element** de la matriu: una dada de l'enunciat.
+- $a_{ij}$, en minúscula, és l'**element** de la matriu: una dada de l'enunciat.
 - $\alpha_{ij}$, amb lletra grega, és el **menor complementari**: un determinant d'ordre $n-1$.
-- $A_{ij}$, en majúscula, és el **adjunt**: el menor complementari amb el seu signe.
+- $A_{ij}$, en majúscula, és l'**adjunt**: el menor complementari amb el seu signe.
 
 Escriure $A_{ij}$ quan es vol dir $a_{ij}$ és un descuit de notació que en un examen pot costar una resposta sencera. Quan escriguis a mà, exagera la diferència de grandària entre la majúscula i la minúscula.
 :::
 
 ## El tauler d'escacs de signes
 
-Decidir si $i+j$ és parell o senar en cada element acaba sent automàtic, però al principi convé visualitzar-ho. Els signes $(-1)^{i+j}$ es distribueixen en la matriu exactament com les caselles d'un tauler d'escacs: comencen a $+$ a la cantonada superior esquerra i van alternant en horitzontal i en vertical.
+Decidir si $i+j$ és parell o senar en cada element acaba sent automàtic, però al principi convé visualitzar-ho. Els signes $(-1)^{i+j}$ es distribueixen en la matriu exactament com les caselles d'un tauler d'escacs: comencen amb $+$ a la cantonada superior esquerra i van alternant en horitzontal i en vertical.
 
 Per ordre $3$:
 
@@ -86,22 +86,22 @@ $$
 I el patró continua igual per a qualsevol ordre. Fixa't en tres conseqüències immediates:
 
 - **Tota la diagonal principal porta signe $+$**, perquè en ella $i = j$ i per tant $i+j = 2i$ és sempre parell.
-- **Dues caselles veïnes ** (que comparteixen un costat) tenen sempre signes oposats: en passar d'una a una altra canvia un índex en una unitat, així que canvia la paritat.
-- **Dues caselles en diagonal ** sempre tenen el mateix signe: canvien els dos índexs en una unitat, la suma canvia en dues i la paritat es conserva.
+- **Dues caselles veïnes** (que comparteixen un costat) tenen sempre signes oposats: en passar d'una a una altra canvia un índex en una unitat, així que canvia la paritat.
+- **Dues caselles en diagonal** tenen sempre el mateix signe: els dos índexs canvien en una unitat cadascun, així que la suma $i+j$ canvia en $0$ o en $2$ i la paritat es conserva.
 
 ::: {.callout-tip}
 ## Tres maneres de decidir el signe en un segon
 
 1. **Sumar i mirar la paritat.** Per a $A_{35}$: $3+5 = 8$, parell, signe $+$. Per a $A_{25}$: $2+5 = 7$, senar, signe $-$.
 2. **Comparar la paritat dels índexs.** Si $i$ i $j$ són **del mateix tipus** —els dos parells o els dos senars—, el signe és $+$; si són de diferent tipus, el signe és $-$. Així, $a_{11}$ té els dos índexs senars i li correspon $+$; $a_{12}$ té un parell i un altre senar i li correspon $-$; a $a_{24}$ i $a_{35}$ els correspon $+$, i a $a_{25}$ i $a_{32}$, $-$.
-3. **Salta pel tauler.** Sitúate mentalment a $a_{11}$, que és $+$, i moveu fins a la posició comptant passos horitzontals i verticals: si el nombre total de passos és parell, el signe és $+$; si és senar, és $-$.
+3. **Saltar pel tauler.** Situa't mentalment a $a_{11}$, que és $+$, i mou-te fins a la posició comptant passos horitzontals i verticals: si el nombre total de passos és parell, el signe és $+$; si és senar, és $-$.
 
-Qualsevol de les tres val. Tria una i úsala sempre igual: l'objectiu és que decidir el signe deixi de ser una decisió i passi a ser un reflex.
+Qualsevol de les tres val. Tria una i fes-la servir sempre igual: l'objectiu és que decidir el signe deixi de ser una decisió i passi a ser un reflex.
 :::
 
 ### Applet · Tauler de signes {.unnumbered}
 
-Canvia l'ordre de la matriu i recorre les caselles comprovant en cadascuna el valor de $i+j$ i el signe associat. Experimenta en particular amb les caselles de la diagonal principal i amb parelles de caselles veïnes i en diagonal, per convèncer-te de les tres conseqüències que s'acaben d'enunciar abans de fiart d'elles en un examen.
+Canvia l'ordre de la matriu i recorre les caselles comprovant en cadascuna el valor de $i+j$ i el signe associat. Experimenta en particular amb les caselles de la diagonal principal i amb parelles de caselles veïnes i en diagonal, per convèncer-te de les tres conseqüències que s'acaben d'enunciar abans de refiar-te'n en un examen.
 
 ::: {#panel-signos .applet-panel data-applet-det="signos"}
 :::
@@ -169,19 +169,19 @@ Ara només cal superposar el tauler de signes, casella per casella:
 $$
 \begin{pmatrix} + & - & + \\ - & + & - \\ + & - & + \end{pmatrix}
 \quad\longrightarrow\quad
-\begin{pmatrix} A_{11} & A_{12} & A_{13} \\ A_{21} & A_{22} & A_{23} \\ A_{31} & A_{32} & A_{33} \end{pmatrix}
+\begin{pmatrix} B_{11} & B_{12} & B_{13} \\ B_{21} & B_{22} & B_{23} \\ B_{31} & B_{32} & B_{33} \end{pmatrix}
 = \begin{pmatrix} 5 & -7 & 1 \\ 4 & 0 & -2 \\ -8 & 14 & 4 \end{pmatrix}
 $$
 
-Cinc dels nou adjunts coincideixen amb el seu menor complementari i quatre són el seu oposat. Observa que $A_{22} = 0$: el signe no canvia res quan el nombre és zero, i en aquest cas dóna igual la paritat dels índexs.
+Cinc dels nou adjunts coincideixen amb el seu menor complementari i quatre són el seu oposat. Observa que $B_{22} = 0$: el signe no canvia res quan el nombre és zero, i en aquest cas és igual la paritat dels índexs.
 
-Comproven ara la combinació que va aparèixer al final de l'apartat anterior, aquesta vegada amb adjunts i **sense signes afegits a mà**:
+Comprovem ara la combinació que va aparèixer al final de l'apartat anterior, aquesta vegada amb adjunts i **sense signes afegits a mà**:
 
 $$
-b_{11}A_{11} + b_{12}A_{12} + b_{13}A_{13} = 2\cdot 5 + 0\cdot(-7) + 4\cdot 1 = 10 + 0 + 4 = 14 = |B|
+b_{11}B_{11} + b_{12}B_{12} + b_{13}B_{13} = 2\cdot 5 + 0\cdot(-7) + 4\cdot 1 = 10 + 0 + 4 = 14 = |B|
 $$
 
-Els signes alterns ja estan dins dels adjunts. Aquesta és exactament l'avantatge d'haver-los incorporat.
+Els signes alterns ja estan dins dels adjunts. Aquest és exactament l'avantatge d'haver-los incorporat.
 
 ### Exemple resolt 3: adjunts en ordre 4
 
@@ -191,32 +191,32 @@ $$
 C = \begin{pmatrix} 2 & 1 & 0 & 7 \\ 1 & 2 & 3 & 6 \\ 2 & 4 & 0 & 3 \\ 1 & 0 & -1 & 2 \end{pmatrix}
 $$
 
-**Adjunt $A_{11}$.** Ja calculem $\alpha_{11} = -42$. Com $1+1 = 2$ és parell, $A_{11} = -42$.
+**Adjunt $C_{11}$.** Ja vam calcular $\alpha_{11} = -42$. Com que $1+1 = 2$ és parell, $C_{11} = -42$.
 
-**Adjunt $A_{21}$.** El menor complementari s'obté suprimint la fila $2$ i la columna $1$:
+**Adjunt $C_{21}$.** El menor complementari s'obté suprimint la fila $2$ i la columna $1$:
 
 $$
 \alpha_{21} = \begin{vmatrix} 1 & 0 & 7 \\ 4 & 0 & 3 \\ 0 & -1 & 2 \end{vmatrix} = (0 + 0 - 28) - (0 - 3 + 0) = -28 + 3 = -25
 $$
 
-Com $2+1 = 3$ és senar, $A_{21} = -(-25) = 25$.
+Com que $2+1 = 3$ és senar, $C_{21} = -(-25) = 25$.
 
-**Adjunt $A_{43}$.** Sabem que $\alpha_{43} = -27$. Com $4+3 = 7$ és senar, $A_{43} = 27$.
+**Adjunt $C_{43}$.** Sabem que $\alpha_{43} = -27$. Com que $4+3 = 7$ és senar, $C_{43} = 27$.
 
-**Adjunt $A_{14}$.** S'està suprimint la fila $1$ i la columna $4$:
+**Adjunt $C_{14}$.** Suprimint la fila $1$ i la columna $4$:
 
 $$
 \alpha_{14} = \begin{vmatrix} 1 & 2 & 3 \\ 2 & 4 & 0 \\ 1 & 0 & -1 \end{vmatrix} = (-4 + 0 + 0) - (12 + 0 - 4) = -4 - 8 = -12
 $$
 
-Com $1+4 = 5$ és senar, $A_{14} = 12$.
+Com que $1+4 = 5$ és senar, $C_{14} = 12$.
 
-**Adjunt $A_{34}$.** Ja vam veure que $\alpha_{34} = 0$, per tant $A_{34} = 0$ sigui quin sigui el signe.
+**Adjunt $C_{34}$.** Ja vam veure que $\alpha_{34} = 0$, per tant $C_{34} = 0$ sigui quin sigui el signe.
 
 Reunits, aquests cinc adjunts són:
 
 $$
-A_{11} = -42, \qquad A_{21} = 25, \qquad A_{43} = 27, \qquad A_{14} = 12, \qquad A_{34} = 0
+C_{11} = -42, \qquad C_{21} = 25, \qquad C_{43} = 27, \qquad C_{14} = 12, \qquad C_{34} = 0
 $$
 
 ### Exemple resolt 4: expressar un adjunt sense calcular-lo
@@ -230,13 +230,13 @@ $$
 es té:
 
 $$
-A_{11} = +\begin{vmatrix} 5 & 6 \\ 8 & 9\end{vmatrix},
+D_{11} = +\begin{vmatrix} 5 & 6 \\ 8 & 9\end{vmatrix},
 \qquad
-A_{12} = -\begin{vmatrix} 4 & 6 \\ 7 & 9\end{vmatrix},
+D_{12} = -\begin{vmatrix} 4 & 6 \\ 7 & 9\end{vmatrix},
 \qquad
-A_{21} = -\begin{vmatrix} 2 & 3 \\ 8 & 9\end{vmatrix},
+D_{21} = -\begin{vmatrix} 2 & 3 \\ 8 & 9\end{vmatrix},
 \qquad
-A_{32} = -\begin{vmatrix} 1 & 3 \\ 4 & 6\end{vmatrix}
+D_{32} = -\begin{vmatrix} 1 & 3 \\ 4 & 6\end{vmatrix}
 $$
 
 I per a una matriu d'ordre $4$ com a
@@ -248,29 +248,28 @@ $$
 els adjunts de $e_{11}$ i de $e_{22}$ s'escriuen així:
 
 $$
-A_{11} = +\begin{vmatrix} 2 & 3 & 6 \\ 4 & 0 & 3 \\ 0 & -1 & 2 \end{vmatrix},
+E_{11} = +\begin{vmatrix} 2 & 3 & 6 \\ 4 & 0 & 3 \\ 0 & -1 & 2 \end{vmatrix},
 \qquad
-A_{22} = +\begin{vmatrix} 2 & 0 & 7 \\ 2 & 0 & 3 \\ 1 & -1 & 2 \end{vmatrix}
+E_{22} = +\begin{vmatrix} 2 & 0 & 7 \\ 2 & 0 & 3 \\ 1 & -1 & 2 \end{vmatrix}
 $$
 
 Aquest tipus d'exercici és molt rendible: obliga a encertar el signe i la submatriu, que és on de veritat es falla, sense gastar temps en aritmètica.
 
 ## Comparació sistemàtica
 
-Val la pena posar els dos conceptes un al costat de l'altre, perquè la seva semblança és enganyós.
+Val la pena posar els dos conceptes un al costat de l'altre, perquè la seva semblança és enganyosa.
 
 | | Menor complementari $\alpha_{ij}$ | Adjunt $A_{ij}$ |
 |---|---|---|
 | Què és | Determinant de la submatriu sense la fila $i$ ni la columna $j$ | Aquest mateix determinant afectat de $(-1)^{i+j}$ |
 | Depèn de la posició | Només per a saber què es tapa | Per a saber què es tapa **i** quin signe s'ha de posar |
 | Fórmula | — | $A_{ij} = (-1)^{i+j}\alpha_{ij}$ |
-| Quan coincideixen | Quan $i+j$ és parell | |
-| Quan són oposats | Quan $i+j$ és senar | |
+| Signe que afegeix | Cap | $+$ si $i+j$ és parell (coincideix amb $\alpha_{ij}$); $-$ si és senar (és el seu oposat) |
 | On s'usa | Pas intermedi | Desenvolupament per adjunts, matriu adjunta, matriu inversa |
 
 ### Applet · Menor complementari enfront d'adjunt {.unnumbered}
 
-Recorre les posicions de la matriu veient simultàniament el menor complementari i l'adjunt de cada element. Experimenta buscant en quines caselles els dos valors són iguals i en quins són oposats, i contrasta el patró que obtinguis amb el tauler d'escacs de signes: haurien d'encaixar sense excepcions.
+Recorre les posicions de la matriu veient simultàniament el menor complementari i l'adjunt de cada element. Experimenta buscant en quines caselles els dos valors són iguals i en quines són oposats, i contrasta el patró que obtinguis amb el tauler d'escacs de signes: haurien d'encaixar sense excepcions.
 
 ::: {#panel-comparaMenorAdjunto .applet-panel data-applet-det="comparaMenorAdjunto"}
 :::
@@ -280,7 +279,7 @@ Recorre les posicions de la matriu veient simultàniament el menor complementari
 ::: {.callout-caution}
 ## El signe s'aplica al menor, mai a l'element
 
-Aquest és **el** error de l'apartat. La fórmula és
+Aquest és **l'**error de l'apartat. La fórmula és
 
 $$
 A_{ij} = (-1)^{i+j}\,\alpha_{ij}
@@ -288,17 +287,17 @@ $$
 
 i no $(-1)^{i+j}a_{ij}$ ni res que se li sembli. L'element $a_{ij}$ **no intervé** en el seu propi adjunt: només diu quina fila i quina columna es tapen.
 
-Un exemple amb la matriu $B$ d'abans: l'element $b_{12}$ val $0$ i el seu adjunt és $A_{12} = -7$. Si algú aplica el signe a l'element obtindria $-0 = 0$, un nombre completament diferent i sense cap significat.
+Un exemple amb la matriu $B$ d'abans: l'element $b_{12}$ val $0$ i el seu adjunt és $B_{12} = -7$. Si algú apliqués el signe a l'element obtindria $-0 = 0$, un nombre completament diferent i sense cap significat.
 
-Un altre exemple: $b_{32} = 1$, un nombre positiu petit, mentre que $A_{32} = 14$. No hi ha cap relació entre la mida de l'element i el del seu adjunt.
+Un altre exemple: $b_{32} = 1$, un nombre positiu petit, mentre que $B_{32} = 14$. No hi ha cap relació entre la mida de l'element i el del seu adjunt.
 :::
 
 ::: {.callout-caution}
 ## Altres tres fallades freqüents
 
-- **Posar el signe dues vegades.** Si en escriure el determinant ja heu anteposat un $-$, no torneu a canviar el signe al final. Un doble canvi retorna el signe original i anul·la la feina.
-- **Oblida el signe quan el menor ja és negatiu.** Amb $\alpha_{21} = -25$ i índexs de suma senar, l'adjunt és $A_{21} = -(-25) = +25$. És molt fàcil quedar-se en $-25$ per inèrcia. Escriu sempre el parèntesi: $-(-25)$, mai $--25$.
-- **Confon $A_{ij}$ amb la matriu $A$.** L'adjunt es denota amb la mateixa lletra que la matriu, en majúscula i amb dos subíndexs. Si l'enunciat utilitza la lletra $A$ per a la matriu, convé ser especialment acurat en llegir: $A$ és una taula, $A_{23}$ és un nombre.
+- **Posar el signe dues vegades.** Si en escriure el determinant ja has anteposat un $-$, no tornis a canviar el signe al final. Un doble canvi retorna el signe original i anul·la la feina.
+- **Oblidar el signe quan el menor ja és negatiu.** Amb el $\alpha_{21} = -25$ de la matriu $C$, els índexs del qual sumen un nombre senar, l'adjunt és $C_{21} = -(-25) = +25$. És molt fàcil quedar-se en $-25$ per inèrcia. Escriu sempre el parèntesi: $-(-25)$, mai $--25$.
+- **Confondre $A_{ij}$ amb la matriu $A$.** L'adjunt es denota amb la mateixa lletra que la matriu, en majúscula i amb dos subíndexs (els de la matriu $B$ són $B_{ij}$). Si l'enunciat utilitza la lletra $A$ per a la matriu, convé ser especialment acurat en llegir: $A$ és una taula, $A_{23}$ és un nombre.
 :::
 
 ::: {.callout-important}
@@ -306,9 +305,9 @@ Un altre exemple: $b_{32} = 1$, un nombre positiu petit, mentre que $A_{32} = 14
 
 El signe no s'inventa perquè els comptes quadrin: es dedueix de la definició de determinant com a suma de $n!$ productes, la meitat amb un signe i la meitat amb el contrari.
 
-Pensa en el cas més senzill, l'element $a_{11}$. Els productes de la definició que contenen a $a_{11}$ són els que prenen aquest element i després trien un element de cada fila i cada columna restants: exactament els productes que formen el determinant de la submatriu obtinguda en tapar la fila $1$ i la columna $1$, **i amb els mateixos signes**. Per això a l'element $a_{11}$ li correspon el menor complementari tal qual, amb signe $+$.
+Pensa en el cas més senzill, l'element $a_{11}$. Els productes de la definició que contenen $a_{11}$ són els que prenen aquest element i després trien un element de cada fila i cada columna restants: exactament els productes que formen el determinant de la submatriu obtinguda en tapar la fila $1$ i la columna $1$, **i amb els mateixos signes**. Per això a l'element $a_{11}$ li correspon el menor complementari tal qual, amb signe $+$.
 
-Per a qualsevol altra posició, la idea és la mateixa però abans cal portar l'element $a_{ij}$ fins a la cantonada superior esquerra. Això s'aconsegueix pujant la seva fila $i-1$ posicions i desplaçant la seva columna $j-1$ posicions, el que suposa $(i-1) + (j-1) = i+j-2$ intercanvis de línies contigües. Com cada intercanvi de dues línies **canvia el signe del determinant** (propietat 3 de l'apartat 2.3), el determinant queda multiplicat per
+Per a qualsevol altra posició, la idea és la mateixa però abans cal portar l'element $a_{ij}$ fins a la cantonada superior esquerra. Això s'aconsegueix pujant la seva fila $i-1$ posicions i desplaçant la seva columna $j-1$ posicions, la qual cosa suposa $(i-1) + (j-1) = i+j-2$ intercanvis de línies contigües. Com que cada intercanvi de dues línies **canvia el signe del determinant** (propietat 3 de l'apartat 2.3), el determinant queda multiplicat per
 
 $$
 (-1)^{\,i+j-2} = (-1)^{\,i+j}
@@ -333,11 +332,11 @@ La mateixa idea, amb un altre nom, s'usa avui en programes de càlcul simbòlic:
 
 ## Resum de l'apartat
 
-- El **adjunt** de $a_{ij}$ és $A_{ij} = (-1)^{i+j}\alpha_{ij}$: el més petit complementari afectat per un signe que només depèn de la posició.
+- L'**adjunt** de $a_{ij}$ és $A_{ij} = (-1)^{i+j}\alpha_{ij}$: el menor complementari afectat per un signe que només depèn de la posició.
 - Si $i+j$ és **parell**, adjunt i menor complementari **coincideixen**; si és **senar**, són **oposats**.
 - Els signes formen un **tauler d'escacs** que comença a $+$ a dalt a l'esquerra. Tota la diagonal principal porta $+$.
-- El signe s'aplica **al mínim complementari**, mai a l'element $a_{ij}$, que no intervé en el seu propi adjunt.
-- Símbols diferents: $a_{ij}$ és l'element, $\alpha_{ij}$ el més petit complementari i $A_{ij}$ l'adjunt.
+- El signe s'aplica **al menor complementari**, mai a l'element $a_{ij}$, que no intervé en el seu propi adjunt.
+- Símbols diferents: $a_{ij}$ és l'element, $\alpha_{ij}$ el menor complementari i $A_{ij}$ l'adjunt.
 - Si un menor complementari és nul, el seu adjunt també ho és, amb independència del signe.
 - Una matriu d'ordre $n$ té $n^2$ adjunts; s'organitzen en la matriu dels adjunts que s'estudiarà en l'apartat 2.14.
 - El factor $(-1)^{i+j}$ procedeix dels intercanvis de línies necessaris per a portar l'element a la cantonada superior esquerra.
@@ -352,11 +351,11 @@ La mateixa idea, amb un altre nom, s'usa avui en programes de càlcul simbòlic:
 - $(1,3)$: $1+3 = 4$, parell, signe $+$.
 - $(2,4)$: $2+4 = 6$, parell, signe $+$.
 - $(3,3)$: diagonal principal, signe $+$.
-- $(4,1)$: $4+1 = 5$, imparell, signe $-$.
-- $(5,2)$: $5+2 = 7$, imparell, signe $-$.
+- $(4,1)$: $4+1 = 5$, senar, signe $-$.
+- $(5,2)$: $5+2 = 7$, senar, signe $-$.
 :::
 
-**2 (bàsic).** Calcula $A_{11}$, $A_{12}$ i $A_{21}$ de $M = \begin{pmatrix} 3 & -1 \\ 4 & 5 \end{pmatrix}$.
+**2 (bàsic).** Calcula $M_{11}$, $M_{12}$ i $M_{21}$ de $M = \begin{pmatrix} 3 & -1 \\ 4 & 5 \end{pmatrix}$.
 
 ::: {.callout-note collapse="true"}
 ## Solucions
@@ -364,7 +363,7 @@ La mateixa idea, amb un altre nom, s'usa avui en programes de càlcul simbòlic:
 Els menors complementaris són els elements de la cantonada oposada: $\alpha_{11} = 5$, $\alpha_{12} = 4$ i $\alpha_{21} = -1$. Aplicant els signes:
 
 $$
-A_{11} = +5 = 5, \qquad A_{12} = -4, \qquad A_{21} = -(-1) = 1
+M_{11} = +5 = 5, \qquad M_{12} = -4, \qquad M_{21} = -(-1) = 1
 $$
 :::
 
@@ -380,40 +379,40 @@ $$
 $$
 :::
 
-**4 (mitjà).** Atesa $P = \begin{pmatrix} -2 & 1 \\ 7 & 12 \end{pmatrix}$, trobeu tots els adjunts i indica quins són negatius.
+**4 (mitjà).** Donada $P = \begin{pmatrix} -2 & 1 \\ 7 & 12 \end{pmatrix}$, troba tots els adjunts i indica quins són negatius.
 
 ::: {.callout-note collapse="true"}
 ## Solucions
 
 $$
-A_{11} = +12 = 12, \qquad A_{12} = -7, \qquad A_{21} = -1, \qquad A_{22} = -2
+P_{11} = +12 = 12, \qquad P_{12} = -7, \qquad P_{21} = -1, \qquad P_{22} = -2
 $$
 
-Són negatius $A_{12} = -7$, $A_{21} = -1$ i $A_{22} = -2$. Observa que $A_{22}$ és negatiu encara que el seu signe de posició sigui $+$: el signe final depèn també del valor del menor complementari, que aquí és $-2$.
+Són negatius $P_{12} = -7$, $P_{21} = -1$ i $P_{22} = -2$. Observa que $P_{22}$ és negatiu encara que el seu signe de posició sigui $+$: el signe final depèn també del valor del menor complementari, que aquí és $-2$.
 :::
 
-**5 (mitjà).** Expressa, sense calcular els determinants, els adjunts $A_{13}$, $A_{31}$ i $A_{22}$ de $Q = \begin{pmatrix} 2 & 1 & 0 & 7 \\ 1 & 2 & 3 & 6 \\ 2 & 4 & 0 & 3 \\ 1 & 0 & -1 & 2 \end{pmatrix}$.
+**5 (mitjà).** Expressa, sense calcular els determinants, els adjunts $Q_{13}$, $Q_{31}$ i $Q_{22}$ de $Q = \begin{pmatrix} 2 & 1 & 0 & 7 \\ 1 & 2 & 3 & 6 \\ 2 & 4 & 0 & 3 \\ 1 & 0 & -1 & 2 \end{pmatrix}$.
 
 ::: {.callout-note collapse="true"}
 ## Solucions
 
 $$
-A_{13} = +\begin{vmatrix} 1 & 2 & 6 \\ 2 & 4 & 3 \\ 1 & 0 & 2 \end{vmatrix},
+Q_{13} = +\begin{vmatrix} 1 & 2 & 6 \\ 2 & 4 & 3 \\ 1 & 0 & 2 \end{vmatrix},
 \qquad
-A_{31} = +\begin{vmatrix} 1 & 0 & 7 \\ 2 & 3 & 6 \\ 0 & -1 & 2 \end{vmatrix},
+Q_{31} = +\begin{vmatrix} 1 & 0 & 7 \\ 2 & 3 & 6 \\ 0 & -1 & 2 \end{vmatrix},
 \qquad
-A_{22} = +\begin{vmatrix} 2 & 0 & 7 \\ 2 & 0 & 3 \\ 1 & -1 & 2 \end{vmatrix}
+Q_{22} = +\begin{vmatrix} 2 & 0 & 7 \\ 2 & 0 & 3 \\ 1 & -1 & 2 \end{vmatrix}
 $$
 
 Els tres porten signe $+$ perquè $1+3$, $3+1$ i $2+2$ són parells.
 :::
 
-**6 (mitjà).** Un alumne calcula $\alpha_{23} = -13$ en certa matriu i introduïu $A_{23} = -13$. És correcte? Corregeix si cal.
+**6 (mitjà).** Un alumne calcula $\alpha_{23} = -13$ en certa matriu i introdueix $A_{23} = -13$. És correcte? Corregeix si cal.
 
 ::: {.callout-note collapse="true"}
 ## Solucions
 
-No és correcte. Com $2+3 = 5$ és senar, el signe és $-$ i per tant
+No és correcte. Com que $2+3 = 5$ és senar, el signe és $-$ i per tant
 
 $$
 A_{23} = (-1)^{2+3}\cdot(-13) = -(-13) = 13
@@ -429,7 +428,7 @@ L'alumne ha oblidat que canviar el signe d'un nombre negatiu el converteix en po
 
 No es pot deduir res. L'adjunt $A_{21}$ es construeix amb els elements que **no** són a la fila $2$ ni a la columna $1$, de manera que el valor de $a_{21}$ és irrellevant per a ell.
 
-El que sí que es dedueix és que, en el desenvolupament del determinant per la segona fila, el sumant $a_{21}A_{21}$ val $0$: no perquè l'adjunt sigui nul, sinó perquè ho és l'element que el multiplica. Aquesta observació és la raó que interessi desenvolupar per línies amb molts zeros.
+El que sí que es dedueix és que, en el desenvolupament del determinant per la segona fila, el sumand $a_{21}A_{21}$ val $0$: no perquè l'adjunt sigui nul, sinó perquè ho és l'element que el multiplica. Aquesta observació és la raó que interessi desenvolupar per línies amb molts zeros.
 :::
 
 **8 (avançat).** Sigui $A$ una matriu d'ordre $3$ i $B$ la matriu que s'obté multiplicant la seva tercera fila per $5$. Relaciona els adjunts $A_{11}$ i $B_{11}$, i també $A_{31}$ i $B_{31}$.
@@ -437,7 +436,7 @@ El que sí que es dedueix és que, en el desenvolupament del determinant per la 
 ::: {.callout-note collapse="true"}
 ## Solucions
 
-Per a $A_{11}$ i $B_{11}$: la submatriu que s'usa conté la tercera fila, que en $B$ està multiplicada per $5$. Multiplicar una línia d'un determinant per $5$ multiplica el determinant per $5$, després
+Per a $A_{11}$ i $B_{11}$: la submatriu que s'usa conté la tercera fila, que en $B$ està multiplicada per $5$. Multiplicar una línia d'un determinant per $5$ multiplica el determinant per $5$, per tant
 
 $$
 B_{11} = 5\,A_{11}
@@ -452,14 +451,14 @@ $$
 És un bon recordatori que els adjunts d'una línia **no depenen** dels elements d'aquesta mateixa línia.
 :::
 
-**9 (avançat).** Demostra que en una matriu d'ordre $n$ hi ha tants adjunts amb signe $+$ com amb signe $-$ quan $n$ és parell, i un més amb signe $+$ quan $n$ és senar.
+**9 (avançat).** Demostra que en una matriu d'ordre $n$ hi ha tantes posicions amb signe $+$ com amb signe $-$ quan $n$ és parell, i una més amb signe $+$ quan $n$ és senar.
 
 ::: {.callout-note collapse="true"}
 ## Solucions
 
-En cada fila els signes s'alternen començant per $+$ si la fila és senar i per $-$ si és parell. Si $n$ és **parell**, cada fila té exactament $n/2$ caselles de cada signe, i sumant les $n$ files resulta $n^2/2$ de cada tipus: hi ha tants $+$ com $-$.
+En cada fila els signes s'alternen començant per $+$ si la fila és senar i per $-$ si és parella. Si $n$ és **parell**, cada fila té exactament $n/2$ caselles de cada signe, i sumant les $n$ files resulta $n^2/2$ de cada tipus: hi ha tants $+$ com $-$.
 
-Si $n$ és **senar**, cada fila senar té $\frac{n+1}{2}$ signes $+$ i $\frac{n-1}{2}$ signes $-$, i cada fila parell a l'inrevés. Com hi ha $\frac{n+1}{2}$ files senars i $\frac{n-1}{2}$ files parells, el recompte total de caselles amb $+$ és
+Si $n$ és **senar**, cada fila senar té $\frac{n+1}{2}$ signes $+$ i $\frac{n-1}{2}$ signes $-$, i cada fila parella a l'inrevés. Com que hi ha $\frac{n+1}{2}$ files senars i $\frac{n-1}{2}$ files parelles, el recompte total de caselles amb $+$ és
 
 $$
 \frac{n+1}{2}\cdot\frac{n+1}{2} + \frac{n-1}{2}\cdot\frac{n-1}{2} = \frac{n^2+1}{2}

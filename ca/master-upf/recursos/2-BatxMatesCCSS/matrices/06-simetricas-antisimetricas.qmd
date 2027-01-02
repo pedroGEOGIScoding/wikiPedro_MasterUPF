@@ -5,7 +5,7 @@ filename: 06-simetricas-antisimetricas
 author: "Pedro Martínez Durán"
 date-modified: last-modified
 date-format: full
-description: "Definició de matriu simètrica i de matriu antisimètrica a partir de la transposada, condició de ser quadrada, per què la diagonal principal d'una matriu antisimètrica és necessàriament nul·la, propietats de la suma i del producte per un nombre, recompte dels elements lliures de cada tipus, l'única matriu simètrica i antisimètrica alhora, el teorema de descomposició de tota matriu quadrada com a suma d'una part simètrica i una solució antisimètrica amb demostració."
+description: "Definició de matriu simètrica i de matriu antisimètrica a partir de la transposada, condició de ser quadrada, per què la diagonal principal d'una matriu antisimètrica és necessàriament nul·la, propietats de la suma i del producte per un nombre, recompte dels elements lliures de cada tipus, l'única matriu simètrica i antisimètrica alhora, el teorema de descomposició de tota matriu quadrada com a suma d'una part simètrica i una part antisimètrica amb demostració d'existència i unicitat, exemples resolts i exercicis amb solució."
 categories: [matrius, simètrica, antisimètrica, transposada, descomposició, 2 Batx, matemàtiques CCSS]
 toc: true
 number-sections: true
@@ -22,7 +22,7 @@ format:
 
 ## Quan una taula es llegeix igual en els dos sentits
 
-Pensa en una taula de distàncies per carretera entre cinc ciutats. A la casella de la fila «Girona» i la columna «Lleida» apareix un nombre, i a la casella de la fila «Lleida» i la columna «Girona» apareix exactament el mateix. No podria ser d'una altra manera: la distància és una relació **mutua**. Si escrius aquesta taula com una matriu $A$ d'ordre $5$, resulta que $a_{ij}=a_{ji}$ per a tots els parells d'índexs, és a dir, que la matriu coincideix amb la seva transposada. I en la diagonal, la distància de cada ciutat a si mateixa, hi ha zeros.
+Pensa en una taula de distàncies per carretera entre cinc ciutats. A la casella de la fila «Girona» i la columna «Lleida» apareix un nombre, i a la casella de la fila «Lleida» i la columna «Girona» apareix exactament el mateix. No podria ser d'una altra manera: la distància és una relació **mútua**. Si escrius aquesta taula com una matriu $A$ d'ordre $5$, resulta que $a_{ij}=a_{ji}$ per a tots els parells d'índexs, és a dir, que la matriu coincideix amb la seva transposada. I en la diagonal, la distància de cada ciutat a si mateixa, hi ha zeros.
 
 Ara pensa en una altra taula: el saldo de partits guanyats menys perduts entre els equips d'una lligueta. Si l'ordinador $1$ ha guanyat tres partits nets a l'ordinador $2$, llavors l'ordinador $2$ té un saldo de $-3$ davant de l'equip $1$. Aquí ocorre el contrari: $a_{ij}=-a_{ji}$. I en la diagonal, el saldo de cada equip amb si mateix, necessàriament zero.
 
@@ -33,7 +33,7 @@ Aquests dos comportaments -la relació que es llegeix igual en els dos sentits i
 ::: {.callout-note}
 ## Definició: matriu simètrica
 
-Una matriu **quadrada** $A$ és **simètrica** si coincideix amb la vostra transposada:
+Una matriu **quadrada** $A$ és **simètrica** si coincideix amb la seva transposada:
 
 $$
 A = A^t
@@ -48,7 +48,7 @@ $$
 és a dir, al fet que els elements situats en posicions simètriques respecte de la diagonal principal siguin iguals.
 :::
 
-La condició de ser quadrada no és un capritx, sinó una exigència inevitable. Si $A$ fos $m\times n$ amb $m\neq n$, la vostra transposada seria $n\times m$ i les dues matrius tindrien dimensions diferents; mai podrien ser iguals, per molt que els nombres encaixessin. De manera que davant la pregunta «pot ser simètrica aquesta matriu $3\times 2$?», la resposta correcta és **no**, i es pot donar sense mirar un sol nombre.
+La condició de ser quadrada no és un capritx, sinó una exigència inevitable. Si $A$ fos $m\times n$ amb $m\neq n$, la seva transposada seria $n\times m$ i les dues matrius tindrien dimensions diferents; mai podrien ser iguals, per molt que els nombres encaixessin. De manera que davant la pregunta «pot ser simètrica aquesta matriu $3\times 2$?», la resposta correcta és **no**, i es pot donar sense mirar un sol nombre.
 
 Aquestes matrius són simètriques:
 
@@ -67,9 +67,9 @@ Un cas particular que convé tenir present: tota matriu **diagonal** és simètr
 
 Les matrius simètriques no són una curiositat dels llibres de text: sorgeixen sempre que la relació descrita és recíproca.
 
-- **Taules de distàncies ** o de temps de viatge entre localitats.
-- **Matrius de correlacions** en estadística, on la correlació entre dues variables no depèn de l'ordre en què es citin. Les veuràs en el bloc d'estadística bidimensional.
-- **Matrius d'adjacència de grafs no dirigits **, on s'anoten amb un $1$ que dos nodes estan connectats. Com la connexió funciona en els dos sentits, la matriu és sempre simètrica; de fet, comprovar la simetria és la manera més ràpida de saber si un graf està orientat o no.
+- **Taules de distàncies** o de temps de viatge entre localitats.
+- **Matrius de correlacions** en estadística, on la correlació entre dues variables no depèn de l'ordre en què se citin. Les veuràs en el bloc d'estadística bidimensional.
+- **Matrius d'adjacència de grafs no dirigits**, on s'anota amb un $1$ que dos nodes estan connectats. Com que la connexió funciona en els dos sentits, la matriu és sempre simètrica; de fet, comprovar la simetria és la manera més ràpida de saber si totes les connexions d'un graf són recíproques.
 
 Quan la relació **no** és mútua, la simetria es trenca: un mapa de vols amb preus diferents segons el sentit del viatge, o una taula de fluxos migratoris entre països, donen matrius que en general no són simètriques.
 :::
@@ -79,7 +79,7 @@ Quan la relació **no** és mútua, la simetria es trenca: un mapa de vols amb p
 ::: {.callout-note}
 ## Definició: matriu antisimètrica
 
-Una matriu **quadrada** $A$ és **antisimètrica** (també es diu *hemimètrica*) si és l'oposada de la vostra transposada:
+Una matriu **quadrada** $A$ és **antisimètrica** (també es diu *hemisimètrica*) si és l'oposada de la seva transposada:
 
 $$
 A = -A^t \qquad\text{o, equivalentment,}\qquad A^t = -A
@@ -91,7 +91,7 @@ $$
 a_{ij} = -a_{ji} \qquad \text{per a tots els valors de } i,j
 $$
 
-és a dir, els elements simètrics respecte de la diagonal principal són oposats, i **els de la pròpia diagonal són tots nuls**.
+és a dir, els elements simètrics respecte de la diagonal principal són oposats, i **els de la mateixa diagonal són tots nuls**.
 :::
 
 Exemples de matrius antisimètriques:
@@ -125,7 +125,7 @@ Aquesta justificació, curta i neta, és exactament el tipus de raonament que es
 :::
 
 ::: {.callout-caution}
-## La diagonal nul·la és necessària, però no
+## La diagonal nul·la és necessària, però no suficient
 
 És una condició **necessària** per a l'antisimetria: si un sol element de la diagonal és diferent de zero, la matriu no és antisimètrica i s'acabà la discussió. Però **no és suficient**: la matriu
 
@@ -133,7 +133,7 @@ $$
 \begin{pmatrix} 0 & 3 \\ 5 & 0 \end{pmatrix}
 $$
 
-té la diagonal plena de zeros i no és antisimètrica, perquè $a_{21}=5$ hauria de valer $-3$. Fan falta les dues coses: diagonal nul·la i elements simètrics oposats. En realitat, com acabem de veure, la primera condició es dedueix de la segona; enunciar ambdues és només una comoditat per a revisar més ràpid.
+té la diagonal plena de zeros i no és antisimètrica, perquè $a_{21}=5$ hauria de valer $-3$. Fan falta les dues coses: diagonal nul·la i elements simètrics oposats. En realitat, com acabem de veure, la primera condició es dedueix de la segona; enunciar ambdues és només una comoditat per a revisar més de pressa.
 :::
 
 ## Quants elements són lliures
@@ -176,7 +176,7 @@ Just el nombre d'elements lliures d'una matriu quadrada qualsevol d'ordre $n$. A
 
 ## Propietats
 
-Les següents propietats es demostren totes amb les regles de transposició de l'apartat anterior. Cap requereix fer comptes amb números concrets, i totes són exercicis habituals de raonament.
+Les següents propietats es demostren totes amb les regles de transposició de l'apartat anterior. Cap requereix fer comptes amb nombres concrets, i totes són exercicis habituals de raonament.
 
 ::: {.callout-important}
 ## Quatre resultats i les seves demostracions
@@ -211,7 +211,7 @@ Aquest quart resultat és el que obrirà la porta al teorema de descomposició.
 :::
 
 ::: {.callout-caution}
-## El producte de dues simètriques no té per què ser
+## El producte de dues simètriques no té per què ser simètric
 
 És la pregunta que més gent falla. Si $A$ i $B$ són simètriques del mateix ordre, és $A\cdot B$ simètrica? La temptació és contestar que sí, per analogia amb la suma. Però aplicant la regla de la transposada d'un producte:
 
@@ -235,7 +235,7 @@ Aquestes dues preguntes juntes —la suma sí, el producte no— resumeixen una 
 
 ### Applet · Simetria i antisimetria {.unnumbered}
 
-Edita només el triangle superior de la matriu i tria el mode simètric o l'antisimètric: l'applet completa el triangle inferior per reflexió i, en el cas antisimètric, força els zeros de la diagonal. Observa quins parells de posicions $(i,j)$ i $(j,i)$ es corresponen i què passa quan modifiqueu un element aïllat i trenqueu la correspondència.
+Edita només el triangle superior de la matriu i tria el mode simètric o l'antisimètric: l'applet completa el triangle inferior per reflexió i, en el cas antisimètric, força els zeros de la diagonal. Observa quins parells de posicions $(i,j)$ i $(j,i)$ es corresponen i què passa quan modifiques un element aïllat i trenques la correspondència.
 
 ::: {#panel-simetrica .applet-panel data-applet-mtx="simetrica"}
 :::
@@ -244,7 +244,7 @@ Edita només el triangle superior de la matriu i tria el mode simètric o l'anti
 
 ### Exemple 1: completa una matriu antisimètrica
 
-Atesa una matriu quadrada $A$ d'ordre $3$ de la qual se sap que $a_{12}=1$, $a_{22}=0$, $a_{23}=-3$ i $a_{31}=2$, trobareu la resta d'elements per a ser antisimètrica.
+Atesa una matriu quadrada $A$ d'ordre $3$ de la qual se sap que $a_{12}=1$, $a_{22}=0$, $a_{23}=-3$ i $a_{31}=2$, trobaràs la resta d'elements per a ser antisimètrica.
 
 Només ens han donat quatre dades dels nou elements, però la definició aporta la resta.
 
@@ -350,7 +350,7 @@ $$
 
 Sumant-les s'obté $A + A^t = 2S'$, és a dir $S' = \tfrac{1}{2}(A+A^t) = S$. Restant-les s'obté $A - A^t = 2H'$, és a dir $H' = \tfrac{1}{2}(A-A^t) = H$.
 
-Qualsevol descomposició coincideix amb la que hem construït, després **només hi ha una**.
+Qualsevol descomposició coincideix amb la que hem construït, per tant **només n'hi ha una**.
 :::
 
 Observa el truc de la demostració d'unicitat: és el mateix mecanisme de sumar i restar dues equacions que usades per resoldre sistemes per reducció. Aquí les «equacions» són igualtats entre matrius i «incògnites» són les matrius $S'$ i $H'$.
@@ -373,7 +373,7 @@ $$
 
 ### Exemple 5: descomposició d'una matriu d'ordre 3
 
-Descompó com a suma d'una simètrica i una antisimètrica la matriu
+Descompon com a suma d'una simètrica i una antisimètrica la matriu
 
 $$
 A = \begin{pmatrix} 2 & 3 & -1 \\ 1 & 4 & 3 \\ 0 & -2 & 0 \end{pmatrix}
@@ -385,7 +385,7 @@ $$
 A^t = \begin{pmatrix} 2 & 1 & 0 \\ 3 & 4 & -2 \\ -1 & 3 & 0 \end{pmatrix}
 $$
 
-**Pas 2: la part simètrica.** Summem i dividim entre dos:
+**Pas 2: la part simètrica.** Sumem i dividim entre dos:
 
 $$
 A + A^t = \begin{pmatrix} 4 & 4 & -1 \\ 4 & 8 & 1 \\ -1 & 1 & 0 \end{pmatrix}
@@ -401,7 +401,7 @@ A - A^t = \begin{pmatrix} 0 & 2 & -1 \\ -2 & 0 & 5 \\ 1 & -5 & 0 \end{pmatrix}
 H = \begin{pmatrix} 0 & 1 & -\tfrac{1}{2} \\[4pt] -1 & 0 & \tfrac{5}{2} \\[4pt] \tfrac{1}{2} & -\tfrac{5}{2} & 0 \end{pmatrix}
 $$
 
-**Pas 4: comprovació.** Es verifica d'un cop d'ull que $S$ coincideix amb la vostra transposada i que $H$ té diagonal nul·la i elements oposats. S'està sumant la casella a la casella:
+**Pas 4: comprovació.** Es verifica d'un cop d'ull que $S$ coincideix amb la seva transposada i que $H$ té diagonal nul·la i elements oposats. I sumant casella a casella:
 
 $$
 S + H = \begin{pmatrix} 2+0 & 2+1 & -\tfrac{1}{2}-\tfrac{1}{2} \\[4pt] 2-1 & 4+0 & \tfrac{1}{2}+\tfrac{5}{2} \\[4pt] -\tfrac{1}{2}+\tfrac{1}{2} & \tfrac{1}{2}-\tfrac{5}{2} & 0 \end{pmatrix}
@@ -412,7 +412,7 @@ Observa que apareixen fraccions encara que la matriu de partida fos sencera: és
 
 ### Applet · Descomposició en part simètrica i antisimètrica {.unnumbered}
 
-Introdueix una matriu quadrada i segueix el càlcul de $S=\tfrac12(A+A^t)$ i $H=\tfrac12(A-A^t)$ pas a pas: comprova que la suma reconstrueix $A$, que $S$ és simètrica i que $H$ és antisimètrica, i prova a introduir una matriu que ja sigui simètrica per veure què passa llavors a la part antisimètrica.
+Introdueix una matriu quadrada i segueix el càlcul de $S=\tfrac12(A+A^t)$ i $H=\tfrac12(A-A^t)$ pas a pas: comprova que la suma reconstrueix $A$, que $S$ és simètrica i que $H$ és antisimètrica, i prova d'introduir una matriu que ja sigui simètrica per veure què passa llavors a la part antisimètrica.
 
 ::: {#panel-descomponSim .applet-panel data-applet-mtx="descomponSim"}
 :::
@@ -420,7 +420,7 @@ Introdueix una matriu quadrada i segueix el càlcul de $S=\tfrac12(A+A^t)$ i $H=
 ::: {.callout-tip}
 ## Una idea que reapareix en molts llocs
 
-Descompondre un objecte en una part «que no canvia» i una altra «que canvia de signe» en aplicar-li una transformació és una estratègia molt general en matemàtiques. L'haureu vist ja amb les funcions: qualsevol funció $f$ s'escriu com a suma d'una funció parell i una senar,
+Descompondre un objecte en una part «que no canvia» i una altra «que canvia de signe» en aplicar-li una transformació és una estratègia molt general en matemàtiques. L'hauràs vist ja amb les funcions: qualsevol funció $f$ s'escriu com a suma d'una funció parella i una senar,
 
 $$
 f(x) = \underbrace{\frac{f(x)+f(-x)}{2}}_{\text{parell}} + \underbrace{\frac{f(x)-f(-x)}{2}}_{\text{senar}}
@@ -447,7 +447,7 @@ Les preguntes sobre aquest apartat gairebé mai no demanen comptes llargs: deman
 
 ## Exercicis proposats
 
-**1.** Indica quines d'aquestes matrius són simètriques, quins antisimètriques i quins cap de les dues coses:
+**1.** Indica quines d'aquestes matrius són simètriques, quines antisimètriques i quines cap de les dues coses:
 
 $$
 \begin{pmatrix} 0 & 1 & 1 \\ 1 & 0 & 7 \\ 1 & 1 & 8 \end{pmatrix}, \quad
@@ -459,19 +459,19 @@ $$
 
 **3.** Troba $x$ i $y$ perquè $A = \begin{pmatrix} 3 & x-1 \\ 2y & -5 \end{pmatrix}$ sigui simètrica.
 
-**4.** Descompó $A = \begin{pmatrix} 3 & 1 \\ 7 & -2 \end{pmatrix}$ com a suma d'una matriu simètrica i una antisimètrica.
+**4.** Descompon $A = \begin{pmatrix} 3 & 1 \\ 7 & -2 \end{pmatrix}$ com a suma d'una matriu simètrica i una antisimètrica.
 
 **5.** Quants elements lliures tenen una matriu simètrica d'ordre $4$? I una antisimètrica del mateix ordre? Comprova que la suma és $16$.
 
 **6.** Raona si és cert o fals: si $A$ i $B$ són antisimètriques del mateix ordre, llavors $A-B$ és antisimètrica.
 
-**7.** Sigui $A$ una matriu antisimètrica. Demostra que $A^2$ és simètrica. (Podeu utilitzar la regla $(A\cdot B)^t=B^t\cdot A^t$.)
+**7.** Sigui $A$ una matriu antisimètrica. Demostra que $A^2$ és simètrica. (Pots utilitzar la regla $(A\cdot B)^t=B^t\cdot A^t$.)
 
 **8.** Escriu una matriu antisimètrica d'ordre $3$ els elements de la qual per sobre de la diagonal siguin $a_{12}=-4$, $a_{13}=1$ i $a_{23}=6$.
 
 **9.** Sigui $A$ una matriu quadrada qualsevol. Demostra que si $A$ és simètrica, la seva descomposició del teorema té part antisimètrica nul·la, i que si $A$ és antisimètrica, la seva part simètrica és nul·la.
 
-**10.** Descompó com a suma d'una simètrica i una antisimètrica la matriu
+**10.** Descompon com a suma d'una simètrica i una antisimètrica la matriu
 
 $$
 A = \begin{pmatrix} 1 & 0 & 5 \\ 2 & -3 & 1 \\ -1 & 4 & 2 \end{pmatrix}
@@ -514,7 +514,7 @@ $$
 (A^2)^t = (A\cdot A)^t = A^t\cdot A^t = (-A)\cdot(-A) = A\cdot A = A^2
 $$
 
-després $A^2$ coincideix amb la seva transposada, és a dir, és simètrica. El signe menys apareix dues vegades i es cancel·la.
+per tant $A^2$ coincideix amb la seva transposada, és a dir, és simètrica. El signe menys apareix dues vegades i es cancel·la.
 
 **8.** La diagonal és nul·la i els elements de sota són els oposats dels de damunt:
 

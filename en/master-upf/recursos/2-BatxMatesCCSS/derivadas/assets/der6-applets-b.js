@@ -133,11 +133,12 @@
           if (esCero(e.a) && esCero(e.b) && !esCero(e.r)) return '\\text{' + t('imposible', 'impossible', 'impossible') + '}';
           return linTex(e.a, e.b, CERO) + '=' + ft(e.r);
         };
+        var reducida = function (orig, red) { return K(orig) + (red === orig ? '' : ' → ' + K(red)); };
         var L = [
           K('f(x)=\\begin{cases}' + polTex(P) + ' & x<' + ft(c) + '\\\\ ' + polTex(Q) + ' & x\\ge ' + ft(c) + '\\end{cases}'),
-          t('Continuidad: ', 'Continuïtat: ', 'Continuity: ') + K(linTex(li[1], li[2], li[0]) + '=' + linTex(ld[1], ld[2], ld[0])) + ' → ' + K(et(ec[0])),
+          t('Continuidad: ', 'Continuïtat: ', 'Continuity: ') + reducida(linTex(li[1], li[2], li[0]) + '=' + linTex(ld[1], ld[2], ld[0]), et(ec[0])),
           t('Derivamos: ', 'Derivem: ', 'Differentiate: ') + K('f\'(x)=' + polTex(dP) + '\\ (x<' + ft(c) + '),\\ \\ f\'(x)=' + polTex(dQ) + '\\ (x>' + ft(c) + ')'),
-          t('Laterales iguales: ', 'Laterals iguals: ', 'Equal one-sided derivatives: ') + K(linTex(di[1], di[2], di[0]) + '=' + linTex(dd[1], dd[2], dd[0])) + ' → ' + K(et(ec[1]))
+          t('Laterales iguales: ', 'Laterals iguals: ', 'Equal one-sided derivatives: ') + reducida(linTex(di[1], di[2], di[0]) + '=' + linTex(dd[1], dd[2], dd[0]), et(ec[1]))
         ];
         var sol = { 1: null, 2: null }, estado = 'ok', rel = null;
         var nulas = function (e) { return esCero(e.a) && esCero(e.b); };
@@ -331,7 +332,7 @@
         if (tr[i].s && tr[i + 1].s && tr[i].s !== tr[i + 1].s) infl.push({ c: c, y: vt(fam, c) });
       });
       L.push(cr.length ? K('f\'\'(x)=0\\Rightarrow ' + cr.map(xIgual).join(',\\ ')) : t('$f\'\'(x)=0$ no tiene solución en el dominio.', '$f\'\'(x)=0$ no té solució al domini.', '$f\'\'(x)=0$ has no solution in the domain.'));
-      var h = pasos(L) + tablaSignos(tr, 'f\'\'', t('convexa ∪', 'convexa ∪', 'convex ∪'), t('cóncava ∩', 'còncava ∩', 'concave ∩'));
+      var h = pasos(L) + tablaSignos(tr, 'f\'\'', t('convexa ∪', 'convexa ∪', 'concave up ∪'), t('cóncava ∩', 'còncava ∩', 'concave down ∩'));
       h += infl.length ? infl.map(function (x) { return bien(t('Punto de inflexión: ', 'Punt d’inflexió: ', 'Point of inflection: ') + K(punto(x))); }).join('')
         : nota(t('No tiene puntos de inflexión.', 'No té punts d’inflexió.', 'There are no points of inflection.'));
       var claves = cortes.map(function (c) { return c.v; }).concat(extremos(fam).cr.map(function (c) { return c.v; }));

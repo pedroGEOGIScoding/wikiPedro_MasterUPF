@@ -856,6 +856,8 @@
             ? 'En el orden 1 hay <b>un solo sumando</b> (' + K('1! = 1') + '), y lleva signo ' +
               '<b>+</b>: no hay nada que repartir entre los dos signos. En texto llano: ' +
               esc(listaTxt.join('')) + '.'
+            : nf === 2 ? 'De los 2 sumandos, uno lleva signo + y el otro signo \u2212. En texto llano: ' +
+              esc(listaTxt.join('')) + '.'
             : 'Los ' + nf + ' sumandos se reparten mitad y mitad: ' + numCom(nf / 2) +
               ' llevan signo + y ' + numCom(nf / 2) + ' llevan signo \u2212. En texto llano: ' +
               esc(listaTxt.join('')) + '.');
@@ -969,7 +971,9 @@
           [K('|0|'), K('0'), K('0')],
           [K('|7|'), K('7'), K('7')],
           [K('|' + FT(a) + '|'), K(FT(a)), K(FT(abs(a)))]
-        ], { thPrimera: true });
+        ].filter(function (fila, i, todas) {
+          return todas.findIndex(function (f) { return f[0] === fila[0]; }) === i;
+        }), { thPrimera: true });
 
         h += rejilla2([
           tarjeta('Cómo se distingue',
@@ -1329,6 +1333,23 @@
     return t.replace('.', ',').replace(/^-/, '\u2212');
   }
 
+  /* (x − r) con la raíz exacta en radicales */
+  function factorRaiz(letra, z) {
+    var rad = (Math.abs(z.q) === 1 ? '' : Math.abs(z.q)) + '\\sqrt{' + z.r + '}';
+    if (z.p === 0) {
+      return '\\left(' + letra + (z.q > 0 ? ' - ' : ' + ') +
+        (z.s === 1 ? rad : '\\dfrac{' + rad + '}{' + z.s + '}') + '\\right)';
+    }
+    return '\\left(' + letra + ' - ' +
+      (z.s === 1 ? '\\left(' + z.tex() + '\\right)' : z.tex()) + '\\right)';
+  }
+  /* factorización con los factores irracionales desarrollados */
+  function facRadicales(fac, irr, letra) {
+    var base = S.factorizaTexPol({ k: fac.k, xk: fac.xk, lineales: fac.lineales, cuads: [] }, letra);
+    if (!fac.xk && !fac.lineales.length) base = base.slice(0, -1);
+    return base + irr.map(function (r) { return factorRaiz(letra, r.raiz); }).join('');
+  }
+
   R.ecuacionDet = function (node) {
     return S.shell(node, 'Ecuaciones con la incógnita dentro de un determinante',
       'Escribe una matriz <b>cuadrada de orden 2 o 3</b> cuyas entradas pueden llevar la ' +
@@ -1401,7 +1422,7 @@
           K('|A| = ' + S.pTex(pol, letra)) + '.');
         h += S.paso(2, 'Se plantea la ecuación: ' +
           K(S.pTex(pol, letra) + ' = ' + FT(b)) + '.');
-        h += S.paso(3, 'Se pasa todo a un miembro: ' +
+        if (!cero(b)) h += S.paso(3, 'Se pasa todo a un miembro: ' +
           K(S.pTex(q, letra) + ' = 0') + '.');
 
         if (S.pEsCero(q)) {
@@ -1419,11 +1440,14 @@
           return h;
         }
 
-        var rr = S.raicesRacionales(q);
-        var raices = rr.raices;
+        var raices = S.raicesReales(q);
         var cuad = grado === 2 ? S.solCuadratica(q[2], q[1], q[0]) : null;
 
-        h += S.paso(4, 'Se resuelve la ecuación de grado ' + grado + '.' +
+        h += S.paso(cero(b) ? 3 : 4, 'Se resuelve la ecuación de grado ' + grado + '.' +
+          (grado === 2 && cuad && cuad.enteriza
+            ? ' Primero se simplifica a ' + K(S.pTex(S.pDe([F(cuad.c), F(cuad.b), F(cuad.a)]), letra) + ' = 0') +
+              ' (mismas soluciones).'
+            : '') +
           (grado === 2 && cuad
             ? ' Con la fórmula de la ecuación de segundo grado, el discriminante vale ' +
               K('\\Delta = ' + cuad.disc) + '.'
@@ -1431,15 +1455,20 @@
 
         if (raices.length) {
           var fac = S.factorizaPol(q);
-          h += S.expr('Factorización', S.pTex(q, letra) + ' = ' +
-            S.factorizaTexPol(fac, letra));
+          var irr = raices.filter(function (r) { return r.raiz.irracional; });
+          if (irr.some(function (r) { return !r.raiz.factor; })) {
+            h += avisoSuave('Las raíces no salen con radicales sencillos, así que no se factoriza: se dan aproximadas.');
+          } else {
+            h += S.expr('Factorización', S.pTex(q, letra) + ' = ' +
+              (irr.length ? facRadicales(fac, irr, letra) : S.factorizaTexPol(fac, letra)));
+          }
           h += S.resultado(K(raices.map(function (r) {
             return letra + ' = ' + FT(r.raiz);
-          }).join(', \\quad ')), raices.length === 1 ? 'única solución racional' : 'soluciones');
+          }).join(', \\quad ')), raices.length === 1 ? 'única solución real' : 'soluciones');
 
           var filasC = raices.map(function (r) {
-            var Msus = S.evalParam(Q, r.raiz);
-            var dv = S.det(Msus);
+            var Msus = r.raiz.irracional ? S.matrizEn(Q, r.raiz) : S.evalParam(Q, r.raiz);
+            var dv = r.raiz.irracional ? b : S.det(Msus);
             return [
               K(letra + ' = ' + FT(r.raiz)),
               r.mult > 1 ? 'multiplicidad ' + r.mult : 'simple',
@@ -1454,7 +1483,7 @@
           /* figura con las matrices ya sustituidas (como mucho dos) */
           var muestra = raices.slice(0, 2);
           h += figuraDet(muestra.map(function (r, idx) {
-            var Msus = S.evalParam(Q, r.raiz);
+            var Msus = r.raiz.irracional ? S.matrizEn(Q, r.raiz) : S.evalParam(Q, r.raiz);
             return {
               f: n, c: n,
               celda: function (i, j) { return NT(Msus.a[i][j]); },
@@ -1466,7 +1495,7 @@
             subtitulo: 'el determinante de cada matriz sustituida vale ' + NT(b),
             pie: muestra.map(function (r) {
               return letra + ' = ' + NT(r.raiz) + ' \u2192 |A| = ' +
-                NT(S.det(S.evalParam(Q, r.raiz)));
+                NT(r.raiz.irracional ? b : S.det(S.evalParam(Q, r.raiz)));
             }).join(' ; '),
             label: 'Matrices obtenidas al sustituir cada solución',
             cap: 'Al sustituir, el determinante vale exactamente $' + FT(b) + '$.'
@@ -1484,9 +1513,8 @@
           h += avisoSuave('El discriminante es negativo: <b>ningún</b> número real hace que el ' +
             'determinante valga $' + FT(b) + '$.');
         } else {
-          h += avisoSuave('Esta ecuación de grado ' + grado + ' no tiene raíces racionales, ' +
-            'así que no se puede resolver con Ruffini. Prueba con otra matriz, por ejemplo ' +
-            '<code>' + esc(letra) + ' 2; 8 ' + esc(letra) + '</code>.');
+          h += avisoSuave('Esta ecuación de grado ' + grado + ' no tiene soluciones reales: ningún valor de ' +
+            '$' + letra + '$ hace que el determinante valga $' + FT(b) + '$.');
         }
 
         h += rejilla2([

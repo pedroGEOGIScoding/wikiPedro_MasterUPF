@@ -1,12 +1,12 @@
 ---
 title: "Topic 2.1 Determinants"
-subtitle: "Mathematics Applied to the CCSS · 2nd Baccalaureate   Determinants (Part 1 of 16)"
+subtitle: "Mathematics applied to the Social Sciences · Year 2 Baccalaureate — Determinants (Part 1 of 16)"
 filename: 01-determinantes
 author: "Pedro Martínez Durán"
 date-modified: last-modified
 date-format: full
-description: "Qué es el determinante de una matriz cuadrada y por qué a cada tabla cuadrada de números se le puede asociar un único número que la resume, la definición general como suma de todos los productos posibles de un elemento de cada fila y de cada columna, la mitad con su signo y la otra mitad con el contrario, las notaciones |A| y det(A), el determinante de orden 1, la razón de que solo las matrices cuadradas tengan determinante y las dos grandes aplicaciones que justifican todo el tema que son medir superficies y decidir si una matriz tiene inversa, con applets manipulables."
-categories: [Determinants, Square Matrix, notation, Order 1, 2 Batx, CCSS Mathematics]
+description: What the determinant of a square matrix is and why every square array of numbers can be given a single number that summarizes it, the general definition as the sum of all possible products of one entry from each row and each column, half with their own sign and half with the opposite one, the notations |A| and det(A), the determinant of order 1, why only square matrices have a determinant, and the two major applications that justify the whole topic, namely measuring areas and deciding whether a matrix has an inverse, with interactive applets.
+categories: [determinants, square matrix, notation, order 1, 2 Batx, CCSS Mathematics]
 toc: true
 number-sections: true
 lightbox:
@@ -20,26 +20,26 @@ format:
     html-math-method: katex
 ---
 
-## What is this paragraph about?
+## What this section is about
 
-There's a pretty big yard in your high school. Now you spend your recess time talking to friends, but sometimes you remember the time you spent there playing football, basketball or hide-and-seek, and you’re surprised that you covered everyone perfectly. You’ve always had the feeling that it was a huge space, even if now it doesn’t seem so big to you anymore. And there the curiosity is aroused: **how big does that yard really measure?**
+Your school has a fairly large playground. Nowadays you spend break time talking with your friends, but sometimes you remember the time you used to spend there playing football, basketball or hide-and-seek, and you are surprised that you all fitted in perfectly. You have always had the feeling that it was a huge space, even if it no longer seems so big to you. And that is when curiosity wakes up: **how big is that playground really?**
 
-The problem is that the courtyard is not shaped like a regular polygon. It's not a rectangle, or a circle, or a manual trapeze. It is an irregular enclosure, with corners where the wall turns, with a projection next to the tracks and a corner behind the gym. No formula you have memorized serves as such. And yet the problem has a solution, and the solution is surprisingly simple: an aerial photo or online map is taken, the images are marked **coordinates of each corner**, the enclosure is cut into triangles and the areas of those triangles are added. All the work is then reduced to knowing how to calculate precisely the area of a triangle of which we know the three vertices.
+The problem is that the playground is not shaped like a regular polygon. It is not a rectangle, nor a circle, nor a textbook trapezoid. It is an irregular enclosure, with corners where the wall turns, a bulge next to the courts and a nook behind the gym. None of the formulas you have memorized works as it stands. And yet the problem has a solution, and the solution is surprisingly simple: take an aerial photo or an online map, mark the **coordinates of each corner**, cut the enclosure into triangles and add up the areas of those triangles. All the work then comes down to knowing how to calculate exactly the area of a triangle whose three vertices are known.
 
-That calculation, which seems like a matter of geometry, is solved with an algebraic machine that you are going to build in this topic: the **determinant**. The underlying idea is as follows. In the previous topic you learned that a matrix is a table of numbers organized by rows and columns, and that with those tables you can operate. Now we go one step further and do something that, at first glance, seems impossible: **compress an entire table of numbers into a single number** that retains essential information about it.
+That calculation, which looks like a geometry matter, is solved with an algebraic machine that you are going to build in this topic: the **determinant**. The underlying idea is this. In the previous topic you learned that a matrix is a table of numbers arranged in rows and columns, and that you can operate with those tables. Now we take one more step and do something that at first sight seems impossible: **compressing a whole table of numbers into a single number** that keeps the essential information about it.
 
-Not all information, of course. A single number cannot save everything in a nine- or sixteen-square table. But it can hold something very concrete and very valuable: if that number is zero, the matrix is “defective” in a precise sense   its rows repeat each other, it does not provide as much information as it seems, it does not have an inverse, the associated system of equations does not behave well   and if it is not zero, the matrix is “healthy”. Also, in dimension two and three that number measures exactly one area or volume. With a single figure we answer algebra and geometry questions at the same time. That is why the determinant is one of the most profitable tools of the entire baccalaureate.
+Not just any information, of course. A single number cannot store everything in a table of nine or sixteen cells. But it can store something very specific and very valuable: if that number is zero, the matrix is "defective" in a precise sense —its rows repeat one another, it does not carry as much information as it seems to, it has no inverse, the associated system of equations does not behave well—; and if it is not zero, the matrix is "healthy". Besides, in two and three dimensions that number measures exactly an area or a volume. With a single figure we answer questions of algebra and of geometry at the same time. That is why the determinant is one of the most useful tools in the whole Baccalaureate.
 
-In this first section we are not yet going to calculate complicated determinants. Let’s do something previous and more important: understand **what is it** a determining factor, **of which matrices** it can be calculated, **how it is written** and **why it is worth it**. In the next section you will learn how to calculate it in the two cases that you will use continuously, order 2 and order 3.
+In this first section we are not going to compute complicated determinants yet. We are going to do something that comes first and matters more: understand **what a determinant is**, **which matrices** it can be computed for, **how it is written** and **why it is worth it**. In the next section you will learn how to compute it in the two cases you will use all the time, order 2 and order 3.
 
-## What is a Determinant
+## What a determinant is
 
 ::: {.callout-note}
-## Definition of determinative
+## Definition of determinant
 
-Given a matrix **square** $A$ of order $n$, it is called **determinant of $A$**, and it is written $|A|$ or $\det(A)$, to the number you get when adding **all possible products of $n$ elements of $A$ taking one from each row y one of each column**, half of those products with their sign and the other half with the opposite sign.
+Given a **square** matrix $A$ of order $n$, the **determinant of $A$**, written $|A|$ or $\det(A)$, is the number obtained by adding up **all possible products of $n$ entries of $A$ taking one from each row and one from each column**, half of those products with their own sign and the other half with the opposite sign (when $n\ge 2$; if $n=1$ there is a single product, with its own sign).
 
-If $A=(a_{ij})_{n\times n}$, the determinant is written by substituting the parentheses of the matrix with two vertical bars:
+If $A=(a_{ij})_{n\times n}$, the determinant is written by replacing the brackets of the matrix with two vertical bars:
 
 $$
 |A| = \begin{vmatrix}
@@ -51,19 +51,19 @@ a_{n1} & a_{n2} & \cdots & a_{nn}
 $$
 :::
 
-It is convenient to read the definition very slowly, because in a single sentence there are three conditions chained and each of them says something different.
+It is worth reading the definition very slowly, because a single sentence contains three linked conditions and each of them says something different.
 
-**First: $n$ elements are taken.** As many as the order of the matrix. In a matrix of order 3 each summing is a product of three numbers; in one of order 4, of four numbers. Never less, never more.
+**First: $n$ entries are taken.** As many as the order of the matrix. In a matrix of order 3 each term is a product of three numbers; in one of order 4, of four numbers. Never fewer, never more.
 
-**Second: one from each row y one from each column.** This is the decisive constraint and gives the determinant its whole character. It is not worth taking two items from the same row, nor two from the same column. Each addition is therefore a way to pair rows with columns without repeating any: row 1 is assigned a column, row 2 another one, and so on until the $n$ rows and $n$ columns are exhausted.
+**Second: one from each row and one from each column.** This is the decisive restriction, the one that gives the determinant its whole character. You may not take two entries from the same row, or two from the same column. Each term is therefore a way of pairing rows with columns without repeating any: we assign a column to row 1, a different one to row 2, and so on until the $n$ rows and the $n$ columns are used up.
 
-**Third: half with his sign and the other half with the opposite.** The products are not all added cheerfully. The exact half enters with plus sign and the other half with minus sign, according to a precise rule that depends on how the chosen columns are “disordered” with respect to the rows. That alternation of signs is what makes the determinant detect repetitions: when two rows are equal, each positive product has a negative twin that cancels it and the result is zero.
+**Third: half with their own sign and half with the opposite one.** The products are not all simply added up. Exactly half of them enter with a plus sign and the other half with a minus sign (from $n=2$ onwards), following a precise rule that depends on how "out of order" the chosen columns are with respect to the rows. This alternation of signs is what makes the determinant detect repetitions: when two rows are equal, every positive product has a negative twin that cancels it, and the result is zero.
 
-### How many have a determinant
+### How many terms a determinant has
 
-From the definition it is immediately deduced how many additions there are. Pairing $n$ rows with $n$ columns without repeating is exactly the same as sorting $n$ objects, and that can be done in $n!$ different ways. The Determinant of Order $n$ it has, therefore, $n!$ summing:
+The definition tells us at once how many terms there are. Pairing $n$ rows with $n$ columns without repeating is exactly the same as putting $n$ objects in order, and that can be done in $n!$ different ways. The determinant of order $n$ therefore has $n!$ terms:
 
-| Order $n$ | Number of addends $n!$ | Positive | Negatives |
+| Order $n$ | Number of terms $n!$ | Positive | Negative |
 |---|---|---|---|
 | $1$ | $1$ | $1$ | $0$ |
 | $2$ | $2$ | $1$ | $1$ |
@@ -71,27 +71,27 @@ From the definition it is immediately deduced how many additions there are. Pair
 | $4$ | $24$ | $12$ | $12$ |
 | $5$ | $120$ | $60$ | $60$ |
 
-The table explains the structure of the topic on its own. Order 2 has two additions and resolves from memory. Order 3 has six and is solved with a visual rule, the Sarrus rule, which you will learn in part 2. From order 4 the direct definition ceases to be practicable: twenty-four products of four factors each are almost a hundred multiplications, and no reasonable student makes them by hand without mistake. Therefore, from part 3 onwards we will build indirect methods  the cofactors and the method of making zeros  that reduce one large determinant to several small ones.
+The table on its own explains how the topic is organized. Order 2 has two terms and is solved from memory. Order 3 has six and is solved with a visual rule, the rule of Sarrus, which you will learn in Part 2. From order 4 onwards the direct definition is no longer practical: twenty-four products of four factors each mean $72$ multiplications, and it is very easy to make a mistake when doing them by hand. That is why, from Part 3 onwards, we will build indirect methods —cofactors and the method of creating zeros— that reduce one large determinant to several small ones.
 
 ::: {.callout-important}
-## Why the matrix is required to be square
+## Why the matrix must be square
 
-The condition that $A$ be square is not a whim of the definition: it is a **logical Need**. Each addend of the determinant must use one element from each row and one element from each column, without repeating. If the matrix had $3$ rows and $5$ columns, we would only consume three columns when traversing the three rows and two would remain unused; and if it had $5$ rows and $3$ columns, we would run out of columns before finishing the rows. In neither case is there a full match, and without full match there are no additions to add.
+The condition that $A$ must be square is not a whim of the definition: it is a **logical necessity**. Each term of the determinant must use one entry from each row and one entry from each column, without repeating. If the matrix had $3$ rows and $5$ columns, going through the three rows would use up only three columns and two would be left unused; and if it had $5$ rows and $3$ columns, we would run out of columns before finishing the rows. In neither case is there a complete pairing, and without a complete pairing there are no terms to add.
 
-In short: **If a matrix is not square, it has no determinant**. It is not that its determinant is worth zero; it is that the expression $|A|$ means nothing. Write
+In short: **if a matrix is not square, it has no determinant**. It is not that its determinant is zero; it is that the expression $|A|$ means nothing. Writing
 
 $$
 \begin{vmatrix} 1 & 2 & 3 \\ 4 & 5 & 6 \end{vmatrix}
 $$
 
-is an error of the same nature as writing the sum of two matrices of different dimensions.
+is a mistake of the same kind as writing the sum of two matrices of different sizes.
 :::
 
-### Notation: two ways to write the same thing
+### Notation: two ways of writing the same thing
 
-There are two notations in circulation and both are correct. The first is $\det(A)$, with the word abbreviated and the matrix in parentheses; it is the clearest and the one that should be used when several objects appear in the same line. The second one is $|A|$, with two vertical bars; it is shorter and is the one you will see the most in exam statements.
+Two notations are in use and both are correct. The first is $\det(A)$, with the abbreviated word and the matrix in brackets; it is the clearest one and the one to use when several objects appear on the same line. The second is $|A|$, with two vertical bars; it is shorter and it is the one you will see most often in exam questions.
 
-When instead of the name of the matrix we want to write their numbers, the bars are placed directly around the table, substituting the parentheses:
+When we want to write the numbers of the matrix instead of its name, the bars are placed directly around the table, replacing the brackets:
 
 $$
 A = \begin{pmatrix} 1 & 4 \\ 5 & 6 \end{pmatrix}
@@ -99,91 +99,91 @@ A = \begin{pmatrix} 1 & 4 \\ 5 & 6 \end{pmatrix}
 |A| = \begin{vmatrix} 1 & 4 \\ 5 & 6 \end{vmatrix}
 $$
 
-And here is a distinction that will be repeated throughout the subject. **The expression with parentheses is a matrix: an object with rows and columns. The expression with bars is a number.** They are things of a different nature and cannot be equated with each other. Write
+And here a distinction is needed that will come up again throughout the topic. **The expression with brackets is a matrix: an object with rows and columns. The expression with bars is a number.** They are different kinds of things and cannot be set equal to each other. Writing
 
 $$
 \begin{pmatrix} 1 & 4 \\ 5 & 6 \end{pmatrix} = -14
 $$
 
-is incorrect, because a table of four numbers is not equal to one number. The right thing is
+is wrong, because a table of four numbers is not equal to a number. The correct statement is
 
 $$
 \begin{vmatrix} 1 & 4 \\ 5 & 6 \end{vmatrix} = -14
 $$
 
 ::: {.callout-warning}
-## Bars of $|A|$ are not an absolute value
+## The bars in $|A|$ are not an absolute value
 
-This is probably the most widespread confusion of the subject, and it should be deactivated from the outset. The symbol $|A|$, with $A$ a matrix, reads "determinant of $A$" and **can be negative**. It has absolutely nothing to do with the absolute value of a number, which is always positive or zero.
+This is probably the most widespread confusion in the topic, and it is best to defuse it at the start. The symbol $|A|$, where $A$ is a matrix, is read "determinant of $A$" and **can be negative**. It has absolutely nothing to do with the absolute value of a number, which is always positive or zero.
 
-Thus, $|A| = -14$ is a perfectly possible and frequent response, while $|-14| = 14$ is a completely different operation that applies to numbers, not matrices.
+So $|A| = -14$ is a perfectly possible and common answer, whereas $|-14| = 14$ is a completely different operation that applies to numbers, not to matrices.
 
-The context undoes the ambiguity: within the bars, if there is a table or the name of a matrix, it is a determinant; if there is a number, a letter that represents a number or an algebraic expression, it is an absolute value. When in part 15 we calculate areas with determinants we will have to write both things at the same time, $\tfrac{1}{2}\,\bigl|\,|A|\,\bigr|$, and there we will have to read carefully; in practice it is written with words to avoid tongue twisting.
+The context removes the ambiguity: inside the bars, if there is a table or the name of a matrix, it is a determinant; if there is a number, a letter standing for a number or an algebraic expression, it is an absolute value. When we calculate areas with determinants in Part 2 we will have to write both things at once, $\tfrac{1}{2}\,\bigl|\,|A|\,\bigr|$, and there you will need to read carefully; in practice it is written in words to avoid the tongue-twister.
 :::
 
-### Applet · What is a determinant {.unnumbered}
+### Applet · What a determinant is {.unnumbered}
 
-Before calculating anything, it is convenient to see the definition in motion. In the following applet choose the order of the matrix and see how **all** possible row-column pairings are generated: each exactly illuminates one box per row and one per column, and none is repeated. Look at three things as you experiment. First, count the pairings and check that they come out $2$ in order 2, $6$ in order 3 and $24$ in order 4, i.e. $n!$. Second, check that in each pairing there are as many factors as the order of the matrix. And third, look at the sign assigned to each product and verify that there are exactly the same positives as negatives as soon as the order is $2$ or higher. It also tries to enter a non-square matrix and observes the error message: it is the practical translation of the requirement that we have just justified.
+Before computing anything, it is worth seeing the definition in motion. In the applet below, type a matrix, or use the buttons for orders 1, 2 and 3, and go through the possible pairings of rows with columns with the **Highlighted product** slider: each pairing lights up exactly one cell per row and one per column, and none is repeated. Watch three things as you experiment. First, count the pairings and check that you get $2$ for order 2 and $6$ for order 3; with the order 4 button you will see that there are already $24$, that is, $n!$, too many to list. Second, check that each pairing has as many factors as the order of the matrix. And third, look at the sign given to each product and verify that there are exactly as many positive ones as negative ones as soon as the order is $2$ or more. Also try a matrix that is not square and read the message that appears: it is the requirement we have just justified, put into practice.
 
 ::: {#panel-queEs .applet-panel data-applet-det="queEs"}
 :::
 
-## The Determinant of Order 1
+## The determinant of order 1
 
-The smallest possible case is also the most puzzling, precisely because it is too simple.
+The smallest possible case is also the most disconcerting, precisely because it is too simple.
 
 ::: {.callout-note}
 ## Determinant of a matrix of order 1
 
-If $A=(a_{11})$ is a square matrix of order $1$, i.e. a matrix with a single row and a single column, its determinant is the element itself:
+If $A=(a_{11})$ is a square matrix of order $1$, that is, a matrix with a single row and a single column, its determinant is the entry itself:
 
 $$
 |A| = \begin{vmatrix} a_{11} \end{vmatrix} = a_{11}
 $$
 :::
 
-The general definition confirms this without the need for additional agreements. With $n=1$ there are $1!=1$ additions; that single addition is a product of a single factor, and the only available factor is $a_{11}$; and since there are no pairs of columns that can be disordered, the sign is positive. Outcome: $|A|=a_{11}$.
+The general definition confirms this with no need for extra conventions. With $n=1$ there are $1!=1$ terms; that only term is a product of a single factor, and the only factor available is $a_{11}$; and since there is no pair of columns that could be out of order, the sign is positive. Result: $|A|=a_{11}$.
 
-### Example 1. Determinants of Order 1
+### Worked example 1. Determinants of order 1
 
 $$
-\begin{vmatrix} 5 \end{vmatrix} = 5,
+\det(5) = 5,
 \qquad
-\begin{vmatrix} 0 \end{vmatrix} = 0,
+\det(0) = 0,
 \qquad
-\begin{vmatrix} -7 \end{vmatrix} = -7,
+\det(-7) = -7,
 \qquad
-\begin{vmatrix} \tfrac{2}{3} \end{vmatrix} = \tfrac{2}{3}
+\det\!\left(\tfrac{2}{3}\right) = \tfrac{2}{3}
 $$
 
-The third one deserves a comment. If the bars were an absolute value, $|-7|$ it would be worth $7$. But here the bars enclose a **matrix of order 1** whose only element is $-7$, and the determinant of that matrix is $-7$, with his sign. It is the cleanest example that determinant and absolute value are distinct operations that share symbol.
+The third one deserves a comment. The absolute value of $-7$ is $7$, but $\det(-7)$ equals $-7$: it is the determinant of a **matrix of order 1** whose only entry is $-7$, and it keeps its sign. For order 1 it is better to write $\det$, because the bars $|-7|$ would be mistaken for an absolute value.
 
 ::: {.callout-caution}
-## Typical Mistakes with Order 1
+## Typical mistakes with order 1
 
-**Change the sign.** Write $\begin{vmatrix} -7 \end{vmatrix} = 7$. It has already been commented, but it is so frequent that it is convenient to repeat it: the determinant retains the sign of the element.
+**Changing the sign.** Writing $\det(-7) = 7$. This has already been mentioned, but it is so common that it is worth repeating: a determinant of order 1 keeps the sign of the entry.
 
-**To believe that order 1 is of no use.** It will appear continuously from part 10, when we study the **minors** of a matrix: the minors of order 1 of a matrix are simply each of its elements. And the first step of the rank algorithm is to look for a non-zero minor of order 1, i.e., a non-zero element. Without the order 1 convention, that algorithm would have no starting point.
+**Believing that order 1 is good for nothing.** It will appear all the time from Part 10 onwards, when we study the **minors** of a matrix: the minors of order 1 of a matrix are simply each of its entries. And the first step of the rank algorithm consists of looking for a non-zero minor of order 1, that is, a non-zero entry. Without the order 1 convention, that algorithm would have no starting point.
 
-**Confusing the order with the number of elements.** A matrix of order $1$ has $1$ element; one of order $2$ has $4$; one of order $3$ has $9$. The order counts rows, not squares.
+**Confusing the order with the number of entries.** A matrix of order $1$ has $1$ entry; one of order $2$ has $4$; one of order $3$ has $9$. The order counts rows, not cells.
 :::
 
-### Applet · Order Determinant 1 {.unnumbered}
+### Applet · Determinant of order 1 {.unnumbered}
 
-Use the applet below to pin the idea to specific cases. Enter positive, negative, zero and some fraction values like $1/2$ or $-3/4$, and check in each case that the determinant reproduces the element with its sign. Pay special attention to the contrast that the applet shows between the determinant and the absolute value of the same number: they are the same notation and two different results as long as the element is negative. Before pressing, you predict the result; the goal is that you never doubt again in this case.
+Use the applet below to fix the idea with specific cases. Enter positive values, negative values, zero and a fraction such as $1/2$ or $-3/4$, and check in each case that the determinant reproduces the entry with its sign. Pay special attention to the contrast the applet shows between the determinant and the absolute value of the same number: they are written the same way and give two different results whenever the entry is negative. Before pressing, predict the result yourself; the aim is that you never hesitate about this case again.
 
 ::: {#panel-orden1 .applet-panel data-applet-det="orden1"}
 :::
 
-## What is the purpose of the determinant
+## What the determinant is for
 
-A concept is truly understood when you know what questions it answers. The determinant answers, at least, these four.
+A concept is really understood when you know which questions it answers. The determinant answers at least these four.
 
-### Measuring surfaces: the patio area
+### Measuring areas: the area of the playground
 
-Let's go back to the schoolyard. Suppose that on an online map you have marked the corners of the enclosure and read its coordinates in meters. The strategy is the **triangulation**: any corner is chosen and diagonals are drawn from it to all the others, so that the enclosure is divided into triangles that do not overlap. The total area is the sum of the areas of those triangles.
+Let us go back to the school playground. Suppose you have marked the corners of the enclosure on an online map and read their coordinates in meters. The strategy is **triangulation**: the enclosure is split into triangles that do not overlap and that cover it completely (if the enclosure is convex, it is enough to draw the diagonals from one corner to all the others; if it has indentations, you have to choose diagonals that stay inside). The total area is the sum of the areas of those triangles.
 
-Everything depends, therefore, on knowing how to calculate the area of a triangle of which we know the three vertices. And that is a calculation that the formula “base by height divided by two” solves very badly, because it forces to find out the height first, which does not appear in the data. The determinant resolves it in one stroke.
+So everything depends on knowing how to calculate the area of a triangle whose three vertices are known. And that is a calculation that the formula "base times height divided by two" handles very badly, because it forces you to find the height first, and the height is not among the data. The determinant solves it in one stroke.
 
 ::: {.callout-note}
 ## Area of a triangle from its vertices
@@ -194,69 +194,69 @@ $$
 D = \begin{vmatrix} x_2-x_1 & y_2-y_1 \\ x_3-x_1 & y_3-y_1 \end{vmatrix}
 $$
 
-That is, the two vectors that go from the first vertex to the other two are placed in the rows of the determinant, the determinant is calculated and half of its absolute value is taken.
+That is, the two vectors going from the first vertex to the other two are placed in the rows of the determinant, the determinant is computed and half of its absolute value is taken.
 :::
 
-You still don’t know how to calculate that determinant of order 2 – you will do it in the next part – but you can already understand the mechanism. The determinant of the two vectors measures the **area of the parallelogram** they generate; the triangle is exactly half that parallelogram, hence the factor $\tfrac{1}{2}$. And the absolute value appears because the determinant carries a sign that indicates the direction of rotation of the vertices: positive if they go counterclockwise, negative if they go on schedule. Since an area is never negative, that sign is discarded at the end. Look at the detail: there is an absolute value of truth, applied to the **number** $D$, not to a matrix.
+You do not know how to compute that determinant of order 2 yet —you will do it in the next part—, but you can already understand the mechanism. The determinant of the two vectors measures the **area of the parallelogram** they generate; the triangle is exactly half of that parallelogram, hence the factor $\tfrac{1}{2}$. And the absolute value appears because the determinant carries a sign that indicates the direction in which the vertices turn: positive if they go counterclockwise, negative if they go clockwise. Since an area is never negative, that sign is discarded at the end. Notice the detail: here there really is an absolute value, applied to the **number** $D$, not to a matrix.
 
-### Decide if a matrix has an inverse
+### Deciding whether a matrix has an inverse
 
-In the subject of matrices you calculated inverses by the Gauss-Jordan method and checked that, sometimes, the procedure gets stuck: a row of zeros appears on the left side and there is no way to get to the identity anymore. When this happens, the matrix **has no inverse**. The uncomfortable thing about Gauss-Jordan’s method is that you only discover the jam after you’ve worked hard.
+In the matrices topic you computed inverses with the Gauss-Jordan method and found that sometimes the procedure gets stuck: a row of zeros appears on the left-hand side and there is no way of reaching the identity. When that happens, the matrix **has no inverse**. The awkward thing about the Gauss-Jordan method is that you only discover the obstacle after working for quite a while.
 
-The determinant turns that question into a single-line precalculation:
+The determinant turns that question into a one-line preliminary calculation:
 
 $$
 A \text{ has inverse} \iff |A| \neq 0
 $$
 
-A square matrix with a non-zero determinant is called **regular** or **inversible**; if its determinant is zero, it is called **single** and does not support inverse. In part 15 we will demonstrate this equivalence and further obtain a closed formula for $A^{-1}$ that is constructed entirely with determinants. For now, stick with the idea: **the determinant is the detector of defective matrices**, and a single figure decides the question.
+A square matrix with a non-zero determinant is called **invertible** or **non-singular**; if its determinant is zero it is called **singular** and has no inverse. In Part 15 we will prove this equivalence and we will also obtain a closed formula for $A^{-1}$ built entirely with determinants. For now keep the idea: **the determinant is the detector of defective matrices**, and a single figure settles the question.
 
-### Measuring the actual information of a table: the rank
+### Measuring the real information in a table: the rank
 
-In part 11 of the previous topic you saw that one row of a matrix can be **linear combination** of the others, and that in that case it does not provide new information. The number of truly independent rows is **rank**. The determinant detects this redundancy with remarkable cleanliness: if one row is a linear combination of the others, the determinant is zero. On that idea is built, in parts 10 to 13, a complete method for calculating ranks by minors, which is the one used when the matrix depends on a parameter and cases must be discussed.
+In Part 11 of the previous topic you saw that a row of a matrix can be a **linear combination** of the others, and that in that case it brings no new information. The number of truly independent rows is the **rank**. The determinant detects this redundancy remarkably cleanly: if a row is a linear combination of the others, the determinant is zero. On that idea Parts 10 to 13 build a complete method for computing ranks with minors, which is the one used when the matrix depends on a parameter and the cases have to be discussed.
 
-### Discuss systems of equations
+### Discussing systems of equations
 
-In topic 3 you will study systems of linear equations and see that the question “has this system a solution, and is it unique?” is answered with determinants: Cramer’s rule gives the solution directly when the determinant of the coefficients is not zero, and Rouche-Frobenius’ theorem compares ranks  that is, determinants  to classify cases. In a way, theme 2 is the toolbox that theme 3 needs.
+In topic 3 you will study systems of linear equations and you will see that the question "does this system have a solution, and is it unique?" is answered with determinants: Cramer's rule gives the solution directly when the determinant of the coefficients is not zero, and the Rouché-Frobenius theorem compares ranks —that is, determinants— to classify the cases. In a sense, the whole of topic 2 is the toolbox that topic 3 needs.
 
 ::: {.callout-tip}
-## Where does this idea come from
+## Where this idea comes from
 
-The determinants are much older than the matrices, which surprises almost everyone. They appeared at the end of the 17th century independently in Japan and Europe, and always for the same reason: **solving systems of linear equations**. No one invented them to “summarize a table”; they were reached through the back door, noting that the solutions of a system of two or three equations all have the same form of fraction, and that the numerator and denominator of those fractions are certain combinations of coefficients that are repeated over and over again. These combinations were eventually given a name.
+Determinants are considerably older than matrices, which surprises almost everyone. They appeared at the end of the 17th century, independently in Japan and in Europe, and always for the same reason: **solving systems of linear equations**. Nobody invented them to "summarize a table"; they were reached through the back door, by noticing that the solutions of a system of two or three equations all have the same fraction shape, and that the numerator and the denominator of those fractions are certain combinations of coefficients that come up again and again. In the end those combinations were given a name.
 
-In 1750 the rule was published that today bears the name of Cramer's rule, and that expresses the solution of a linear system as a quotient of determinants. The word “determinant”, in the current sense, was consolidated at the beginning of the nineteenth century, when the theory was systematized and the properties that you will study in part 3 were demonstrated. Sarrus' rule for order 3, which you will learn in the next part, is from 1833.
+In 1750 the rule that today bears the name of Cramer's rule was published; it expresses the solution of a linear system as a quotient of determinants. The word "determinant", in its current sense, took hold at the beginning of the 19th century, when the theory was organized and the properties you will study in Part 3 were proved. The rule of Sarrus for order 3, which you will learn in the next part, dates from 1833.
 
-The matrices, on the other hand, were not named until the middle of the 19th century. That is, for more than a century and a half mathematicians calculated determinants **of tables that were not yet named**. This historical inversion explains a rarity of vocabulary that you may have already noticed: the determinant is defined “of a matrix”, but in practice it is manipulated as if it were an autonomous object, with its own rows and columns, and transformations are applied to it that you would never do to a matrix.
+Matrices, on the other hand, were not given a name until the middle of the 19th century. In other words, for more than a century and a half mathematicians computed determinants **of tables that did not yet have a name**. This historical reversal explains an oddity of the vocabulary that you may already have noticed: the determinant is defined "of a matrix", but in practice it is handled as if it were an object in its own right, with its own rows and columns, and it undergoes transformations that you would never apply to a matrix.
 :::
 
 ::: {.callout-caution}
-## Typical mistakes at the beginning of the topic
+## Typical mistakes when starting the topic
 
-**Calculate the determinant of a rectangular matrix.** It is the most serious fault, because it is not a mistake of account but of concept. Before you write anything, count rows and columns.
+**Computing the determinant of a rectangular matrix.** This is the most serious fault, because it is not an arithmetic slip but a conceptual error. Before writing anything, count rows and columns.
 
-**Confusing the determinant with the matrix.** The determinant of a matrix of order 3 is not another matrix of order 3: it is a loose number. If at the end of a calculation you have a table left, you have done something else.
+**Confusing the determinant with the matrix.** The determinant of a matrix of order 3 is not another matrix of order 3: it is a single number. If you are left with a table at the end of a calculation, you have done something else.
 
 **Believing that $|A|$ is always positive.** It can be negative, and very often it is.
 
-**To think that $|A|=0$ means that $A$ is the null matrix.** They're different things. The null matrix has, in effect, zero determinant, but so do infinite matrices filled with non-null numbers, such as any that have two equal rows. That the determinant is annulled indicates **redundancy** between the lines, not absence of numbers.
+**Thinking that $|A|=0$ means that $A$ is the zero matrix.** These are different things. The zero matrix does have determinant zero, but so do infinitely many matrices full of non-zero numbers, such as any matrix with two equal rows. A vanishing determinant indicates **redundancy** among the lines, not an absence of numbers.
 
-**Add the elements instead of multiplying them.** Each sum of the determinant is a **product**. The sum only appears at the end, when putting together the $n!$ products.
+**Adding the entries instead of multiplying them.** Each term of the determinant is a **product**. Addition only appears at the end, when the $n!$ products are put together.
 :::
 
-## Summary of paragraph
+## Summary of this section
 
-- The **determinant** associated with each matrix **square** a **real number**, written $|A|$ or $\det(A)$.
-- It is obtained by summing all possible products of $n$ elements by taking **one from each row y one from each column**, half with its sign and the other half with the opposite.
-- A determinant of order $n$ has $n!$ summands: $2$ in order 2, $6$ in order 3, $24$ in order 4 and $120$ in order 5. From order 4 the direct definition ceases to be practical.
-- **Only square matrices have determinants.** For a rectangular matrix, the expression $|A|$ is meaningless.
-- The bars of $|A|$ **are not an absolute value**: the determinant can be negative.
-- The determinant of order 1 is the element itself: $\begin{vmatrix} a_{11}\end{vmatrix}=a_{11}$, with its sign.
-- A matrix is **regular** (has inverse) if and only if $|A|\neq 0$; if $|A|=0$ it is **singular**.
-- The determinant measures areas and volumes, detects redundant rows, and allows discussing systems of linear equations.
+- The **determinant** assigns to each **square** matrix a **real number**, written $|A|$ or $\det(A)$.
+- It is obtained by adding up all possible products of $n$ entries taking **one from each row and one from each column**, half with their own sign and half with the opposite one (if $n\ge 2$).
+- A determinant of order $n$ has $n!$ terms: $2$ for order 2, $6$ for order 3, $24$ for order 4 and $120$ for order 5. From order 4 onwards the direct definition is no longer practical.
+- **Only square matrices have a determinant.** For a rectangular matrix, the expression $|A|$ is meaningless.
+- The bars in $|A|$ **are not an absolute value**: the determinant can be negative.
+- The determinant of order 1 is the entry itself: $\begin{vmatrix} a_{11}\end{vmatrix}=a_{11}$, with its sign.
+- A matrix is **invertible** (has an inverse) if and only if $|A|\neq 0$; if $|A|=0$ it is **singular**.
+- The determinant measures areas and volumes, detects redundant rows and makes it possible to discuss systems of linear equations.
 
-## Proposed exercises
+## Practice exercises
 
-**1.** Indicates which of these matrices have a determinant and which do not, justifying the answer:
+**1.** State which of these matrices have a determinant and which do not, justifying your answer:
 
 $$
 A=\begin{pmatrix} 3 & -1 \\ 0 & 5 \end{pmatrix},\quad
@@ -265,66 +265,66 @@ C=\begin{pmatrix} 7 \end{pmatrix},\quad
 D=\begin{pmatrix} 2 & 0 \\ 1 & 4 \\ -3 & 6 \end{pmatrix}
 $$
 
-**2.** Calculate the following determinants of order 1:
+**2.** Compute the following determinants of order 1:
 
 $$
-\begin{vmatrix} 12 \end{vmatrix},\qquad
-\begin{vmatrix} -9 \end{vmatrix},\qquad
-\begin{vmatrix} 0 \end{vmatrix},\qquad
-\begin{vmatrix} -\tfrac{5}{2} \end{vmatrix}
+\det(12),\qquad
+\det(-9),\qquad
+\det(0),\qquad
+\det\!\left(-\tfrac{5}{2}\right)
 $$
 
-**3.** How many additions does the determinant of an order matrix have? $6$? How many of them have a positive sign?
+**3.** How many terms does the expansion of the determinant of a matrix of order $6$ have? How many of them carry a positive sign?
 
-**4.** Write all possible products of the definition for an order matrix $2$, indicating from which row and column each factor comes. How many are there? Which of them should carry a negative sign for the result to match the formula $a_{11}a_{22}-a_{12}a_{21}$?
+**4.** Write all the possible products in the definition for a matrix of order $2$, indicating which row and which column each factor comes from. How many are there? Which one must carry a negative sign so that the result matches the formula $a_{11}a_{22}-a_{12}a_{21}$?
 
-**5.** Reason whether the following statements are true or false:
+**5.** Decide, with reasons, whether the following statements are true or false:
 
-a) If $|A| = 0$, then all elements of $A$ are zero.
+a) If $|A| = 0$, then all the entries of $A$ are zero.
 
-b) If $A$ is of dimension $4\times 3$, then $|A|$ exists and is worth zero.
+b) If $A$ has size $4\times 3$, then $|A|$ exists and is zero.
 
-c) $\begin{vmatrix} -3 \end{vmatrix} = 3$.
+c) If $A = (-3)$, then $|A| = 3$.
 
-d) Every square matrix has a single determinant.
+d) Every square matrix has a unique determinant.
 
-**6.** A square matrix $A$ of order $3$ has $|A| = -5$. Do you have a reverse? What if I had $|A|=0$? What if it was a dimension? $3\times 4$?
+**6.** A square matrix $A$ of order $3$ has $|A| = -5$. Does it have an inverse? What if it had $|A|=0$? And what if its size were $3\times 4$?
 
-**7.** On a map, three consecutive corners of a yard are the points $P(0,\,0)$, $Q(6,\,1)$ and $R(2,\,5)$, with coordinates in meters. Write – without calculating it yet – the determinant that allows you to obtain the area of the triangle $PQR$ and explain what each row represents.
+**7.** On a map, three consecutive corners of a playground are the points $P(0,\,0)$, $Q(6,\,1)$ and $R(2,\,5)$, with coordinates in meters. Write down —without computing it yet— the determinant that gives the area of the triangle $PQR$ and explain what each row represents.
 
-**8.** Explain with your words why the determinant of a matrix with two equal rows should be zero, relying on the phrase “half of the products carry a sign and the other half the opposite”.
+**8.** Explain in your own words why the determinant of a matrix with two equal rows should be zero, relying on the sentence "half of the products carry one sign and the other half the opposite one".
 
-**9.** If $A$ is a square matrix of order $5$ and you want to calculate its determinant by literally applying the definition, how many multiplications would you have to do approximately? Assuming it takes five seconds on each five-factor product, how much time would you spend?
+**9.** If $A$ is a square matrix of order $5$ and you wanted to compute its determinant by applying the definition literally, roughly how many multiplications would you have to do? Assuming that you take five seconds for each product of five factors, how long would it take you?
 
 ::: {.callout-note collapse="true"}
 ## Solutions
 
-**1.** They have a determinate $A$, which is square of order $2$, and $C$, which is square of order $1$. They do not have $B$, of dimension $2\times 3$, nor $D$, of dimension $3\times 2$: since they are not square, there is no complete pairing of rows with columns and the expression $|B|$ or $|D|$ means nothing.
+**1.** $A$, which is square of order $2$, and $C$, which is square of order $1$, have a determinant. $B$, of size $2\times 3$, and $D$, of size $3\times 2$, do not: since they are not square, there is no complete pairing of rows with columns, and the expression $|B|$ or $|D|$ means nothing.
 
-**2.** $\begin{vmatrix} 12 \end{vmatrix} = 12$; $\begin{vmatrix} -9 \end{vmatrix} = -9$; $\begin{vmatrix} 0 \end{vmatrix} = 0$; $\begin{vmatrix} -\tfrac{5}{2} \end{vmatrix} = -\tfrac{5}{2}$, i.e $-2{,}5$.
+**2.** $\det(12) = 12$; $\det(-9) = -9$; $\det(0) = 0$; $\det\!\left(-\tfrac{5}{2}\right) = -\tfrac{5}{2}$, that is, $-2.5$.
 
-**3.** It has $6! = 720$ summands, of which half, $360$, bear positive sign and the other $360$ negative sign.
+**3.** It has $6! = 720$ terms, of which half, $360$, carry a positive sign and the other $360$ a negative sign.
 
-**4.** There is $2! = 2$ products. The first one takes the element from row 1 in column 1 and that from row 2 in column 2: $a_{11}a_{22}$. The second takes the one in row 1 in column 2 and the one in row 2 in column 1: $a_{12}a_{21}$. The one that must have a negative sign is the second, the one in which the columns appear “crossed” with respect to the rows, and thus it is obtained $|A| = a_{11}a_{22}-a_{12}a_{21}$.
+**4.** There are $2! = 2$ products. The first takes the entry in row 1, column 1, and the entry in row 2, column 2: $a_{11}a_{22}$. The second takes the entry in row 1, column 2, and the entry in row 2, column 1: $a_{12}a_{21}$. The one that must carry a negative sign is the second, in which the columns appear "crossed" with respect to the rows, and this gives $|A| = a_{11}a_{22}-a_{12}a_{21}$.
 
-**5.** a) **Falsa.** For example, a matrix with two equal rows filled with non-zero numbers has zero determinant. That the determinant is annulled indicates redundancy between the lines, not that the matrix is null. b) **Falsa.** A matrix $4\times 3$ is not square and has no determinant; it is not worth zero, it does not exist. c) **False.** It is true $-3$: the bars enclose a matrix of order 1, not a number, and the determinant retains the sign. d) **True.** The determinant is a perfectly defined number from the elements of the matrix; it does not depend on any calculation method, so two different procedures must give the same result.
+**5.** a) **False.** For example, a matrix with two equal rows full of non-zero numbers has determinant zero. A vanishing determinant indicates redundancy among the lines, not that the matrix is zero. b) **False.** A $4\times 3$ matrix is not square and has no determinant; it is not that it equals zero, it is that it does not exist. c) **False.** $|A| = \det(-3) = -3$: here the bars denote the determinant of a matrix of order 1, not an absolute value, and the sign is kept. d) **True.** The determinant is a number perfectly defined by the entries of the matrix; it does not depend on any method of calculation, so two different procedures must give the same result.
 
-**6.** With $|A|=-5\neq 0$ the matrix is regular and **yes** has inverse. With $|A|=0$ it would be singular and **not** it would have inverse. If it were of dimension $3\times 4$ it would have no determinant and no inverse: the inverse is only defined for square matrices.
+**6.** With $|A|=-5\neq 0$ the matrix is invertible and **does** have an inverse. With $|A|=0$ it would be singular and would **not** have an inverse. If its size were $3\times 4$ it would have neither a determinant nor an inverse: the inverse is only defined for square matrices.
 
-**7.** It is taken $P$ as the reference vertex. The vector from $P$ to $Q$ is $(6-0,\ 1-0)=(6,\,1)$ and the one from $P$ to $R$ is $(2-0,\ 5-0)=(2,\,5)$. The desired determinant is
+**7.** $P$ is taken as the reference vertex. The vector from $P$ to $Q$ is $(6-0,\ 1-0)=(6,\,1)$ and the vector from $P$ to $R$ is $(2-0,\ 5-0)=(2,\,5)$. The required determinant is
 
 $$
 D = \begin{vmatrix} 6 & 1 \\ 2 & 5 \end{vmatrix}
 $$
 
-The first row contains the components of vector $\overrightarrow{PQ}$ and the second those of vector $\overrightarrow{PR}$. The area of the triangle will be half the absolute value of $D$; in the next part you will check that $D=28$ and that the area is $14$ square meters.
+The first row contains the components of the vector $\overrightarrow{PQ}$ and the second those of the vector $\overrightarrow{PR}$. The area of the triangle will be half the absolute value of $D$; in the next part you will check that $D=28$ and that the area is $14$ square meters.
 
-**8.** Each product of the definition takes an element from each row. If the rows $1$ and $2$ are identical, for each product there is another that is obtained by exchanging between those two rows the columns used: the factors are exactly the same numbers, because the rows coincide, so that the value of the product is the same. But that exchange of two columns changes the parity of the disorder y, hence the sign. The $n!$ products are thus grouped in pairs of equal value and opposite sign, and the total sum is zero.
+**8.** Each product in the definition takes one entry from each row. If rows $1$ and $2$ are identical, for each product there is another one obtained by swapping the columns used between those two rows: the factors are exactly the same numbers, because the rows coincide, so the value of the product is the same. But that swap of two columns changes the parity of the disorder and therefore the sign. The $n!$ products are thus grouped in pairs of equal value and opposite sign, and the total sum is zero.
 
-**9.** There are $5! = 120$ additions and each is a product of five factors, i.e. four multiplications: in total about $480$ multiplications, plus the $119$ final additions or subtractions. At five seconds per addition would be $600$ seconds, that is, **ten minutes** of continuous calculation without making a mistake even once, something highly unlikely. This justifies that in parts 7 to 9 we build methods that reduce the work to a minimum fraction.
+**9.** There are $5! = 120$ terms and each one is a product of five factors, that is, four multiplications: in total about $480$ multiplications, plus the $119$ final additions or subtractions. At five seconds per term it would take $600$ seconds, that is, **ten minutes** of continuous calculation without a single mistake, which is highly unlikely. This is why in Parts 7 to 9 we build methods that reduce the work to a tiny fraction.
 
 :::
 
-## Continue
+## What comes next
 
-In the next section, we move from concept to calculation. You will learn the formula of the determinant of order 2, with its interpretation as an area, and the **Sarrus rule** for order 3, with its six products and its diagonal scheme. You will also see how equations are solved in which the unknown is within a determinant, a very frequent type of exercise, and you will finally close the patio problem by really calculating the surface of an irregular enclosure.
+In the next section we move from the concept to the calculation. You will learn the formula for the determinant of order 2, with its interpretation as an area, and the **rule of Sarrus** for order 3, with its six products and its diagonal scheme. You will also see how to solve equations in which the unknown is inside a determinant, a very common type of exercise, and you will finally close the playground problem by actually calculating the area of an irregular enclosure.

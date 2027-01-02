@@ -1,12 +1,12 @@
 ---
 title: "Topic 1.1 Matrices"
-subtitle: "Mathematics Applied to CCSS · 2nd Baccalaureate   Matrices (Part 1 of 17)"
+subtitle: "Mathematics applied to the Social Sciences · Year 2 Baccalaureate — Matrices (Part 1 of 17)"
 filename: 01-matrices
 author: "Pedro Martínez Durán"
 date-modified: last-modified
 date-format: full
-description: "Qué es una matriz y por qué aparece siempre que hay datos clasificados por dos criterios a la vez, notación abreviada A igual a (a_ij), dimensión u orden m por n, elemento genérico y significado de cada subíndice, filas y columnas como piezas con nombre propio, lectura e interpretación de tablas de doble entrada escritas como matriz, matrices definidas por una ley de formación en i y j, construcción de una matriz a partir de condiciones sobre sus elementos y primeras aplicaciones reales, con applets manipulables."
-categories: [matrices, dimension, generic element, Double Entry Tables, algebra, 2 Batx, CCSS Mathematics]
+description: What a matrix is and why it appears whenever data are classified by two criteria at once, the short notation A = (a_ij), the dimension or order m by n, the general entry and the meaning of each subscript, rows and columns as pieces with their own names, reading and interpreting two-way tables written as matrices, matrices defined by a rule in i and j, building a matrix from conditions on its entries and first real applications, with interactive applets.
+categories: [matrices, dimension, general entry, two-way tables, algebra, 2 Batx, CCSS Mathematics]
 toc: true
 number-sections: true
 lightbox:
@@ -20,30 +20,30 @@ format:
     html-math-method: katex
 ---
 
-## Data arriving in table form
+## Data that arrive as a table
 
-Think about the mobile browser. When you type an address, the mobile browser app queries a database of streets and highways, looks at which stretches connect each point to each point, and calculates the shortest, fastest, or greenest route. That database is not a list: it's a **double entry table** where rows are places, columns are places and in each box is the information that relates the place of the row to that of the column, such as the direction of circulation of that crossing streets, etc. And all this geographic information stored in a **double entry table** is exactly what in mathematics is called a **matrix**.
+Think of the map app on your phone. When you type an address, the app looks up a database of streets and roads, checks which stretches connect one point to another and works out the shortest, the fastest or the greenest route. That database is not a list: it is a **two-way table** in which the rows are places, the columns are places and each cell holds the information linking the place of the row to the place of the column, such as the direction of traffic at that junction, and so on. All that geographical information stored in a **two-way table** is exactly what mathematicians call a **matrix**.
 
-And you don't have to go that far. The classification of a sports league is an **double entry table** where the ranks are teams and columns matches played, won, drawn and lost. Another example is the price table of a bakery that sells bread of two flours and in two sizes: rows the flours, columns the sizes. See notes for a group: rows for students, columns for subjects. Watch the solidarity collection of toys from an institute for three weeks, separating traditional toys, board games and electronic games: rows of weeks, columns of toy types.
+You do not need to go that far. A league table is a **two-way table** whose rows are the teams and whose columns are the games played, won, drawn and lost. Another example is the price list of a bakery that sells bread made with two flours in two sizes: the rows are the flours and the columns are the sizes. Look at a class's marks: the rows are the students and the columns are the subjects. Or think of a school's toy drive over three weeks, counting traditional toys, board games and electronic games separately: the rows are the weeks and the columns are the types of toy.
 
-| Collect | Traditional Toys | Board games | Electronic Games |
+| Collection | Traditional toys | Board games | Electronic games |
 |---|---|---|---|
-| 1st week | $35$ | $24$ | $33$ |
-| 2nd week | $28$ | $18$ | $37$ |
-| 3rd week | $18$ | $25$ | $16$ |
+| Week 1 | $35$ | $24$ | $33$ |
+| Week 2 | $28$ | $18$ | $37$ |
+| Week 3 | $18$ | $25$ | $16$ |
 
-In all cases the pattern is the same: **there are two classification criteria acting at the same time**, and each data is determined by a pair of coordinates, that of the criterion of the rows and that of the criterion of the columns. When that happens, the list falls short and the table is the only reasonable way to write the information.
+The pattern is the same in every case: **there are two classification criteria acting at once**, and each piece of data is fixed by a pair of coordinates, one for the criterion of the rows and one for the criterion of the columns. When that happens, a list is not enough and a table is the only sensible way to write the information down.
 
-The interesting thing comes later. If we ask how many toys of each type were collected in total, or how many candies there are to buy knowing that each traditional toy is rewarded with four candies, or how much everything costs, we will see that the answers are obtained **by operating with entire tables**: adding them week by week, combining the table of toys with the prize table, combining the result with the price. These operations exist, have precise names and rules, and are the content of parts 3 et seq. of this topic. Before operating, however, you need to fix your vocabulary with almost obsessive accuracy, because almost all subject errors are subscript reading errors, not calculation errors.
+The interesting part comes next. If we ask how many toys of each type were collected in total, or how many sweets we need to buy knowing that every traditional toy earns four sweets, or how much everything costs, we will see that the answers come from **operating with whole tables**: adding them week by week, combining the table of toys with the table of rewards, and then combining the result with the table of prices. Those operations exist, have names and precise rules, and are the content of Part 7 and the following parts of this topic. Before operating, however, we must fix the vocabulary with almost obsessive precision, because nearly all the mistakes in this topic come from misreading subscripts, not from bad arithmetic.
 
-This first section does exactly that: it defines what a matrix is, how it is named, how its size is measured, how each of its numbers is located, and how a matrix is constructed when instead of giving it to you in writing you are given a rule for making it.
+This first section does exactly that: it defines what a matrix is, how it is named, how its size is measured, how each of its numbers is located and how a matrix is built when, instead of writing it out for you, someone gives you a rule to produce it.
 
-## What is a matrix
+## What a matrix is
 
 ::: {.callout-note}
-## Definition of matrix
+## Definition of a matrix
 
-It's called **dimension Matrix $m\times n$** to a set of $m\cdot n$ real numbers arranged in $m$ **rows** (horizontal lines) and $n$ **columns** (vertical lines), of the form
+A **matrix of dimension $m\times n$** is a set of $m\cdot n$ real numbers arranged in $m$ **rows** (horizontal lines) and $n$ **columns** (vertical lines), in the form
 
 $$
 A = \begin{pmatrix}
@@ -54,136 +54,136 @@ a_{m1} & a_{m2} & \cdots & a_{mn}
 \end{pmatrix}
 $$
 
-The numbers $a_{ij}$ are the **elements** or **termini** of the matrix. The first subscript, $i$, indicates the row occupied by the element, and the second, $j$, the column. The rows are counted from top to bottom beginning with $1$; the columns, from left to right, also from $1$.
+The numbers $a_{ij}$ are the **entries** or **elements** (also called terms) of the matrix. The first subscript, $i$, gives the row of the entry, and the second one, $j$, its column. Rows are counted from top to bottom starting at $1$; columns, from left to right, also starting at $1$.
 :::
 
-Matrices are named with uppercase letters, $A$, $B$, $C$, ..., and their elements with the same lowercase letter accompanied by the two subscripts. When there is no possible confusion write $a_{ij}$ instead of $a_{i,j}$; the comma is only preserved if the indices can go over nine and could be doubted between $a_{1,12}$ and $a_{11,2}$.
+Matrices are named with capital letters, $A$, $B$, $C$, …, and their entries with the same letter in lower case followed by the two subscripts. When there is no possible confusion we write $a_{ij}$ instead of $a_{i,j}$; the comma is only kept if the indices can go past nine and we could hesitate between $a_{1,12}$ and $a_{11,2}$.
 
 ::: {.callout-note}
-## Abbreviated notation and dimension
+## Short notation and dimension
 
-To write a summary matrix, we use
+To write a matrix in a compact way we use
 
 $$
 A = (a_{ij})
 $$
 
-and if you want to indicate the size,
+and, if we also want to show its size,
 
 $$
 A = (a_{ij})_{m\times n}.
 $$
 
-To the pair $m\times n$ it is called **dimension**, **order** or **size** of the matrix. **It is not a multiplication**: the first number says how many rows there are and the second how many columns. However, if the product $m\cdot n$ is made, the total number of elements is obtained.
+The pair $m\times n$ is called the **dimension**, **order** or **size** of the matrix. **It is not a multiplication**: the first number says how many rows there are and the second how many columns. That said, if you carry out the product $m\cdot n$ you get the total number of entries.
 :::
 
-It is important to understand the difference between the three notations that you will see throughout the course. To write $A$ is to refer to the entire matrix as a single object. Writing $(a_{ij})$, with parentheses, is also referring to the entire matrix, but describing it by its generic element. And write $a_{ij}$, without parentheses, is to refer to **a** number of the table, the one in the row $i$ and the column $j$. This distinction, which now seems a typographic whim, will be decisive when we define operations: the sum is defined by saying that the generic element of $A+B$ is $a_{ij}+b_{ij}$, and that phrase makes no sense if the whole is not distinguished from the part.
+It is worth understanding the difference between the three notations you will see all year. Writing $A$ means the whole matrix as a single object. Writing $(a_{ij})$, with parentheses, also means the whole matrix, but described by its general entry. And writing $a_{ij}$, without parentheses, means **one** particular number of the table, the one in row $i$ and column $j$. This distinction, which now looks like a typographical whim, will be decisive when we define the operations: addition is defined by saying that the general entry of $A+B$ is $a_{ij}+b_{ij}$, and that sentence makes no sense unless we distinguish the whole from the part.
 
 ::: {.callout-important}
-## First the row, then the column. No exceptions
+## Row first, then column. No exceptions
 
-In $a_{23}$ the $2$ is the **row** and the $3$ is the **column**. This order is maintained throughout the course and throughout the mathematical literature, without any exceptions.
+In $a_{23}$, $2$ is the **row** and $3$ is the **column**. This order is kept throughout the course and in all mathematical literature, without any exception.
 
-It may seem trivial, but it is the cause of many of the errors of the subject. When in part 10 multiply matrices you will have to take row $i$ of the first and column $j$ of the second to get $c_{ij}$; if you doubt the order, the entire product goes wrong. And when you talk about symmetric matrices the definition will be $a_{ij}=a_{ji}$, an equality that means nothing if the subscripts do not have a fixed role.
+It may look trivial, but it causes a good share of the mistakes in this topic. When you multiply matrices in Part 10 you will have to take row $i$ of the first one and column $j$ of the second to obtain $c_{ij}$; if you are unsure about the order, the whole product goes wrong. And when you study symmetric matrices the definition will be $a_{ij}=a_{ji}$, an equality that means nothing unless the subscripts have fixed roles.
 
-A trick that works: the word “row” begins with f, and the letter $i$ goes before the $j$ the same as the **f**ilas are read before the **c**olumns in the expression “row-column”.
+A trick that works: in the alphabet $i$ comes before $j$, just as in "row-column" the row comes before the column.
 :::
 
-### Example 1. Dimension and localization of elements
+### Example 1. Dimension and locating entries
 
-Determines the dimension of the following matrix and identifies elements $a_{23}$ and $a_{32}$:
+Find the dimension of the following matrix and identify the entries $a_{23}$ and $a_{32}$:
 
 $$
 A = \begin{pmatrix} 4 & 5 & 2 & -1 \\ 0 & 2 & 1 & 5 \\ -2 & 3 & 0 & -4 \end{pmatrix}
 $$
 
-First we count the horizontal lines: there are three, then $m=3$. Then the verticals: there are four, then $n=4$. The dimension is therefore $3\times 4$, and the matrix has $3\cdot 4 = 12$ elements. It can be written $A=(a_{ij})_{3\times 4}$.
+First we count the horizontal lines: there are three, so $m=3$. Then the vertical ones: there are four, so $n=4$. The dimension is therefore $3\times 4$ and the matrix has $3\cdot 4 = 12$ entries. We can write $A=(a_{ij})_{3\times 4}$.
 
-To locate $a_{23}$ we are situated in the **second row**, $(0,\ 2,\ 1,\ 5)$, and within it we take the **third** number: $a_{23}=1$.
+To locate $a_{23}$ we go to the **second row**, $(0,\ 2,\ 1,\ 5)$, and inside it we take the **third** number: $a_{23}=1$.
 
-To locate $a_{32}$ we are situated in the **third row**, $(-2,\ 3,\ 0,\ -4)$, and we take the **second** number: $a_{32}=3$.
+To locate $a_{32}$ we go to the **third row**, $(-2,\ 3,\ 0,\ -4)$, and take the **second** number: $a_{32}=3$.
 
-Look at what $a_{23}\ne a_{32}$. Subscripts are not interchangeable: $a_{23}$ and $a_{32}$ are two distinct boxes in the table, and only by chance could their values match.
+Notice that $a_{23}\ne a_{32}$. The subscripts are not interchangeable: $a_{23}$ and $a_{32}$ are two different cells of the table, and their values could only agree by chance.
 
 ### Example 2. A data table read as a matrix
 
-This table lists the sports practiced by a group of friends:
+This table shows the sports played by a group of friends (each person plays only one sport):
 
 |  | Swimming | Tennis | Basketball |
 |---|---|---|---|
 | Girls | $3$ | $4$ | $2$ |
-| Guys | $2$ | $1$ | $5$ |
+| Boys | $2$ | $1$ | $5$ |
 
-Written as a matrix, with the rows in the order “girls, boys” and the columns in the order “swimming, tennis, basketball”, there remains a matrix of dimension $2\times 3$:
+Written as a matrix, with the rows in the order "girls, boys" and the columns in the order "swimming, tennis, basketball", we get a matrix of dimension $2\times 3$:
 
 $$
 A = \begin{pmatrix} 3 & 4 & 2 \\ 2 & 1 & 5 \end{pmatrix}
 $$
 
-And now comes the truly useful, which is **read it**:
+And now comes the really useful part, which is to **read it**:
 
-- $a_{12}=4$: there are $4$ girls who practice tennis (row $1$ = chicas, column $2$ = tenis)).
-- $a_{21}=2$: there are $2$ boys who practice swimming.
-- $a_{11}+a_{12}+a_{13}=3+4+2=9$ is the total number of girls in the group: add up a whole **row** means to traverse all the columns while keeping the row criterion fixed.
-- $a_{13}+a_{23}=2+5=7$ is the number of friends who play basketball: add one **column** whole.
-- $a_{11}+a_{21}+a_{12}+a_{22}=3+2+4+1=10$ is the number of friends who practice swimming or tennis.
-- The sum of the six elements, $17$, is the total number of people in the group.
+- $a_{12}=4$: there are $4$ girls who play tennis (row $1$ = girls, column $2$ = tennis).
+- $a_{21}=2$: there are $2$ boys who swim.
+- $a_{11}+a_{12}+a_{13}=3+4+2=9$ is the total number of girls in the group: adding a whole **row** means going through all the columns while keeping the row criterion fixed.
+- $a_{13}+a_{23}=2+5=7$ is the number of friends who play basketball: adding a whole **column**.
+- $a_{11}+a_{21}+a_{12}+a_{22}=3+2+4+1=10$ is the number of friends who swim or play tennis.
+- The sum of the six entries, $17$, is the total number of people in the group.
 
-This reading exercise is just as important as any calculation. In an access test, a matrix problem with context always ends up asking **to interpret** the result, and interpretation consists precisely in knowing what each position means.
+This reading exercise is as important as any calculation. In a university entrance exam, a matrix problem set in context always ends by asking you to **interpret** the result, and interpreting means precisely knowing what each position stands for.
 
 ::: {.callout-caution}
-## The labels disappear y that information is kept by you
+## The labels disappear and you keep that information
 
-Moving from the table to the matrix, the words “girls”, “boys”, “swimming”, “tennis” and “basketball” **are lost**. The matrix only retains the numbers and their position.
+When you go from the table to the matrix, the words "girls", "boys", "swimming", "tennis" and "basketball" **are lost**. The matrix keeps only the numbers and their positions.
 
-That has a huge advantage  we can now operate with the table as if it were a number  and an obvious danger: if you change the order of the rows or columns you get a matrix **different**, even if the information is the same. So whenever you translate a statement into a matrix, write next to it, even in pencil, what each row represents y each column. When in part 10 you multiply two real data matrices, the result will only mean something if the columns of the first and the rows of the second refer to the same thing and in the same order.
+This has a huge advantage (now we can operate with the table as if it were a number) and an obvious danger: if you change the order of the rows or of the columns you get a **different** matrix, even though the information is the same. That is why, whenever you translate a problem into a matrix, write beside it, even in pencil, what each row and each column stands for. When you multiply two matrices of real data in Part 10, the result will only mean something if the columns of the first and the rows of the second refer to the same things, in the same order.
 :::
 
-### Applet · Dimension and elements of a matrix {.unnumbered}
+### Applet · Dimension and entries of a matrix {.unnumbered}
 
-Move the row and column sliders to resize the matrix and click on any box: the applet highlights its row y its column and tells you what element $a_{ij}$ it is. Notice how the notation changes $A=(a_{ij})_{m\times n}$ and how the total number of elements is always the product $m\cdot n$.
+Move the row and column sliders to change the size of the matrix and click on any cell: the applet highlights its row and its column and tells you which entry $a_{ij}$ it is. Watch how the notation $A=(a_{ij})_{m\times n}$ changes and how the total number of entries is always the product $m\cdot n$.
 
 ::: {#panel-dimension .applet-panel data-applet-mtx="dimension"}
 :::
 
-## Rows and columns: pieces with their own name
+## Rows and columns: pieces with their own names
 
-A matrix can be read in three ways, and all three are used constantly.
+A matrix can be read in three ways, and all three are used all the time.
 
-As **collection of loose numbers**, each with its own address $(i,j)$. This is the reading we have done so far.
+As a **collection of separate numbers**, each with its own address $(i,j)$. This is how we have read it so far.
 
-As **set of rows**. To the line $i$-it is called the $F_i$, this is the ordered list $(a_{i1},\ a_{i2},\ \dots,\ a_{in})$. In the matrix of example 1, $F_2=(0,\ 2,\ 1,\ 5)$. This reading dominates the study of **rank** in parts 11 to 13: there we will ask if one row provides new information or if it can be reconstructed from the others.
+As a **set of rows**. Row number $i$ is called $F_i$ and it is the ordered list $(a_{i1},\ a_{i2},\ \dots,\ a_{in})$. In the matrix of Example 1, $F_2=(0,\ 2,\ 1,\ 5)$. This reading dominates the study of **rank** in Parts 11 to 13: there we will ask whether a row adds new information or whether it can be rebuilt from the others.
 
-As **set of columns**. To the column $j$-it is called the $C_j$, and it's the list $(a_{1j},\ a_{2j},\ \dots,\ a_{mj})$, written vertically. In the same matrix, $C_3$ is formed by $2$, $1$ and $0$.
+As a **set of columns**. Column number $j$ is called $C_j$ and it is the list $(a_{1j},\ a_{2j},\ \dots,\ a_{mj})$, written vertically. In the same matrix, $C_3$ is made up of $2$, $1$ and $0$.
 
-Each row of a matrix $m\times n$ is, by itself, a dimension matrix $1\times n$, and each column is a matrix $m\times 1$. These two thin forms have their own names  **row matrix** and **column matrix**   and we will study them in detail in part 3, dedicated to classification. We already advanced the idea because the product of matrices, which is the central operation of the theme, is defined precisely as a collection of products of a row by a column.
+Each row of a $m\times n$ matrix is, on its own, a matrix of dimension $1\times n$, and each column is a $m\times 1$ matrix. These two very thin shapes have their own names (**row matrix** and **column matrix**) and we will study them in detail in Part 3, on classification. We mention the idea already because the matrix product, which is the central operation of the topic, is defined precisely as a collection of products of a row by a column.
 
 ::: {.callout-tip}
-## Why Rows Are Counted From Top to Bottom
+## Why rows are counted from top to bottom
 
-There is no profound reason: it is a covenant, inherited from the way accounting tables have been written for centuries, and from Western writing from left to right and top to bottom. The important thing is that **everyone uses the same convention**, including spreadsheets (where row 1 is at the top) and programming languages.
+There is no deep reason: it is a convention, inherited from the way accounting tables have been written for centuries and from Western writing, which runs from left to right and from top to bottom. What matters is that **everybody uses the same convention**, including spreadsheets (where row 1 is at the top) and programming languages.
 
-There is a detail in which computer science is separated: many languages begin to count in $0$, so that what in mathematics is $a_{11}$ there is written `A[0][0]`. If you ever run programs with matrices, keep that in mind, because it's a classic source of one-unit errors.
+There is one detail where computing goes its own way: many languages start counting at $0$, so what is $a_{11}$ in mathematics is written `A[0][0]` there. If you ever program with matrices, keep this in mind, because it is a classic source of off-by-one errors.
 :::
 
-## matrices defined by a formula
+## Matrices defined by a formula
 
-In examinations, matrices are not always written box by box. Most often they are given by their **law of formation**, that is, by a formula that tells how the element $a_{ij}$ is calculated from its subscripts. A typical statement is: "write the matrix $A$ of order $3$ whose elements comply $a_{ij}=i+j$".
+In exams matrices are not always written out cell by cell. Very often they are given by their **rule of formation**, that is, by a formula telling you how to compute the entry $a_{ij}$ from its subscripts. A typical statement is: "write the matrix $A$ of order $3$ whose entries satisfy $a_{ij}=i+j$".
 
-The procedure is always the same and should be automated:
+The procedure is always the same and it is worth making it automatic:
 
 ::: {.callout-note}
-## How a matrix is constructed from its law of formation
+## How to build a matrix from its rule of formation
 
-1. Determine the dimension: how many rows $m$ and how many columns $n$. If they say "of order $n$" without more, the matrix is square, $n\times n$.
-2. Draw the hole in the matrix with that dimension.
-3. Go through the positions **by rows**, from left to right, and in each one substitute $i$ and $j$ by the specific values of that box.
-4. Write the result on your site and do not rearrange anything at the end.
+1. Find the dimension: how many rows $m$ and how many columns $n$. If they just say "of order $n$", the matrix is square, $n\times n$.
+2. Draw an empty matrix with that dimension.
+3. Go through the positions **row by row**, from left to right, and in each one replace $i$ and $j$ with the values for that cell.
+4. Write each result in its place and do not reorder anything at the end.
 :::
 
-### Example 3. The law $a_{ij}=i+j$ in order 3
+### Example 3. The rule $a_{ij}=i+j$ in order 3
 
-When the order is $3$, the matrix is $3\times 3$. We calculate the nine elements:
+Since it is of order $3$, the matrix is $3\times 3$. We compute the nine entries:
 
 $$
 a_{11}=1+1=2,\qquad a_{12}=1+2=3,\qquad a_{13}=1+3=4,
@@ -195,109 +195,109 @@ $$
 a_{31}=3+1=4,\qquad a_{32}=3+2=5,\qquad a_{33}=3+3=6.
 $$
 
-Placing each one in its box:
+Placing each one in its cell:
 
 $$
 A = \begin{pmatrix} 2 & 3 & 4 \\ 3 & 4 & 5 \\ 4 & 5 & 6 \end{pmatrix}
 $$
 
-Look at a detail that is not coincidental: like the formula $i+j$ it is the same when exchanging papers $i$ and $j$, is met $a_{ij}=a_{ji}$ for all positions, and the matrix is **symmetrical with respect to its main diagonal**. We will return to this in part 6.
+Notice a detail that is no coincidence: since the formula $i+j$ gives the same value when $i$ and $j$ swap roles, $a_{ij}=a_{ji}$ holds for every position, and the matrix is **symmetric about its main diagonal**. We will return to this in Part 6.
 
-### Example 4. A law defined by cases
+### Example 4. A rule defined by cases
 
-Write a dimension matrix $2\times 4$ whose elements are valid $0$ if $i+j$ is even and $1$ if $i+j$ is odd.
+Write a matrix of dimension $2\times 4$ whose entries are $0$ if $i+j$ is even and $1$ if $i+j$ is odd.
 
-Here the formula is not an arithmetic expression but a condition. Let's position to position by looking at the parity of the sum of the subscripts:
+Here the formula is not an arithmetic expression but a condition. We go position by position, checking whether the sum of the subscripts is even or odd:
 
-- Row $1$: $1+1=2$ pair $\to 0$; $1+2=3$ odd $\to 1$; $1+3=4$ pair $\to 0$; $1+4=5$ odd $\to 1$.
-- Row $2$: $2+1=3$ odd $\to 1$; $2+2=4$ pair $\to 0$; $2+3=5$ odd $\to 1$; $2+4=6$ pair $\to 0$.
+- Row $1$: $1+1=2$ even $\to 0$; $1+2=3$ odd $\to 1$; $1+3=4$ even $\to 0$; $1+4=5$ odd $\to 1$.
+- Row $2$: $2+1=3$ odd $\to 1$; $2+2=4$ even $\to 0$; $2+3=5$ odd $\to 1$; $2+4=6$ even $\to 0$.
 
 $$
 A = \begin{pmatrix} 0 & 1 & 0 & 1 \\ 1 & 0 & 1 & 0 \end{pmatrix}
 $$
 
-The result is a chessboard, and not by chance: the parity of $i+j$ is exactly what distinguishes white squares from black.
+The result is a chessboard, and not by chance: the parity of $i+j$ is exactly what tells the light squares from the dark ones.
 
-### Example 5. The Law $a_{ij}=(-1)^{i+j}$
+### Example 5. The rule $a_{ij}=(-1)^{i+j}$
 
-With the same idea of parity, but producing signs instead of zeros and ones, the law $a_{ij}=(-1)^{i+j}$ gives $+1$ when $i+j$ is even and $-1$ when it is odd. In order $3$:
+With the same idea of parity, but producing signs instead of zeros and ones, the rule $a_{ij}=(-1)^{i+j}$ gives $+1$ when $i+j$ is even and $-1$ when it is odd. In order $3$:
 
 $$
 A = \begin{pmatrix} 1 & -1 & 1 \\ -1 & 1 & -1 \\ 1 & -1 & 1 \end{pmatrix}
 $$
 
-Save this matrix of alternate signs in memory: it is exactly the pattern that will appear in part 14, when calculating the adjugate matrix to get the inverse. There each cofactor carries a sign in front of it $(-1)^{i+j}$, and whoever recognizes the sign board never needs to recalculate it.
+Keep this matrix of alternating signs in mind: it is exactly the pattern that will appear in Part 14, when we compute the cofactor matrix to obtain the inverse. There each cofactor carries a sign $(-1)^{i+j}$, and if you recognize the sign chessboard you never need to work it out again.
 
-### Example 6. A law with subtraction: $a_{ij}=i-j$
+### Example 6. A rule with subtraction: $a_{ij}=i-j$
 
-In order $3$ we get
+In order $3$ we obtain
 
 $$
 A = \begin{pmatrix} 0 & -1 & -2 \\ 1 & 0 & -1 \\ 2 & 1 & 0 \end{pmatrix}
 $$
 
-Here the main diagonal is all zeros, because $a_{ii}=i-i=0$, and the symmetrical positions are **opposite**: $a_{12}=-1$ while $a_{21}=1$. A matrix with this property, $a_{ij}=-a_{ji}$, is called **antisymmetric**, and we will also study it in part 6. It is worth comparing this matrix with the one in example 3: changing a sign in the formula completely changes the type of matrix that comes out.
+Here the main diagonal is all zeros, because $a_{ii}=i-i=0$, and symmetric positions are **opposites**: $a_{12}=-1$ whereas $a_{21}=1$. A matrix with this property, $a_{ij}=-a_{ji}$, is called **antisymmetric** (or skew-symmetric), and we will also study it in Part 6. Compare this matrix with the one in Example 3: changing one sign in the formula completely changes the type of matrix you get.
 
-### Applet · Matrixes defined by a formula {.unnumbered}
+### Applet · Matrices defined by a formula {.unnumbered}
 
-Choose the number of rows and columns and write the law of formation $a_{ij}$  test with `i+j`, `i*j`, `i-j`, `2i-j` or `(-1)^(i+j)`  . Notice how the matrix is filled in box by box y look at the specific calculation shown for each element: it is the substitution of $i$ and $j$ by the indices of that position.
+Choose the number of rows and columns and type the rule of formation of $a_{ij}$ (try `i+j`, `i*j`, `i-j`, `2i-j` or `(-1)^(i+j)`). Watch the matrix fill in cell by cell and look at the calculation shown for each entry: it is the substitution of $i$ and $j$ by the indices of that position.
 
 ::: {#panel-constructor .applet-panel data-applet-mtx="constructor"}
 :::
 
-## Build a matrix from loose conditions
+## Building a matrix from separate conditions
 
-Another usual variant of the same type of exercise is to give the dimension and a list of conditions on some elements, letting you deduce the rest.
+Another common version of the same kind of exercise gives you the dimension and a list of conditions on some entries, leaving you to deduce the rest.
 
 ### Example 7
 
-Write a dimension matrix $3\times 2$ that meets
+Write a matrix of dimension $3\times 2$ such that
 
 $$
 a_{32}=-a_{21}=a_{11}=1, \qquad a_{22}=a_{12}=-a_{31}=-2,
 $$
 
-and have zeros in the positions not mentioned if any are left.
+with zeros in any positions not mentioned, if any were left.
 
-It is about translating each chain of equalities. The first one: $a_{11}=1$, $a_{32}=1$ and $-a_{21}=1$, that is, $a_{21}=-1$. The second: $a_{12}=-2$, $a_{22}=-2$ and $-a_{31}=-2$, i.e. $a_{31}=2$. There are already six positions of a matrix $3\times 2$, so there is no free one:
+We need to translate each chain of equalities. From the first one: $a_{11}=1$, $a_{32}=1$ and $-a_{21}=1$, that is, $a_{21}=-1$. From the second: $a_{12}=-2$, $a_{22}=-2$ and $-a_{31}=-2$, that is, $a_{31}=2$. All six positions of a $3\times 2$ matrix are now filled, so none is left free:
 
 $$
 A = \begin{pmatrix} 1 & -2 \\ -1 & -2 \\ 2 & 1 \end{pmatrix}
 $$
 
 ::: {.callout-caution}
-## The error of the hanging sign
+## The mistake of the dangling sign
 
-In a chain like $a_{32}=-a_{21}=a_{11}=1$ you have to be very careful: the minus sign affects **single** a $a_{21}$. Read «$a_{21}=1$» because "everything goes $1$“This is the most frequent mistake. Write each equality separately before substituting:
+In a chain like $a_{32}=-a_{21}=a_{11}=1$ you have to be very careful: the minus sign affects **only** $a_{21}$. Reading "$a_{21}=1$" because "everything equals $1$" is the most frequent mistake. Write each equality separately before substituting:
 
 $$
 a_{32}=1,\qquad -a_{21}=1 \Rightarrow a_{21}=-1,\qquad a_{11}=1 .
 $$
 
-And check at the end that you have filled **all** the boxes: a matrix $3\times 2$ it has six elements, not one more and not one less.
+And check at the end that you have filled **every** cell: a $3\times 2$ matrix has six entries, not one more and not one fewer.
 :::
 
 ## Matrices in the real world
 
-It is worth seeing three very different situations that produce matrices, to convince yourself that it is not a game of notation.
+It is worth seeing three very different situations that produce matrices, to convince yourself that this is not just a notation game.
 
-**Crossed prices.** A bakery sells bread of two flours, rye and spelt, and in two sizes, large y small. The large rye costs $0{,}75$ €, the large spelt $1$ €, the small rye $0{,}45$ € and the small spelt $0{,}60$ €. Taking as rows the sizes and as columns the flours:
+**Cross prices.** A bakery sells bread made with two flours, rye and spelt, in two sizes, large and small. The large rye loaf costs $0.75$ €, the large spelt loaf $1$ €, the small rye loaf $0.45$ € and the small spelt loaf $0.60$ €. Taking the sizes as rows and the flours as columns:
 
 $$
 P = \begin{pmatrix} 0{,}75 & 1 \\ 0{,}45 & 0{,}60 \end{pmatrix}
 $$
 
-Here $p_{12}=1$ is the price of big spelt bread. The matrix is $2\times 2$, and the choice of what goes in rows and what in columns is free, but once done you have to keep it.
+Here $p_{12}=1$ is the price of the large spelt loaf. The matrix is $2\times 2$, and the choice of what goes in the rows and what goes in the columns is free, but once made it must be kept.
 
-**Agricultural production.** A farmer grows lettuce, oranges and melons. In one year he collected $1000$ lettuce, $2000$ kilos of oranges and $500$ melons; in the previous year, $500$, $1000$ and $400$. With rows as years and columns as products:
+**Farm production.** A farmer grows lettuces, oranges and melons. One year he harvested $1000$ lettuces, $2000$ kilos of oranges and $500$ melons; the year before, $500$, $1000$ and $400$. With the years as rows (the first row being the previous year) and the products as columns:
 
 $$
 C = \begin{pmatrix} 500 & 1000 & 400 \\ 1000 & 2000 & 500 \end{pmatrix}
 $$
 
-If you also charge one cent per lettuce, three cents per kilo of oranges and five cents per melon, those prices form a column matrix $3\times 1$, and the profits for each year will come from multiplying both matrices. We do not know yet, but we see why it will be necessary.
+If he also earns one cent per lettuce, three cents per kilo of oranges and five cents per melon, those prices form a column matrix $3\times 1$, and the earnings of each year will come from multiplying both matrices. We do not know how to do that yet, but you can already see why it will be needed.
 
-**Connections.** If we have five points and want to record which ones are connected to each other  five cities and their direct flights, five people and who talks to whom, five web pages and their links  it is enough to write a $1$ when there is connection and a $0$ when there is not. A square matrix $5\times 5$ called **adjacency matrix** comes out of the graph:
+**Connections.** If we have five points and want to record which ones are connected to each other (five cities and their direct flights, five people and who talks to whom, five web pages and their links), we just write $1$ when there is a connection and $0$ when there is none. We get a square $5\times 5$ matrix called the **adjacency matrix** of the graph:
 
 $$
 G = \begin{pmatrix}
@@ -309,28 +309,28 @@ G = \begin{pmatrix}
 \end{pmatrix}
 $$
 
-That the main diagonal is all of zeros means that no point is connected to itself. Matching the matrix to its reflection of that diagonal means that the connections are two-way. And the most surprising thing, that we will see at the end of the topic: multiplying this matrix by itself you get the paths of length two, that is, with how many different intermediaries you can go from one point to another. That is the basis of the algorithms of routes of the browser with which this section began.
+A main diagonal made entirely of zeros means that no point is connected to itself. A matrix that matches its reflection in that diagonal means that the connections work both ways. And the most surprising part, which we will see at the end of the topic: multiplying this matrix by itself gives the paths of length two, that is, through how many different intermediate points you can go from one point to another. Ideas like this lie behind route-finding algorithms, like those of the map app at the beginning of this section.
 
 ::: {.callout-tip}
-## A bit of history
+## A little history
 
-The rectangular tables of numbers are very old: they appear in Chinese mathematical texts more than two thousand years ago, where the coefficients of several systems of equations were placed in columns to solve them with manipulations that today we would recognize as the Gauss method. Also the magic squares, known from the 7th century BC. C., are matrices in which all rows, all columns and the two diagonals are asked to add the same.
+Rectangular tables of numbers are very old: they appear in Chinese mathematical texts more than two thousand years old, where the coefficients of several systems of equations were set out in columns and solved with manipulations that today we would recognize as Gaussian elimination. Magic squares, also known in China for more than two thousand years, are written as square matrices in which every row, every column and both diagonals add up to the same number.
 
-However, the matrix as **mathematical object with its own life**, with which it can be added and multiplied as if it were a number, it is much more recent: it was consolidated in the mid-nineteenth century, when algebra stopped dealing only with solving equations and began to study structures. The word “matrix” was then coined with the meaning of “mold” or “place from which they are born” the determinants, which historically are anterior. Matrix calculus is the basic tool of economics, statistics, quantum physics, graph theory, computer graphics and virtually everything we call artificial intelligence, largely because computers handle tables of numbers with extraordinary efficiency.
+The matrix as a **mathematical object with a life of its own**, which can be added and multiplied as if it were a number, is much more recent: it took shape in the middle of the 19th century, when algebra stopped dealing only with solving equations and began to study structures. The word "matrix" was coined then in the sense of a "mold" or "the place where determinants are born", determinants being historically older. Today matrix calculus is the basic tool of economics, statistics, quantum physics, graph theory, computer graphics and practically everything we call artificial intelligence, largely because computers handle tables of numbers with extraordinary efficiency.
 :::
 
-## Summary of paragraph
+## Summary of this section
 
-- One **matrix** of dimension $m\times n$ it is a set of $m\cdot n$ real numbers placed in $m$ rows and $n$ columns. It is named with a capital letter and abbreviated $A=(a_{ij})$ or $A=(a_{ij})_{m\times n}$.
-- The element $a_{ij}$ occupies the **row $i$ and the column $j$**, always in that order. Subscripts are not interchangeable: in general $a_{ij}\ne a_{ji}$.
-- **Dimension**$m\times n$ is not a product; it reads "$m$ by $n$" and describes the shape of the table. The total number of elements is $m\cdot n$.
-- The row $i$th is denoted $F_i$ and is a matrix $1\times n$; the column $j$th is denoted $C_j$ and is a matrix $m\times 1$.
-- A matrix can be written or **training Act** which expresses $a_{ij}$ depending on the $i$ and $j$; to build it the indexes position to position are substituted.
-- Writing a double-entry table as a matrix loses the labels, so note separately what each row y represents each column: it depends on whether the result of the operations is interpretable.
+- A **matrix** of dimension $m\times n$ is a set of $m\cdot n$ real numbers placed in $m$ rows and $n$ columns. It is named with a capital letter and abbreviated $A=(a_{ij})$ or $A=(a_{ij})_{m\times n}$.
+- The entry $a_{ij}$ sits in **row $i$ and column $j$**, always in that order. The subscripts are not interchangeable: in general $a_{ij}\ne a_{ji}$.
+- The **dimension** $m\times n$ is not a product; it is read "$m$ by $n$" and describes the shape of the table. The total number of entries, however, is $m\cdot n$.
+- Row number $i$ is denoted $F_i$ and is a $1\times n$ matrix; column number $j$ is denoted $C_j$ and is a $m\times 1$ matrix.
+- A matrix can be written out or given by a **rule of formation** expressing $a_{ij}$ in terms of $i$ and $j$; to build it, substitute the indices position by position.
+- Writing a two-way table as a matrix loses the labels, so you must note separately what each row and column stands for: the results of the operations can only be interpreted if you do.
 
-## Proposed exercises
+## Practice exercises
 
-1. Indicate the dimension of each of these matrices and say how many elements each has:
+1. Give the dimension of each of these matrices and say how many entries each one has:
 $$
 A=\begin{pmatrix} 1 & 0 \\ 3 & 2 \\ 4 & 2 \end{pmatrix},\quad
 B=\begin{pmatrix} 1 & 0 & 5 \\ 2 & 3 & 6 \end{pmatrix},\quad
@@ -339,28 +339,28 @@ D=\begin{pmatrix} 1 \\ 3 \\ 5 \\ 6 \end{pmatrix},\quad
 E=\begin{pmatrix} 1 & 2 \end{pmatrix}.
 $$
 
-2. In the matrix $A=\begin{pmatrix} 5 & -1 & 4 \\ 7 & 0 & 9 \\ -1 & 2 & 3 \end{pmatrix}$, write the values of $a_{13}$, $a_{31}$, $a_{22}$ and $a_{32}$, and say which elements make up the row $F_3$ and column $C_2$.
+2. In the matrix $A=\begin{pmatrix} 5 & -1 & 4 \\ 7 & 0 & 9 \\ -1 & 2 & 3 \end{pmatrix}$, write the values of $a_{13}$, $a_{31}$, $a_{22}$ and $a_{32}$, and say which entries make up row $F_3$ and column $C_2$.
 
-3. Write a dimension matrix $2\times 3$ with $a_{12}=4$, $a_{11}=0$, $a_{22}=0$, $a_{23}=4$, $a_{13}=3$, and $a_{21}=1$.
+3. Write a matrix of dimension $2\times 3$ with $a_{12}=4$, $a_{11}=0$, $a_{22}=0$, $a_{23}=4$, $a_{13}=3$ and $a_{21}=1$.
 
-4. Write the order matrix $3$ defined by $a_{ij}=i\cdot j$ and the dimension matrix $3\times 4$ defined by $a_{ij}=2i-j$.
+4. Write the matrix of order $3$ defined by $a_{ij}=i\cdot j$ and the matrix of dimension $3\times 4$ defined by $a_{ij}=2i-j$.
 
-5. Write a dimension matrix $2\times 4$ whose elements are valid $1$ if $i+j$ is a multiple of $3$ and $0$ otherwise.
+5. Write a matrix of dimension $2\times 4$ whose entries are $1$ if $i+j$ is a multiple of $3$ and $0$ otherwise.
 
-6. A clothing store sells T-shirts, sweatshirts and pants in three sizes. In one week it has sold: t-shirts, $12$ small, $20$ medium and $9$ large; sweatshirts, $5$, $11$ and $7$; pants, $8$, $14$ and $6$. Write the sales matrix taking products as rows and sizes as columns, indicate their size and explain what they mean $v_{23}$ and the sum of the second column.
+6. A clothes shop sells T-shirts, sweatshirts and trousers in three sizes. In one week it sold: T-shirts, $12$ small, $20$ medium and $9$ large; sweatshirts, $5$, $11$ and $7$; trousers, $8$, $14$ and $6$. Write the sales matrix taking the products as rows and the sizes as columns, give its dimension and explain what $v_{23}$ and the sum of the second column mean.
 
-7. Write a dimension matrix $3\times 3$ that meets $a_{11}=a_{22}=a_{33}=0$, $a_{12}=-a_{21}=3$, $a_{13}=-a_{31}=-2$, and $a_{23}=-a_{32}=5$. What do elements located in symmetrical positions with respect to the diagonal have in common?
+7. Write a matrix of dimension $3\times 3$ satisfying $a_{11}=a_{22}=a_{33}=0$, $a_{12}=-a_{21}=3$, $a_{13}=-a_{31}=-2$ and $a_{23}=-a_{32}=5$. What do the entries in positions symmetric about the diagonal have in common?
 
-8. Four friends communicate by messaging: A writes to B and D; B writes to C and D; C writes to A; D writes to no one. Write the matrix $4\times 4$ that registers with a $1$ who writes to whom (rows: who writes; columns: who receives) and explain why this matrix **does not** match its reflection with respect to the main diagonal.
+8. Four friends use a messaging app: A writes to B and to D; B writes to C and to D; C writes to A; D writes to nobody. Write the $4\times 4$ matrix that records with $1$ who writes to whom (rows: the sender; columns: the receiver) and explain why this matrix does **not** match its reflection in the main diagonal.
 
 ::: {.callout-note collapse="true"}
 ## Solutions
 
-**1.** $A$ it is $3\times 2$ and has $6$ elements. $B$ is $2\times 3$ and has $6$. $C$ is $1\times 1$ and has $1$. $D$ is $4\times 1$ and has $4$. $E$ is $1\times 2$ and has $2$. Note that $A$ and $B$ have the same number of elements and yet **do not** have the same dimension.
+**1.** $A$ is $3\times 2$ and has $6$ entries. $B$ is $2\times 3$ and has $6$. $C$ is $1\times 1$ and has $1$. $D$ is $4\times 1$ and has $4$. $E$ is $1\times 2$ and has $2$. Notice that $A$ and $B$ have the same number of entries and yet they do **not** have the same dimension.
 
-**2.** $a_{13}=4$, $a_{31}=-1$, $a_{22}=0$, $a_{32}=2$. The Row $F_3$ is formed by $-1$, $2$ and $3$; the Column $C_2$, by $-1$, $0$ and $2$.
+**2.** $a_{13}=4$, $a_{31}=-1$, $a_{22}=0$, $a_{32}=2$. Row $F_3$ is made up of $-1$, $2$ and $3$; column $C_2$, of $-1$, $0$ and $2$.
 
-**3.** Putting each data in its position:
+**3.** Placing each value in its position:
 $$
 A=\begin{pmatrix} 0 & 4 & 3 \\ 1 & 0 & 4 \end{pmatrix}
 $$
@@ -374,24 +374,24 @@ $$
 \begin{pmatrix} 1 & 0 & -1 & -2 \\ 3 & 2 & 1 & 0 \\ 5 & 4 & 3 & 2 \end{pmatrix}
 $$
 
-**5.** The positions with $i+j$ multiple of $3$ are $(1,2)$, $(2,1)$ and $(2,4)$, since $1+2=3$, $2+1=3$ and $2+4=6$:
+**5.** The positions with $i+j$ a multiple of $3$ are $(1,2)$, $(2,1)$ and $(2,4)$, since $1+2=3$, $2+1=3$ and $2+4=6$:
 $$
 \begin{pmatrix} 0 & 1 & 0 & 0 \\ 1 & 0 & 0 & 1 \end{pmatrix}
 $$
 
-**6.** With rows “T-shirts, sweatshirts, trousers” and columns “small, medium, large”:
+**6.** With rows "T-shirts, sweatshirts, trousers" and columns "small, medium, large":
 $$
 V=\begin{pmatrix} 12 & 20 & 9 \\ 5 & 11 & 7 \\ 8 & 14 & 6 \end{pmatrix}
 $$
-Its dimension is $3\times 3$. The element $v_{23}=7$ is the big sweatshirts sold. The sum of the second column, $20+11+14=45$, is the total number of medium-sized garments sold.
+Its dimension is $3\times 3$. The entry $v_{23}=7$ is the number of large sweatshirts sold. The sum of the second column, $20+11+14=45$, is the total number of medium-size garments sold.
 
 **7.** The conditions give $a_{21}=-3$, $a_{31}=2$ and $a_{32}=-5$:
 $$
 \begin{pmatrix} 0 & 3 & -2 \\ -3 & 0 & 5 \\ 2 & -5 & 0 \end{pmatrix}
 $$
-The elements in symmetrical positions are **opposite**, $a_{ij}=-a_{ji}$, and the main diagonal is zeros: it is an antisymmetric matrix, type that we will study in part 6.
+The entries in symmetric positions are **opposites**, $a_{ij}=-a_{ji}$, and the main diagonal is made of zeros: it is an antisymmetric matrix, a type we will study in Part 6.
 
-**8.** Sorting A, B, C, D in both rows and columns:
+**8.** Ordering A, B, C, D in both rows and columns:
 $$
 \begin{pmatrix}
 0 & 1 & 0 & 1 \\
@@ -400,5 +400,5 @@ $$
 0 & 0 & 0 & 0
 \end{pmatrix}
 $$
-It does not coincide with its reflection because the relation "write to" **is not reciprocal**: $C$ writes to $A$ but $A$ does not write to $C$, so $a_{31}=1$ while $a_{13}=0$. On the other hand, if we recorded “having exchanged messages”, the relationship would be mutual and the matrix would coincide with its reflection.
+It does not match its reflection because the relation "writes to" is **not mutual**: $C$ writes to $A$ but $A$ does not write to $C$, so $a_{31}=1$ whereas $a_{13}=0$. If instead we recorded "has exchanged messages with", the relation would be mutual and the matrix would match its reflection.
 :::

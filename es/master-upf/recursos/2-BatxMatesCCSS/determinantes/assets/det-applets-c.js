@@ -923,7 +923,7 @@
           'menores nulos: <b>' + nulos + '</b>'
         ]);
         if (nulos) {
-          h += parrafo('Hay ' + nulos + ' menor(es) que valen ' + K('0') + ': eso pasa cuando la submatriz ' +
+          h += parrafo((nulos === 1 ? 'Hay un menor que vale ' : 'Hay ' + nulos + ' menores que valen ') + K('0') + ': eso pasa cuando la submatriz ' +
             'que queda tiene filas o columnas proporcionales. Un menor nulo no dice nada raro del elemento; ' +
             'solo que ese determinante pequeño se anula.');
         }
@@ -1196,7 +1196,8 @@
           h += titulo('El error típico, para no volver a cometerlo');
           h += mal('<b>Mal:</b> aplicar el signo al elemento y escribir ' +
             K('(-1)^{' + i1 + '+' + j1 + '} \\cdot ' + aTex(i1, j1) + ' = ' + FT(falso)) +
-            '. Eso no es el adjunto: es el elemento con el signo cambiado.');
+            '. ' + (sg === 1 ? 'Eso no es el adjunto: es el propio elemento.' : 'Eso no es el adjunto: es el elemento con el signo cambiado.') +
+            (FT(falso) === FT(adj) ? ' Aquí el valor coincide por casualidad, pero el procedimiento está mal.' : ''));
           h += bien('<b>Bien:</b> el signo va con el menor, ' +
             K(ATex(i1, j1) + ' = (-1)^{' + i1 + '+' + j1 + '} \\cdot ' + alfaTex(i1, j1) + ' = ' + FT(adj)) +
             '. El elemento se usa aparte, en el producto ' + K(aTex(i1, j1) + ATex(i1, j1)) +
@@ -1291,7 +1292,7 @@
         if (sg === 1) {
           h += bien('En esta posición <b>coinciden</b>: ' +
             K(ATex(i1, j1) + ' = ' + alfaTex(i1, j1) + ' = ' + FT(men)) + '. Cuidado, porque esto pasa en ' +
-            'la mitad de las posiciones y hace creer que el signo «no importa».');
+            'más o menos la mitad de las posiciones y hace creer que el signo «no importa».');
         } else {
           h += aviso('En esta posición <b>se diferencian en el signo</b>: ' +
             K(ATex(i1, j1) + ' = -' + alfaTex(i1, j1) + ' = ' + FT(adj)) + ', mientras que ' +
@@ -1474,7 +1475,7 @@
         });
 
         if (vistos < n) {
-          h += aviso('Faltan ' + (n - vistos) + ' término(s) por sumar: la suma parcial ' + K(FT(suma)) +
+          h += aviso((n - vistos === 1 ? 'Falta 1 término' : 'Faltan ' + (n - vistos) + ' términos') + ' por sumar: la suma parcial ' + K(FT(suma)) +
             ' <b>todavía no es el determinante</b>.');
         } else {
           var cadena = D.terminos.map(function (t) {
@@ -1579,7 +1580,7 @@
               (L.tipo === 'fila' ? 'fila ' : 'columna ') + L.indice1,
               String(L.ceros),
               String(n - L.ceros),
-              (n - L.ceros) + ' menor(es) de orden ' + (n - 1),
+              (n - L.ceros) + (n - L.ceros === 1 ? ' menor' : ' menores') + ' de orden ' + (n - 1),
               esMejor ? M.badge('la más cómoda', 'si')
                 : (L.ceros === mejor.ceros ? M.badge('empata en ceros', 'info') : '')
             ],
@@ -1595,12 +1596,12 @@
               '  (' + L.ceros + ' cero' + (L.ceros === 1 ? '' : 's') + ')',
             valor: n - L.ceros,
             col: esMejor ? COL.verde : (L.ceros ? COL.azul : COL.gris),
-            nota: 'menor(es) de orden ' + (n - 1)
+            nota: (n - L.ceros === 1 ? 'menor' : 'menores') + ' de orden ' + (n - 1)
           };
         }), {
           titulo: 'Coste del desarrollo por cada línea (menores que hay que calcular)',
           pie: 'la barra más corta es la línea más cómoda: ' + (mejor.tipo === 'fila' ? 'fila ' : 'columna ') +
-            mejor.indice1 + ' con ' + mejor.ceros + ' cero(s)',
+            mejor.indice1 + ' con ' + mejor.ceros + (mejor.ceros === 1 ? ' cero' : ' ceros'),
           label: 'Coste por línea',
           cap: 'Todas las líneas dan el mismo determinante; lo que cambia es cuántos menores hay que calcular.'
         });
@@ -1608,7 +1609,7 @@
         h += titulo('La línea recomendada');
         h += parrafo(M.esc(mejor.descripcion));
         h += M.resultado(K(mejor.tipo === 'fila' ? 'F_{' + mejor.indice1 + '}' : 'C_{' + mejor.indice1 + '}'),
-          'línea recomendada (' + mejor.ceros + ' ceros, ' + (n - mejor.ceros) + ' menores)');
+          'línea recomendada (' + mejor.ceros + (mejor.ceros === 1 ? ' cero, ' : ' ceros, ') + (n - mejor.ceros) + (n - mejor.ceros === 1 ? ' menor)' : ' menores)'));
         var Dm = S.desarrollo(A, mejor.tipo, mejor.indice);
         h += figMatriz(A, {
           lineaTipo: mejor.tipo, linea: mejor.indice,
@@ -1616,12 +1617,12 @@
           notas: [
             'ceros: ' + mejor.ceros,
             'menores a calcular: ' + (n - mejor.ceros),
-            'ahorro: ' + mejor.ceros + ' menor(es)'
+            'ahorro: ' + mejor.ceros + (mejor.ceros === 1 ? ' menor' : ' menores')
           ],
           pie: 'desarrollando por ella el determinante sale ' + NT(Dm.total),
           label: 'Línea recomendada para el desarrollo',
-          cap: 'Con ' + K(String(mejor.ceros)) + ' ceros en la línea se ahorran ' +
-            K(String(mejor.ceros)) + ' determinantes de orden ' + K(String(n - 1)) + '.'
+          cap: 'Con ' + K(String(mejor.ceros)) + (mejor.ceros === 1 ? ' cero en la línea se ahorra ' : ' ceros en la línea se ahorran ') +
+            K(String(mejor.ceros)) + (mejor.ceros === 1 ? ' determinante' : ' determinantes') + ' de orden ' + K(String(n - 1)) + '.'
         });
         if (mejor.ceros === 0) {
           h += aviso('Esta matriz <b>no tiene ningún cero</b> en ninguna línea, así que da igual por dónde ' +
@@ -1630,11 +1631,11 @@
             K('F_i \\to F_i + kF_j') + ', que no cambia el determinante.');
         } else {
           h += bien('Desarrollando por la ' + (mejor.tipo === 'fila' ? 'fila ' : 'columna ') + mejor.indice1 +
-            ' solo hay que calcular ' + K(String(n - mejor.ceros)) + ' menor(es) en lugar de ' +
+            ' solo hay que calcular ' + K(String(n - mejor.ceros)) + (n - mejor.ceros === 1 ? ' menor' : ' menores') + ' en lugar de ' +
             K(String(n)) + '.');
         }
         if (mejor.empates.length > 1) {
-          h += parrafo('Hay empate a ' + mejor.ceros + ' ceros entre ' +
+          h += parrafo('Hay empate a ' + mejor.ceros + (mejor.ceros === 1 ? ' cero' : ' ceros') + ' entre ' +
             mejor.empates.map(function (L) {
               return '<b>' + (L.tipo === 'fila' ? 'fila ' : 'columna ') + L.indice1 + '</b>';
             }).join(', ') + '. Cualquiera de ellas sirve; el applet se queda con la primera fila que empata.');
