@@ -6,7 +6,7 @@ author: "Pedro Martínez Durán"
 date-modified: last-modified
 date-format: full
 description: "La fórmula de la matriu inversa a partir de la transposada de la matriu dels adjunts, la seva justificació, la condició d'existència amb la distinció entre matriu regular i singular, la regla ràpida de l'ordre dos, el procediment de l'ordre tres amb comprovació, la comparació amb Gauss-Jordan i la discussió de la inversa amb paràmetre, amb applets manipulables."
-categories: [determinants, matriu inversa, adjunts, matrius regulars, PARÀMETRES, 2 Batx, matemàtiques CCSS]
+categories: [determinants, matriu inversa, adjunts, matrius regulars, paràmetres, 2 Batx, matemàtiques CCSS]
 toc: true
 number-sections: true
 lightbox:
@@ -22,18 +22,18 @@ format:
 
 ## De què va aquest apartat
 
-En el tema de matrius vas calcular inverses de dues maneres, i les dues eren **algoritmes**: plantejar $A\cdot X = I$ i resoldre els sistemes resultants, o esglaonar la matriu ampliada $(A\mid I)$ fins a arribar a $(I \mid A^{-1})$ per Gauss-Jordan. Funcionen, però tenen dos inconvenients. El primer és que no diuen res **abans** de començar: cal esglaonar i descobrir a mig camí, quan apareix una fila de zeros, que la matriu no tenia inversa. El segon és que no donen una expressió de $A^{-1}$, sinó una **recepta** que cal executar; i si la matriu conté un paràmetre, una recepta amb divisions per expressions que es poden anul·lar es converteix en un camp de mines.
+En el tema de matrius vas calcular inverses de dues maneres, i les dues eren **algorismes**: plantejar $A\cdot X = I$ i resoldre els sistemes resultants, o esglaonar la matriu ampliada $(A\mid I)$ fins a arribar a $(I \mid A^{-1})$ per Gauss-Jordan. Funcionen, però tenen dos inconvenients. El primer és que no diuen res **abans** de començar: cal esglaonar i descobrir a mig camí, quan apareix una fila de zeros, que la matriu no tenia inversa. El segon és que no donen una expressió de $A^{-1}$, sinó una **recepta** que cal executar; i si la matriu conté un paràmetre, una recepta amb divisions per expressions que es poden anul·lar es converteix en un camp de mines.
 
 Amb el determinant aquest panorama canvia per complet. Un sol nombre, $|A|$, decideix d'entrada si hi ha inversa o no; i la matriu dels adjunts de l'apartat anterior proporciona una **fórmula tancada** per a $A^{-1}$:
 $$
 A^{-1} = \frac{1}{|A|}\cdot \operatorname{Adj}(A)^t .
 $$
-Aquesta fórmula és el contingut central de l'apartat. Veurem d'on surt —de la identitat $A\cdot \operatorname{Adj}(A)^t = |A|\cdot I$—, com aplicar-la sense errors de signe, quina forma pren en l'ordre $2$, on compensa i on no, i com permet discutir per a quins valors d'un paràmetre existeix la inversa.
+Aquesta fórmula és el contingut central de l'apartat. Veurem d'on surt —de la identitat $A\cdot \operatorname{Adj}(A)^t = |A|\cdot I$—, com aplicar-la sense errors de signe, quina forma pren en l'ordre $2$, quan surt a compte i quan no, i com permet discutir per a quins valors d'un paràmetre existeix la inversa.
 
 ## La fórmula de la inversa
 
 ::: {.callout-note}
-## Inversa d'una matriu per determinant
+## Inversa d'una matriu per determinants
 
 Sigui $A$ una matriu quadrada d'ordre $n$. Llavors $A$ té inversa **si i només si** $|A| \neq 0$, i en aquest cas
 $$
@@ -128,7 +128,7 @@ Si $ad - bc \neq 0$,
 $$
 \begin{pmatrix} a & b \\ c & d \end{pmatrix}^{-1} = \frac{1}{ad-bc}\begin{pmatrix} d & -b \\ -c & a \end{pmatrix}.
 $$
-En paraules: s'**intercanvien** els dos elements de la diagonal principal, es **canvia de signe** als dos de la diagonal secundària (que es queden en el seu lloc) i es divideix tot entre el determinant.
+En paraules: s'**intercanvien** els dos elements de la diagonal principal, es **canvia el signe** dels dos de la diagonal secundària (que es queden al seu lloc) i es divideix tot entre el determinant.
 :::
 
 És la mateixa fórmula del tema de matrius, on $ad-bc$ apareixia sense nom. Ara ja saps què era: el determinant.
@@ -143,7 +143,7 @@ per tant $A$ és regular. Intercanviem la diagonal principal ($3$ i $2$), canvie
 $$
 A^{-1} = \frac{1}{1}\begin{pmatrix} 2 & -5 \\ -1 & 3 \end{pmatrix} = \begin{pmatrix} 2 & -5 \\ -1 & 3 \end{pmatrix}.
 $$
-Comprovació, que mai sobra:
+Comprovació, que mai no sobra:
 $$
 A\cdot A^{-1} = \begin{pmatrix} 3 & 5 \\ 1 & 2 \end{pmatrix}\begin{pmatrix} 2 & -5 \\ -1 & 3 \end{pmatrix} = \begin{pmatrix} 6-5 & -15+15 \\ 2-2 & -5+6 \end{pmatrix} = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}.
 $$
@@ -163,7 +163,7 @@ I un cas singular, per contrastar: $C = \begin{pmatrix} 3 & -6 \\ -2 & 4 \end{pm
 
 ### Applet · Inversa d'ordre 2 {.unnumbered}
 
-El plafó identifica els elements $a$, $b$, $c$ i $d$ de la matriu, calcula $ad-bc$, marca en color què s'intercanvia i què canvia de signe, escriu la inversa amb fraccions exactes i comprova els dos productes, $A\cdot A^{-1}$ i $A^{-1}\cdot A$. Si el determinant és zero avisa que la matriu és singular i explica quina relació hi ha entre les seves files.
+El plafó identifica els elements $a$, $b$, $c$ i $d$ de la teva matriu, calcula $ad-bc$, marca en color què s'intercanvia i què canvia de signe, escriu la inversa amb fraccions exactes i comprova els dos productes, $A\cdot A^{-1}$ i $A^{-1}\cdot A$. Si el determinant és zero avisa que la matriu és singular i explica quina relació hi ha entre les seves files.
 
 ::: {#panel-inversa2x2Det .applet-panel data-applet-det="inversa2x2Det"}
 :::
@@ -177,7 +177,7 @@ Per a l'ordre $3$ convé fixar un guió, perquè hi ha nou adjunts i moltes ocas
 
 1. **Calcula $|A|$.** Si $|A| = 0$, la matriu és singular i l'exercici ha finalitzat.
 2. **Calcula els nou adjunts** $A_{ij} = (-1)^{i+j}\alpha_{ij}$, cadascun com un determinant d'ordre $2$ amb el seu signe.
-3. **Escriure $\operatorname{Adj}(A)$**, amb cada adjunt en la seva posició.
+3. **Escriu $\operatorname{Adj}(A)$**, amb cada adjunt en la seva posició.
 4. **Transposa**: escriu $\operatorname{Adj}(A)^t$ completa, en un pas separat.
 5. **Divideix entre $|A|$** tots els elements i **comprova** que $A\cdot A^{-1} = I$.
 :::
@@ -277,7 +277,7 @@ $$
 \qquad
 \operatorname{Adj}(D)^t = \begin{pmatrix} -1 & -1 & 1 \\ -1 & 2 & -2 \\ 2 & -4 & 1 \end{pmatrix}.
 $$
-**Divisió pel determinant.** Divideix entre $-3$ és multiplicar per $-\tfrac13$, i això canvia tots els signes:
+**Divisió pel determinant.** Dividir entre $-3$ és multiplicar per $-\tfrac13$, i això canvia tots els signes:
 $$
 D^{-1} = \frac{1}{-3}\begin{pmatrix} -1 & -1 & 1 \\ -1 & 2 & -2 \\ 2 & -4 & 1 \end{pmatrix} = \begin{pmatrix} \tfrac13 & \tfrac13 & -\tfrac13 \\[2pt] \tfrac13 & -\tfrac23 & \tfrac23 \\[2pt] -\tfrac23 & \tfrac43 & -\tfrac13 \end{pmatrix}.
 $$
@@ -299,7 +299,7 @@ Aquest truc estalvia errors: **no divideixis fins a l'últim pas**. Treballa amb
 
 ### Applet · Inversa per determinants {.unnumbered}
 
-El panell recorre els cinc passos amb la teva matriu: determinant amb el detall del desenvolupament, els adjunts un a un amb el seu menor i el seu signe, la matriu d'adjunts, la transposició marcada amb fletxes, la divisió en fraccions exactes i la comprovació final pels dos costats. En l'ordre $4$ veuràs per què el mètode es fa pesat: exigeix setze determinants d'ordre $3$. Si el determinant és zero, es deté en el pas 1 i explica per què no continua.
+El plafó recorre els cinc passos amb la teva matriu: determinant amb el detall del desenvolupament, els adjunts un a un amb el seu menor i el seu signe, la matriu d'adjunts, la transposició marcada amb fletxes, la divisió en fraccions exactes i la comprovació final pels dos costats. En l'ordre $4$ veuràs per què el mètode es fa pesat: exigeix setze determinants d'ordre $3$. Si el determinant és zero, es deté en el pas 1 i explica per què no continua.
 
 ::: {#panel-inversaDet .applet-panel data-applet-det="inversaDet"}
 :::
@@ -313,7 +313,7 @@ Els dos mètodes donen la mateixa inversa, però no costen el mateix. Convé dec
 | Ordre $2$ | fórmula ràpida | és immediata, de cap |
 | Ordre $3$ amb nombres petits | determinants | nou determinants d'ordre $2$, molt mecànic |
 | Ordre $4$ o major | Gauss-Jordan | per determinants farien falta $16$ determinants d'ordre $3$ o més |
-| Només s'ha de decidir **si** existeix la inversa | determinants | prou un número, $|A|$ |
+| Només s'ha de decidir **si** existeix la inversa | determinants | n'hi ha prou amb un sol nombre, $|A|$ |
 | La matriu porta un **paràmetre** | determinants | $|A| = 0$ dona directament els valors crítics |
 | Es vol una **fórmula** en funció del paràmetre | determinants | Gauss-Jordan obligaria a discutir cada divisió |
 
@@ -322,9 +322,9 @@ Els dos mètodes donen la mateixa inversa, però no costen el mateix. Convé dec
 
 **A favor dels determinants.** Donen una fórmula, no un procediment; decideixen l'existència amb un sol nombre; ajornen totes les divisions a l'últim pas, de manera que es treballa amb sencers gairebé fins al final; i són l'única via raonable quan hi ha un paràmetre, perquè permeten discutir sobre $|A| = 0$ en lloc de sobre cada pivot.
 
-**En contra.** El cost creix molt de pressa. En l'ordre $3$ cal calcular $9$ determinants d'ordre $2$, el que és assumible. En l'ordre $4$, $16$ determinants d'ordre $3$, i en l'ordre $5$, $25$ d'ordre $4$: totalment impracticable a mà. Gauss-Jordan, en canvi, creix de forma molt més suau, i és el que usen els programes de càlcul.
+**En contra.** El cost creix molt de pressa. En l'ordre $3$ cal calcular $9$ determinants d'ordre $2$, cosa que és assumible. En l'ordre $4$, $16$ determinants d'ordre $3$, i en l'ordre $5$, $25$ d'ordre $4$: totalment impracticable a mà. Gauss-Jordan, en canvi, creix de forma molt més suau, i és el que usen els programes de càlcul.
 
-**En resum.** Els determinants serveixen per a **entendre i discutir**; Gauss-Jordan, per a **calcular** quan la matriu és gran. En l'ordre $3$, el del curs, els dos són raonables i val la pena dominar tots dos: l'enunciat en pot exigir un de concret, i cada mètode comprova a l'altre.
+**En resum.** Els determinants serveixen per a **entendre i discutir**; Gauss-Jordan, per a **calcular** quan la matriu és gran. En l'ordre $3$, el del curs, els dos són raonables i val la pena dominar tots dos: l'enunciat en pot exigir un de concret, i cada mètode comprova l'altre.
 :::
 
 ## Inversa d'una matriu amb paràmetre
@@ -396,7 +396,7 @@ No cal donar valors a $k$: la fórmula tancada permet escriure la inversa genèr
 
 ### Applet · Inversa amb paràmetre {.unnumbered}
 
-Introdueix una matriu amb el paràmetre `k` a les posicions que vulguis. El plafó calcula $|A|$ com a polinomi en `k`, ho factoritza, resol $|A| = 0$, enumera els valors per als quals **no** hi ha inversa i, si li dones un valor concret admissible, calcula la inversa completa amb fraccions exactes i la comprova. Els escenaris inclouen casos amb arrel doble i casos en els quals el determinant no s'anul·la mai, on la inversa existeix per a tot valor del paràmetre.
+Introdueix una matriu amb el paràmetre `k` a les posicions que vulguis. El plafó calcula $|A|$ com a polinomi en `k`, el factoritza, resol $|A| = 0$, enumera els valors per als quals **no** hi ha inversa i, si li dones un valor concret admissible, calcula la inversa completa amb fraccions exactes i la comprova. Els escenaris inclouen casos amb arrel doble i casos en els quals el determinant no s'anul·la mai, on la inversa existeix per a tot valor del paràmetre.
 
 ::: {#panel-inversaParam .applet-panel data-applet-det="inversaParam"}
 :::
@@ -406,18 +406,18 @@ Introdueix una matriu amb el paràmetre `k` a les posicions que vulguis. El plaf
 
 1. **Oblidar transposar.** Escriure $A^{-1} = \frac{1}{|A|}\operatorname{Adj}(A)$ sense la $t$. Tret que la matriu sigui simètrica, el resultat és incorrecte: en multiplicar per $A$ no surt la identitat.
 2. **Transposar dues vegades** per barrejar convencions de notació. Tria una i escriu sempre el que estàs fent.
-3. **Dividir entre $|A|$ només a la diagonal** o només en alguns elements. El factor $\frac{1}{|A|}$ multiplica a **tots** els elements.
-4. **Perdre un signe en dividir entre un determinant negatiu.** Divideix entre $-3$ canvia el signe de les nou caselles.
+3. **Dividir entre $|A|$ només a la diagonal** o només en alguns elements. El factor $\frac{1}{|A|}$ multiplica **tots** els elements.
+4. **Perdre un signe en dividir entre un determinant negatiu.** Dividir entre $-3$ canvia el signe de les nou caselles.
 5. **Seguir endavant amb $|A| = 0$.** Si el determinant és zero, no hi ha res a calcular.
 6. En un exercici amb paràmetre, **oblidar alguna arrel** de $|A| = 0$, o resoldre l'equació amb signes canviats. Factoritzar el polinomi evita aquest error.
 7. **Donar per bona una inversa sense comprovar-la.** Un producte $A\cdot A^{-1}$ costa poc i detecta gairebé qualsevol error.
-8. **Aplicar la regla ràpida de l'ordre 2 a una matriu d'ordre 3.** Intercanvia la diagonal principal i canvia el signe de la secundària és vàlid **només** a l'ordre $2$.
+8. **Aplicar la regla ràpida de l'ordre 2 a una matriu d'ordre 3.** Intercanviar la diagonal principal i canviar el signe de la secundària és vàlid **només** a l'ordre $2$.
 :::
 
 ## Resum de l'apartat
 
 - Una matriu quadrada $A$ té inversa **si i només si** $|A| \neq 0$; llavors es diu que és **regular**, i **singular** en cas contrari.
-- La fórmula és $A^{-1} = \dfrac{1}{|A|}\operatorname{Adj}(A)^t$, i es justifica dividint la identitat $A\cdot \operatorname{Adj}(A)^t = |A|\cdot I$ entre el número $|A|$.
+- La fórmula és $A^{-1} = \dfrac{1}{|A|}\operatorname{Adj}(A)^t$, i es justifica dividint la identitat $A\cdot \operatorname{Adj}(A)^t = |A|\cdot I$ entre el nombre $|A|$.
 - El recíproc surt de prendre determinants en $A\cdot A^{-1} = I$: de $|A|\cdot|A^{-1}| = 1$ resulta $|A^{-1}| = \dfrac{1}{|A|}$, i $|A|$ no pot ser zero.
 - Ordre $2$: s'intercanvien els elements de la diagonal principal, es canvia el signe dels de la secundària i es divideix entre $ad-bc$.
 - Ordre $3$: cinc passos —determinant, nou adjunts, matriu d'adjunts, transposició i divisió—, comprovant $A\cdot A^{-1} = I$ en acabar; millor amb sencers abans de dividir.
@@ -430,7 +430,7 @@ Introdueix una matriu amb el paràmetre `k` a les posicions que vulguis. El plaf
 
 **2.** Calcula la inversa de $B = \begin{pmatrix} 6 & 4 \\ 2 & 2\end{pmatrix}$.
 
-**3.** Estudia si $C = \begin{pmatrix} 3 & -6 \\ -1 & 2\end{pmatrix}$ té invers.
+**3.** Estudia si $C = \begin{pmatrix} 3 & -6 \\ -1 & 2\end{pmatrix}$ té inversa.
 
 **4.** Calcula per determinants la inversa de $E = \begin{pmatrix} 1 & 2 & 0 \\ 0 & 1 & 1 \\ 1 & 0 & 1\end{pmatrix}$.
 
